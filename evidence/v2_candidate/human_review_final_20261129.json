@@ -1,0 +1,125 @@
+{
+  "schema": "zmf-human-review-final-v1",
+  "date": "2026-11-29",
+  "status": "final",
+  "source": {
+    "authoritative": "local night-run plan ledgers",
+    "layout": "<run_root>/<plan>/ledger.json",
+    "run_root_uploaded": false,
+    "raw_ledgers_uploaded": false,
+    "note": "This file is a sanitized snapshot. The current local ledger files remain the source of truth."
+  },
+  "totals": {
+    "rows": 406,
+    "selected": 43,
+    "backup": 23,
+    "rejected": 337,
+    "unlabeled": 3
+  },
+  "plans": {
+    "X1": {
+      "rows": 30,
+      "selected": 16,
+      "backup": 6,
+      "rejected": 6,
+      "unlabeled": 2,
+      "ledger_sha256": "c28aa14b5812e7f69e7380dce47f4602e467de87b6a2d08b93a2b8a07b230cbb"
+    },
+    "X7": {
+      "rows": 10,
+      "selected": 4,
+      "backup": 4,
+      "rejected": 2,
+      "unlabeled": 0,
+      "ledger_sha256": "86b5bec4b8f24241cc090476fedf0897acde6cc483e0b696d8d75fb11083bfd2"
+    },
+    "X4": {
+      "rows": 23,
+      "selected": 0,
+      "backup": 0,
+      "rejected": 23,
+      "unlabeled": 0,
+      "ledger_sha256": "e428955b18a64c3d20f2dd91777d64e49dbee5e809f48c2a3cfd7700db84abf7"
+    },
+    "X2": {
+      "rows": 54,
+      "selected": 14,
+      "backup": 5,
+      "rejected": 35,
+      "unlabeled": 0,
+      "ledger_sha256": "91e824a43df5d46f2043fc5deed305ca04c25b14e80ac81395e63d4917f8d094"
+    },
+    "X3": {
+      "rows": 120,
+      "selected": 5,
+      "backup": 7,
+      "rejected": 108,
+      "unlabeled": 0,
+      "ledger_sha256": "171bb904dadd1a40458ce2663599abf0f108d41ca275c17b76039c373feeb73d"
+    },
+    "X6": {
+      "rows": 160,
+      "selected": 4,
+      "backup": 1,
+      "rejected": 154,
+      "unlabeled": 1,
+      "ledger_sha256": "a7b0e992afb41f0f3442f15112ae0a99a446f7e666a7c538c2badc835ae7e4f6"
+    },
+    "Y_PROBE": {
+      "rows": 9,
+      "selected": 0,
+      "backup": 0,
+      "rejected": 9,
+      "unlabeled": 0,
+      "ledger_sha256": "82cd96eb2b021844d3d158ae6aed02d05cccfd17be0cae999f2fd4474906ac17"
+    }
+  },
+  "intentional_nulls": [
+    {
+      "plan": "X1",
+      "id": "X1_S05_STEP0",
+      "selection": null,
+      "selected": false,
+      "meaning": "final human state intentionally left unlabeled; not pending review"
+    },
+    {
+      "plan": "X1",
+      "id": "X1_S06_STEP5",
+      "selection": null,
+      "selected": false,
+      "meaning": "final human state intentionally left unlabeled; not pending review"
+    },
+    {
+      "plan": "X6",
+      "id": "X6_T014_NO_LORA",
+      "selection": null,
+      "selected": false,
+      "meaning": "final human state intentionally left unlabeled; not pending review"
+    }
+  ],
+  "y_probe": {
+    "rows": 9,
+    "all_rejected": true,
+    "arm_winner": null,
+    "default_mode_changed": false,
+    "note": "TOP/CENTER/BOTTOM all rejected; this does not authorize changing the bbox default or infer an arm winner."
+  },
+  "restore_record": {
+    "method": "experiment_review.save_selection",
+    "reason": "User explicitly confirmed that the three null selections were the final human conclusion.",
+    "backup_retained_locally": true,
+    "backup_directory_relative_to_run_root": "_human_review_null_restore_backup_20261129",
+    "backup_files": [
+      "X1_ledger_before_null_restore.json",
+      "X6_ledger_before_null_restore.json"
+    ],
+    "backup_uploaded": false
+  },
+  "boundaries": {
+    "automatic_pass_is_human_selected": false,
+    "formal_gallery_modified": false,
+    "formal_libraries_modified": false,
+    "default_output_mode_modified": false,
+    "client_modified": false
+  }
+}

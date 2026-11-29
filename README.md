@@ -6,7 +6,8 @@
 
 1. [开发进度](DEVELOPMENT_PROGRESS.md)：当前完成项、验证结果与待办。
 2. [代码审查报告基线](CODE_REVIEW_REPORT.md)：审查范围、安全约束与重点问题。
-3. [独立桌面客户端](client/README.md)：ZMF 客户端 v1 源码快照。
+3. [最终人工验收汇总](HUMAN_REVIEW_FINAL_20261129.md)：406 项夜跑最终人工结论与边界。
+4. [独立桌面客户端](client/README.md)：ZMF 客户端 v1 源码快照。
 
 ## AI 请优先读取
 
