@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zmf://task-output/v1",
+  "title": "ZMF task and output records",
+  "type": "object",
+  "required": ["task", "output"],
+  "properties": {
+    "task": {"$ref": "#/$defs/task"},
+    "output": {"$ref": "#/$defs/output"}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "task_id", "created_at", "creative", "compilation",
+        "model", "parameters", "output_ids"
+      ],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "task_id": {"type": "string", "minLength": 1},
+        "created_at": {"type": "string", "minLength": 1},
+        "creative": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["theme", "recipe_id", "source_asset_ids", "spec"],
+          "properties": {
+            "theme": {"type": "string", "minLength": 1},
+            "recipe_id": {"type": "string", "minLength": 1},
+            "source_asset_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+            "spec": {"type": "object"}
+          }
+        },
+        "compilation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "prompt", "prompt_sha256", "negative_prompt", "compiler_version",
+            "source_data_hash", "pool_revision"
+          ],
+          "properties": {
+            "prompt": {"type": "string", "minLength": 1},
+            "prompt_sha256": {"$ref": "#/$defs/hash"},
+            "negative_prompt": {"type": "string"},
+            "compiler_version": {"type": "string", "minLength": 1},
+            "source_data_hash": {"$ref": "#/$defs/hash"},
+            "pool_revision": {"type": "string", "minLength": 1}
+          }
+        },
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["profile_sha256", "workflow_graph_sha256"],
+          "properties": {
+            "profile_sha256": {"$ref": "#/$defs/hash"},
+            "workflow_graph_sha256": {"$ref": "#/$defs/hash"}
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["moss_seed", "krea2_seed", "krea2_start_at_step"],
+          "properties": {
+            "moss_seed": {"$ref": "#/$defs/seed"},
+            "krea2_seed": {"$ref": "#/$defs/seed"},
+            "krea2_start_at_step": {"type": "integer", "minimum": 0, "maximum": 7}
+          }
+        },
+        "output_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 2, "maxItems": 2}
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "output_id", "task_id", "stage", "state", "prompt_id",
+        "filename", "sha256", "width", "height", "created_at", "automatic_verdict",
+        "human_selection"
+      ],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "output_id": {"type": "string", "minLength": 1},
+        "task_id": {"type": "string", "minLength": 1},
+        "stage": {"enum": ["M1", "M2"]},
+        "state": {"enum": ["planned", "accepted", "completed", "failed"]},
+        "prompt_id": {"type": ["string", "null"]},
+        "filename": {"type": ["string", "null"]},
+        "sha256": {"anyOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]},
+        "width": {"type": ["integer", "null"], "minimum": 1},
+        "height": {"type": ["integer", "null"], "minimum": 1},
+        "created_at": {"type": "string", "minLength": 1},
+        "automatic_verdict": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reviewer_type", "pass"],
+          "properties": {
+            "reviewer_type": {"enum": ["automatic", "automatic_vision"]},
+            "pass": {"type": "boolean"}
+          }
+        },
+        "human_selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reviewer_type", "selection", "selected"],
+          "properties": {
+            "reviewer_type": {"const": "human"},
+            "selection": {"enum": [null, "selected", "backup", "rejected"]},
+            "selected": {"type": "boolean"}
+          }
+        }
+      }
+    }
+  }
+}

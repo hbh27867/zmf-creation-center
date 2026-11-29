@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-29T00:35:26+08:00",
+  "status": "historical_blockers_closed_awaiting_live_authorization",
+  "scope": "只读编译审计、单元测试与 dry-run；未提交 ComfyUI、未启动夜跑、未重启 8191、未修改正式图鉴或四库。",
+  "historical_claims": {
+    "short_theme_subject_ratio_failures": 23,
+    "r4_recipes_missing_lamp_1": 10
+  },
+  "findings": {
+    "short_theme": {
+      "reproduced": false,
+      "candidate_repo": {
+        "active_recipes": 33,
+        "structured_attempts": 66,
+        "structured_errors": 0,
+        "minimum_subject_ratio": 0.4,
+        "unstructured_short_theme_expected_migration_rejections": 33
+      },
+      "live_8191_data": {
+        "active_recipes": 33,
+        "structured_attempts": 66,
+        "structured_errors": 0,
+        "minimum_subject_ratio": 0.4,
+        "unstructured_short_theme_expected_migration_rejections": 33
+      },
+      "conclusion": "旧 23 条主体占比失败未复现；当前 short-theme 拒绝是缺少结构化字段时的预期 migration_review_required，不是 budget_conflict。"
+    },
+    "r4_lamp": {
+      "reproduced": false,
+      "recipe_ids": [
+        "ZR4-010",
+        "ZR4-021",
+        "ZR4-049",
+        "ZR4-054",
+        "ZR4-063",
+        "ZR4-087",
+        "ZR4-123",
+        "ZR4-135",
+        "ZR4-141",
+        "ZR4-145"
+      ],
+      "raw_lamp_1_and_2_empty": true,
+      "runtime_lamp_length": 3,
+      "runtime_lamp_1_present": true,
+      "runtime_lamp_2_present": true,
+      "conclusion": "旧五元组仍保留空位，但 wallpaper_spec._lamp 已在运行期补齐环境光与暗部关系，10 条 R4 均不再缺 lamp[1]。"
+    }
+  },
+  "verification": {
+    "wallpaper_spec_unittest": {
+      "tests": 28,
+      "passed": 28,
+      "failed": 0
+    },
+    "smoke_bundle_dry_run": {
+      "tasks": 3,
+      "outputs": 6,
+      "dedup_rejected": 0,
+      "submitted": 0,
+      "output_dir": "C:\\tmp_zmf\\zmf_v2_blocker_recheck_20261129"
+    },
+    "night_orchestrator_dry_run": {
+      "plans": 7,
+      "outputs": 406,
+      "submitted": 0,
+      "output_dir": "C:\\tmp_zmf\\zmf_v2_night_recheck_20261129"
+    }
+  },
+  "catalog_revisions": {
+    "candidate_repo": "71277f4c20414dde",
+    "live_8191_data": "05b4ac2abe74340a",
+    "activation_performed": false
+  },
+  "sha256": {
+    "candidate_zmf_data_js": "5573bd325ea3d17f691ff7636deda4a65309c4fa538c1231724fd42b9db428a9",
+    "live_zmf_data_js": "f1bff8c3a9a1a906fe979e8a411ab2f46e8d71711e88cfa5f8d8eea314b37a8b",
+    "wallpaper_spec_py": "4f801e00e4b8e02ac50f04a55bfcaa6ae38c13f9d1b4931a697414505329d5a8",
+    "wallpaper_spec_config_json": "1ed0f569fee16c2afb6fa970042f165e17e8e104b8f9e77cabce52afe19055fa"
+  },
+  "remaining_gates": [
+    "真实夜跑仍须用户明确授权，并同时使用 --run 与 --confirm-live-write。",
+    "Y_PROBE 完成前 bbox 不得成为默认输出模式。",
+    "MOSS 负向支持与否定语义反应仍为 unverified。"
+  ]
+}

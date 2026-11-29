@@ -1,0 +1,321 @@
+{
+  "16": {
+    "inputs": {
+      "seed": 78003,
+      "steps": [
+        "356",
+        0
+      ],
+      "cfg": [
+        "357",
+        0
+      ],
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "model": [
+        "395",
+        0
+      ],
+      "positive": [
+        "25",
+        0
+      ],
+      "negative": [
+        "26",
+        0
+      ],
+      "latent_image": [
+        "22",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "K采样器",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "19": {
+    "inputs": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 1,
+      "multiple": 8
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "分辨率选择器",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "22": {
+    "inputs": {
+      "width": [
+        "19",
+        0
+      ],
+      "height": [
+        "19",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "空Latent图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "23": {
+    "inputs": {
+      "samples": [
+        "16",
+        0
+      ],
+      "vae": [
+        "27",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "25": {
+    "inputs": {
+      "text": [
+        "76",
+        0
+      ],
+      "clip": [
+        "29",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "26": {
+    "inputs": {
+      "text": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark, blue wash over entire image, monochrome blue color cast",
+      "clip": [
+        "29",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "27": {
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "28": {
+    "inputs": {
+      "unet_name": "moss_image_sft_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "29": {
+    "inputs": {
+      "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+      "type": "moss_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "76": {
+    "inputs": {
+      "value": "宽幅神话场景中，一位身着白金长裙的女子站在左下侧深色岩台上，向右侧巨龙抬起右手。女子与龙是两个主体：女子占左侧约三分之一，巨龙盘踞右侧并延伸至上方中央。她的右掌朝向镜头，指尖上方散开一簇金色光点，形成明确的施法或召唤姿态。\n\n女子正面朝向观众，脸部略向上抬，目光落在右掌光点与右侧龙头之间。黑色长发披落并被气流吹向身体两侧，部分发丝横过脸前。金色头饰像放射状细枝冠固定在发顶，中央和两侧有珠饰，没有遮住整张脸。\n\n右手从肘部向上抬起，前臂近乎垂直，手腕放松，五指张开，金色微粒集中在掌心与指尖。左手自然垂向身体下方，手部被袖摆部分遮住，是否触碰衣料或岩台不确定。双脚被长裙遮住，鞋形和落点不可见。\n\n服装以米白、浅金和橙金为主，外层纱衣宽大半透明，袖口从肩部拖展到左下。内层长裙呈柔和白色与香槟色，金色束带收腰。橙金布片从腰部向右下旋转铺开，一部分覆盖岩台，一部分与云气混合，形成连续流动线条。\n\n右侧巨龙具有清楚的东方龙形态：头部朝左并略转向观众，犄角分叉，金鬃和长须飞扬，嘴部张开。蓝金鳞片覆盖头颈和盘绕躯干，眼部、鼻端与牙齿可辨。身体在右上弯成大弧，再向中部盘回，后段被云层遮住。\n\n龙的四肢在云间时隐时现，中下部一只前爪伸出云面，爪趾弯曲。其余肢体被躯干挡住或没入云雾，完整数量与接触关系不确定。龙悬在云气中，没有踩在地面或岩台，与女子之间保留空隙。\n\n最近联系是右掌光点、龙首方向和飘动须毛。女子从左下向中央抬臂，龙头在右侧中部，弯身占右上，金色云涡沿下方和右侧包围二者。平视略仰的视角同时保留人物全身与龙头，脸、手掌和龙头均在无遮挡通道上。\n\n光源集中在金色光点、龙头边缘和云层受光面，形成由中心向外扩散的暖光。女子脸部与白衣明亮，眼窝和褶皱保留柔和阴影。蓝鳞在暗部深沉，金边反射云光，背景天空清透蓝灰，上方较暗，下方云海较亮。\n\n女子橙金衣摆、龙身曲线和云层旋涡互相穿插。衣摆主要覆盖左下岩台，龙鬃越过云面，须毛伸向女子一侧。覆盖关系保持稳定，没有让发光粒子遮住五官，也没有把人物与龙错误合成到同一平面。\n\n材质差异明确：女子纱衣轻薄透明，长发柔韧，头饰坚硬金属；龙鳞细密有硬质反光，须毛丝状，云气蓬松。岩台粗糙深色，与上方发光云层形成重量对比。白金衣裙在暖光中仍保留白色层次，不被金色完全吞没。\n\n岩台位于最左下，粗糙深色表面承接衣摆与金边光。平台之外没有可辨地面，人物与龙的悬空关系由云层和体量表达。左手被袖摆部分遮住并向下垂落，不与右手形成对称动作，身体重心没有明显偏移。\n\n巨龙张口、犄角、眼部和须毛确定头部方向，身体沿右上向中央盘回。金鬃覆盖部分蓝鳞，颈部和躯干鳞片连续，云层只遮后段。伸出的前爪与云雾保持层次，没有踩在女子岩台上。\n\n金色粒子由掌心向外逐渐变疏，指尖附近较亮，发丝和云缘只有少量微光。它们不是额外人物或物件，而是动作光效。女子白衣、龙鳞与云层亮度依次变化，召唤成为唯一集中事件。\n\n女子的橙金衣摆覆盖部分岩台，龙鬃越过云面，须毛伸向女子一侧。脸、手掌和龙头处于无遮挡通道。透视平视略仰，同时保留人物全身、龙头和盘绕龙身，三者不合成同一平面。\n\n画面庄严神秘，像一次正在发生的召唤。女子没有迈步，动作集中在抬掌和释放光点；巨龙盘绕悬停，头部朝向女子。女子的白金衣装与巨龙的蓝金鳞甲形成主体反差，金色粒子又把二者联系起来。近处掌心光点最亮，远处云缘微光渐弱，形成由动作向环境扩散的层次。龙鬃与女子发丝朝不同方向飘动，金边在两者表面形成相似光泽，盘绕云涡则保持连续流动。星点沿发丝、掌心、龙鬃和云缘分布，增强微弱运动，没有新增其他人物或物件，整体保持安静而强烈的神话张力。"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "字符串（多行）",
+      "cnr_id": "comfy-core",
+      "ver": "0.16.3"
+    }
+  },
+  "356": {
+    "inputs": {
+      "value": 35
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "整数",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "357": {
+    "inputs": {
+      "value": 2.5
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "浮点数",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "394": {
+    "inputs": {
+      "lora_name": "moss\\feverdream-epoch-07.safetensors",
+      "strength_model": 0.5,
+      "model": [
+        "396",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA加载器（仅模型）",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.2"
+    }
+  },
+  "395": {
+    "inputs": {
+      "lora_name": "moss\\TJFilmMoss_V1.safetensors",
+      "strength_model": 0.7000000000000002,
+      "model": [
+        "394",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA加载器（仅模型）",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.2"
+    }
+  },
+  "396": {
+    "inputs": {
+      "preset": "Balanced",
+      "strength": 1,
+      "merge_info": "Balanced | strength 1.00\nvideo_embedder=0.20  text_proj=0.20  text_blocks=0.16/0.16\ntime_embedding=0.24  shared_modulation=0.20\nlayers: L00=0.15 L01=0.15 L02=0.15 L03=0.15 L04=0.15 L05=0.15 L06=0.15 L07=0.15 L08=0.20 L09=0.20 L10=0.20 L11=0.20 L12=0.20 L13=0.20 L14=0.30 L15=0.30 L16=0.30 L17=0.30 L18=0.30 L19=0.30 L20=0.30 L21=0.30 L22=0.45 L23=0.45 L24=0.45 L25=0.45 L26=0.45 L27=0.45 L28=0.45 L29=0.45 L30=0.60 L31=0.60 L32=0.60 L33=0.60 L34=0.60 L35=0.60 L36=0.72 L37=0.72 L38=0.72 L39=0.72 L40=0.72 L41=0.72\nfinal_norm=0.20  final_linear=0.35  video_head=0.20",
+      "m_video_embedder": 0.2,
+      "m_text_proj": 0.2,
+      "m_text_block0": 0.16,
+      "m_text_block1": 0.16,
+      "m_time": 0.24,
+      "m_shared": 0.2,
+      "m_L00": 0.15,
+      "m_L01": 0.15,
+      "m_L02": 0.15,
+      "m_L03": 0.15,
+      "m_L04": 0.15,
+      "m_L05": 0.15,
+      "m_L06": 0.15,
+      "m_L07": 0.15,
+      "m_L08": 0.2,
+      "m_L09": 0.2,
+      "m_L10": 0.2,
+      "m_L11": 0.2,
+      "m_L12": 0.2,
+      "m_L13": 0.2,
+      "m_L14": 0.3,
+      "m_L15": 0.3,
+      "m_L16": 0.3,
+      "m_L17": 0.3,
+      "m_L18": 0.3,
+      "m_L19": 0.3,
+      "m_L20": 0.3,
+      "m_L21": 0.3,
+      "m_L22": 0.45,
+      "m_L23": 0.45,
+      "m_L24": 0.45,
+      "m_L25": 0.45,
+      "m_L26": 0.45,
+      "m_L27": 0.45,
+      "m_L28": 0.45,
+      "m_L29": 0.45,
+      "m_L30": 0.6,
+      "m_L31": 0.6,
+      "m_L32": 0.6,
+      "m_L33": 0.6,
+      "m_L34": 0.6,
+      "m_L35": 0.6,
+      "m_L36": 0.72,
+      "m_L37": 0.72,
+      "m_L38": 0.72,
+      "m_L39": 0.72,
+      "m_L40": 0.72,
+      "m_L41": 0.72,
+      "m_final_norm": 0.2,
+      "m_final_linear": 0.35,
+      "m_head": 0.2,
+      "base_model": [
+        "397",
+        0
+      ],
+      "sft_model": [
+        "28",
+        0
+      ]
+    },
+    "class_type": "MOSSMergePreset",
+    "_meta": {
+      "title": "MOSS Base+SFT Merge Preset"
+    }
+  },
+  "397": {
+    "inputs": {
+      "unet_name": "moss_image_base_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "437": {
+    "inputs": {
+      "filename_prefix": "MODE01_MOSS_SFT_20261128163636",
+      "images": [
+        "23",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.14.1"
+    }
+  }
+}

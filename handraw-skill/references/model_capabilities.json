@@ -830,28 +830,19 @@
         "FF-019": {
           "name_activation": "weak",
           "traits_activation": "strong"
+        },
+        "FG-019": {
+          "name_activation": "weak",
+          "traits_activation": "strong"
         }
       }
+    },
+    "MOSS": {
+      "name_activation": "none",
+      "traits_activation": "strong",
+      "use_reference_image": false,
+      "note": "MOSS 文本编码器依赖可见媒介机制句，不依赖风格名召唤；主体与光色由 WallpaperSpec 强制。",
+      "model_profile_sha256": "cc8afec47e9a383d0133cab0f42e45aec100c005bf871680507599e6650bf7a0"
     }
-  },
-  "FG-019": {
-    "name_activation": "weak",
-    "traits_activation": "strong"
-  },
-  "FG-020": {
-    "name_activation": "weak",
-    "traits_activation": "strong"
-  },
-  "FG-021": {
-    "name_activation": "strong",
-    "traits_activation": "none"
-  },
-  "FG-023": {
-    "name_activation": "weak",
-    "traits_activation": "strong"
-  },
-  "FH-044": {
-    "name_activation": "strong",
-    "traits_activation": "none"
   }
 }

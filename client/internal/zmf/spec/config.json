@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "compiler_version": "ZMF-WPS-2.0.1",
+  "subject_min_ratio": 0.4,
+  "environment_max_ratio": 0.2,
+  "max_prompt_chars": 420,
+  "max_environment_items": 3,
+  "default_output_mode": "natural",
+  "output_mode_status": "stage1_natural_default_pending_three_arm",
+  "bbox_canvas": [1360, 768],
+  "bbox_y_axis": "positive_down_unverified",
+  "bbox_width_ratios": {"default": 0.3, "animal": 0.42, "group": 0.55},
+  "negative_base": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark"
+}

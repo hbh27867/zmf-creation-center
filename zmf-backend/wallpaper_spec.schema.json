@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zmf:wallpaper-spec:2",
+  "title": "ZMF WallpaperSpec",
+  "type": "object",
+  "required": [
+    "theme_id",
+    "hero_subject",
+    "hero_appearance",
+    "hero_action",
+    "hero_relation",
+    "focal_scale",
+    "focal_position",
+    "visual_hook",
+    "layout_id",
+    "color_id",
+    "lamp",
+    "style_id",
+    "quiet_zone",
+    "supporting_environment",
+    "conditional_avoid",
+    "recipe_id",
+    "pool_revision",
+    "compiler_version",
+    "model_profile_hash",
+    "source_data_hash",
+    "source_asset_ids"
+  ],
+  "properties": {
+    "theme_id": {"type": "string", "minLength": 1},
+    "hero_subject": {"type": "string", "minLength": 1},
+    "hero_appearance": {"type": "string", "minLength": 1},
+    "hero_action": {"type": "string", "minLength": 1},
+    "hero_relation": {"type": "string", "minLength": 1},
+    "focal_scale": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
+    "focal_position": {
+      "type": "string",
+      "enum": ["left_top", "top", "right_top", "left", "center", "right", "left_bottom", "bottom", "right_bottom"]
+    },
+    "visual_hook": {"type": "string", "minLength": 1},
+    "layout_id": {"type": "string", "minLength": 1},
+    "color_id": {"type": "string", "minLength": 1},
+    "lamp": {
+      "type": "array",
+      "prefixItems": [{"type": "string", "minLength": 1}, {"type": "string", "minLength": 1}, {"type": "string", "minLength": 1}],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "style_id": {"type": "string", "minLength": 1},
+    "quiet_zone": {
+      "type": "string",
+      "enum": ["left_top", "top", "right_top", "left", "center", "right", "left_bottom", "bottom", "right_bottom"]
+    },
+    "supporting_environment": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "conditional_avoid": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "recipe_id": {"type": "string", "minLength": 1},
+    "pool_revision": {"type": "string", "minLength": 1},
+    "compiler_version": {"const": "ZMF-WPS-2.0.1"},
+    "model_profile_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_data_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_asset_ids": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "output_mode": {"enum": ["natural", "bbox"]}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,631 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "X4",
+  "status": "ready_for_dry_run",
+  "run": false,
+  "output_count": 23,
+  "items": [
+    {
+      "id": "X4_T001",
+      "variant": "baseline",
+      "graph": "X4_T001",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T001_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal A fishing child half-sits on the stone bank watching water birds preen; a small bird remains by the distant pier. The main subject stays in the primary focal zone, occupying the central third of the frame, with its orientation turned toward the open side of the composition.\n\nThe pose reads as the first held phase of the theme: weight, gaze, and gesture remain legible, while hidden joints and the far side of the body stay unclear. The key occlusion is retained rather than guessed.\n\nA near crane occupies the center-right foreground with its neck lowered, while a second smaller crane stands in shallow water at upper right, and deep blue water spans the full width beneath a low golden circle. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Near crane wing and stone platform edge in the foreground.\n\nDiscontinuous warm gold and orange fragments scatter across the deep blue water base. Shallow water shows fine ripples, broken reflections, and slight refraction across its surface.\n\nThe near crane's spread wing forms layered arcs of long feathers sweeping toward the lower right. Dry upright orange-red grasslike plants line the lower-right edge, forming a narrow foreground border. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nNear feathers are rendered in long layered directional strokes with warm ivory highlights, the far crane is a simpler smaller silhouette, and water reflections use wider horizontal fragments distinct from the short feather-edge lines. Visible surfaces include Rough pale stone platform edge, Dry upright orange-red grasslike plants. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Low warm light from the right rear. Warm light outlines only near feather edges and sleeve rims. Distant water reflections are weaker. Feather layer backs and near-water areas keep dark surfaces. Deep indigo-blue water, warm white feathers, local gold-orange reflections. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Identical symmetric birds or the whole water dyed like a sea of fire.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74001,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T002",
+      "variant": "baseline",
+      "graph": "X4_T002",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T002_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of a fishing child half-sits on the stone bank watching water birds preen; a small bird remains by the distant pier. The action is caught one beat earlier. The main subject shifts into the left focal third, occupies a smaller area, and turns slightly inward while a near edge obscures one side.\n\nThe pose reads as the preparation phase: the same subject count and identity remain, but the gesture has not yet reached its final direction. A near architectural or natural edge covers the outer limb, and the unseen contact point remains uncertain.\n\nA near crane occupies the center-right foreground with its neck lowered, while a second smaller crane stands in shallow water at upper right, and deep blue water spans the full width beneath a low golden circle. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Main crane body and second crane in mid-ground shallow water.\n\nA rough pale stone platform edge sits at the lower-left water boundary. The sky above is blue, transitioning to a misty blue haze in the far distance.\n\nA huge soft-edged golden circle hangs low between the blue sky and the water surface. Discontinuous warm gold and orange fragments scatter across the deep blue water base. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nNear feathers are rendered in long layered directional strokes with warm ivory highlights, the far crane is a simpler smaller silhouette, and water reflections use wider horizontal fragments distinct from the short feather-edge lines. Visible surfaces include Rough pale stone platform edge, Dry upright orange-red grasslike plants. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Low warm light from the right rear. Warm light outlines only near feather edges and sleeve rims. Distant water reflections are weaker. Feather layer backs and near-water areas keep dark surfaces. Deep indigo-blue water, warm white feathers, local gold-orange reflections. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Identical symmetric birds or the whole water dyed like a sea of fire.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74002,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T003",
+      "variant": "baseline",
+      "graph": "X4_T003",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T003_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of a fishing child half-sits on the stone bank watching water birds preen; a small bird remains by the distant pier. The action is caught one beat later. The main subject settles into the right focal third, occupies a broader lower area, and angles toward the depth while a foreground overlap crops the far edge.\n\nThe pose reads as the settling phase after the named action. The subject count does not change. The far hand or lower structure is cropped or obscured, and only the visible contact surface is described.\n\nA near crane occupies the center-right foreground with its neck lowered, while a second smaller crane stands in shallow water at upper right, and deep blue water spans the full width beneath a low golden circle. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Distant crane silhouettes and misty blue haze at the far right.\n\nA huge soft-edged golden circle hangs low between the blue sky and the water surface. Discontinuous warm gold and orange fragments scatter across the deep blue water base.\n\nShallow water shows fine ripples, broken reflections, and slight refraction across its surface. The near crane's spread wing forms layered arcs of long feathers sweeping toward the lower right. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nNear feathers are rendered in long layered directional strokes with warm ivory highlights, the far crane is a simpler smaller silhouette, and water reflections use wider horizontal fragments distinct from the short feather-edge lines. Visible surfaces include Rough pale stone platform edge, Dry upright orange-red grasslike plants. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Low warm light from the right rear. Warm light outlines only near feather edges and sleeve rims. Distant water reflections are weaker. Feather layer backs and near-water areas keep dark surfaces. Deep indigo-blue water, warm white feathers, local gold-orange reflections. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Identical symmetric birds or the whole water dyed like a sea of fire.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74003,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T004",
+      "variant": "baseline",
+      "graph": "X4_T004",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T004_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of a fishing child half-sits on the stone bank watching water birds preen; a small bird remains by the distant pier. A closer depth reading keeps the main subject in the upper focal third, reduces its occupied area, and turns it across the composition so a side structure obscures the rear contour.\n\nThe pose is read through a tighter foreground layer. The subject keeps the theme's action and count, but the rear plane is partly hidden. The visible orientation is certain; concealed joints and supports remain unclear.\n\nA near crane occupies the center-right foreground with its neck lowered, while a second smaller crane stands in shallow water at upper right, and deep blue water spans the full width beneath a low golden circle. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Near crane wing and stone platform edge in the foreground.\n\nShallow water shows fine ripples, broken reflections, and slight refraction across its surface. The near crane's spread wing forms layered arcs of long feathers sweeping toward the lower right.\n\nDry upright orange-red grasslike plants line the lower-right edge, forming a narrow foreground border. The central water area remains open between the stone platform on the left and the crane group on the right. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nNear feathers are rendered in long layered directional strokes with warm ivory highlights, the far crane is a simpler smaller silhouette, and water reflections use wider horizontal fragments distinct from the short feather-edge lines. Visible surfaces include Rough pale stone platform edge, Dry upright orange-red grasslike plants. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Low warm light from the right rear. Warm light outlines only near feather edges and sleeve rims. Distant water reflections are weaker. Feather layer backs and near-water areas keep dark surfaces. Deep indigo-blue water, warm white feathers, local gold-orange reflections. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Identical symmetric birds or the whole water dyed like a sea of fire.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74004,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T005",
+      "variant": "baseline",
+      "graph": "X4_T005",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T005_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of a fishing child half-sits on the stone bank watching water birds preen; a small bird remains by the distant pier. The clearest silhouette sits in the opposite focal third, with the largest area of open space around it. Its orientation crosses the layout diagonal and the nearest layer obscures the lower contour.\n\nThe pose is reduced to its strongest readable silhouette. The theme's action is held at its clearest angle, with one foreground overlap and one cropped far edge. Nothing hidden is reconstructed.\n\nA near crane occupies the center-right foreground with its neck lowered, while a second smaller crane stands in shallow water at upper right, and deep blue water spans the full width beneath a low golden circle. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Main crane body and second crane in mid-ground shallow water.\n\nThe sky above is blue, transitioning to a misty blue haze in the far distance. A huge soft-edged golden circle hangs low between the blue sky and the water surface.\n\nDiscontinuous warm gold and orange fragments scatter across the deep blue water base. Shallow water shows fine ripples, broken reflections, and slight refraction across its surface. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nNear feathers are rendered in long layered directional strokes with warm ivory highlights, the far crane is a simpler smaller silhouette, and water reflections use wider horizontal fragments distinct from the short feather-edge lines. Visible surfaces include Rough pale stone platform edge, Dry upright orange-red grasslike plants. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Low warm light from the right rear. Warm light outlines only near feather edges and sleeve rims. Distant water reflections are weaker. Feather layer backs and near-water areas keep dark surfaces. Deep indigo-blue water, warm white feathers, local gold-orange reflections. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Identical symmetric birds or the whole water dyed like a sea of fire.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74005,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T006",
+      "variant": "baseline",
+      "graph": "X4_T006",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T006_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of before the drawer wall of an empty apothecary shop, a slanted table remains with clay bottles of different sizes at its two ends. The main subject stays in the primary focal zone, occupying the central third of the frame, with its orientation turned toward the open side of the composition.\n\nThe pose reads as the first held phase of the theme: weight, gaze, and gesture remain legible, while hidden joints and the far side of the body stay unclear. The key occlusion is retained rather than guessed.\n\nThe dense wooden drawer wall fills the left side while the right side opens to a lantern-lit street, with a long counter cutting diagonally across the foreground to separate the two focal zones at either end of the tabletop. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Dark counter edge and foreground vessels in the near plane.\n\nCropped dish and bowl edges enter from the bottom of the frame, indicating the counter extends beyond the visible area. A long dark wooden counter runs horizontally across the lower foreground, its front edge forming a continuous dark band.\n\nA large blue-green ceramic bowl with yellow patterns rests at the lower left, its rim and base catching warm orange light. Blue-glazed bowls, pale dishes, bundled medicinal herbs, scattered twigs, and loose dried grasses sit across the counter surface. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nHard straight fine lines define the drawer grids and near table surface, while the open right side reduces detail layer by layer through receding building shadows, keeping the table edge distinct against the brighter distance. Visible surfaces include Gold-woven silk and soft fur, Blue-glazed ceramic and muted bronze. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm orange from above and the right. Warm orange falls on wooden cabinets, cabinet handles, and one corner of the front table. The right-side distance leans pale teal. Cabinet gaps and the area under the table keep dark brown. Warm orange foreground against pale teal distance separates near and far. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added light sources unrelated to the above light distribution and general golden wash.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74006,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T007",
+      "variant": "baseline",
+      "graph": "X4_T007",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T007_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of before the drawer wall of an empty apothecary shop, a slanted table remains with clay bottles of different sizes at its two ends. The action is caught one beat earlier. The main subject shifts into the left focal third, occupies a smaller area, and turns slightly inward while a near edge obscures one side.\n\nThe pose reads as the preparation phase: the same subject count and identity remain, but the gesture has not yet reached its final direction. A near architectural or natural edge covers the outer limb, and the unseen contact point remains uncertain.\n\nThe dense wooden drawer wall fills the left side while the right side opens to a lantern-lit street, with a long counter cutting diagonally across the foreground to separate the two focal zones at either end of the tabletop. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Hanging ornaments and dense drawer wall in the mid-ground.\n\nThe gaps between drawers and the space beneath the counter remain in dark brown shadow. A pale wisp of steam rises near the large blue-green bowl, its edges softened by the surrounding warm light.\n\nThe right doorway reveals a deep blue night sky and the warm glow of street lanterns receding into darkness. Cropped dish and bowl edges enter from the bottom of the frame, indicating the counter extends beyond the visible area. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nHard straight fine lines define the drawer grids and near table surface, while the open right side reduces detail layer by layer through receding building shadows, keeping the table edge distinct against the brighter distance. Visible surfaces include Gold-woven silk and soft fur, Blue-glazed ceramic and muted bronze. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm orange from above and the right. Warm orange falls on wooden cabinets, cabinet handles, and one corner of the front table. The right-side distance leans pale teal. Cabinet gaps and the area under the table keep dark brown. Warm orange foreground against pale teal distance separates near and far. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added light sources unrelated to the above light distribution and general golden wash.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74007,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T008",
+      "variant": "baseline",
+      "graph": "X4_T008",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T008_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of before the drawer wall of an empty apothecary shop, a slanted table remains with clay bottles of different sizes at its two ends. The action is caught one beat later. The main subject settles into the right focal third, occupies a broader lower area, and angles toward the depth while a foreground overlap crops the far edge.\n\nThe pose reads as the settling phase after the named action. The subject count does not change. The far hand or lower structure is cropped or obscured, and only the visible contact surface is described.\n\nThe dense wooden drawer wall fills the left side while the right side opens to a lantern-lit street, with a long counter cutting diagonally across the foreground to separate the two focal zones at either end of the tabletop. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Pale teal street and indigo night sky in the far plane.\n\nThe right doorway reveals a deep blue night sky and the warm glow of street lanterns receding into darkness. Cropped dish and bowl edges enter from the bottom of the frame, indicating the counter extends beyond the visible area.\n\nA long dark wooden counter runs horizontally across the lower foreground, its front edge forming a continuous dark band. A large blue-green ceramic bowl with yellow patterns rests at the lower left, its rim and base catching warm orange light. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nHard straight fine lines define the drawer grids and near table surface, while the open right side reduces detail layer by layer through receding building shadows, keeping the table edge distinct against the brighter distance. Visible surfaces include Gold-woven silk and soft fur, Blue-glazed ceramic and muted bronze. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm orange from above and the right. Warm orange falls on wooden cabinets, cabinet handles, and one corner of the front table. The right-side distance leans pale teal. Cabinet gaps and the area under the table keep dark brown. Warm orange foreground against pale teal distance separates near and far. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added light sources unrelated to the above light distribution and general golden wash.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74008,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T009",
+      "variant": "baseline",
+      "graph": "X4_T009",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T009_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of before the drawer wall of an empty apothecary shop, a slanted table remains with clay bottles of different sizes at its two ends. A closer depth reading keeps the main subject in the upper focal third, reduces its occupied area, and turns it across the composition so a side structure obscures the rear contour.\n\nThe pose is read through a tighter foreground layer. The subject keeps the theme's action and count, but the rear plane is partly hidden. The visible orientation is certain; concealed joints and supports remain unclear.\n\nThe dense wooden drawer wall fills the left side while the right side opens to a lantern-lit street, with a long counter cutting diagonally across the foreground to separate the two focal zones at either end of the tabletop. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Dark counter edge and foreground vessels in the near plane.\n\nA long dark wooden counter runs horizontally across the lower foreground, its front edge forming a continuous dark band. A large blue-green ceramic bowl with yellow patterns rests at the lower left, its rim and base catching warm orange light.\n\nBlue-glazed bowls, pale dishes, bundled medicinal herbs, scattered twigs, and loose dried grasses sit across the counter surface. The warm orange light on the foreground cabinets and one corner of the table contrasts with the pale teal tone of the right-side distance. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nHard straight fine lines define the drawer grids and near table surface, while the open right side reduces detail layer by layer through receding building shadows, keeping the table edge distinct against the brighter distance. Visible surfaces include Gold-woven silk and soft fur, Blue-glazed ceramic and muted bronze. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm orange from above and the right. Warm orange falls on wooden cabinets, cabinet handles, and one corner of the front table. The right-side distance leans pale teal. Cabinet gaps and the area under the table keep dark brown. Warm orange foreground against pale teal distance separates near and far. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added light sources unrelated to the above light distribution and general golden wash.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74009,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T010",
+      "variant": "baseline",
+      "graph": "X4_T010",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T010_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of before the drawer wall of an empty apothecary shop, a slanted table remains with clay bottles of different sizes at its two ends. The clearest silhouette sits in the opposite focal third, with the largest area of open space around it. Its orientation crosses the layout diagonal and the nearest layer obscures the lower contour.\n\nThe pose is reduced to its strongest readable silhouette. The theme's action is held at its clearest angle, with one foreground overlap and one cropped far edge. Nothing hidden is reconstructed.\n\nThe dense wooden drawer wall fills the left side while the right side opens to a lantern-lit street, with a long counter cutting diagonally across the foreground to separate the two focal zones at either end of the tabletop. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Hanging ornaments and dense drawer wall in the mid-ground.\n\nA pale wisp of steam rises near the large blue-green bowl, its edges softened by the surrounding warm light. The right doorway reveals a deep blue night sky and the warm glow of street lanterns receding into darkness.\n\nCropped dish and bowl edges enter from the bottom of the frame, indicating the counter extends beyond the visible area. A long dark wooden counter runs horizontally across the lower foreground, its front edge forming a continuous dark band. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nHard straight fine lines define the drawer grids and near table surface, while the open right side reduces detail layer by layer through receding building shadows, keeping the table edge distinct against the brighter distance. Visible surfaces include Gold-woven silk and soft fur, Blue-glazed ceramic and muted bronze. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm orange from above and the right. Warm orange falls on wooden cabinets, cabinet handles, and one corner of the front table. The right-side distance leans pale teal. Cabinet gaps and the area under the table keep dark brown. Warm orange foreground against pale teal distance separates near and far. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added light sources unrelated to the above light distribution and general golden wash.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74010,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T011",
+      "variant": "baseline",
+      "graph": "X4_T011",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T011_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of overhead view of a traveler looking up while tying a garment knot; pale long sleeves press into the two corners of the frame. The main subject stays in the primary focal zone, occupying the central third of the frame, with its orientation turned toward the open side of the composition.\n\nThe pose reads as the first held phase of the theme: weight, gaze, and gesture remain legible, while hidden joints and the far side of the body stay unclear. The key occlusion is retained rather than guessed.\n\nA nearly overhead view positions the face in the upper center, with two hands gathered at the chest forming a small focal point and two wide sleeves spreading to both sides before being cropped by the frame edges. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Hands and face in the near plane, sleeves and transparent folds in the mid-ground, deep blue fabric as the far background.\n\nDeep indigo fabric with long vertical creases and a cool blue sheen forms the large background surface. Layered pale ivory and pale gold ancient-style robes expose the shoulders and upper chest beneath sheer wide sleeves.\n\nGold embroidery, sequins, and shimmering threads mark the fabric surfaces, while thin chains and ties secure the chest area. Faded red patterns are embedded in the lower-left transparent sheeting as blurred color blocks rather than separate objects. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nWide arc-shaped fold surfaces wrap narrower inner layers separated by deep blue gaps, with scattered brightness on fold edges rather than full particle coverage, and the face and hands rendered as complete warm color blocks in a detailed, intimate, quietly ornate style with realistic skin texture and controlled silk sheen. Visible surfaces include Deep indigo fabric with long creases and cool blue sheen, Sheer gauze sleeves and draped fabric with controlled non-plastic sheen. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm golden light from the upper right. Warm apricot falls on hands and one side of the face. Ivory white covers the large fold surfaces. Blue-grey enters fold gaps and the face sides. Warm apricot lit areas against blue-grey shadow keep the figure separated from the dark mat. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added water ripples or overexposed gold gauze.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74011,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T012",
+      "variant": "baseline",
+      "graph": "X4_T012",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T012_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of overhead view of a traveler looking up while tying a garment knot; pale long sleeves press into the two corners of the frame. The action is caught one beat earlier. The main subject shifts into the left focal third, occupies a smaller area, and turns slightly inward while a near edge obscures one side.\n\nThe pose reads as the preparation phase: the same subject count and identity remain, but the gesture has not yet reached its final direction. A near architectural or natural edge covers the outer limb, and the unseen contact point remains uncertain.\n\nA nearly overhead view positions the face in the upper center, with two hands gathered at the chest forming a small focal point and two wide sleeves spreading to both sides before being cropped by the frame edges. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Hair strands, gauze, beaded chains, and transparent folded planes create layered natural occlusion.\n\nGold embroidery, sequins, and shimmering threads mark the fabric surfaces, while thin chains and ties secure the chest area. Faded red patterns are embedded in the lower-left transparent sheeting as blurred color blocks rather than separate objects.\n\nThe form spreads from upper right to lower left, leaving open space around the face while the torso, arms, and skirt extend outward. Small gold ornaments hang between layers of sleeve and transparent material, and a beaded chain descends from the face toward the chest. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nWide arc-shaped fold surfaces wrap narrower inner layers separated by deep blue gaps, with scattered brightness on fold edges rather than full particle coverage, and the face and hands rendered as complete warm color blocks in a detailed, intimate, quietly ornate style with realistic skin texture and controlled silk sheen. Visible surfaces include Deep indigo fabric with long creases and cool blue sheen, Sheer gauze sleeves and draped fabric with controlled non-plastic sheen. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm golden light from the upper right. Warm apricot falls on hands and one side of the face. Ivory white covers the large fold surfaces. Blue-grey enters fold gaps and the face sides. Warm apricot lit areas against blue-grey shadow keep the figure separated from the dark mat. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added water ripples or overexposed gold gauze.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74012,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T013",
+      "variant": "baseline",
+      "graph": "X4_T013",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T013_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of overhead view of a traveler looking up while tying a garment knot; pale long sleeves press into the two corners of the frame. The action is caught one beat later. The main subject settles into the right focal third, occupies a broader lower area, and angles toward the depth while a foreground overlap crops the far edge.\n\nThe pose reads as the settling phase after the named action. The subject count does not change. The far hand or lower structure is cropped or obscured, and only the visible contact surface is described.\n\nA nearly overhead view positions the face in the upper center, with two hands gathered at the chest forming a small focal point and two wide sleeves spreading to both sides before being cropped by the frame edges. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Backlight through the sheeting separates rear cloth layers from direct skin highlights in the foreground.\n\nBroad cuffs and the skirt pile outward, partly hiding the arms and torso within soft folds. Deep indigo fabric with long vertical creases and a cool blue sheen forms the large background surface.\n\nLayered pale ivory and pale gold ancient-style robes expose the shoulders and upper chest beneath sheer wide sleeves. Gold embroidery, sequins, and shimmering threads mark the fabric surfaces, while thin chains and ties secure the chest area. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nWide arc-shaped fold surfaces wrap narrower inner layers separated by deep blue gaps, with scattered brightness on fold edges rather than full particle coverage, and the face and hands rendered as complete warm color blocks in a detailed, intimate, quietly ornate style with realistic skin texture and controlled silk sheen. Visible surfaces include Deep indigo fabric with long creases and cool blue sheen, Sheer gauze sleeves and draped fabric with controlled non-plastic sheen. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm golden light from the upper right. Warm apricot falls on hands and one side of the face. Ivory white covers the large fold surfaces. Blue-grey enters fold gaps and the face sides. Warm apricot lit areas against blue-grey shadow keep the figure separated from the dark mat. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added water ripples or overexposed gold gauze.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74013,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T014",
+      "variant": "baseline",
+      "graph": "X4_T014",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T014_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of overhead view of a traveler looking up while tying a garment knot; pale long sleeves press into the two corners of the frame. A closer depth reading keeps the main subject in the upper focal third, reduces its occupied area, and turns it across the composition so a side structure obscures the rear contour.\n\nThe pose is read through a tighter foreground layer. The subject keeps the theme's action and count, but the rear plane is partly hidden. The visible orientation is certain; concealed joints and supports remain unclear.\n\nA nearly overhead view positions the face in the upper center, with two hands gathered at the chest forming a small focal point and two wide sleeves spreading to both sides before being cropped by the frame edges. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Hands and face in the near plane, sleeves and transparent folds in the mid-ground, deep blue fabric as the far background.\n\nLayered pale ivory and pale gold ancient-style robes expose the shoulders and upper chest beneath sheer wide sleeves. Gold embroidery, sequins, and shimmering threads mark the fabric surfaces, while thin chains and ties secure the chest area.\n\nFaded red patterns are embedded in the lower-left transparent sheeting as blurred color blocks rather than separate objects. The form spreads from upper right to lower left, leaving open space around the face while the torso, arms, and skirt extend outward. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nWide arc-shaped fold surfaces wrap narrower inner layers separated by deep blue gaps, with scattered brightness on fold edges rather than full particle coverage, and the face and hands rendered as complete warm color blocks in a detailed, intimate, quietly ornate style with realistic skin texture and controlled silk sheen. Visible surfaces include Deep indigo fabric with long creases and cool blue sheen, Sheer gauze sleeves and draped fabric with controlled non-plastic sheen. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm golden light from the upper right. Warm apricot falls on hands and one side of the face. Ivory white covers the large fold surfaces. Blue-grey enters fold gaps and the face sides. Warm apricot lit areas against blue-grey shadow keep the figure separated from the dark mat. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added water ripples or overexposed gold gauze.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74014,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T015",
+      "variant": "baseline",
+      "graph": "X4_T015",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T015_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of overhead view of a traveler looking up while tying a garment knot; pale long sleeves press into the two corners of the frame. The clearest silhouette sits in the opposite focal third, with the largest area of open space around it. Its orientation crosses the layout diagonal and the nearest layer obscures the lower contour.\n\nThe pose is reduced to its strongest readable silhouette. The theme's action is held at its clearest angle, with one foreground overlap and one cropped far edge. Nothing hidden is reconstructed.\n\nA nearly overhead view positions the face in the upper center, with two hands gathered at the chest forming a small focal point and two wide sleeves spreading to both sides before being cropped by the frame edges. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Hair strands, gauze, beaded chains, and transparent folded planes create layered natural occlusion.\n\nLoose black hair strands cross the forehead, temples, and cheeks against illuminated skin. Broad cuffs and the skirt pile outward, partly hiding the arms and torso within soft folds.\n\nDeep indigo fabric with long vertical creases and a cool blue sheen forms the large background surface. Layered pale ivory and pale gold ancient-style robes expose the shoulders and upper chest beneath sheer wide sleeves. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nWide arc-shaped fold surfaces wrap narrower inner layers separated by deep blue gaps, with scattered brightness on fold edges rather than full particle coverage, and the face and hands rendered as complete warm color blocks in a detailed, intimate, quietly ornate style with realistic skin texture and controlled silk sheen. Visible surfaces include Deep indigo fabric with long creases and cool blue sheen, Sheer gauze sleeves and draped fabric with controlled non-plastic sheen. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm golden light from the upper right. Warm apricot falls on hands and one side of the face. Ivory white covers the large fold surfaces. Blue-grey enters fold gaps and the face sides. Warm apricot lit areas against blue-grey shadow keep the figure separated from the dark mat. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added water ripples or overexposed gold gauze.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74015,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T016",
+      "variant": "baseline",
+      "graph": "X4_T016",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T016_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal A traveler and horse halt on the slope ridge; the clothing edges and near grass slant together toward the distance. The main subject stays in the primary focal zone, occupying the central third of the frame, with its orientation turned toward the open side of the composition.\n\nThe pose reads as the first held phase of the theme: weight, gaze, and gesture remain legible, while hidden joints and the far side of the body stay unclear. The key occlusion is retained rather than guessed.\n\nA low horizon at the lower third lets the sky dominate the upper portion, with the main subject placed slightly right of center and grass lines sweeping horizontally in a single wind direction across the wide frame. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Dense tall grass in the immediate foreground with visible individual blade detail.\n\nA few thin warm-colored clouds drift in the upper sky, with pale-pink tints visible near the horizon. Grass waves create alternating bands of light and shadow that ripple horizontally across the open field.\n\nNo buildings, structures, or artificial objects are present; the landscape is entirely natural open steppe. A vast golden grassland stretches horizontally to a low horizon line placed at the lower third of the frame. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nHeavy impasto oil-painting technique with flying-white grass strokes, dragged-paint fabric trails, and layered translucent folds rendered in warm gold and deep blue tones. Visible surfaces include Leather and metal surfaces with distinct tactile detail, Fine grass blades with rigid stems and golden translucent tips. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Low side sunlight from the left horizon. Low side sunlight forms pale gold bright lines on seed heads and light-facing outlines. The sky transitions from shallow warmth at the sun's side to clear blue at the top. Backlit clothing folds and grass roots keep cool mid-tones. Warm gold grass heads, clear blue sky, deep blue clothing shadows. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Dyeing both the sky and the shadows orange at once.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74016,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T017",
+      "variant": "baseline",
+      "graph": "X4_T017",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T017_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of a traveler and horse halt on the slope ridge; the clothing edges and near grass slant together toward the distance. The action is caught one beat earlier. The main subject shifts into the left focal third, occupies a smaller area, and turns slightly inward while a near edge obscures one side.\n\nThe pose reads as the preparation phase: the same subject count and identity remain, but the gesture has not yet reached its final direction. A near architectural or natural edge covers the outer limb, and the unseen contact point remains uncertain.\n\nA low horizon at the lower third lets the sky dominate the upper portion, with the main subject placed slightly right of center and grass lines sweeping horizontally in a single wind direction across the wide frame. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Open grassland field in the middle distance with rippling wave patterns.\n\nThe sky transitions from orange-gold warmth near the horizon to clear deep blue at the top. All grass blades lean consistently to the left, indicating a steady uniform wind direction.\n\nGrass tips in direct sunlight appear warm white, while shaded blades shift to blue-green tones. A few thin warm-colored clouds drift in the upper sky, with pale-pink tints visible near the horizon. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nHeavy impasto oil-painting technique with flying-white grass strokes, dragged-paint fabric trails, and layered translucent folds rendered in warm gold and deep blue tones. Visible surfaces include Leather and metal surfaces with distinct tactile detail, Fine grass blades with rigid stems and golden translucent tips. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Low side sunlight from the left horizon. Low side sunlight forms pale gold bright lines on seed heads and light-facing outlines. The sky transitions from shallow warmth at the sun's side to clear blue at the top. Backlit clothing folds and grass roots keep cool mid-tones. Warm gold grass heads, clear blue sky, deep blue clothing shadows. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Dyeing both the sky and the shadows orange at once.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74017,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T018",
+      "variant": "baseline",
+      "graph": "X4_T018",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T018_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of a traveler and horse halt on the slope ridge; the clothing edges and near grass slant together toward the distance. The action is caught one beat later. The main subject settles into the right focal third, occupies a broader lower area, and angles toward the depth while a foreground overlap crops the far edge.\n\nThe pose reads as the settling phase after the named action. The subject count does not change. The far hand or lower structure is cropped or obscured, and only the visible contact surface is described.\n\nA low horizon at the lower third lets the sky dominate the upper portion, with the main subject placed slightly right of center and grass lines sweeping horizontally in a single wind direction across the wide frame. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Dim mountain line and clear graded sky in the far background.\n\nGrass tips in direct sunlight appear warm white, while shaded blades shift to blue-green tones. A few thin warm-colored clouds drift in the upper sky, with pale-pink tints visible near the horizon.\n\nGrass waves create alternating bands of light and shadow that ripple horizontally across the open field. No buildings, structures, or artificial objects are present; the landscape is entirely natural open steppe. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nHeavy impasto oil-painting technique with flying-white grass strokes, dragged-paint fabric trails, and layered translucent folds rendered in warm gold and deep blue tones. Visible surfaces include Leather and metal surfaces with distinct tactile detail, Fine grass blades with rigid stems and golden translucent tips. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Low side sunlight from the left horizon. Low side sunlight forms pale gold bright lines on seed heads and light-facing outlines. The sky transitions from shallow warmth at the sun's side to clear blue at the top. Backlit clothing folds and grass roots keep cool mid-tones. Warm gold grass heads, clear blue sky, deep blue clothing shadows. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Dyeing both the sky and the shadows orange at once.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74018,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T019",
+      "variant": "baseline",
+      "graph": "X4_T019",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T019_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of a traveler and horse halt on the slope ridge; the clothing edges and near grass slant together toward the distance. A closer depth reading keeps the main subject in the upper focal third, reduces its occupied area, and turns it across the composition so a side structure obscures the rear contour.\n\nThe pose is read through a tighter foreground layer. The subject keeps the theme's action and count, but the rear plane is partly hidden. The visible orientation is certain; concealed joints and supports remain unclear.\n\nA low horizon at the lower third lets the sky dominate the upper portion, with the main subject placed slightly right of center and grass lines sweeping horizontally in a single wind direction across the wide frame. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Dense tall grass in the immediate foreground with visible individual blade detail.\n\nGrass waves create alternating bands of light and shadow that ripple horizontally across the open field. No buildings, structures, or artificial objects are present; the landscape is entirely natural open steppe.\n\nA vast golden grassland stretches horizontally to a low horizon line placed at the lower third of the frame. Distant mountains form a single dim dark line along the horizon, barely distinguishable from the grass below. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nHeavy impasto oil-painting technique with flying-white grass strokes, dragged-paint fabric trails, and layered translucent folds rendered in warm gold and deep blue tones. Visible surfaces include Leather and metal surfaces with distinct tactile detail, Fine grass blades with rigid stems and golden translucent tips. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Low side sunlight from the left horizon. Low side sunlight forms pale gold bright lines on seed heads and light-facing outlines. The sky transitions from shallow warmth at the sun's side to clear blue at the top. Backlit clothing folds and grass roots keep cool mid-tones. Warm gold grass heads, clear blue sky, deep blue clothing shadows. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Dyeing both the sky and the shadows orange at once.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74019,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T020",
+      "variant": "baseline",
+      "graph": "X4_T020",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T020_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of a traveler sits cross-legged under a high eave reading a letter; the left half of the frame keeps an empty sea of clouds. The main subject stays in the primary focal zone, occupying the central third of the frame, with its orientation turned toward the open side of the composition.\n\nThe pose reads as the first held phase of the theme: weight, gaze, and gesture remain legible, while hidden joints and the far side of the body stay unclear. The key occlusion is retained rather than guessed.\n\nThe wide tile slope at lower left recedes diagonally toward the middle ground while upper-right eave columns frame the lower-right area, leaving a large open expanse of cloud sky on the left. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Near: large curved tile surfaces and column bases in shadow.\n\nRoof tiles transition from large, clearly curved surfaces in the near ground to fine, densely packed lines in the distance. A vast sea of clouds billows below and behind the architecture, filling the gaps between eaves and extending to the horizon.\n\nThe palace structures on the right form a heavy vertical border, with red columns and gilded trusses creating a layered frame. High cloud edges turn milky white and pale gold where the sun strikes them, while cloud undersides sink into shallow blue shadows. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nNear tiles are rendered with staggered short strokes and hard edges, distant clouds use broad soft planes, and eave undersides remain sparsely decorated without extra long bands wrapping around. Visible surfaces include Deep teal painted eave undersides, Vermilion lacquered columns with gilded beam joints. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm golden side-backlight from the upper right. Tiles and eave undersides keep deep blue-grey. Warm white on the profile face, knee clothing, and cloud tops. Pillars use only a small amount of dark vermilion. Warm white figure against deep blue-grey architecture separates foreground from the cloud valley. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added light sources unrelated to the above light distribution and general golden wash.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74020,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T021",
+      "variant": "baseline",
+      "graph": "X4_T021",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T021_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of a traveler sits cross-legged under a high eave reading a letter; the left half of the frame keeps an empty sea of clouds. The action is caught one beat earlier. The main subject shifts into the left focal third, occupies a smaller area, and turns slightly inward while a near edge obscures one side.\n\nThe pose reads as the preparation phase: the same subject count and identity remain, but the gesture has not yet reached its final direction. A near architectural or natural edge covers the outer limb, and the unseen contact point remains uncertain.\n\nThe wide tile slope at lower left recedes diagonally toward the middle ground while upper-right eave columns frame the lower-right area, leaving a large open expanse of cloud sky on the left. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Middle: repeating red columns, gilded trusses, and eave beams.\n\nGold-painted beams intersect at column heads, adding warm accents against the cool blue-grey tilework. Shallow blue shadows drift across the cloud surface, giving the sea of clouds a sense of depth and volume.\n\nClouds carry a soft, painterly quality with broad, flowing forms that suggest slow movement beneath the roofline. Roof tiles transition from large, clearly curved surfaces in the near ground to fine, densely packed lines in the distance. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nNear tiles are rendered with staggered short strokes and hard edges, distant clouds use broad soft planes, and eave undersides remain sparsely decorated without extra long bands wrapping around. Visible surfaces include Deep teal painted eave undersides, Vermilion lacquered columns with gilded beam joints. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm golden side-backlight from the upper right. Tiles and eave undersides keep deep blue-grey. Warm white on the profile face, knee clothing, and cloud tops. Pillars use only a small amount of dark vermilion. Warm white figure against deep blue-grey architecture separates foreground from the cloud valley. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added light sources unrelated to the above light distribution and general golden wash.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74021,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T022",
+      "variant": "baseline",
+      "graph": "X4_T022",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T022_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of a traveler sits cross-legged under a high eave reading a letter; the left half of the frame keeps an empty sea of clouds. The action is caught one beat later. The main subject settles into the right focal third, occupies a broader lower area, and angles toward the depth while a foreground overlap crops the far edge.\n\nThe pose reads as the settling phase after the named action. The subject count does not change. The far hand or lower structure is cropped or obscured, and only the visible contact surface is described.\n\nThe wide tile slope at lower left recedes diagonally toward the middle ground while upper-right eave columns frame the lower-right area, leaving a large open expanse of cloud sky on the left. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Far: layered cloud sea fading into pale gold and milky white.\n\nClouds carry a soft, painterly quality with broad, flowing forms that suggest slow movement beneath the roofline. Roof tiles transition from large, clearly curved surfaces in the near ground to fine, densely packed lines in the distance.\n\nA vast sea of clouds billows below and behind the architecture, filling the gaps between eaves and extending to the horizon. The palace structures on the right form a heavy vertical border, with red columns and gilded trusses creating a layered frame. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nNear tiles are rendered with staggered short strokes and hard edges, distant clouds use broad soft planes, and eave undersides remain sparsely decorated without extra long bands wrapping around. Visible surfaces include Deep teal painted eave undersides, Vermilion lacquered columns with gilded beam joints. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm golden side-backlight from the upper right. Tiles and eave undersides keep deep blue-grey. Warm white on the profile face, knee clothing, and cloud tops. Pillars use only a small amount of dark vermilion. Warm white figure against deep blue-grey architecture separates foreground from the cloud valley. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added light sources unrelated to the above light distribution and general golden wash.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74022,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    },
+    {
+      "id": "X4_T023",
+      "variant": "baseline",
+      "graph": "X4_T023",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZMF_DAILY_20261127_T023_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal scene of a traveler sits cross-legged under a high eave reading a letter; the left half of the frame keeps an empty sea of clouds. A closer depth reading keeps the main subject in the upper focal third, reduces its occupied area, and turns it across the composition so a side structure obscures the rear contour.\n\nThe pose is read through a tighter foreground layer. The subject keeps the theme's action and count, but the rear plane is partly hidden. The visible orientation is certain; concealed joints and supports remain unclear.\n\nThe wide tile slope at lower left recedes diagonally toward the middle ground while upper-right eave columns frame the lower-right area, leaving a large open expanse of cloud sky on the left. The composition remains fixed within that mechanism; no camera orbit, pan, zoom, or reframing is introduced. Near: large curved tile surfaces and column bases in shadow.\n\nA vast sea of clouds billows below and behind the architecture, filling the gaps between eaves and extending to the horizon. The palace structures on the right form a heavy vertical border, with red columns and gilded trusses creating a layered frame.\n\nHigh cloud edges turn milky white and pale gold where the sun strikes them, while cloud undersides sink into shallow blue shadows. The eave line runs horizontally across the middle of the composition, separating the tiled roof above from the cloud valley below. The near and far layers keep distinct edges and values rather than merging into one silhouette.\n\nNear tiles are rendered with staggered short strokes and hard edges, distant clouds use broad soft planes, and eave undersides remain sparsely decorated without extra long bands wrapping around. Visible surfaces include Deep teal painted eave undersides, Vermilion lacquered columns with gilded beam joints. Hidden joins and reverse faces remain obscured or uncertain.\n\nThe key light comes from Warm golden side-backlight from the upper right. Tiles and eave undersides keep deep blue-grey. Warm white on the profile face, knee clothing, and cloud tops. Pillars use only a small amount of dark vermilion. Warm white figure against deep blue-grey architecture separates foreground from the cloud valley. Primary, secondary, and accent colors stay attached to the named objects in the palette. Shadows remain in the cool recesses, and lit surfaces keep their local color. Avoid Added light sources unrelated to the above light distribution and general golden wash.\n\nThe frame preserves the exact subject count stated by the theme. Unseen body parts, supports, and reverse structures remain unclear, obscured, cropped, or uncertain. No text, watermark, interface elements, or extra objects appear in the image.",
+        "moss_seed": 74023,
+        "moss_negative_prompt": ""
+      },
+      "pair_id": null,
+      "fixed_parameters": {
+        "baseline_negative_prompt_retained_in_gallery_record": true
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false,
+        "moss_negative_support": "unverified",
+        "negation_semantics": "unverified"
+      }
+    }
+  ],
+  "item_count": 23
+}

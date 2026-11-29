@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-11-29T03:04:36+08:00",
+  "status": "archived_verified_and_isolated",
+  "old_run_root": "C:\\tmp_zmf\\zmf_v2_night_run",
+  "archive": "C:\\tmp_zmf\\zmf_v2_night_run_archive_20261129_030436",
+  "isolated_original": "C:\\tmp_zmf\\zmf_v2_night_run_isolated_20261129_030436",
+  "archive_file_count": 39,
+  "archive_hash_mismatches": [],
+  "archive_manifest": "C:\\tmp_zmf\\zmf_v2_night_run_archive_20261129_030436\\archive_manifest.json",
+  "old_controller": {
+    "schema_version": "1.0",
+    "status": "starting",
+    "pid": 19332,
+    "process_identity": "134403647555768811",
+    "started_at": "2026-11-29T02:39:15+08:00",
+    "runner": "C:\\Users\\hello Teng\\Documents\\Qoder\\2026-11-04\\264a3989\\zmf-source-repo\\scripts\\run_night_experiments.py",
+    "run_root": "C:\\tmp_zmf\\zmf_v2_night_run"
+  },
+  "old_night_state": {
+    "schema_version": "1.0",
+    "started_at": "2026-11-28T18:39:16+00:00",
+    "deadline_at": "2026-11-29T06:39:16+00:00",
+    "status": "failed",
+    "plan_order": [
+      "X1",
+      "X7",
+      "X4",
+      "X2",
+      "X3",
+      "X6",
+      "Y_PROBE"
+    ],
+    "max_outputs": 406,
+    "submitted_outputs": 1,
+    "plans": [],
+    "current_plan": "X1",
+    "error": {
+      "type": "HTTPError",
+      "message": "HTTP Error 400: Bad Request"
+    },
+    "finished_at": "2026-11-29T02:39:16+08:00"
+  },
+  "old_submitting_rows": [
+    {
+      "id": "X1_S01_STEP0",
+      "variant": "baseline",
+      "graph": "X1_S01_STEP0",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T001_M1_00001_.png",
+      "source_image": "X1_S01_STEP0.png",
+      "source_sha256": "737322477ecd466b06ee0939a806bce51ff0e1b36a61f96acf5198fbc9df33cf",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T001_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese fairy dancer turning her open palms toward high-altitude sunlight, positioned just right of center with her face, fingers, and sweeping sleeves dominating the image. Her black hair rises into a polished updo threaded with tiny gold plum-blossom pins, while loose temple strands frame a serene face with closed eyes and a softly lifted chin. She wears a pale golden-yellow silk robe over an ivory underdress, with a vermilion bodice and narrow gold embroidery concentrated across the chest and waist; the heavy inner skirt falls outside the lower crop.\n\nHer arms open in a spacious asymmetric balance: the viewer-left arm reaches upward through a tall gauze sleeve, while the viewer-right arm extends outward and downward, palm turned toward the light. Every visible finger has a natural separation and relaxed curl, and the wrists continue the forearm line without strain. Gauze overlaps in three readable layers, glowing at the edges but retaining milky shadows inside the folds. The full skirt and feet are outside the composition.\n\nA fixed camera at chest height places her upper body across the lower middle, leaving generous blue sky above the crown. A single dark-red flowering branch enters from the upper-right corner, well away from her face, with a few loose petals suspended beside the sleeve. Clouds form a thin horizontal bank behind her shoulders rather than a landscape, keeping the environment subordinate.\n\nWarm sunlight from the upper left traces her left cheek, fingertips, hair ornaments, and lifted sleeve. The opposite sleeve recedes into cool teal shadow, and the vermilion fabric supplies the only strong warm-red accent. Her skin shows fine natural texture and a restrained sheen, while silk has a soft directional luster, paperlike blossoms remain matte, and metal catches small sharp highlights.\n\nControlled oil-paint handling gives the clouds fluid edges and the garments tactile impasto without flattening the face. Realistic East Asian facial structure, believable hands, deliberate fabric weight, and layered atmospheric depth preserve a clear separation between translucent gauze, dense brocade, hair, and polished gold. The mood is exalted yet intimate, with the dancer's quiet expression more important than spectacle.\n\nThe wide composition succeeds because the upward and outward sleeves establish opposing diagonals inside a calm horizontal sky, and the eye comes to rest on her illuminated face before following the left hand into open space.",
+        "krea2_start_at_step": 0,
+        "krea2_seed": 71001
+      },
+      "pair_id": "S01",
+      "fixed_parameters": {
+        "source_sha256": "737322477ecd466b06ee0939a806bce51ff0e1b36a61f96acf5198fbc9df33cf",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese fairy dancer turning her open palms toward high-altitude sunlight, positioned just right of center with her face, fingers, and sweeping sleeves dominating the image. Her black hair rises into a polished updo threaded with tiny gold plum-blossom pins, while loose temple strands frame a serene face with closed eyes and a softly lifted chin. She wears a pale golden-yellow silk robe over an ivory underdress, with a vermilion bodice and narrow gold embroidery concentrated across the chest and waist; the heavy inner skirt falls outside the lower crop.\n\nHer arms open in a spacious asymmetric balance: the viewer-left arm reaches upward through a tall gauze sleeve, while the viewer-right arm extends outward and downward, palm turned toward the light. Every visible finger has a natural separation and relaxed curl, and the wrists continue the forearm line without strain. Gauze overlaps in three readable layers, glowing at the edges but retaining milky shadows inside the folds. The full skirt and feet are outside the composition.\n\nA fixed camera at chest height places her upper body across the lower middle, leaving generous blue sky above the crown. A single dark-red flowering branch enters from the upper-right corner, well away from her face, with a few loose petals suspended beside the sleeve. Clouds form a thin horizontal bank behind her shoulders rather than a landscape, keeping the environment subordinate.\n\nWarm sunlight from the upper left traces her left cheek, fingertips, hair ornaments, and lifted sleeve. The opposite sleeve recedes into cool teal shadow, and the vermilion fabric supplies the only strong warm-red accent. Her skin shows fine natural texture and a restrained sheen, while silk has a soft directional luster, paperlike blossoms remain matte, and metal catches small sharp highlights.\n\nControlled oil-paint handling gives the clouds fluid edges and the garments tactile impasto without flattening the face. Realistic East Asian facial structure, believable hands, deliberate fabric weight, and layered atmospheric depth preserve a clear separation between translucent gauze, dense brocade, hair, and polished gold. The mood is exalted yet intimate, with the dancer's quiet expression more important than spectacle.\n\nThe wide composition succeeds because the upward and outward sleeves establish opposing diagonals inside a calm horizontal sky, and the eye comes to rest on her illuminated face before following the left hand into open space.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      },
+      "prefix": "ZMF_EXP_d92619c83c4b64a1dbf0",
+      "status": "submitting",
+      "workflow_graph_sha256": "a7b59a7c12ee1f6a64ac6127d1819411f7a48ce2a8e934e8fecd82f0851704e2"
+    }
+  ],
+  "new_run_root_exists": false,
+  "history_deleted": false,
+  "night_run_started": false
+}

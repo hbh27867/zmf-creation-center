@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-29T02:40:00+08:00",
+  "status": "start_attempt_failed_first_prompt_http_400_no_retry",
+  "scope": "用户明确授权启动一次真实 406 项夜跑。启动前检查全部通过；控制页同源接口只调用一次。首次 ComfyUI /prompt 返回 HTTP 400 后进程退出，按授权边界不重试、不扩大修复。",
+  "preflight": {
+    "controller_status": "idle",
+    "active": false,
+    "global_lock_busy": false,
+    "planned_outputs": 406,
+    "plan_count": 7,
+    "plan_order": ["X1", "X7", "X4", "X2", "X3", "X6", "Y_PROBE"],
+    "comfyui_queue_running": 0,
+    "comfyui_queue_pending": 0,
+    "all_checks_passed": true
+  },
+  "start_request": {
+    "route": "/api/night-experiment/start",
+    "method": "POST",
+    "same_origin_control_token": true,
+    "confirm": true,
+    "max_outputs": 406,
+    "max_hours": 12,
+    "http": 200,
+    "ok": true,
+    "attempt_count": 1,
+    "retry_count": 0
+  },
+  "runner": {
+    "pid": 19332,
+    "process_identity": "134403647555768811",
+    "process_currently_exists": false,
+    "started_at": "2026-11-29T02:39:15+08:00",
+    "finished_at": "2026-11-29T02:39:16+08:00",
+    "deadline_at_local": "2026-11-29T14:39:16+08:00",
+    "deadline_at_stored": "2026-11-29T06:39:16+00:00",
+    "controller_status": "exited",
+    "active": false,
+    "stop_requested": false,
+    "global_lock_busy": false
+  },
+  "result": {
+    "night_state_status": "failed",
+    "current_plan": "X1",
+    "planned_outputs": 406,
+    "submitted_outputs_including_submitting": 1,
+    "accepted_outputs": 0,
+    "done_outputs": 0,
+    "failed_ledger_rows": 0,
+    "submitting_ledger_rows": 1,
+    "selected_outputs": 0,
+    "progress_percent": 0.0,
+    "error": {
+      "type": "HTTPError",
+      "message": "HTTP Error 400: Bad Request",
+      "endpoint": "POST http://127.0.0.1:8188/prompt"
+    },
+    "first_ledger_record": {
+      "status": "submitting",
+      "prompt_id": null,
+      "output_stages": ["M2"]
+    },
+    "comfyui_queue_running": 0,
+    "comfyui_queue_pending": 0
+  },
+  "paths": {
+    "run_root": "C:\\tmp_zmf\\zmf_v2_night_run",
+    "controller": "C:\\tmp_zmf\\zmf_v2_night_run\\controller.json",
+    "night_state": "C:\\tmp_zmf\\zmf_v2_night_run\\night_state.json",
+    "first_plan_ledger": "C:\\tmp_zmf\\zmf_v2_night_run\\X1\\ledger.json",
+    "shared_log": "C:\\tmp_zmf\\zmf_v2_night_run\\night_runner.log"
+  },
+  "safety": {
+    "duplicate_start_attempted": false,
+    "parallel_cli_start_attempted": false,
+    "output_or_time_budget_expanded": false,
+    "existing_task_stopped": false,
+    "scene_preserved": true,
+    "repair_attempted": false
+  }
+}

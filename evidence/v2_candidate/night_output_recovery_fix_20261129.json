@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "recorded_at": "2026-11-29T03:45:00+08:00",
+  "status": "output_recovery_fixed_and_existing_image_recovered",
+  "root_cause": "recover_one read history filenames as if they already existed in the night-run output directory, but ComfyUI writes them to its own output directory.",
+  "fix": {
+    "file": "zmf-backend/experiment_v2.py",
+    "behavior": "Materialize each history output from the configured ComfyUI output directory into the night-run plan directory before hashing and marking the ledger row done.",
+    "configuration": "ZMF_V2_COMFY_OUTPUT with the existing local ComfyUI output path as default.",
+    "safety": "Reject path traversal, symlinks/junctions, and conflicting existing destination content; copy atomically."
+  },
+  "verification": {
+    "targeted_tests": {"ran": 45, "passed": 45, "failed": 0},
+    "full_tests": {"ran": 143, "passed": 142, "skipped": 1, "failed": 0},
+    "zero_generation_recovery": {
+      "plan": "X1",
+      "item": "X1_S01_STEP0",
+      "ledger_status_before": "accepted",
+      "ledger_status_after": "done",
+      "filename": "ZMF_EXP_b34e5cc797b6af7ec758_M2_00001_.png",
+      "destination_exists": true,
+      "sha256_match": true,
+      "queue_before": {"running": 0, "pending": 0},
+      "queue_after": {"running": 0, "pending": 0},
+      "new_generation_submitted": false
+    },
+    "night_run_restarted": false
+  }
+}

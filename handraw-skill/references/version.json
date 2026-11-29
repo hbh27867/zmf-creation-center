@@ -1,3 +1,7 @@
 {
-  "version": "1.9.11"
+  "version": "1.9.11",
+  "pool_revision": "content-derived",
+  "compiler_version": "ZMF-WPS-2.0.1",
+  "release_version": "ZMF-R4-candidate",
+  "skill_version": "1.0.3"
 }

@@ -1,0 +1,633 @@
+// Package server is the local JSON API behind the window. It listens on
+// 127.0.0.1 only and checks a per-run token so other local programs and web
+// pages cannot drive it.
+package server
+
+import (
+	"context"
+	"crypto/rand"
+	"crypto/subtle"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"io/fs"
+	"log/slog"
+	"net"
+	"net/http"
+	"os"
+	"path/filepath"
+	"runtime/debug"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/yang0/handraw-client/internal/appdir"
+	"github.com/yang0/handraw-client/internal/dshbridge"
+	"github.com/yang0/handraw-client/internal/galleries"
+	"github.com/yang0/handraw-client/internal/jobs"
+	"github.com/yang0/handraw-client/internal/localpath"
+	"github.com/yang0/handraw-client/internal/obsidian"
+	"github.com/yang0/handraw-client/internal/plugins"
+	"github.com/yang0/handraw-client/internal/profile"
+	"github.com/yang0/handraw-client/internal/prompt"
+	"github.com/yang0/handraw-client/internal/resources"
+	"github.com/yang0/handraw-client/internal/settings"
+	"github.com/yang0/handraw-client/internal/site"
+	"github.com/yang0/handraw-client/internal/skills"
+	"github.com/yang0/handraw-client/internal/store"
+	"github.com/yang0/handraw-client/internal/telemetry"
+	"github.com/yang0/handraw-client/internal/updater"
+)
+
+// Host is what the native shell provides (windows, clipboard, browser).
+type Host interface {
+	OpenURL(url string) error
+	OpenPath(path string) error
+	CopyImage(path string) error
+	CopyText(text string) error
+	ShowMain()
+	HideQuick()
+	Restart()
+	Quit()
+	SetHotkey(spec string) error
+	SetAutoStart(enabled bool) error
+}
+
+type nopHost struct{}
+
+func (nopHost) OpenURL(string) error    { return errors.New("no desktop host") }
+func (nopHost) OpenPath(string) error   { return errors.New("no desktop host") }
+func (nopHost) CopyImage(string) error  { return errors.New("no desktop host") }
+func (nopHost) CopyText(string) error   { return errors.New("no desktop host") }
+func (nopHost) ShowMain()               {}
+func (nopHost) HideQuick()              {}
+func (nopHost) Restart()                {}
+func (nopHost) Quit()                   {}
+func (nopHost) SetHotkey(string) error  { return nil }
+func (nopHost) SetAutoStart(bool) error { return nil }
+
+type Server struct {
+	Version   string
+	Token     string
+	DB        *store.DB
+	Site      *site.Client
+	Jobs      *jobs.Manager
+	Updater   *updater.Updater
+	Telemetry *telemetry.Client
+	Plugins   *plugins.Runtime
+	Obsidian  *obsidian.Manager
+	Skills    *skills.Manager
+	Galleries *galleries.Registry
+	DSH       *dshbridge.Manager
+	Host      Host
+	Web       fs.FS // embedded UI
+	PackDir   string
+	Bundled   string // pack shipped next to the program (first run)
+	Log       *slog.Logger
+
+	mux     *http.ServeMux
+	events  *hub
+	login   *loginState
+	cacheMu sync.Mutex
+	cache   map[string]cached
+	packImg *packImageFetcher
+	addr    string
+}
+
+type cached struct {
+	at   time.Time
+	data json.RawMessage
+}
+
+func New(version string) *Server {
+	b := make([]byte, 24)
+	_, _ = rand.Read(b)
+	s := &Server{
+		Version:   version,
+		Token:     hex.EncodeToString(b),
+		Obsidian:  obsidian.New(appdir.ObsidianPlugins()),
+		Skills:    skills.New(appdir.Skills()),
+		Galleries: galleries.New(),
+		DSH:       dshbridge.New(filepath.Join(appdir.Cache(), "dsh-bridge")),
+		events:    newHub(),
+		login:     &loginState{},
+		cache:     map[string]cached{},
+		packImg:   newPackImageFetcher(4),
+		Host:      nopHost{},
+		Log:       slog.Default(),
+	}
+	_ = s.Skills.EnsureBuiltin()
+	s.Galleries.OnChange = func() {
+		s.Emit("galleries", map[string]any{"updated": true})
+	}
+	return s
+}
+
+// Emit pushes an event to every open page.
+func (s *Server) Emit(kind string, data any) { s.events.send(kind, data) }
+
+// Pack returns the current pack with the user's own styles and layouts merged in.
+func (s *Server) Pack() *resources.Pack {
+	p := resources.Current()
+	if p == nil {
+		return nil
+	}
+	styles, layouts := s.customResources()
+	if len(styles) == 0 && len(layouts) == 0 {
+		return p
+	}
+	return p.WithCustom(styles, layouts)
+}
+
+func (s *Server) Rules() prompt.Rules {
+	if p := resources.Current(); p != nil {
+		return prompt.RulesFrom(p.Rules)
+	}
+	return prompt.DefaultRules()
+}
+
+// DefaultPort is the fixed loopback port shared with the Chrome clipper
+// extension so pairing survives client restarts without reconfiguring (#98).
+const DefaultPort = 18520
+
+// Listen starts the API on the requested loopback port (falling back to
+// nearby ports or an ephemeral port only if already in use) and returns its base URL.
+func (s *Server) Listen(ctx context.Context, port int) (string, error) {
+	s.routes()
+	var (
+		ln  net.Listener
+		err error
+	)
+	if port > 0 {
+		for offset := 0; offset < 3; offset++ {
+			ln, err = net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", port+offset))
+			if err == nil {
+				break
+			}
+		}
+	}
+	if ln == nil {
+		ln, err = net.Listen("tcp", "127.0.0.1:0")
+		if err != nil {
+			return "", err
+		}
+	}
+	s.addr = "http://" + ln.Addr().String()
+	if s.DSH != nil {
+		s.DSH.SetHostEndpoint(s.addr, s.Token)
+	}
+	srv := &http.Server{Handler: s.Handler(), ReadHeaderTimeout: 10 * time.Second}
+	go func() {
+		<-ctx.Done()
+		if s.DSH != nil {
+			s.DSH.Stop()
+		}
+		sh, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		defer cancel()
+		_ = srv.Shutdown(sh)
+	}()
+	go func() { _ = srv.Serve(ln) }()
+	if s.DSH != nil && s.Plugins != nil {
+		go func() { _ = s.SyncDSH(ctx) }()
+	}
+	// Extension galleries are installed on demand by the user from the Gallery
+	// Market (https://github.com/yang0/handraw-galleries) rather than auto-installed
+	// on startup (#122).
+	return s.addr, nil
+}
+
+// SyncDSH reconciles the optional Node DSH sidecar with enabled DSH plugins.
+func (s *Server) SyncDSH(ctx context.Context) error {
+	if s.DSH == nil || s.Plugins == nil {
+		return nil
+	}
+	st := settings.Get()
+	list := s.Plugins.ListCommunity(st.Plugins)
+	return s.DSH.Sync(ctx, list)
+}
+
+func (s *Server) Addr() string { return s.addr }
+
+// Handler wraps routes with the token guard. Pages get the token from boot.js.
+func (s *Server) Handler() http.Handler {
+	if s.mux == nil {
+		s.routes()
+	}
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		// DNS rebinding: a page on a foreign name that resolves to 127.0.0.1
+		// must not even receive the UI (which carries the token cookie) (#171).
+		if !isLocalHostHeader(r.Host) {
+			http.Error(w, "forbidden", http.StatusForbidden)
+			return
+		}
+		// Allow paired Chrome extension ("手绘风灵感捕手") to call ONLY the
+		// dedicated local clip endpoints with X-Handraw-Clip-Token (#73).
+		if isClipBridgePath(r.URL.Path) {
+			if o := r.Header.Get("Origin"); isClipOrigin(o) {
+				w.Header().Set("Access-Control-Allow-Origin", o)
+				w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-Handraw-Clip-Token, X-Handraw-Token")
+				w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+				w.Header().Set("Vary", "Origin")
+			}
+			if r.Method == http.MethodOptions {
+				w.WriteHeader(http.StatusNoContent)
+				return
+			}
+			if !s.authorizedClip(r) {
+				http.Error(w, "forbidden", http.StatusForbidden)
+				return
+			}
+			s.mux.ServeHTTP(w, r)
+			return
+		}
+		if s.DSH != nil && s.DSH.MatchRoute(r.URL.Path) {
+			if !s.authorized(r) {
+				http.Error(w, "forbidden", http.StatusForbidden)
+				return
+			}
+			s.DSH.ServeHTTP(w, r)
+			return
+		}
+		if strings.HasPrefix(r.URL.Path, "/api/") || strings.HasPrefix(r.URL.Path, "/files/") {
+			if !s.authorized(r) {
+				http.Error(w, "forbidden", http.StatusForbidden)
+				return
+			}
+			// Writes must carry the token in a custom header. Browsers cannot
+			// attach one cross-site without a CORS preflight, which this server
+			// never approves, so a page that somehow learned the token still
+			// cannot use form/text-plain "simple" requests (#171).
+			if isStateChanging(r.Method) && r.Header.Get("X-Handraw-Token") == "" {
+				http.Error(w, "forbidden", http.StatusForbidden)
+				return
+			}
+			if isWebsiteFeaturePath(r.URL.Path) {
+				writeJSON(w, http.StatusForbidden, websiteFeatureDisabled())
+				return
+			}
+		}
+		s.mux.ServeHTTP(w, r)
+	})
+}
+
+func websiteFeatureDisabled() map[string]any {
+	return map[string]any{
+		"error": "ZMF 独立客户端已停用网站账号、社区、发布、遥测、在线更新与远程市场功能",
+		"code":  "website_feature_disabled",
+	}
+}
+
+func isWebsiteFeaturePath(p string) bool {
+	switch p {
+	case "/api/quote", "/api/canvas/sync", "/api/plugins/updates",
+		"/api/galleries/packs", "/api/article/obsidian/market", "/api/telemetry/event",
+		"/files/market-icon", "/files/remote":
+		return true
+	}
+	for _, prefix := range []string{
+		"/api/account", "/api/deeplink", "/api/site/", "/api/update",
+		"/api/resources/community", "/api/resources/ranking", "/api/galleries/market",
+		"/api/skills/market", "/api/plugins/market", "/api/extensions/submissions",
+		"/api/article/obsidian/market/",
+	} {
+		if strings.HasSuffix(prefix, "/") {
+			if strings.HasPrefix(p, prefix) {
+				return true
+			}
+		} else if p == prefix || strings.HasPrefix(p, prefix+"/") {
+			return true
+		}
+	}
+	if strings.HasSuffix(p, "/publish") || strings.HasSuffix(p, "/unlock") {
+		return true
+	}
+	if p == "/api/mine/sync" || p == "/api/mine/recipes/sync" {
+		return true
+	}
+	if strings.HasPrefix(p, "/api/galleries/packs/install") {
+		return true
+	}
+	if p == "/api/skills/check-updates" || strings.HasSuffix(p, "/update") && strings.HasPrefix(p, "/api/skills/") {
+		return true
+	}
+	if p == "/api/plugins/check" || strings.HasPrefix(p, "/api/plugins/") && (strings.HasSuffix(p, "/update") || strings.HasPrefix(p, "/api/plugins/update/")) {
+		return true
+	}
+	return false
+}
+
+func (s *Server) authorized(r *http.Request) bool {
+	// Refuse requests from other sites (DNS rebinding / CSRF).
+	if !isLocalHostHeader(r.Host) {
+		return false
+	}
+	if o := r.Header.Get("Origin"); o != "" && o != "null" && !isLocalOrigin(o) {
+		return false
+	}
+	tok := r.Header.Get("X-Handraw-Token")
+	if tok == "" {
+		tok = r.URL.Query().Get("t")
+	}
+	if tok == "" {
+		if c, err := r.Cookie("hw"); err == nil {
+			tok = c.Value
+		}
+	}
+	return tok != "" && subtle.ConstantTimeCompare([]byte(tok), []byte(s.Token)) == 1
+}
+
+func isClipBridgePath(p string) bool {
+	return p == "/api/inspirations/clip" || p == "/api/inspirations/clip/ping"
+}
+
+func (s *Server) authorizedClip(r *http.Request) bool {
+	if !isLocalHostHeader(r.Host) {
+		return false
+	}
+	if s.authorized(r) {
+		return true
+	}
+	if o := r.Header.Get("Origin"); o != "" && o != "null" && !isClipOrigin(o) {
+		return false
+	}
+	clipTok := strings.TrimSpace(r.Header.Get("X-Handraw-Clip-Token"))
+	expected := settings.EnsureClipToken()
+	return clipTok != "" && expected != "" && subtle.ConstantTimeCompare([]byte(clipTok), []byte(expected)) == 1
+}
+
+// ---------- helpers ----------
+
+type apiError struct {
+	Status int
+	Msg    string
+	Code   string
+	Extra  map[string]any
+}
+
+func (e *apiError) Error() string { return e.Msg }
+
+func bad(msg string) error { return &apiError{Status: 400, Msg: msg} }
+func remoteFeatureDisabled() error {
+	return &apiError{Status: http.StatusForbidden, Code: "website_feature_disabled", Msg: "ZMF 独立客户端已停用远程市场、下载与在线更新功能；请使用本地目录或上传文件"}
+}
+func notFound(msg string) error { return &apiError{Status: 404, Msg: msg} }
+func conflict(msg string) error { return &apiError{Status: 409, Msg: msg, Code: "conflict"} }
+
+type handler func(w http.ResponseWriter, r *http.Request) (any, error)
+
+func (s *Server) h(fn handler) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		defer func() {
+			if rec := recover(); rec != nil {
+				s.Log.Error("panic", "path", r.URL.Path, "err", rec)
+				if s.Telemetry != nil {
+					s.Telemetry.ReportError(telemetry.ErrorReport{
+						Category: "http_panic",
+						Severity: "critical",
+						Source:   "backend",
+						Route:    telemetry.NormalizeRoute(r.Method, r.URL.Path),
+						Status:   500,
+						Message:  fmt.Sprint(rec),
+						Stack:    string(debug.Stack()),
+					})
+				}
+				writeJSON(w, 500, map[string]any{"error": fmt.Sprint("内部错误：", rec)})
+			}
+		}()
+		out, err := fn(w, r)
+		if err != nil {
+			status := 500
+			code := ""
+			var ae *apiError
+			var se *site.APIError
+			switch {
+			case errors.As(err, &ae):
+				status, code = ae.Status, ae.Code
+			case errors.As(err, &se):
+				status, code = se.Status, se.Code
+				if status < 400 {
+					status = 502
+				}
+			case errors.Is(err, store.ErrNotFound):
+				status = 404
+			}
+			payload := map[string]any{"error": err.Error(), "code": code}
+			if ae != nil {
+				for k, v := range ae.Extra {
+					payload[k] = v
+				}
+			}
+			if se != nil && len(se.Raw) > 0 {
+				var rawObj map[string]any
+				if json.Unmarshal(se.Raw, &rawObj) == nil {
+					if ct, ok := rawObj["conflictTarget"].(map[string]any); ok {
+						if u, _ := ct["url"].(string); strings.HasPrefix(u, "/") && s.Site != nil {
+							ct["fullUrl"] = strings.TrimRight(s.Site.Base(), "/") + u
+						}
+						payload["conflictTarget"] = ct
+					}
+				}
+			}
+			if status >= 500 && s.Telemetry != nil && !strings.HasPrefix(r.URL.Path, "/api/telemetry") {
+				s.Telemetry.ReportError(telemetry.ErrorReport{
+					Category: "http_5xx",
+					Severity: "error",
+					Source:   "backend",
+					Route:    telemetry.NormalizeRoute(r.Method, r.URL.Path),
+					Status:   status,
+					Message:  err.Error(),
+				})
+			}
+			writeJSON(w, status, payload)
+			return
+		}
+		if out == nil {
+			return // handler wrote the response itself
+		}
+		writeJSON(w, 200, out)
+	}
+}
+
+type statusCaptureWriter struct {
+	http.ResponseWriter
+	status int
+}
+
+func (w *statusCaptureWriter) WriteHeader(code int) {
+	w.status = code
+	w.ResponseWriter.WriteHeader(code)
+}
+
+func (w *statusCaptureWriter) Write(p []byte) (int, error) {
+	if w.status == 0 {
+		w.status = http.StatusOK
+	}
+	return w.ResponseWriter.Write(p)
+}
+
+// observeMedia wraps non-JSON file/media proxy routes so panics, 5xx, 429, and
+// internal /files/remote 403 host rejections are captured without leaking local
+// file paths or query strings (#194).
+func (s *Server) observeMedia(routeName string, fn http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		cw := &statusCaptureWriter{ResponseWriter: w}
+		defer func() {
+			if rec := recover(); rec != nil {
+				s.Log.Error("media panic", "route", routeName, "err", rec)
+				if s.Telemetry != nil {
+					s.Telemetry.ReportError(telemetry.ErrorReport{
+						Category: "http_panic",
+						Severity: "critical",
+						Source:   "backend",
+						Route:    routeName,
+						Status:   500,
+						Message:  fmt.Sprint(rec),
+						Stack:    string(debug.Stack()),
+					})
+				}
+				if cw.status == 0 {
+					http.Error(w, "internal error", http.StatusInternalServerError)
+				}
+			}
+		}()
+		fn(cw, r)
+		if s.Telemetry == nil {
+			return
+		}
+		st := cw.status
+		if st == 0 {
+			st = http.StatusOK
+		}
+		isRemoteHost403 := routeName == "GET /files/remote" && st == http.StatusForbidden
+		if st >= 500 || st == http.StatusTooManyRequests || isRemoteHost403 {
+			dom := ""
+			if routeName == "GET /files/remote" {
+				dom = telemetry.SanitizeDomain(r.URL.Query().Get("url"))
+			} else if routeName == "GET /files/pack" {
+				dom = "pack"
+			} else if routeName == "GET /files/local" {
+				dom = "local"
+			}
+			sev := "warn"
+			if st >= 500 {
+				sev = "error"
+			}
+			s.Telemetry.ReportError(telemetry.ErrorReport{
+				Category: "media_proxy_err",
+				Severity: sev,
+				Source:   "backend",
+				Route:    routeName,
+				Domain:   dom,
+				Status:   st,
+				Message:  fmt.Sprintf("%s returned HTTP %d", routeName, st),
+			})
+		}
+	}
+}
+
+func writeJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	w.WriteHeader(status)
+	if raw, ok := v.(json.RawMessage); ok {
+		_, _ = w.Write(raw)
+		return
+	}
+	_ = json.NewEncoder(w).Encode(v)
+}
+
+func decode(r *http.Request, v any) error {
+	b, err := io.ReadAll(io.LimitReader(r.Body, 64<<20))
+	if err != nil {
+		return bad("读取请求失败")
+	}
+	if len(b) == 0 {
+		return nil
+	}
+	if err := json.Unmarshal(b, v); err != nil {
+		return bad("请求格式错误：" + err.Error())
+	}
+	return nil
+}
+
+func qint(r *http.Request, name string, def int) int {
+	if v, err := strconv.Atoi(r.URL.Query().Get(name)); err == nil {
+		return v
+	}
+	return def
+}
+
+type ok struct {
+	OK bool `json:"ok"`
+}
+
+var okv = ok{OK: true}
+
+// ---------- file serving ----------
+
+// serveFile serves a local file only if it is inside one of the allowed roots.
+func (s *Server) serveLocal(w http.ResponseWriter, r *http.Request, path string) {
+	clean, err := localpath.Validate(path)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	curSettings := settings.Get()
+	allowed := []string{curSettings.WorksDir, s.PackDir, filepath.Dir(s.DBPathHint()), appdir.Galleries()}
+	allowed = append(allowed, curSettings.LegacyWorksDirs...)
+	if tk := profile.TukuDir(); tk != "" {
+		allowed = append(allowed, tk)
+	}
+	if p := resources.Current(); p != nil {
+		allowed = append(allowed, p.ImageRoot)
+	}
+	okRoot := false
+	for _, a := range allowed {
+		if a == "" {
+			continue
+		}
+		aa, err := localpath.Validate(a)
+		if err != nil {
+			continue
+		}
+		if sameCleanPath(clean, aa) || isStrictSubDir(clean, aa) {
+			okRoot = true
+			break
+		}
+	}
+	if !okRoot {
+		http.Error(w, "forbidden", http.StatusForbidden)
+		return
+	}
+	st, err := os.Stat(clean)
+	if err != nil || st.IsDir() {
+		http.NotFound(w, r)
+		return
+	}
+	w.Header().Set("Cache-Control", "private, max-age=86400")
+	if isActiveDocumentExt(clean) {
+		// Library folders can hold downloaded gallery content; an HTML/SVG file
+		// opened directly must not run as a same-origin page with the token (#171).
+		w.Header().Set("Content-Security-Policy", "sandbox")
+	}
+	http.ServeFile(w, r, clean)
+}
+
+// isActiveDocumentExt reports file types a browser would execute script in
+// when opened directly.
+func isActiveDocumentExt(p string) bool {
+	switch strings.ToLower(filepath.Ext(p)) {
+	case ".html", ".htm", ".xhtml", ".svg", ".svgz", ".xml", ".xsl", ".mht", ".mhtml":
+		return true
+	}
+	return false
+}
+
+// DBPathHint is the data root (library images live there).
+func (s *Server) DBPathHint() string {
+	return filepath.Join(dataRoot(), "x")
+}

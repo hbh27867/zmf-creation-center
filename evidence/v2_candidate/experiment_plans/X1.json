@@ -1,0 +1,910 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "X1",
+  "status": "ready_for_dry_run",
+  "run": false,
+  "output_count": 30,
+  "items": [
+    {
+      "id": "X1_S01_STEP0",
+      "variant": "baseline",
+      "graph": "X1_S01_STEP0",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T001_M1_00001_.png",
+      "source_image": "X1_S01_STEP0.png",
+      "source_sha256": "737322477ecd466b06ee0939a806bce51ff0e1b36a61f96acf5198fbc9df33cf",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T001_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese fairy dancer turning her open palms toward high-altitude sunlight, positioned just right of center with her face, fingers, and sweeping sleeves dominating the image. Her black hair rises into a polished updo threaded with tiny gold plum-blossom pins, while loose temple strands frame a serene face with closed eyes and a softly lifted chin. She wears a pale golden-yellow silk robe over an ivory underdress, with a vermilion bodice and narrow gold embroidery concentrated across the chest and waist; the heavy inner skirt falls outside the lower crop.\n\nHer arms open in a spacious asymmetric balance: the viewer-left arm reaches upward through a tall gauze sleeve, while the viewer-right arm extends outward and downward, palm turned toward the light. Every visible finger has a natural separation and relaxed curl, and the wrists continue the forearm line without strain. Gauze overlaps in three readable layers, glowing at the edges but retaining milky shadows inside the folds. The full skirt and feet are outside the composition.\n\nA fixed camera at chest height places her upper body across the lower middle, leaving generous blue sky above the crown. A single dark-red flowering branch enters from the upper-right corner, well away from her face, with a few loose petals suspended beside the sleeve. Clouds form a thin horizontal bank behind her shoulders rather than a landscape, keeping the environment subordinate.\n\nWarm sunlight from the upper left traces her left cheek, fingertips, hair ornaments, and lifted sleeve. The opposite sleeve recedes into cool teal shadow, and the vermilion fabric supplies the only strong warm-red accent. Her skin shows fine natural texture and a restrained sheen, while silk has a soft directional luster, paperlike blossoms remain matte, and metal catches small sharp highlights.\n\nControlled oil-paint handling gives the clouds fluid edges and the garments tactile impasto without flattening the face. Realistic East Asian facial structure, believable hands, deliberate fabric weight, and layered atmospheric depth preserve a clear separation between translucent gauze, dense brocade, hair, and polished gold. The mood is exalted yet intimate, with the dancer's quiet expression more important than spectacle.\n\nThe wide composition succeeds because the upward and outward sleeves establish opposing diagonals inside a calm horizontal sky, and the eye comes to rest on her illuminated face before following the left hand into open space.",
+        "krea2_start_at_step": 0,
+        "krea2_seed": 71001
+      },
+      "pair_id": "S01",
+      "fixed_parameters": {
+        "source_sha256": "737322477ecd466b06ee0939a806bce51ff0e1b36a61f96acf5198fbc9df33cf",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese fairy dancer turning her open palms toward high-altitude sunlight, positioned just right of center with her face, fingers, and sweeping sleeves dominating the image. Her black hair rises into a polished updo threaded with tiny gold plum-blossom pins, while loose temple strands frame a serene face with closed eyes and a softly lifted chin. She wears a pale golden-yellow silk robe over an ivory underdress, with a vermilion bodice and narrow gold embroidery concentrated across the chest and waist; the heavy inner skirt falls outside the lower crop.\n\nHer arms open in a spacious asymmetric balance: the viewer-left arm reaches upward through a tall gauze sleeve, while the viewer-right arm extends outward and downward, palm turned toward the light. Every visible finger has a natural separation and relaxed curl, and the wrists continue the forearm line without strain. Gauze overlaps in three readable layers, glowing at the edges but retaining milky shadows inside the folds. The full skirt and feet are outside the composition.\n\nA fixed camera at chest height places her upper body across the lower middle, leaving generous blue sky above the crown. A single dark-red flowering branch enters from the upper-right corner, well away from her face, with a few loose petals suspended beside the sleeve. Clouds form a thin horizontal bank behind her shoulders rather than a landscape, keeping the environment subordinate.\n\nWarm sunlight from the upper left traces her left cheek, fingertips, hair ornaments, and lifted sleeve. The opposite sleeve recedes into cool teal shadow, and the vermilion fabric supplies the only strong warm-red accent. Her skin shows fine natural texture and a restrained sheen, while silk has a soft directional luster, paperlike blossoms remain matte, and metal catches small sharp highlights.\n\nControlled oil-paint handling gives the clouds fluid edges and the garments tactile impasto without flattening the face. Realistic East Asian facial structure, believable hands, deliberate fabric weight, and layered atmospheric depth preserve a clear separation between translucent gauze, dense brocade, hair, and polished gold. The mood is exalted yet intimate, with the dancer's quiet expression more important than spectacle.\n\nThe wide composition succeeds because the upward and outward sleeves establish opposing diagonals inside a calm horizontal sky, and the eye comes to rest on her illuminated face before following the left hand into open space.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S01_STEP3",
+      "variant": "baseline",
+      "graph": "X1_S01_STEP3",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T001_M1_00001_.png",
+      "source_image": "X1_S01_STEP3.png",
+      "source_sha256": "737322477ecd466b06ee0939a806bce51ff0e1b36a61f96acf5198fbc9df33cf",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T001_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese fairy dancer turning her open palms toward high-altitude sunlight, positioned just right of center with her face, fingers, and sweeping sleeves dominating the image. Her black hair rises into a polished updo threaded with tiny gold plum-blossom pins, while loose temple strands frame a serene face with closed eyes and a softly lifted chin. She wears a pale golden-yellow silk robe over an ivory underdress, with a vermilion bodice and narrow gold embroidery concentrated across the chest and waist; the heavy inner skirt falls outside the lower crop.\n\nHer arms open in a spacious asymmetric balance: the viewer-left arm reaches upward through a tall gauze sleeve, while the viewer-right arm extends outward and downward, palm turned toward the light. Every visible finger has a natural separation and relaxed curl, and the wrists continue the forearm line without strain. Gauze overlaps in three readable layers, glowing at the edges but retaining milky shadows inside the folds. The full skirt and feet are outside the composition.\n\nA fixed camera at chest height places her upper body across the lower middle, leaving generous blue sky above the crown. A single dark-red flowering branch enters from the upper-right corner, well away from her face, with a few loose petals suspended beside the sleeve. Clouds form a thin horizontal bank behind her shoulders rather than a landscape, keeping the environment subordinate.\n\nWarm sunlight from the upper left traces her left cheek, fingertips, hair ornaments, and lifted sleeve. The opposite sleeve recedes into cool teal shadow, and the vermilion fabric supplies the only strong warm-red accent. Her skin shows fine natural texture and a restrained sheen, while silk has a soft directional luster, paperlike blossoms remain matte, and metal catches small sharp highlights.\n\nControlled oil-paint handling gives the clouds fluid edges and the garments tactile impasto without flattening the face. Realistic East Asian facial structure, believable hands, deliberate fabric weight, and layered atmospheric depth preserve a clear separation between translucent gauze, dense brocade, hair, and polished gold. The mood is exalted yet intimate, with the dancer's quiet expression more important than spectacle.\n\nThe wide composition succeeds because the upward and outward sleeves establish opposing diagonals inside a calm horizontal sky, and the eye comes to rest on her illuminated face before following the left hand into open space.",
+        "krea2_start_at_step": 3,
+        "krea2_seed": 71001
+      },
+      "pair_id": "S01",
+      "fixed_parameters": {
+        "source_sha256": "737322477ecd466b06ee0939a806bce51ff0e1b36a61f96acf5198fbc9df33cf",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese fairy dancer turning her open palms toward high-altitude sunlight, positioned just right of center with her face, fingers, and sweeping sleeves dominating the image. Her black hair rises into a polished updo threaded with tiny gold plum-blossom pins, while loose temple strands frame a serene face with closed eyes and a softly lifted chin. She wears a pale golden-yellow silk robe over an ivory underdress, with a vermilion bodice and narrow gold embroidery concentrated across the chest and waist; the heavy inner skirt falls outside the lower crop.\n\nHer arms open in a spacious asymmetric balance: the viewer-left arm reaches upward through a tall gauze sleeve, while the viewer-right arm extends outward and downward, palm turned toward the light. Every visible finger has a natural separation and relaxed curl, and the wrists continue the forearm line without strain. Gauze overlaps in three readable layers, glowing at the edges but retaining milky shadows inside the folds. The full skirt and feet are outside the composition.\n\nA fixed camera at chest height places her upper body across the lower middle, leaving generous blue sky above the crown. A single dark-red flowering branch enters from the upper-right corner, well away from her face, with a few loose petals suspended beside the sleeve. Clouds form a thin horizontal bank behind her shoulders rather than a landscape, keeping the environment subordinate.\n\nWarm sunlight from the upper left traces her left cheek, fingertips, hair ornaments, and lifted sleeve. The opposite sleeve recedes into cool teal shadow, and the vermilion fabric supplies the only strong warm-red accent. Her skin shows fine natural texture and a restrained sheen, while silk has a soft directional luster, paperlike blossoms remain matte, and metal catches small sharp highlights.\n\nControlled oil-paint handling gives the clouds fluid edges and the garments tactile impasto without flattening the face. Realistic East Asian facial structure, believable hands, deliberate fabric weight, and layered atmospheric depth preserve a clear separation between translucent gauze, dense brocade, hair, and polished gold. The mood is exalted yet intimate, with the dancer's quiet expression more important than spectacle.\n\nThe wide composition succeeds because the upward and outward sleeves establish opposing diagonals inside a calm horizontal sky, and the eye comes to rest on her illuminated face before following the left hand into open space.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S01_STEP5",
+      "variant": "baseline",
+      "graph": "X1_S01_STEP5",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T001_M1_00001_.png",
+      "source_image": "X1_S01_STEP5.png",
+      "source_sha256": "737322477ecd466b06ee0939a806bce51ff0e1b36a61f96acf5198fbc9df33cf",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T001_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese fairy dancer turning her open palms toward high-altitude sunlight, positioned just right of center with her face, fingers, and sweeping sleeves dominating the image. Her black hair rises into a polished updo threaded with tiny gold plum-blossom pins, while loose temple strands frame a serene face with closed eyes and a softly lifted chin. She wears a pale golden-yellow silk robe over an ivory underdress, with a vermilion bodice and narrow gold embroidery concentrated across the chest and waist; the heavy inner skirt falls outside the lower crop.\n\nHer arms open in a spacious asymmetric balance: the viewer-left arm reaches upward through a tall gauze sleeve, while the viewer-right arm extends outward and downward, palm turned toward the light. Every visible finger has a natural separation and relaxed curl, and the wrists continue the forearm line without strain. Gauze overlaps in three readable layers, glowing at the edges but retaining milky shadows inside the folds. The full skirt and feet are outside the composition.\n\nA fixed camera at chest height places her upper body across the lower middle, leaving generous blue sky above the crown. A single dark-red flowering branch enters from the upper-right corner, well away from her face, with a few loose petals suspended beside the sleeve. Clouds form a thin horizontal bank behind her shoulders rather than a landscape, keeping the environment subordinate.\n\nWarm sunlight from the upper left traces her left cheek, fingertips, hair ornaments, and lifted sleeve. The opposite sleeve recedes into cool teal shadow, and the vermilion fabric supplies the only strong warm-red accent. Her skin shows fine natural texture and a restrained sheen, while silk has a soft directional luster, paperlike blossoms remain matte, and metal catches small sharp highlights.\n\nControlled oil-paint handling gives the clouds fluid edges and the garments tactile impasto without flattening the face. Realistic East Asian facial structure, believable hands, deliberate fabric weight, and layered atmospheric depth preserve a clear separation between translucent gauze, dense brocade, hair, and polished gold. The mood is exalted yet intimate, with the dancer's quiet expression more important than spectacle.\n\nThe wide composition succeeds because the upward and outward sleeves establish opposing diagonals inside a calm horizontal sky, and the eye comes to rest on her illuminated face before following the left hand into open space.",
+        "krea2_start_at_step": 5,
+        "krea2_seed": 71001
+      },
+      "pair_id": "S01",
+      "fixed_parameters": {
+        "source_sha256": "737322477ecd466b06ee0939a806bce51ff0e1b36a61f96acf5198fbc9df33cf",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese fairy dancer turning her open palms toward high-altitude sunlight, positioned just right of center with her face, fingers, and sweeping sleeves dominating the image. Her black hair rises into a polished updo threaded with tiny gold plum-blossom pins, while loose temple strands frame a serene face with closed eyes and a softly lifted chin. She wears a pale golden-yellow silk robe over an ivory underdress, with a vermilion bodice and narrow gold embroidery concentrated across the chest and waist; the heavy inner skirt falls outside the lower crop.\n\nHer arms open in a spacious asymmetric balance: the viewer-left arm reaches upward through a tall gauze sleeve, while the viewer-right arm extends outward and downward, palm turned toward the light. Every visible finger has a natural separation and relaxed curl, and the wrists continue the forearm line without strain. Gauze overlaps in three readable layers, glowing at the edges but retaining milky shadows inside the folds. The full skirt and feet are outside the composition.\n\nA fixed camera at chest height places her upper body across the lower middle, leaving generous blue sky above the crown. A single dark-red flowering branch enters from the upper-right corner, well away from her face, with a few loose petals suspended beside the sleeve. Clouds form a thin horizontal bank behind her shoulders rather than a landscape, keeping the environment subordinate.\n\nWarm sunlight from the upper left traces her left cheek, fingertips, hair ornaments, and lifted sleeve. The opposite sleeve recedes into cool teal shadow, and the vermilion fabric supplies the only strong warm-red accent. Her skin shows fine natural texture and a restrained sheen, while silk has a soft directional luster, paperlike blossoms remain matte, and metal catches small sharp highlights.\n\nControlled oil-paint handling gives the clouds fluid edges and the garments tactile impasto without flattening the face. Realistic East Asian facial structure, believable hands, deliberate fabric weight, and layered atmospheric depth preserve a clear separation between translucent gauze, dense brocade, hair, and polished gold. The mood is exalted yet intimate, with the dancer's quiet expression more important than spectacle.\n\nThe wide composition succeeds because the upward and outward sleeves establish opposing diagonals inside a calm horizontal sky, and the eye comes to rest on her illuminated face before following the left hand into open space.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S02_STEP0",
+      "variant": "baseline",
+      "graph": "X1_S02_STEP0",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T002_M1_00001_.png",
+      "source_image": "X1_S02_STEP0.png",
+      "source_sha256": "b7ce9a73bbda29b53f78597d0813acf2fbc4b8788474c01eea4e679376b6e7a4",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T002_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character study of a young Chinese immortal lady reclining against stacked brocade cushions on a cloud terrace, occupying the right half in a waist-up view. She wears a muted blue-teal robe with gold-thread cuffs, a cream inner collar, and a dark cyan sash. Her black hair is gathered into a low loop with a single gold hairpin and a fine pendant beside the ear. She lowers her gaze toward a white feather fan, her expression faintly amused and entirely at ease.\n\nHer right hand holds the fan at a low diagonal, the ivory feathers opening across her waist in a soft crescent. The left hand rests lightly on a cushion, fingers visible and naturally curved. Both sleeves are broad, but their inner folds remain distinct from the fan's airy barbs. Her legs and lower robe are concealed by the cushion pile and the bottom edge of the composition, so no foot placement is implied.\n\nA fixed camera from a slightly elevated three-quarter angle turns her shoulders toward the center while keeping her face clear. The left half contains only blurred blue sky, a shallow gold-trimmed balustrade, and distant cloud forms. A heap of loose gold leaf lies on the lower-left cushion, its tiny reflective fragments catching light without competing with her expression.\n\nAmber light from the left rear brushes her hair, cheekbone, and the fan's outer feathers. Her face receives softer neutral fill, while the blue robe settles into deep petrol shadow. The palette stays restrained: blue-green cloth, warm gray-gold cushions, cream feathers, and a little muted bronze, with no saturated red.\n\nFine oil-paint texture appears in the cushion seams and cloud edges, while the skin remains realistically modeled. Feather vanes are delicate and separated, cushion embroidery is thick and tactile, silk has controlled sheen, and the gold leaf is visibly thinner and sharper than either. The shallow depth of field keeps her eyes, hand, and fan readable against a quiet celestial terrace.\n\nThe wide framing works because her reclining silhouette anchors the right while the fan leads the eye inward across the cushions, letting the gaze settle on her lowered eyes and the pale feather crescent.",
+        "krea2_start_at_step": 0,
+        "krea2_seed": 71002
+      },
+      "pair_id": "S02",
+      "fixed_parameters": {
+        "source_sha256": "b7ce9a73bbda29b53f78597d0813acf2fbc4b8788474c01eea4e679376b6e7a4",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character study of a young Chinese immortal lady reclining against stacked brocade cushions on a cloud terrace, occupying the right half in a waist-up view. She wears a muted blue-teal robe with gold-thread cuffs, a cream inner collar, and a dark cyan sash. Her black hair is gathered into a low loop with a single gold hairpin and a fine pendant beside the ear. She lowers her gaze toward a white feather fan, her expression faintly amused and entirely at ease.\n\nHer right hand holds the fan at a low diagonal, the ivory feathers opening across her waist in a soft crescent. The left hand rests lightly on a cushion, fingers visible and naturally curved. Both sleeves are broad, but their inner folds remain distinct from the fan's airy barbs. Her legs and lower robe are concealed by the cushion pile and the bottom edge of the composition, so no foot placement is implied.\n\nA fixed camera from a slightly elevated three-quarter angle turns her shoulders toward the center while keeping her face clear. The left half contains only blurred blue sky, a shallow gold-trimmed balustrade, and distant cloud forms. A heap of loose gold leaf lies on the lower-left cushion, its tiny reflective fragments catching light without competing with her expression.\n\nAmber light from the left rear brushes her hair, cheekbone, and the fan's outer feathers. Her face receives softer neutral fill, while the blue robe settles into deep petrol shadow. The palette stays restrained: blue-green cloth, warm gray-gold cushions, cream feathers, and a little muted bronze, with no saturated red.\n\nFine oil-paint texture appears in the cushion seams and cloud edges, while the skin remains realistically modeled. Feather vanes are delicate and separated, cushion embroidery is thick and tactile, silk has controlled sheen, and the gold leaf is visibly thinner and sharper than either. The shallow depth of field keeps her eyes, hand, and fan readable against a quiet celestial terrace.\n\nThe wide framing works because her reclining silhouette anchors the right while the fan leads the eye inward across the cushions, letting the gaze settle on her lowered eyes and the pale feather crescent.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S02_STEP3",
+      "variant": "baseline",
+      "graph": "X1_S02_STEP3",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T002_M1_00001_.png",
+      "source_image": "X1_S02_STEP3.png",
+      "source_sha256": "b7ce9a73bbda29b53f78597d0813acf2fbc4b8788474c01eea4e679376b6e7a4",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T002_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character study of a young Chinese immortal lady reclining against stacked brocade cushions on a cloud terrace, occupying the right half in a waist-up view. She wears a muted blue-teal robe with gold-thread cuffs, a cream inner collar, and a dark cyan sash. Her black hair is gathered into a low loop with a single gold hairpin and a fine pendant beside the ear. She lowers her gaze toward a white feather fan, her expression faintly amused and entirely at ease.\n\nHer right hand holds the fan at a low diagonal, the ivory feathers opening across her waist in a soft crescent. The left hand rests lightly on a cushion, fingers visible and naturally curved. Both sleeves are broad, but their inner folds remain distinct from the fan's airy barbs. Her legs and lower robe are concealed by the cushion pile and the bottom edge of the composition, so no foot placement is implied.\n\nA fixed camera from a slightly elevated three-quarter angle turns her shoulders toward the center while keeping her face clear. The left half contains only blurred blue sky, a shallow gold-trimmed balustrade, and distant cloud forms. A heap of loose gold leaf lies on the lower-left cushion, its tiny reflective fragments catching light without competing with her expression.\n\nAmber light from the left rear brushes her hair, cheekbone, and the fan's outer feathers. Her face receives softer neutral fill, while the blue robe settles into deep petrol shadow. The palette stays restrained: blue-green cloth, warm gray-gold cushions, cream feathers, and a little muted bronze, with no saturated red.\n\nFine oil-paint texture appears in the cushion seams and cloud edges, while the skin remains realistically modeled. Feather vanes are delicate and separated, cushion embroidery is thick and tactile, silk has controlled sheen, and the gold leaf is visibly thinner and sharper than either. The shallow depth of field keeps her eyes, hand, and fan readable against a quiet celestial terrace.\n\nThe wide framing works because her reclining silhouette anchors the right while the fan leads the eye inward across the cushions, letting the gaze settle on her lowered eyes and the pale feather crescent.",
+        "krea2_start_at_step": 3,
+        "krea2_seed": 71002
+      },
+      "pair_id": "S02",
+      "fixed_parameters": {
+        "source_sha256": "b7ce9a73bbda29b53f78597d0813acf2fbc4b8788474c01eea4e679376b6e7a4",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character study of a young Chinese immortal lady reclining against stacked brocade cushions on a cloud terrace, occupying the right half in a waist-up view. She wears a muted blue-teal robe with gold-thread cuffs, a cream inner collar, and a dark cyan sash. Her black hair is gathered into a low loop with a single gold hairpin and a fine pendant beside the ear. She lowers her gaze toward a white feather fan, her expression faintly amused and entirely at ease.\n\nHer right hand holds the fan at a low diagonal, the ivory feathers opening across her waist in a soft crescent. The left hand rests lightly on a cushion, fingers visible and naturally curved. Both sleeves are broad, but their inner folds remain distinct from the fan's airy barbs. Her legs and lower robe are concealed by the cushion pile and the bottom edge of the composition, so no foot placement is implied.\n\nA fixed camera from a slightly elevated three-quarter angle turns her shoulders toward the center while keeping her face clear. The left half contains only blurred blue sky, a shallow gold-trimmed balustrade, and distant cloud forms. A heap of loose gold leaf lies on the lower-left cushion, its tiny reflective fragments catching light without competing with her expression.\n\nAmber light from the left rear brushes her hair, cheekbone, and the fan's outer feathers. Her face receives softer neutral fill, while the blue robe settles into deep petrol shadow. The palette stays restrained: blue-green cloth, warm gray-gold cushions, cream feathers, and a little muted bronze, with no saturated red.\n\nFine oil-paint texture appears in the cushion seams and cloud edges, while the skin remains realistically modeled. Feather vanes are delicate and separated, cushion embroidery is thick and tactile, silk has controlled sheen, and the gold leaf is visibly thinner and sharper than either. The shallow depth of field keeps her eyes, hand, and fan readable against a quiet celestial terrace.\n\nThe wide framing works because her reclining silhouette anchors the right while the fan leads the eye inward across the cushions, letting the gaze settle on her lowered eyes and the pale feather crescent.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S02_STEP5",
+      "variant": "baseline",
+      "graph": "X1_S02_STEP5",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T002_M1_00001_.png",
+      "source_image": "X1_S02_STEP5.png",
+      "source_sha256": "b7ce9a73bbda29b53f78597d0813acf2fbc4b8788474c01eea4e679376b6e7a4",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T002_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character study of a young Chinese immortal lady reclining against stacked brocade cushions on a cloud terrace, occupying the right half in a waist-up view. She wears a muted blue-teal robe with gold-thread cuffs, a cream inner collar, and a dark cyan sash. Her black hair is gathered into a low loop with a single gold hairpin and a fine pendant beside the ear. She lowers her gaze toward a white feather fan, her expression faintly amused and entirely at ease.\n\nHer right hand holds the fan at a low diagonal, the ivory feathers opening across her waist in a soft crescent. The left hand rests lightly on a cushion, fingers visible and naturally curved. Both sleeves are broad, but their inner folds remain distinct from the fan's airy barbs. Her legs and lower robe are concealed by the cushion pile and the bottom edge of the composition, so no foot placement is implied.\n\nA fixed camera from a slightly elevated three-quarter angle turns her shoulders toward the center while keeping her face clear. The left half contains only blurred blue sky, a shallow gold-trimmed balustrade, and distant cloud forms. A heap of loose gold leaf lies on the lower-left cushion, its tiny reflective fragments catching light without competing with her expression.\n\nAmber light from the left rear brushes her hair, cheekbone, and the fan's outer feathers. Her face receives softer neutral fill, while the blue robe settles into deep petrol shadow. The palette stays restrained: blue-green cloth, warm gray-gold cushions, cream feathers, and a little muted bronze, with no saturated red.\n\nFine oil-paint texture appears in the cushion seams and cloud edges, while the skin remains realistically modeled. Feather vanes are delicate and separated, cushion embroidery is thick and tactile, silk has controlled sheen, and the gold leaf is visibly thinner and sharper than either. The shallow depth of field keeps her eyes, hand, and fan readable against a quiet celestial terrace.\n\nThe wide framing works because her reclining silhouette anchors the right while the fan leads the eye inward across the cushions, letting the gaze settle on her lowered eyes and the pale feather crescent.",
+        "krea2_start_at_step": 5,
+        "krea2_seed": 71002
+      },
+      "pair_id": "S02",
+      "fixed_parameters": {
+        "source_sha256": "b7ce9a73bbda29b53f78597d0813acf2fbc4b8788474c01eea4e679376b6e7a4",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character study of a young Chinese immortal lady reclining against stacked brocade cushions on a cloud terrace, occupying the right half in a waist-up view. She wears a muted blue-teal robe with gold-thread cuffs, a cream inner collar, and a dark cyan sash. Her black hair is gathered into a low loop with a single gold hairpin and a fine pendant beside the ear. She lowers her gaze toward a white feather fan, her expression faintly amused and entirely at ease.\n\nHer right hand holds the fan at a low diagonal, the ivory feathers opening across her waist in a soft crescent. The left hand rests lightly on a cushion, fingers visible and naturally curved. Both sleeves are broad, but their inner folds remain distinct from the fan's airy barbs. Her legs and lower robe are concealed by the cushion pile and the bottom edge of the composition, so no foot placement is implied.\n\nA fixed camera from a slightly elevated three-quarter angle turns her shoulders toward the center while keeping her face clear. The left half contains only blurred blue sky, a shallow gold-trimmed balustrade, and distant cloud forms. A heap of loose gold leaf lies on the lower-left cushion, its tiny reflective fragments catching light without competing with her expression.\n\nAmber light from the left rear brushes her hair, cheekbone, and the fan's outer feathers. Her face receives softer neutral fill, while the blue robe settles into deep petrol shadow. The palette stays restrained: blue-green cloth, warm gray-gold cushions, cream feathers, and a little muted bronze, with no saturated red.\n\nFine oil-paint texture appears in the cushion seams and cloud edges, while the skin remains realistically modeled. Feather vanes are delicate and separated, cushion embroidery is thick and tactile, silk has controlled sheen, and the gold leaf is visibly thinner and sharper than either. The shallow depth of field keeps her eyes, hand, and fan readable against a quiet celestial terrace.\n\nThe wide framing works because her reclining silhouette anchors the right while the fan leads the eye inward across the cushions, letting the gaze settle on her lowered eyes and the pale feather crescent.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S03_STEP0",
+      "variant": "baseline",
+      "graph": "X1_S03_STEP0",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T003_M1_00001_.png",
+      "source_image": "X1_S03_STEP0.png",
+      "source_sha256": "a4f9961202be8b7de1127ca085fc1954da743159193c7ee452754b1e6187dbb1",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T003_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a young Chinese man in an ornate dark green robe studying an unfurled scroll at a palace window, his body angled down and inward from the left side of the composition. His long black hair is half tied with small antique-gold clasps, leaving fine strands beside a thoughtful face. His lowered eyes, straight nose, and closed lips create an expression of absorbed curiosity rather than sorrow. A coarse amber shoulder mantle covers his left shoulder and falls across his chest.\n\nBoth hands cradle the scroll below his chin, one supporting the lower roller and the other steadying the upper edge. His fingertips are visible against the pale paper, with clear contact and relaxed joints. The scroll carries only abstract ink-like marks and decorative strokes, never legible writing. Dense gold, brown, and muted crimson motifs trace his collar and sleeves, while a cream inner layer brightens the neckline.\n\nA fixed camera close to his eye level places the scroll in the lower-center and his face in the upper-right, creating a compact triangle of attention. Warm red architecture and a circular golden bokeh glow remain softly blurred behind him. His torso is cropped below the waist, and the chair on which he sits is hidden, so his seated posture is suggested rather than anatomically completed.\n\nLight arrives from the right and slightly behind, carving a narrow golden plane along his cheek and the side of his nose. The mantle absorbs warmer shadow, and a cool blue opening in the architecture separates his dark silhouette from the background. The scroll's edge reflects a restrained highlight, brighter than skin but softer than metal.\n\nControlled oil-paint impasto enriches the coarse mantle and patterned brocade, while realistic skin pores, individual hairs, and scroll fibers preserve intimacy. Silk, rough shoulder cloth, old wood, polished ornaments, and paper remain materially separate. His face and hands are crisp; the palace dissolves into deep green, brown, and red-gold ambiguity.\n\nThe horizontal composition succeeds through the descending gaze and angled scroll balanced by the broad mantle, with the eye ultimately resting where his illuminated eyes meet the pale paper.",
+        "krea2_start_at_step": 0,
+        "krea2_seed": 71003
+      },
+      "pair_id": "S03",
+      "fixed_parameters": {
+        "source_sha256": "a4f9961202be8b7de1127ca085fc1954da743159193c7ee452754b1e6187dbb1",
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a young Chinese man in an ornate dark green robe studying an unfurled scroll at a palace window, his body angled down and inward from the left side of the composition. His long black hair is half tied with small antique-gold clasps, leaving fine strands beside a thoughtful face. His lowered eyes, straight nose, and closed lips create an expression of absorbed curiosity rather than sorrow. A coarse amber shoulder mantle covers his left shoulder and falls across his chest.\n\nBoth hands cradle the scroll below his chin, one supporting the lower roller and the other steadying the upper edge. His fingertips are visible against the pale paper, with clear contact and relaxed joints. The scroll carries only abstract ink-like marks and decorative strokes, never legible writing. Dense gold, brown, and muted crimson motifs trace his collar and sleeves, while a cream inner layer brightens the neckline.\n\nA fixed camera close to his eye level places the scroll in the lower-center and his face in the upper-right, creating a compact triangle of attention. Warm red architecture and a circular golden bokeh glow remain softly blurred behind him. His torso is cropped below the waist, and the chair on which he sits is hidden, so his seated posture is suggested rather than anatomically completed.\n\nLight arrives from the right and slightly behind, carving a narrow golden plane along his cheek and the side of his nose. The mantle absorbs warmer shadow, and a cool blue opening in the architecture separates his dark silhouette from the background. The scroll's edge reflects a restrained highlight, brighter than skin but softer than metal.\n\nControlled oil-paint impasto enriches the coarse mantle and patterned brocade, while realistic skin pores, individual hairs, and scroll fibers preserve intimacy. Silk, rough shoulder cloth, old wood, polished ornaments, and paper remain materially separate. His face and hands are crisp; the palace dissolves into deep green, brown, and red-gold ambiguity.\n\nThe horizontal composition succeeds through the descending gaze and angled scroll balanced by the broad mantle, with the eye ultimately resting where his illuminated eyes meet the pale paper.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S03_STEP3",
+      "variant": "baseline",
+      "graph": "X1_S03_STEP3",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T003_M1_00001_.png",
+      "source_image": "X1_S03_STEP3.png",
+      "source_sha256": "a4f9961202be8b7de1127ca085fc1954da743159193c7ee452754b1e6187dbb1",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T003_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a young Chinese man in an ornate dark green robe studying an unfurled scroll at a palace window, his body angled down and inward from the left side of the composition. His long black hair is half tied with small antique-gold clasps, leaving fine strands beside a thoughtful face. His lowered eyes, straight nose, and closed lips create an expression of absorbed curiosity rather than sorrow. A coarse amber shoulder mantle covers his left shoulder and falls across his chest.\n\nBoth hands cradle the scroll below his chin, one supporting the lower roller and the other steadying the upper edge. His fingertips are visible against the pale paper, with clear contact and relaxed joints. The scroll carries only abstract ink-like marks and decorative strokes, never legible writing. Dense gold, brown, and muted crimson motifs trace his collar and sleeves, while a cream inner layer brightens the neckline.\n\nA fixed camera close to his eye level places the scroll in the lower-center and his face in the upper-right, creating a compact triangle of attention. Warm red architecture and a circular golden bokeh glow remain softly blurred behind him. His torso is cropped below the waist, and the chair on which he sits is hidden, so his seated posture is suggested rather than anatomically completed.\n\nLight arrives from the right and slightly behind, carving a narrow golden plane along his cheek and the side of his nose. The mantle absorbs warmer shadow, and a cool blue opening in the architecture separates his dark silhouette from the background. The scroll's edge reflects a restrained highlight, brighter than skin but softer than metal.\n\nControlled oil-paint impasto enriches the coarse mantle and patterned brocade, while realistic skin pores, individual hairs, and scroll fibers preserve intimacy. Silk, rough shoulder cloth, old wood, polished ornaments, and paper remain materially separate. His face and hands are crisp; the palace dissolves into deep green, brown, and red-gold ambiguity.\n\nThe horizontal composition succeeds through the descending gaze and angled scroll balanced by the broad mantle, with the eye ultimately resting where his illuminated eyes meet the pale paper.",
+        "krea2_start_at_step": 3,
+        "krea2_seed": 71003
+      },
+      "pair_id": "S03",
+      "fixed_parameters": {
+        "source_sha256": "a4f9961202be8b7de1127ca085fc1954da743159193c7ee452754b1e6187dbb1",
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a young Chinese man in an ornate dark green robe studying an unfurled scroll at a palace window, his body angled down and inward from the left side of the composition. His long black hair is half tied with small antique-gold clasps, leaving fine strands beside a thoughtful face. His lowered eyes, straight nose, and closed lips create an expression of absorbed curiosity rather than sorrow. A coarse amber shoulder mantle covers his left shoulder and falls across his chest.\n\nBoth hands cradle the scroll below his chin, one supporting the lower roller and the other steadying the upper edge. His fingertips are visible against the pale paper, with clear contact and relaxed joints. The scroll carries only abstract ink-like marks and decorative strokes, never legible writing. Dense gold, brown, and muted crimson motifs trace his collar and sleeves, while a cream inner layer brightens the neckline.\n\nA fixed camera close to his eye level places the scroll in the lower-center and his face in the upper-right, creating a compact triangle of attention. Warm red architecture and a circular golden bokeh glow remain softly blurred behind him. His torso is cropped below the waist, and the chair on which he sits is hidden, so his seated posture is suggested rather than anatomically completed.\n\nLight arrives from the right and slightly behind, carving a narrow golden plane along his cheek and the side of his nose. The mantle absorbs warmer shadow, and a cool blue opening in the architecture separates his dark silhouette from the background. The scroll's edge reflects a restrained highlight, brighter than skin but softer than metal.\n\nControlled oil-paint impasto enriches the coarse mantle and patterned brocade, while realistic skin pores, individual hairs, and scroll fibers preserve intimacy. Silk, rough shoulder cloth, old wood, polished ornaments, and paper remain materially separate. His face and hands are crisp; the palace dissolves into deep green, brown, and red-gold ambiguity.\n\nThe horizontal composition succeeds through the descending gaze and angled scroll balanced by the broad mantle, with the eye ultimately resting where his illuminated eyes meet the pale paper.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S03_STEP5",
+      "variant": "baseline",
+      "graph": "X1_S03_STEP5",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T003_M1_00001_.png",
+      "source_image": "X1_S03_STEP5.png",
+      "source_sha256": "a4f9961202be8b7de1127ca085fc1954da743159193c7ee452754b1e6187dbb1",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T003_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a young Chinese man in an ornate dark green robe studying an unfurled scroll at a palace window, his body angled down and inward from the left side of the composition. His long black hair is half tied with small antique-gold clasps, leaving fine strands beside a thoughtful face. His lowered eyes, straight nose, and closed lips create an expression of absorbed curiosity rather than sorrow. A coarse amber shoulder mantle covers his left shoulder and falls across his chest.\n\nBoth hands cradle the scroll below his chin, one supporting the lower roller and the other steadying the upper edge. His fingertips are visible against the pale paper, with clear contact and relaxed joints. The scroll carries only abstract ink-like marks and decorative strokes, never legible writing. Dense gold, brown, and muted crimson motifs trace his collar and sleeves, while a cream inner layer brightens the neckline.\n\nA fixed camera close to his eye level places the scroll in the lower-center and his face in the upper-right, creating a compact triangle of attention. Warm red architecture and a circular golden bokeh glow remain softly blurred behind him. His torso is cropped below the waist, and the chair on which he sits is hidden, so his seated posture is suggested rather than anatomically completed.\n\nLight arrives from the right and slightly behind, carving a narrow golden plane along his cheek and the side of his nose. The mantle absorbs warmer shadow, and a cool blue opening in the architecture separates his dark silhouette from the background. The scroll's edge reflects a restrained highlight, brighter than skin but softer than metal.\n\nControlled oil-paint impasto enriches the coarse mantle and patterned brocade, while realistic skin pores, individual hairs, and scroll fibers preserve intimacy. Silk, rough shoulder cloth, old wood, polished ornaments, and paper remain materially separate. His face and hands are crisp; the palace dissolves into deep green, brown, and red-gold ambiguity.\n\nThe horizontal composition succeeds through the descending gaze and angled scroll balanced by the broad mantle, with the eye ultimately resting where his illuminated eyes meet the pale paper.",
+        "krea2_start_at_step": 5,
+        "krea2_seed": 71003
+      },
+      "pair_id": "S03",
+      "fixed_parameters": {
+        "source_sha256": "a4f9961202be8b7de1127ca085fc1954da743159193c7ee452754b1e6187dbb1",
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a young Chinese man in an ornate dark green robe studying an unfurled scroll at a palace window, his body angled down and inward from the left side of the composition. His long black hair is half tied with small antique-gold clasps, leaving fine strands beside a thoughtful face. His lowered eyes, straight nose, and closed lips create an expression of absorbed curiosity rather than sorrow. A coarse amber shoulder mantle covers his left shoulder and falls across his chest.\n\nBoth hands cradle the scroll below his chin, one supporting the lower roller and the other steadying the upper edge. His fingertips are visible against the pale paper, with clear contact and relaxed joints. The scroll carries only abstract ink-like marks and decorative strokes, never legible writing. Dense gold, brown, and muted crimson motifs trace his collar and sleeves, while a cream inner layer brightens the neckline.\n\nA fixed camera close to his eye level places the scroll in the lower-center and his face in the upper-right, creating a compact triangle of attention. Warm red architecture and a circular golden bokeh glow remain softly blurred behind him. His torso is cropped below the waist, and the chair on which he sits is hidden, so his seated posture is suggested rather than anatomically completed.\n\nLight arrives from the right and slightly behind, carving a narrow golden plane along his cheek and the side of his nose. The mantle absorbs warmer shadow, and a cool blue opening in the architecture separates his dark silhouette from the background. The scroll's edge reflects a restrained highlight, brighter than skin but softer than metal.\n\nControlled oil-paint impasto enriches the coarse mantle and patterned brocade, while realistic skin pores, individual hairs, and scroll fibers preserve intimacy. Silk, rough shoulder cloth, old wood, polished ornaments, and paper remain materially separate. His face and hands are crisp; the palace dissolves into deep green, brown, and red-gold ambiguity.\n\nThe horizontal composition succeeds through the descending gaze and angled scroll balanced by the broad mantle, with the eye ultimately resting where his illuminated eyes meet the pale paper.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S04_STEP0",
+      "variant": "baseline",
+      "graph": "X1_S04_STEP0",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T004_M1_00001_.png",
+      "source_image": "X1_S04_STEP0.png",
+      "source_sha256": "515eef9c8e2245f2450c1c60c86085a0b15e60a4ac2e5434f57d77d593699d07",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T004_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a fox-eared woman seated sideways at a dark lacquer dressing table, combing the immense white tail curled beside her. She occupies the left-center in a three-quarter medium view, her black hair falling behind pointed fox ears and a small gold ornament. Her face turns gently downward toward her hands, lips relaxed, the expression tender and privately entertained. She wears a deep amber-brown silk robe with narrow crimson edging and a cream undercollar.\n\nHer right hand draws a narrow wooden comb through the tail's outer fur, while her left hand gathers a loose section near the tip. The contact points and relaxed fingers remain visible above the table. The tail pours over the chair side in a broad snowy curve, individual guard hairs glowing where the lantern light passes through them. Her knees and feet are hidden behind the table and the tail's dense volume.\n\nA fixed camera at seated eye level keeps her profile, hands, and comb aligned along one clear action line. The table crosses the lower composition, carrying only a small bronze hand mirror and a folded cloth. Behind her, an indistinct amber lantern and dark red wood panels provide a warm interior without introducing another figure or a detailed market.\n\nAn oil lamp to the right lights the comb, her cheek, and the tail's silky ridge. Cool blue night enters from a narrow opening at the far left, outlining one ear and separating the white fur from the dark room. The color structure is dominated by umber, muted orange, cream fur, and small vermilion accents.\n\nPainterly oil texture brings out the roughness of the comb, the polished wear on the table, and the contrast between soft fur and controlled silk sheen. Realistic East Asian features and hands keep the intimate grooming action credible, while layered shadow gives the tail weight and lets the background recede.\n\nThe wide arrangement succeeds because the white tail sweeps horizontally beneath her bowed face, guiding the eye from the lantern to the comb and finally to the quiet curve of her smile.",
+        "krea2_start_at_step": 0,
+        "krea2_seed": 71004
+      },
+      "pair_id": "S04",
+      "fixed_parameters": {
+        "source_sha256": "515eef9c8e2245f2450c1c60c86085a0b15e60a4ac2e5434f57d77d593699d07",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a fox-eared woman seated sideways at a dark lacquer dressing table, combing the immense white tail curled beside her. She occupies the left-center in a three-quarter medium view, her black hair falling behind pointed fox ears and a small gold ornament. Her face turns gently downward toward her hands, lips relaxed, the expression tender and privately entertained. She wears a deep amber-brown silk robe with narrow crimson edging and a cream undercollar.\n\nHer right hand draws a narrow wooden comb through the tail's outer fur, while her left hand gathers a loose section near the tip. The contact points and relaxed fingers remain visible above the table. The tail pours over the chair side in a broad snowy curve, individual guard hairs glowing where the lantern light passes through them. Her knees and feet are hidden behind the table and the tail's dense volume.\n\nA fixed camera at seated eye level keeps her profile, hands, and comb aligned along one clear action line. The table crosses the lower composition, carrying only a small bronze hand mirror and a folded cloth. Behind her, an indistinct amber lantern and dark red wood panels provide a warm interior without introducing another figure or a detailed market.\n\nAn oil lamp to the right lights the comb, her cheek, and the tail's silky ridge. Cool blue night enters from a narrow opening at the far left, outlining one ear and separating the white fur from the dark room. The color structure is dominated by umber, muted orange, cream fur, and small vermilion accents.\n\nPainterly oil texture brings out the roughness of the comb, the polished wear on the table, and the contrast between soft fur and controlled silk sheen. Realistic East Asian features and hands keep the intimate grooming action credible, while layered shadow gives the tail weight and lets the background recede.\n\nThe wide arrangement succeeds because the white tail sweeps horizontally beneath her bowed face, guiding the eye from the lantern to the comb and finally to the quiet curve of her smile.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S04_STEP3",
+      "variant": "baseline",
+      "graph": "X1_S04_STEP3",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T004_M1_00001_.png",
+      "source_image": "X1_S04_STEP3.png",
+      "source_sha256": "515eef9c8e2245f2450c1c60c86085a0b15e60a4ac2e5434f57d77d593699d07",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T004_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a fox-eared woman seated sideways at a dark lacquer dressing table, combing the immense white tail curled beside her. She occupies the left-center in a three-quarter medium view, her black hair falling behind pointed fox ears and a small gold ornament. Her face turns gently downward toward her hands, lips relaxed, the expression tender and privately entertained. She wears a deep amber-brown silk robe with narrow crimson edging and a cream undercollar.\n\nHer right hand draws a narrow wooden comb through the tail's outer fur, while her left hand gathers a loose section near the tip. The contact points and relaxed fingers remain visible above the table. The tail pours over the chair side in a broad snowy curve, individual guard hairs glowing where the lantern light passes through them. Her knees and feet are hidden behind the table and the tail's dense volume.\n\nA fixed camera at seated eye level keeps her profile, hands, and comb aligned along one clear action line. The table crosses the lower composition, carrying only a small bronze hand mirror and a folded cloth. Behind her, an indistinct amber lantern and dark red wood panels provide a warm interior without introducing another figure or a detailed market.\n\nAn oil lamp to the right lights the comb, her cheek, and the tail's silky ridge. Cool blue night enters from a narrow opening at the far left, outlining one ear and separating the white fur from the dark room. The color structure is dominated by umber, muted orange, cream fur, and small vermilion accents.\n\nPainterly oil texture brings out the roughness of the comb, the polished wear on the table, and the contrast between soft fur and controlled silk sheen. Realistic East Asian features and hands keep the intimate grooming action credible, while layered shadow gives the tail weight and lets the background recede.\n\nThe wide arrangement succeeds because the white tail sweeps horizontally beneath her bowed face, guiding the eye from the lantern to the comb and finally to the quiet curve of her smile.",
+        "krea2_start_at_step": 3,
+        "krea2_seed": 71004
+      },
+      "pair_id": "S04",
+      "fixed_parameters": {
+        "source_sha256": "515eef9c8e2245f2450c1c60c86085a0b15e60a4ac2e5434f57d77d593699d07",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a fox-eared woman seated sideways at a dark lacquer dressing table, combing the immense white tail curled beside her. She occupies the left-center in a three-quarter medium view, her black hair falling behind pointed fox ears and a small gold ornament. Her face turns gently downward toward her hands, lips relaxed, the expression tender and privately entertained. She wears a deep amber-brown silk robe with narrow crimson edging and a cream undercollar.\n\nHer right hand draws a narrow wooden comb through the tail's outer fur, while her left hand gathers a loose section near the tip. The contact points and relaxed fingers remain visible above the table. The tail pours over the chair side in a broad snowy curve, individual guard hairs glowing where the lantern light passes through them. Her knees and feet are hidden behind the table and the tail's dense volume.\n\nA fixed camera at seated eye level keeps her profile, hands, and comb aligned along one clear action line. The table crosses the lower composition, carrying only a small bronze hand mirror and a folded cloth. Behind her, an indistinct amber lantern and dark red wood panels provide a warm interior without introducing another figure or a detailed market.\n\nAn oil lamp to the right lights the comb, her cheek, and the tail's silky ridge. Cool blue night enters from a narrow opening at the far left, outlining one ear and separating the white fur from the dark room. The color structure is dominated by umber, muted orange, cream fur, and small vermilion accents.\n\nPainterly oil texture brings out the roughness of the comb, the polished wear on the table, and the contrast between soft fur and controlled silk sheen. Realistic East Asian features and hands keep the intimate grooming action credible, while layered shadow gives the tail weight and lets the background recede.\n\nThe wide arrangement succeeds because the white tail sweeps horizontally beneath her bowed face, guiding the eye from the lantern to the comb and finally to the quiet curve of her smile.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S04_STEP5",
+      "variant": "baseline",
+      "graph": "X1_S04_STEP5",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T004_M1_00001_.png",
+      "source_image": "X1_S04_STEP5.png",
+      "source_sha256": "515eef9c8e2245f2450c1c60c86085a0b15e60a4ac2e5434f57d77d593699d07",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T004_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a fox-eared woman seated sideways at a dark lacquer dressing table, combing the immense white tail curled beside her. She occupies the left-center in a three-quarter medium view, her black hair falling behind pointed fox ears and a small gold ornament. Her face turns gently downward toward her hands, lips relaxed, the expression tender and privately entertained. She wears a deep amber-brown silk robe with narrow crimson edging and a cream undercollar.\n\nHer right hand draws a narrow wooden comb through the tail's outer fur, while her left hand gathers a loose section near the tip. The contact points and relaxed fingers remain visible above the table. The tail pours over the chair side in a broad snowy curve, individual guard hairs glowing where the lantern light passes through them. Her knees and feet are hidden behind the table and the tail's dense volume.\n\nA fixed camera at seated eye level keeps her profile, hands, and comb aligned along one clear action line. The table crosses the lower composition, carrying only a small bronze hand mirror and a folded cloth. Behind her, an indistinct amber lantern and dark red wood panels provide a warm interior without introducing another figure or a detailed market.\n\nAn oil lamp to the right lights the comb, her cheek, and the tail's silky ridge. Cool blue night enters from a narrow opening at the far left, outlining one ear and separating the white fur from the dark room. The color structure is dominated by umber, muted orange, cream fur, and small vermilion accents.\n\nPainterly oil texture brings out the roughness of the comb, the polished wear on the table, and the contrast between soft fur and controlled silk sheen. Realistic East Asian features and hands keep the intimate grooming action credible, while layered shadow gives the tail weight and lets the background recede.\n\nThe wide arrangement succeeds because the white tail sweeps horizontally beneath her bowed face, guiding the eye from the lantern to the comb and finally to the quiet curve of her smile.",
+        "krea2_start_at_step": 5,
+        "krea2_seed": 71004
+      },
+      "pair_id": "S04",
+      "fixed_parameters": {
+        "source_sha256": "515eef9c8e2245f2450c1c60c86085a0b15e60a4ac2e5434f57d77d593699d07",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a fox-eared woman seated sideways at a dark lacquer dressing table, combing the immense white tail curled beside her. She occupies the left-center in a three-quarter medium view, her black hair falling behind pointed fox ears and a small gold ornament. Her face turns gently downward toward her hands, lips relaxed, the expression tender and privately entertained. She wears a deep amber-brown silk robe with narrow crimson edging and a cream undercollar.\n\nHer right hand draws a narrow wooden comb through the tail's outer fur, while her left hand gathers a loose section near the tip. The contact points and relaxed fingers remain visible above the table. The tail pours over the chair side in a broad snowy curve, individual guard hairs glowing where the lantern light passes through them. Her knees and feet are hidden behind the table and the tail's dense volume.\n\nA fixed camera at seated eye level keeps her profile, hands, and comb aligned along one clear action line. The table crosses the lower composition, carrying only a small bronze hand mirror and a folded cloth. Behind her, an indistinct amber lantern and dark red wood panels provide a warm interior without introducing another figure or a detailed market.\n\nAn oil lamp to the right lights the comb, her cheek, and the tail's silky ridge. Cool blue night enters from a narrow opening at the far left, outlining one ear and separating the white fur from the dark room. The color structure is dominated by umber, muted orange, cream fur, and small vermilion accents.\n\nPainterly oil texture brings out the roughness of the comb, the polished wear on the table, and the contrast between soft fur and controlled silk sheen. Realistic East Asian features and hands keep the intimate grooming action credible, while layered shadow gives the tail weight and lets the background recede.\n\nThe wide arrangement succeeds because the white tail sweeps horizontally beneath her bowed face, guiding the eye from the lantern to the comb and finally to the quiet curve of her smile.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S05_STEP0",
+      "variant": "baseline",
+      "graph": "X1_S05_STEP0",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T005_M1_00001_.png",
+      "source_image": "X1_S05_STEP0.png",
+      "source_sha256": "465c1614e96db8dc07fab26c553de1a22cb3d133e83d85f74b00f57a17adb897",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T005_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a Chinese merwoman reclining against the open rail of a lantern-lit waterside pavilion, her figure anchored at the far right. She turns her head back toward the viewer with a subdued smile while one hand lifts a strand of wet black hair from her cheek. Small shell-and-gold ornaments glint in her coiled hair. A translucent teal shawl crosses her shoulders over a pale bronze bodice, leaving the hands and face unobstructed.\n\nHer fish tail curves over the railing and enters the dark water in a single sinuous line. Iridescent scales shift from sea green to dusty rose along its visible upper portion, and a translucent fin folds beneath the surface. The submerged tail and any leglike anatomy remain unclear below the rippling water. Her right forearm rests naturally on the rail, with the fingers clearly separated around a loose strand of hair.\n\nA fixed camera from a slightly low angle places her face in the upper-right and her tail in the lower-right, while the pavilion's horizontal beams carry the eye across the composition. Hanging lanterns repeat into the middle distance. The water occupies the lower third, breaking their reflections into shifting bands of amber and blue. No other people are present.\n\nWarm lantern light grazes her jaw, hair, and bare shoulder, while the pavilion beyond her glows through a thin veil of humid mist. Cool blue light rises from the water and picks out the tail's scales. Bronze, dark teal, muted gold, and soft coral remain integrated, with darkness beneath the eaves preventing the scene from becoming evenly bright.\n\nControlled oil-paint strokes shape the mist and water, but realistic skin, detailed hair, wet scales, and woven silk retain precise material identities. The gauze is thin and luminous, the scales hard and overlapping, and the lanterns softly diffuse. Her expression and hands remain sharper than the surrounding night architecture.\n\nThe wide composition succeeds by balancing her upright silhouette against the low horizontal tail and broken reflections, with the eye resting on her returning glance before following the scales into the water.",
+        "krea2_start_at_step": 0,
+        "krea2_seed": 71005
+      },
+      "pair_id": "S05",
+      "fixed_parameters": {
+        "source_sha256": "465c1614e96db8dc07fab26c553de1a22cb3d133e83d85f74b00f57a17adb897",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a Chinese merwoman reclining against the open rail of a lantern-lit waterside pavilion, her figure anchored at the far right. She turns her head back toward the viewer with a subdued smile while one hand lifts a strand of wet black hair from her cheek. Small shell-and-gold ornaments glint in her coiled hair. A translucent teal shawl crosses her shoulders over a pale bronze bodice, leaving the hands and face unobstructed.\n\nHer fish tail curves over the railing and enters the dark water in a single sinuous line. Iridescent scales shift from sea green to dusty rose along its visible upper portion, and a translucent fin folds beneath the surface. The submerged tail and any leglike anatomy remain unclear below the rippling water. Her right forearm rests naturally on the rail, with the fingers clearly separated around a loose strand of hair.\n\nA fixed camera from a slightly low angle places her face in the upper-right and her tail in the lower-right, while the pavilion's horizontal beams carry the eye across the composition. Hanging lanterns repeat into the middle distance. The water occupies the lower third, breaking their reflections into shifting bands of amber and blue. No other people are present.\n\nWarm lantern light grazes her jaw, hair, and bare shoulder, while the pavilion beyond her glows through a thin veil of humid mist. Cool blue light rises from the water and picks out the tail's scales. Bronze, dark teal, muted gold, and soft coral remain integrated, with darkness beneath the eaves preventing the scene from becoming evenly bright.\n\nControlled oil-paint strokes shape the mist and water, but realistic skin, detailed hair, wet scales, and woven silk retain precise material identities. The gauze is thin and luminous, the scales hard and overlapping, and the lanterns softly diffuse. Her expression and hands remain sharper than the surrounding night architecture.\n\nThe wide composition succeeds by balancing her upright silhouette against the low horizontal tail and broken reflections, with the eye resting on her returning glance before following the scales into the water.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S05_STEP3",
+      "variant": "baseline",
+      "graph": "X1_S05_STEP3",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T005_M1_00001_.png",
+      "source_image": "X1_S05_STEP3.png",
+      "source_sha256": "465c1614e96db8dc07fab26c553de1a22cb3d133e83d85f74b00f57a17adb897",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T005_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a Chinese merwoman reclining against the open rail of a lantern-lit waterside pavilion, her figure anchored at the far right. She turns her head back toward the viewer with a subdued smile while one hand lifts a strand of wet black hair from her cheek. Small shell-and-gold ornaments glint in her coiled hair. A translucent teal shawl crosses her shoulders over a pale bronze bodice, leaving the hands and face unobstructed.\n\nHer fish tail curves over the railing and enters the dark water in a single sinuous line. Iridescent scales shift from sea green to dusty rose along its visible upper portion, and a translucent fin folds beneath the surface. The submerged tail and any leglike anatomy remain unclear below the rippling water. Her right forearm rests naturally on the rail, with the fingers clearly separated around a loose strand of hair.\n\nA fixed camera from a slightly low angle places her face in the upper-right and her tail in the lower-right, while the pavilion's horizontal beams carry the eye across the composition. Hanging lanterns repeat into the middle distance. The water occupies the lower third, breaking their reflections into shifting bands of amber and blue. No other people are present.\n\nWarm lantern light grazes her jaw, hair, and bare shoulder, while the pavilion beyond her glows through a thin veil of humid mist. Cool blue light rises from the water and picks out the tail's scales. Bronze, dark teal, muted gold, and soft coral remain integrated, with darkness beneath the eaves preventing the scene from becoming evenly bright.\n\nControlled oil-paint strokes shape the mist and water, but realistic skin, detailed hair, wet scales, and woven silk retain precise material identities. The gauze is thin and luminous, the scales hard and overlapping, and the lanterns softly diffuse. Her expression and hands remain sharper than the surrounding night architecture.\n\nThe wide composition succeeds by balancing her upright silhouette against the low horizontal tail and broken reflections, with the eye resting on her returning glance before following the scales into the water.",
+        "krea2_start_at_step": 3,
+        "krea2_seed": 71005
+      },
+      "pair_id": "S05",
+      "fixed_parameters": {
+        "source_sha256": "465c1614e96db8dc07fab26c553de1a22cb3d133e83d85f74b00f57a17adb897",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a Chinese merwoman reclining against the open rail of a lantern-lit waterside pavilion, her figure anchored at the far right. She turns her head back toward the viewer with a subdued smile while one hand lifts a strand of wet black hair from her cheek. Small shell-and-gold ornaments glint in her coiled hair. A translucent teal shawl crosses her shoulders over a pale bronze bodice, leaving the hands and face unobstructed.\n\nHer fish tail curves over the railing and enters the dark water in a single sinuous line. Iridescent scales shift from sea green to dusty rose along its visible upper portion, and a translucent fin folds beneath the surface. The submerged tail and any leglike anatomy remain unclear below the rippling water. Her right forearm rests naturally on the rail, with the fingers clearly separated around a loose strand of hair.\n\nA fixed camera from a slightly low angle places her face in the upper-right and her tail in the lower-right, while the pavilion's horizontal beams carry the eye across the composition. Hanging lanterns repeat into the middle distance. The water occupies the lower third, breaking their reflections into shifting bands of amber and blue. No other people are present.\n\nWarm lantern light grazes her jaw, hair, and bare shoulder, while the pavilion beyond her glows through a thin veil of humid mist. Cool blue light rises from the water and picks out the tail's scales. Bronze, dark teal, muted gold, and soft coral remain integrated, with darkness beneath the eaves preventing the scene from becoming evenly bright.\n\nControlled oil-paint strokes shape the mist and water, but realistic skin, detailed hair, wet scales, and woven silk retain precise material identities. The gauze is thin and luminous, the scales hard and overlapping, and the lanterns softly diffuse. Her expression and hands remain sharper than the surrounding night architecture.\n\nThe wide composition succeeds by balancing her upright silhouette against the low horizontal tail and broken reflections, with the eye resting on her returning glance before following the scales into the water.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S05_STEP5",
+      "variant": "baseline",
+      "graph": "X1_S05_STEP5",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T005_M1_00001_.png",
+      "source_image": "X1_S05_STEP5.png",
+      "source_sha256": "465c1614e96db8dc07fab26c553de1a22cb3d133e83d85f74b00f57a17adb897",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T005_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a Chinese merwoman reclining against the open rail of a lantern-lit waterside pavilion, her figure anchored at the far right. She turns her head back toward the viewer with a subdued smile while one hand lifts a strand of wet black hair from her cheek. Small shell-and-gold ornaments glint in her coiled hair. A translucent teal shawl crosses her shoulders over a pale bronze bodice, leaving the hands and face unobstructed.\n\nHer fish tail curves over the railing and enters the dark water in a single sinuous line. Iridescent scales shift from sea green to dusty rose along its visible upper portion, and a translucent fin folds beneath the surface. The submerged tail and any leglike anatomy remain unclear below the rippling water. Her right forearm rests naturally on the rail, with the fingers clearly separated around a loose strand of hair.\n\nA fixed camera from a slightly low angle places her face in the upper-right and her tail in the lower-right, while the pavilion's horizontal beams carry the eye across the composition. Hanging lanterns repeat into the middle distance. The water occupies the lower third, breaking their reflections into shifting bands of amber and blue. No other people are present.\n\nWarm lantern light grazes her jaw, hair, and bare shoulder, while the pavilion beyond her glows through a thin veil of humid mist. Cool blue light rises from the water and picks out the tail's scales. Bronze, dark teal, muted gold, and soft coral remain integrated, with darkness beneath the eaves preventing the scene from becoming evenly bright.\n\nControlled oil-paint strokes shape the mist and water, but realistic skin, detailed hair, wet scales, and woven silk retain precise material identities. The gauze is thin and luminous, the scales hard and overlapping, and the lanterns softly diffuse. Her expression and hands remain sharper than the surrounding night architecture.\n\nThe wide composition succeeds by balancing her upright silhouette against the low horizontal tail and broken reflections, with the eye resting on her returning glance before following the scales into the water.",
+        "krea2_start_at_step": 5,
+        "krea2_seed": 71005
+      },
+      "pair_id": "S05",
+      "fixed_parameters": {
+        "source_sha256": "465c1614e96db8dc07fab26c553de1a22cb3d133e83d85f74b00f57a17adb897",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a Chinese merwoman reclining against the open rail of a lantern-lit waterside pavilion, her figure anchored at the far right. She turns her head back toward the viewer with a subdued smile while one hand lifts a strand of wet black hair from her cheek. Small shell-and-gold ornaments glint in her coiled hair. A translucent teal shawl crosses her shoulders over a pale bronze bodice, leaving the hands and face unobstructed.\n\nHer fish tail curves over the railing and enters the dark water in a single sinuous line. Iridescent scales shift from sea green to dusty rose along its visible upper portion, and a translucent fin folds beneath the surface. The submerged tail and any leglike anatomy remain unclear below the rippling water. Her right forearm rests naturally on the rail, with the fingers clearly separated around a loose strand of hair.\n\nA fixed camera from a slightly low angle places her face in the upper-right and her tail in the lower-right, while the pavilion's horizontal beams carry the eye across the composition. Hanging lanterns repeat into the middle distance. The water occupies the lower third, breaking their reflections into shifting bands of amber and blue. No other people are present.\n\nWarm lantern light grazes her jaw, hair, and bare shoulder, while the pavilion beyond her glows through a thin veil of humid mist. Cool blue light rises from the water and picks out the tail's scales. Bronze, dark teal, muted gold, and soft coral remain integrated, with darkness beneath the eaves preventing the scene from becoming evenly bright.\n\nControlled oil-paint strokes shape the mist and water, but realistic skin, detailed hair, wet scales, and woven silk retain precise material identities. The gauze is thin and luminous, the scales hard and overlapping, and the lanterns softly diffuse. Her expression and hands remain sharper than the surrounding night architecture.\n\nThe wide composition succeeds by balancing her upright silhouette against the low horizontal tail and broken reflections, with the eye resting on her returning glance before following the scales into the water.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S06_STEP0",
+      "variant": "baseline",
+      "graph": "X1_S06_STEP0",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T006_M1_00001_.png",
+      "source_image": "X1_S06_STEP0.png",
+      "source_sha256": "841458881f6559a7e64a8b46243c9b342964c8e6f6486fcac4574c0179fa3c67",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T006_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a severe Chinese dark cultivator standing alone in a snowfield, centered within an unstable ring of black ice and pale blue flame. His face is the primary subject: high cheekbones, narrowed eyes, a straight mouth, and several thin dark-red marks crossing one brow. Long black hair streams outward from a high collar, and two dark hornlike ornaments rise from his hair, their exact attachment unclear beneath the ice.\n\nHe wears layered charcoal robes edged with tarnished gold and a heavy black fur collar. One hand is raised near chest height, palm turned outward, with five clearly defined fingers. The other hand and both legs are obscured by the low ring of ice, wind-driven snow, and the close crop, so their positions are not visible. Shards of transparent ice hang motionless around the raised forearm.\n\nA fixed camera slightly below eye level compresses the snowy plain into a pale horizon behind his head. No buildings or additional creatures appear. The ice forms faceted vertical planes, while the flames taper into thin blue ribbons, framing rather than covering the face. Snow collects on the fur collar in small granular highlights.\n\nCold white-blue illumination strikes his left cheek and the ice edges. A restrained amber-red glow emanates from the lower right, warming only the fingertips, a few embroidered threads, and the inner surface of the nearest flame. Most of the robe remains blue-black, creating strong separation between the two elemental forces without flattening the skin.\n\nControlled oil-paint texture gives the ice crystalline facets and the snow soft, dragged ridges, while realistic facial modeling and natural hand anatomy keep the figure convincing. Fur, silk, metal, frost, and flame have distinct surfaces. The background is deliberately quiet, leaving the tension between opposing temperatures around one controlled expression.\n\nThe wide composition succeeds because the circular elemental composition concentrates attention on the raised hand and stern face, and the eye comes to rest on the narrow pale glint between his eyes.",
+        "krea2_start_at_step": 0,
+        "krea2_seed": 71006
+      },
+      "pair_id": "S06",
+      "fixed_parameters": {
+        "source_sha256": "841458881f6559a7e64a8b46243c9b342964c8e6f6486fcac4574c0179fa3c67",
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a severe Chinese dark cultivator standing alone in a snowfield, centered within an unstable ring of black ice and pale blue flame. His face is the primary subject: high cheekbones, narrowed eyes, a straight mouth, and several thin dark-red marks crossing one brow. Long black hair streams outward from a high collar, and two dark hornlike ornaments rise from his hair, their exact attachment unclear beneath the ice.\n\nHe wears layered charcoal robes edged with tarnished gold and a heavy black fur collar. One hand is raised near chest height, palm turned outward, with five clearly defined fingers. The other hand and both legs are obscured by the low ring of ice, wind-driven snow, and the close crop, so their positions are not visible. Shards of transparent ice hang motionless around the raised forearm.\n\nA fixed camera slightly below eye level compresses the snowy plain into a pale horizon behind his head. No buildings or additional creatures appear. The ice forms faceted vertical planes, while the flames taper into thin blue ribbons, framing rather than covering the face. Snow collects on the fur collar in small granular highlights.\n\nCold white-blue illumination strikes his left cheek and the ice edges. A restrained amber-red glow emanates from the lower right, warming only the fingertips, a few embroidered threads, and the inner surface of the nearest flame. Most of the robe remains blue-black, creating strong separation between the two elemental forces without flattening the skin.\n\nControlled oil-paint texture gives the ice crystalline facets and the snow soft, dragged ridges, while realistic facial modeling and natural hand anatomy keep the figure convincing. Fur, silk, metal, frost, and flame have distinct surfaces. The background is deliberately quiet, leaving the tension between opposing temperatures around one controlled expression.\n\nThe wide composition succeeds because the circular elemental composition concentrates attention on the raised hand and stern face, and the eye comes to rest on the narrow pale glint between his eyes.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S06_STEP3",
+      "variant": "baseline",
+      "graph": "X1_S06_STEP3",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T006_M1_00001_.png",
+      "source_image": "X1_S06_STEP3.png",
+      "source_sha256": "841458881f6559a7e64a8b46243c9b342964c8e6f6486fcac4574c0179fa3c67",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T006_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a severe Chinese dark cultivator standing alone in a snowfield, centered within an unstable ring of black ice and pale blue flame. His face is the primary subject: high cheekbones, narrowed eyes, a straight mouth, and several thin dark-red marks crossing one brow. Long black hair streams outward from a high collar, and two dark hornlike ornaments rise from his hair, their exact attachment unclear beneath the ice.\n\nHe wears layered charcoal robes edged with tarnished gold and a heavy black fur collar. One hand is raised near chest height, palm turned outward, with five clearly defined fingers. The other hand and both legs are obscured by the low ring of ice, wind-driven snow, and the close crop, so their positions are not visible. Shards of transparent ice hang motionless around the raised forearm.\n\nA fixed camera slightly below eye level compresses the snowy plain into a pale horizon behind his head. No buildings or additional creatures appear. The ice forms faceted vertical planes, while the flames taper into thin blue ribbons, framing rather than covering the face. Snow collects on the fur collar in small granular highlights.\n\nCold white-blue illumination strikes his left cheek and the ice edges. A restrained amber-red glow emanates from the lower right, warming only the fingertips, a few embroidered threads, and the inner surface of the nearest flame. Most of the robe remains blue-black, creating strong separation between the two elemental forces without flattening the skin.\n\nControlled oil-paint texture gives the ice crystalline facets and the snow soft, dragged ridges, while realistic facial modeling and natural hand anatomy keep the figure convincing. Fur, silk, metal, frost, and flame have distinct surfaces. The background is deliberately quiet, leaving the tension between opposing temperatures around one controlled expression.\n\nThe wide composition succeeds because the circular elemental composition concentrates attention on the raised hand and stern face, and the eye comes to rest on the narrow pale glint between his eyes.",
+        "krea2_start_at_step": 3,
+        "krea2_seed": 71006
+      },
+      "pair_id": "S06",
+      "fixed_parameters": {
+        "source_sha256": "841458881f6559a7e64a8b46243c9b342964c8e6f6486fcac4574c0179fa3c67",
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a severe Chinese dark cultivator standing alone in a snowfield, centered within an unstable ring of black ice and pale blue flame. His face is the primary subject: high cheekbones, narrowed eyes, a straight mouth, and several thin dark-red marks crossing one brow. Long black hair streams outward from a high collar, and two dark hornlike ornaments rise from his hair, their exact attachment unclear beneath the ice.\n\nHe wears layered charcoal robes edged with tarnished gold and a heavy black fur collar. One hand is raised near chest height, palm turned outward, with five clearly defined fingers. The other hand and both legs are obscured by the low ring of ice, wind-driven snow, and the close crop, so their positions are not visible. Shards of transparent ice hang motionless around the raised forearm.\n\nA fixed camera slightly below eye level compresses the snowy plain into a pale horizon behind his head. No buildings or additional creatures appear. The ice forms faceted vertical planes, while the flames taper into thin blue ribbons, framing rather than covering the face. Snow collects on the fur collar in small granular highlights.\n\nCold white-blue illumination strikes his left cheek and the ice edges. A restrained amber-red glow emanates from the lower right, warming only the fingertips, a few embroidered threads, and the inner surface of the nearest flame. Most of the robe remains blue-black, creating strong separation between the two elemental forces without flattening the skin.\n\nControlled oil-paint texture gives the ice crystalline facets and the snow soft, dragged ridges, while realistic facial modeling and natural hand anatomy keep the figure convincing. Fur, silk, metal, frost, and flame have distinct surfaces. The background is deliberately quiet, leaving the tension between opposing temperatures around one controlled expression.\n\nThe wide composition succeeds because the circular elemental composition concentrates attention on the raised hand and stern face, and the eye comes to rest on the narrow pale glint between his eyes.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S06_STEP5",
+      "variant": "baseline",
+      "graph": "X1_S06_STEP5",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T006_M1_00001_.png",
+      "source_image": "X1_S06_STEP5.png",
+      "source_sha256": "841458881f6559a7e64a8b46243c9b342964c8e6f6486fcac4574c0179fa3c67",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T006_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a severe Chinese dark cultivator standing alone in a snowfield, centered within an unstable ring of black ice and pale blue flame. His face is the primary subject: high cheekbones, narrowed eyes, a straight mouth, and several thin dark-red marks crossing one brow. Long black hair streams outward from a high collar, and two dark hornlike ornaments rise from his hair, their exact attachment unclear beneath the ice.\n\nHe wears layered charcoal robes edged with tarnished gold and a heavy black fur collar. One hand is raised near chest height, palm turned outward, with five clearly defined fingers. The other hand and both legs are obscured by the low ring of ice, wind-driven snow, and the close crop, so their positions are not visible. Shards of transparent ice hang motionless around the raised forearm.\n\nA fixed camera slightly below eye level compresses the snowy plain into a pale horizon behind his head. No buildings or additional creatures appear. The ice forms faceted vertical planes, while the flames taper into thin blue ribbons, framing rather than covering the face. Snow collects on the fur collar in small granular highlights.\n\nCold white-blue illumination strikes his left cheek and the ice edges. A restrained amber-red glow emanates from the lower right, warming only the fingertips, a few embroidered threads, and the inner surface of the nearest flame. Most of the robe remains blue-black, creating strong separation between the two elemental forces without flattening the skin.\n\nControlled oil-paint texture gives the ice crystalline facets and the snow soft, dragged ridges, while realistic facial modeling and natural hand anatomy keep the figure convincing. Fur, silk, metal, frost, and flame have distinct surfaces. The background is deliberately quiet, leaving the tension between opposing temperatures around one controlled expression.\n\nThe wide composition succeeds because the circular elemental composition concentrates attention on the raised hand and stern face, and the eye comes to rest on the narrow pale glint between his eyes.",
+        "krea2_start_at_step": 5,
+        "krea2_seed": 71006
+      },
+      "pair_id": "S06",
+      "fixed_parameters": {
+        "source_sha256": "841458881f6559a7e64a8b46243c9b342964c8e6f6486fcac4574c0179fa3c67",
+        "prompt": "A wide horizontal cinematic Eastern fantasy close-up of a severe Chinese dark cultivator standing alone in a snowfield, centered within an unstable ring of black ice and pale blue flame. His face is the primary subject: high cheekbones, narrowed eyes, a straight mouth, and several thin dark-red marks crossing one brow. Long black hair streams outward from a high collar, and two dark hornlike ornaments rise from his hair, their exact attachment unclear beneath the ice.\n\nHe wears layered charcoal robes edged with tarnished gold and a heavy black fur collar. One hand is raised near chest height, palm turned outward, with five clearly defined fingers. The other hand and both legs are obscured by the low ring of ice, wind-driven snow, and the close crop, so their positions are not visible. Shards of transparent ice hang motionless around the raised forearm.\n\nA fixed camera slightly below eye level compresses the snowy plain into a pale horizon behind his head. No buildings or additional creatures appear. The ice forms faceted vertical planes, while the flames taper into thin blue ribbons, framing rather than covering the face. Snow collects on the fur collar in small granular highlights.\n\nCold white-blue illumination strikes his left cheek and the ice edges. A restrained amber-red glow emanates from the lower right, warming only the fingertips, a few embroidered threads, and the inner surface of the nearest flame. Most of the robe remains blue-black, creating strong separation between the two elemental forces without flattening the skin.\n\nControlled oil-paint texture gives the ice crystalline facets and the snow soft, dragged ridges, while realistic facial modeling and natural hand anatomy keep the figure convincing. Fur, silk, metal, frost, and flame have distinct surfaces. The background is deliberately quiet, leaving the tension between opposing temperatures around one controlled expression.\n\nThe wide composition succeeds because the circular elemental composition concentrates attention on the raised hand and stern face, and the eye comes to rest on the narrow pale glint between his eyes.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S07_STEP0",
+      "variant": "baseline",
+      "graph": "X1_S07_STEP0",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T007_M1_00001_.png",
+      "source_image": "X1_S07_STEP0.png",
+      "source_sha256": "ddbc121c128b0142fa5ba00d7b38006bf5edcda7f1512958680ce82643f58455",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T007_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of an ancient Chinese demoness seated on a wet dark rock at the right side of an autumn ravine, stitching with a fine needle and pale thread. Her red-and-gold cross-collared dress spreads over the stone in heavy folds, densely patterned with botanical gold embroidery. Black hair rises into an elaborate crown hung with beads and long tassels. Her face turns toward the left, a faint knowing smile softening her concentrated eyes.\n\nShe holds the needle between her right thumb and forefinger, drawing a bright thread taut toward the left. Her left hand supports the embroidered cloth near her knee, fingers visible against the crimson fabric. The needle is extremely fine, but its contact with the thread remains legible. Her feet and lower legs disappear beneath the skirt and the rock's edge.\n\nA fixed camera at seated height keeps her on the right third while the stream, wet stones, and forest fill the left. A giant golden-brown spider-like guardian crouches behind her among the roots, its long jointed limbs crossing the trunks and rock. Its body is partly hidden by branches, and the total number of limbs cannot be determined. It is the only accompanying creature, watchful and still.\n\nAmber light from the upper left illuminates her face, the gold embroidery, and the spider's armored back. The forest sinks into blue-green shadow, and the shallow stream reflects broken red leaves and narrow cold highlights. Her red dress is the largest warm color field, echoed rather than duplicated by the scattered leaves.\n\nControlled oil-paint texture suits the wet bark, rough stone, and glossy arachnid shell, while her silk retains a restrained sheen. Realistic skin and hands make the delicate sewing action readable despite the dark setting. Fine white threads cross the empty space between her hand and the forest, establishing depth without forming a large web.\n\nThe wide composition succeeds because the bright needlework pulls the eye leftward from her illuminated face into the ravine, while the guardian's darker silhouette returns it to the seated figure.",
+        "krea2_start_at_step": 0,
+        "krea2_seed": 71007
+      },
+      "pair_id": "S07",
+      "fixed_parameters": {
+        "source_sha256": "ddbc121c128b0142fa5ba00d7b38006bf5edcda7f1512958680ce82643f58455",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of an ancient Chinese demoness seated on a wet dark rock at the right side of an autumn ravine, stitching with a fine needle and pale thread. Her red-and-gold cross-collared dress spreads over the stone in heavy folds, densely patterned with botanical gold embroidery. Black hair rises into an elaborate crown hung with beads and long tassels. Her face turns toward the left, a faint knowing smile softening her concentrated eyes.\n\nShe holds the needle between her right thumb and forefinger, drawing a bright thread taut toward the left. Her left hand supports the embroidered cloth near her knee, fingers visible against the crimson fabric. The needle is extremely fine, but its contact with the thread remains legible. Her feet and lower legs disappear beneath the skirt and the rock's edge.\n\nA fixed camera at seated height keeps her on the right third while the stream, wet stones, and forest fill the left. A giant golden-brown spider-like guardian crouches behind her among the roots, its long jointed limbs crossing the trunks and rock. Its body is partly hidden by branches, and the total number of limbs cannot be determined. It is the only accompanying creature, watchful and still.\n\nAmber light from the upper left illuminates her face, the gold embroidery, and the spider's armored back. The forest sinks into blue-green shadow, and the shallow stream reflects broken red leaves and narrow cold highlights. Her red dress is the largest warm color field, echoed rather than duplicated by the scattered leaves.\n\nControlled oil-paint texture suits the wet bark, rough stone, and glossy arachnid shell, while her silk retains a restrained sheen. Realistic skin and hands make the delicate sewing action readable despite the dark setting. Fine white threads cross the empty space between her hand and the forest, establishing depth without forming a large web.\n\nThe wide composition succeeds because the bright needlework pulls the eye leftward from her illuminated face into the ravine, while the guardian's darker silhouette returns it to the seated figure.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S07_STEP3",
+      "variant": "baseline",
+      "graph": "X1_S07_STEP3",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T007_M1_00001_.png",
+      "source_image": "X1_S07_STEP3.png",
+      "source_sha256": "ddbc121c128b0142fa5ba00d7b38006bf5edcda7f1512958680ce82643f58455",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T007_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of an ancient Chinese demoness seated on a wet dark rock at the right side of an autumn ravine, stitching with a fine needle and pale thread. Her red-and-gold cross-collared dress spreads over the stone in heavy folds, densely patterned with botanical gold embroidery. Black hair rises into an elaborate crown hung with beads and long tassels. Her face turns toward the left, a faint knowing smile softening her concentrated eyes.\n\nShe holds the needle between her right thumb and forefinger, drawing a bright thread taut toward the left. Her left hand supports the embroidered cloth near her knee, fingers visible against the crimson fabric. The needle is extremely fine, but its contact with the thread remains legible. Her feet and lower legs disappear beneath the skirt and the rock's edge.\n\nA fixed camera at seated height keeps her on the right third while the stream, wet stones, and forest fill the left. A giant golden-brown spider-like guardian crouches behind her among the roots, its long jointed limbs crossing the trunks and rock. Its body is partly hidden by branches, and the total number of limbs cannot be determined. It is the only accompanying creature, watchful and still.\n\nAmber light from the upper left illuminates her face, the gold embroidery, and the spider's armored back. The forest sinks into blue-green shadow, and the shallow stream reflects broken red leaves and narrow cold highlights. Her red dress is the largest warm color field, echoed rather than duplicated by the scattered leaves.\n\nControlled oil-paint texture suits the wet bark, rough stone, and glossy arachnid shell, while her silk retains a restrained sheen. Realistic skin and hands make the delicate sewing action readable despite the dark setting. Fine white threads cross the empty space between her hand and the forest, establishing depth without forming a large web.\n\nThe wide composition succeeds because the bright needlework pulls the eye leftward from her illuminated face into the ravine, while the guardian's darker silhouette returns it to the seated figure.",
+        "krea2_start_at_step": 3,
+        "krea2_seed": 71007
+      },
+      "pair_id": "S07",
+      "fixed_parameters": {
+        "source_sha256": "ddbc121c128b0142fa5ba00d7b38006bf5edcda7f1512958680ce82643f58455",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of an ancient Chinese demoness seated on a wet dark rock at the right side of an autumn ravine, stitching with a fine needle and pale thread. Her red-and-gold cross-collared dress spreads over the stone in heavy folds, densely patterned with botanical gold embroidery. Black hair rises into an elaborate crown hung with beads and long tassels. Her face turns toward the left, a faint knowing smile softening her concentrated eyes.\n\nShe holds the needle between her right thumb and forefinger, drawing a bright thread taut toward the left. Her left hand supports the embroidered cloth near her knee, fingers visible against the crimson fabric. The needle is extremely fine, but its contact with the thread remains legible. Her feet and lower legs disappear beneath the skirt and the rock's edge.\n\nA fixed camera at seated height keeps her on the right third while the stream, wet stones, and forest fill the left. A giant golden-brown spider-like guardian crouches behind her among the roots, its long jointed limbs crossing the trunks and rock. Its body is partly hidden by branches, and the total number of limbs cannot be determined. It is the only accompanying creature, watchful and still.\n\nAmber light from the upper left illuminates her face, the gold embroidery, and the spider's armored back. The forest sinks into blue-green shadow, and the shallow stream reflects broken red leaves and narrow cold highlights. Her red dress is the largest warm color field, echoed rather than duplicated by the scattered leaves.\n\nControlled oil-paint texture suits the wet bark, rough stone, and glossy arachnid shell, while her silk retains a restrained sheen. Realistic skin and hands make the delicate sewing action readable despite the dark setting. Fine white threads cross the empty space between her hand and the forest, establishing depth without forming a large web.\n\nThe wide composition succeeds because the bright needlework pulls the eye leftward from her illuminated face into the ravine, while the guardian's darker silhouette returns it to the seated figure.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S07_STEP5",
+      "variant": "baseline",
+      "graph": "X1_S07_STEP5",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T007_M1_00001_.png",
+      "source_image": "X1_S07_STEP5.png",
+      "source_sha256": "ddbc121c128b0142fa5ba00d7b38006bf5edcda7f1512958680ce82643f58455",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T007_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of an ancient Chinese demoness seated on a wet dark rock at the right side of an autumn ravine, stitching with a fine needle and pale thread. Her red-and-gold cross-collared dress spreads over the stone in heavy folds, densely patterned with botanical gold embroidery. Black hair rises into an elaborate crown hung with beads and long tassels. Her face turns toward the left, a faint knowing smile softening her concentrated eyes.\n\nShe holds the needle between her right thumb and forefinger, drawing a bright thread taut toward the left. Her left hand supports the embroidered cloth near her knee, fingers visible against the crimson fabric. The needle is extremely fine, but its contact with the thread remains legible. Her feet and lower legs disappear beneath the skirt and the rock's edge.\n\nA fixed camera at seated height keeps her on the right third while the stream, wet stones, and forest fill the left. A giant golden-brown spider-like guardian crouches behind her among the roots, its long jointed limbs crossing the trunks and rock. Its body is partly hidden by branches, and the total number of limbs cannot be determined. It is the only accompanying creature, watchful and still.\n\nAmber light from the upper left illuminates her face, the gold embroidery, and the spider's armored back. The forest sinks into blue-green shadow, and the shallow stream reflects broken red leaves and narrow cold highlights. Her red dress is the largest warm color field, echoed rather than duplicated by the scattered leaves.\n\nControlled oil-paint texture suits the wet bark, rough stone, and glossy arachnid shell, while her silk retains a restrained sheen. Realistic skin and hands make the delicate sewing action readable despite the dark setting. Fine white threads cross the empty space between her hand and the forest, establishing depth without forming a large web.\n\nThe wide composition succeeds because the bright needlework pulls the eye leftward from her illuminated face into the ravine, while the guardian's darker silhouette returns it to the seated figure.",
+        "krea2_start_at_step": 5,
+        "krea2_seed": 71007
+      },
+      "pair_id": "S07",
+      "fixed_parameters": {
+        "source_sha256": "ddbc121c128b0142fa5ba00d7b38006bf5edcda7f1512958680ce82643f58455",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of an ancient Chinese demoness seated on a wet dark rock at the right side of an autumn ravine, stitching with a fine needle and pale thread. Her red-and-gold cross-collared dress spreads over the stone in heavy folds, densely patterned with botanical gold embroidery. Black hair rises into an elaborate crown hung with beads and long tassels. Her face turns toward the left, a faint knowing smile softening her concentrated eyes.\n\nShe holds the needle between her right thumb and forefinger, drawing a bright thread taut toward the left. Her left hand supports the embroidered cloth near her knee, fingers visible against the crimson fabric. The needle is extremely fine, but its contact with the thread remains legible. Her feet and lower legs disappear beneath the skirt and the rock's edge.\n\nA fixed camera at seated height keeps her on the right third while the stream, wet stones, and forest fill the left. A giant golden-brown spider-like guardian crouches behind her among the roots, its long jointed limbs crossing the trunks and rock. Its body is partly hidden by branches, and the total number of limbs cannot be determined. It is the only accompanying creature, watchful and still.\n\nAmber light from the upper left illuminates her face, the gold embroidery, and the spider's armored back. The forest sinks into blue-green shadow, and the shallow stream reflects broken red leaves and narrow cold highlights. Her red dress is the largest warm color field, echoed rather than duplicated by the scattered leaves.\n\nControlled oil-paint texture suits the wet bark, rough stone, and glossy arachnid shell, while her silk retains a restrained sheen. Realistic skin and hands make the delicate sewing action readable despite the dark setting. Fine white threads cross the empty space between her hand and the forest, establishing depth without forming a large web.\n\nThe wide composition succeeds because the bright needlework pulls the eye leftward from her illuminated face into the ravine, while the guardian's darker silhouette returns it to the seated figure.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S08_STEP0",
+      "variant": "baseline",
+      "graph": "X1_S08_STEP0",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T008_M1_00001_.png",
+      "source_image": "X1_S08_STEP0.png",
+      "source_sha256": "eea96e92755f75b0299c04ee9f57aa978e79bd8c470ce51ea668c0fbf77ba6f0",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T008_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese woman crossing an old wooden arched bridge with a vermilion paper parasol, pausing to glance back over her right shoulder. She stands just right of center, large enough that her face and the hand around the parasol shaft are clearly readable. Her body follows the bridge toward the distance while her head turns toward the right-hand lake. Black hair falls from a high bun, secured with small gold pins.\n\nShe wears an off-the-shoulder cream embroidered bodice beneath translucent pale sleeves, with a red-and-blue skirt patterned in gold flowers. One visible hand holds the shaft near her shoulder; the other rests over her opposite wrist, its fingers partly covered by gauze but their placement believable. Her shoes and feet are concealed by the long skirt, though the cloth's contact with the bridge supports her stance.\n\nA fixed camera from a slightly low medium distance preserves the bridge's rising arc beneath her and the parasol's broad curve above. Weathered planks and rounded railing posts lead toward the far bank. Blue flowering shrubs crowd the right rail, bamboo leaves enter at the left edge, and white water flowers dot the lake beyond. The red canopy does not obscure her face.\n\nWarm late-afternoon light comes from behind and above, edging her hair and shoulders with gold. Soft reflected light keeps her profile clear beneath the parasol. Deep green foliage and lake blue dominate the surroundings, while vermilion cloth and muted orange sunlight provide focused warmth. The bridge remains reddish brown and visibly worn.\n\nOil-paint handling gives the water long, fluid reflections and the foliage soft, layered edges. Paper fibers and radial parasol ribs are distinct from embroidered silk, rough timber, and natural skin. Realistic East Asian features, anatomically sound hands, and deliberate foreground leaves create depth without disturbing the central figure.\n\nThe wide composition succeeds because the bridge arc and parasol curve answer each other around her turned face, and the eye rests on the backward glance before following the rail toward the lake.",
+        "krea2_start_at_step": 0,
+        "krea2_seed": 71008
+      },
+      "pair_id": "S08",
+      "fixed_parameters": {
+        "source_sha256": "eea96e92755f75b0299c04ee9f57aa978e79bd8c470ce51ea668c0fbf77ba6f0",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese woman crossing an old wooden arched bridge with a vermilion paper parasol, pausing to glance back over her right shoulder. She stands just right of center, large enough that her face and the hand around the parasol shaft are clearly readable. Her body follows the bridge toward the distance while her head turns toward the right-hand lake. Black hair falls from a high bun, secured with small gold pins.\n\nShe wears an off-the-shoulder cream embroidered bodice beneath translucent pale sleeves, with a red-and-blue skirt patterned in gold flowers. One visible hand holds the shaft near her shoulder; the other rests over her opposite wrist, its fingers partly covered by gauze but their placement believable. Her shoes and feet are concealed by the long skirt, though the cloth's contact with the bridge supports her stance.\n\nA fixed camera from a slightly low medium distance preserves the bridge's rising arc beneath her and the parasol's broad curve above. Weathered planks and rounded railing posts lead toward the far bank. Blue flowering shrubs crowd the right rail, bamboo leaves enter at the left edge, and white water flowers dot the lake beyond. The red canopy does not obscure her face.\n\nWarm late-afternoon light comes from behind and above, edging her hair and shoulders with gold. Soft reflected light keeps her profile clear beneath the parasol. Deep green foliage and lake blue dominate the surroundings, while vermilion cloth and muted orange sunlight provide focused warmth. The bridge remains reddish brown and visibly worn.\n\nOil-paint handling gives the water long, fluid reflections and the foliage soft, layered edges. Paper fibers and radial parasol ribs are distinct from embroidered silk, rough timber, and natural skin. Realistic East Asian features, anatomically sound hands, and deliberate foreground leaves create depth without disturbing the central figure.\n\nThe wide composition succeeds because the bridge arc and parasol curve answer each other around her turned face, and the eye rests on the backward glance before following the rail toward the lake.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S08_STEP3",
+      "variant": "baseline",
+      "graph": "X1_S08_STEP3",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T008_M1_00001_.png",
+      "source_image": "X1_S08_STEP3.png",
+      "source_sha256": "eea96e92755f75b0299c04ee9f57aa978e79bd8c470ce51ea668c0fbf77ba6f0",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T008_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese woman crossing an old wooden arched bridge with a vermilion paper parasol, pausing to glance back over her right shoulder. She stands just right of center, large enough that her face and the hand around the parasol shaft are clearly readable. Her body follows the bridge toward the distance while her head turns toward the right-hand lake. Black hair falls from a high bun, secured with small gold pins.\n\nShe wears an off-the-shoulder cream embroidered bodice beneath translucent pale sleeves, with a red-and-blue skirt patterned in gold flowers. One visible hand holds the shaft near her shoulder; the other rests over her opposite wrist, its fingers partly covered by gauze but their placement believable. Her shoes and feet are concealed by the long skirt, though the cloth's contact with the bridge supports her stance.\n\nA fixed camera from a slightly low medium distance preserves the bridge's rising arc beneath her and the parasol's broad curve above. Weathered planks and rounded railing posts lead toward the far bank. Blue flowering shrubs crowd the right rail, bamboo leaves enter at the left edge, and white water flowers dot the lake beyond. The red canopy does not obscure her face.\n\nWarm late-afternoon light comes from behind and above, edging her hair and shoulders with gold. Soft reflected light keeps her profile clear beneath the parasol. Deep green foliage and lake blue dominate the surroundings, while vermilion cloth and muted orange sunlight provide focused warmth. The bridge remains reddish brown and visibly worn.\n\nOil-paint handling gives the water long, fluid reflections and the foliage soft, layered edges. Paper fibers and radial parasol ribs are distinct from embroidered silk, rough timber, and natural skin. Realistic East Asian features, anatomically sound hands, and deliberate foreground leaves create depth without disturbing the central figure.\n\nThe wide composition succeeds because the bridge arc and parasol curve answer each other around her turned face, and the eye rests on the backward glance before following the rail toward the lake.",
+        "krea2_start_at_step": 3,
+        "krea2_seed": 71008
+      },
+      "pair_id": "S08",
+      "fixed_parameters": {
+        "source_sha256": "eea96e92755f75b0299c04ee9f57aa978e79bd8c470ce51ea668c0fbf77ba6f0",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese woman crossing an old wooden arched bridge with a vermilion paper parasol, pausing to glance back over her right shoulder. She stands just right of center, large enough that her face and the hand around the parasol shaft are clearly readable. Her body follows the bridge toward the distance while her head turns toward the right-hand lake. Black hair falls from a high bun, secured with small gold pins.\n\nShe wears an off-the-shoulder cream embroidered bodice beneath translucent pale sleeves, with a red-and-blue skirt patterned in gold flowers. One visible hand holds the shaft near her shoulder; the other rests over her opposite wrist, its fingers partly covered by gauze but their placement believable. Her shoes and feet are concealed by the long skirt, though the cloth's contact with the bridge supports her stance.\n\nA fixed camera from a slightly low medium distance preserves the bridge's rising arc beneath her and the parasol's broad curve above. Weathered planks and rounded railing posts lead toward the far bank. Blue flowering shrubs crowd the right rail, bamboo leaves enter at the left edge, and white water flowers dot the lake beyond. The red canopy does not obscure her face.\n\nWarm late-afternoon light comes from behind and above, edging her hair and shoulders with gold. Soft reflected light keeps her profile clear beneath the parasol. Deep green foliage and lake blue dominate the surroundings, while vermilion cloth and muted orange sunlight provide focused warmth. The bridge remains reddish brown and visibly worn.\n\nOil-paint handling gives the water long, fluid reflections and the foliage soft, layered edges. Paper fibers and radial parasol ribs are distinct from embroidered silk, rough timber, and natural skin. Realistic East Asian features, anatomically sound hands, and deliberate foreground leaves create depth without disturbing the central figure.\n\nThe wide composition succeeds because the bridge arc and parasol curve answer each other around her turned face, and the eye rests on the backward glance before following the rail toward the lake.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S08_STEP5",
+      "variant": "baseline",
+      "graph": "X1_S08_STEP5",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T008_M1_00001_.png",
+      "source_image": "X1_S08_STEP5.png",
+      "source_sha256": "eea96e92755f75b0299c04ee9f57aa978e79bd8c470ce51ea668c0fbf77ba6f0",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T008_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese woman crossing an old wooden arched bridge with a vermilion paper parasol, pausing to glance back over her right shoulder. She stands just right of center, large enough that her face and the hand around the parasol shaft are clearly readable. Her body follows the bridge toward the distance while her head turns toward the right-hand lake. Black hair falls from a high bun, secured with small gold pins.\n\nShe wears an off-the-shoulder cream embroidered bodice beneath translucent pale sleeves, with a red-and-blue skirt patterned in gold flowers. One visible hand holds the shaft near her shoulder; the other rests over her opposite wrist, its fingers partly covered by gauze but their placement believable. Her shoes and feet are concealed by the long skirt, though the cloth's contact with the bridge supports her stance.\n\nA fixed camera from a slightly low medium distance preserves the bridge's rising arc beneath her and the parasol's broad curve above. Weathered planks and rounded railing posts lead toward the far bank. Blue flowering shrubs crowd the right rail, bamboo leaves enter at the left edge, and white water flowers dot the lake beyond. The red canopy does not obscure her face.\n\nWarm late-afternoon light comes from behind and above, edging her hair and shoulders with gold. Soft reflected light keeps her profile clear beneath the parasol. Deep green foliage and lake blue dominate the surroundings, while vermilion cloth and muted orange sunlight provide focused warmth. The bridge remains reddish brown and visibly worn.\n\nOil-paint handling gives the water long, fluid reflections and the foliage soft, layered edges. Paper fibers and radial parasol ribs are distinct from embroidered silk, rough timber, and natural skin. Realistic East Asian features, anatomically sound hands, and deliberate foreground leaves create depth without disturbing the central figure.\n\nThe wide composition succeeds because the bridge arc and parasol curve answer each other around her turned face, and the eye rests on the backward glance before following the rail toward the lake.",
+        "krea2_start_at_step": 5,
+        "krea2_seed": 71008
+      },
+      "pair_id": "S08",
+      "fixed_parameters": {
+        "source_sha256": "eea96e92755f75b0299c04ee9f57aa978e79bd8c470ce51ea668c0fbf77ba6f0",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character portrait of a young Chinese woman crossing an old wooden arched bridge with a vermilion paper parasol, pausing to glance back over her right shoulder. She stands just right of center, large enough that her face and the hand around the parasol shaft are clearly readable. Her body follows the bridge toward the distance while her head turns toward the right-hand lake. Black hair falls from a high bun, secured with small gold pins.\n\nShe wears an off-the-shoulder cream embroidered bodice beneath translucent pale sleeves, with a red-and-blue skirt patterned in gold flowers. One visible hand holds the shaft near her shoulder; the other rests over her opposite wrist, its fingers partly covered by gauze but their placement believable. Her shoes and feet are concealed by the long skirt, though the cloth's contact with the bridge supports her stance.\n\nA fixed camera from a slightly low medium distance preserves the bridge's rising arc beneath her and the parasol's broad curve above. Weathered planks and rounded railing posts lead toward the far bank. Blue flowering shrubs crowd the right rail, bamboo leaves enter at the left edge, and white water flowers dot the lake beyond. The red canopy does not obscure her face.\n\nWarm late-afternoon light comes from behind and above, edging her hair and shoulders with gold. Soft reflected light keeps her profile clear beneath the parasol. Deep green foliage and lake blue dominate the surroundings, while vermilion cloth and muted orange sunlight provide focused warmth. The bridge remains reddish brown and visibly worn.\n\nOil-paint handling gives the water long, fluid reflections and the foliage soft, layered edges. Paper fibers and radial parasol ribs are distinct from embroidered silk, rough timber, and natural skin. Realistic East Asian features, anatomically sound hands, and deliberate foreground leaves create depth without disturbing the central figure.\n\nThe wide composition succeeds because the bridge arc and parasol curve answer each other around her turned face, and the eye rests on the backward glance before following the rail toward the lake.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S09_STEP0",
+      "variant": "baseline",
+      "graph": "X1_S09_STEP0",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T009_M1_00001_.png",
+      "source_image": "X1_S09_STEP0.png",
+      "source_sha256": "d05726d0533255ca5aea6f10b4afb4bf31a09602de0e7010fda18a83ec748e65",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T009_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy extreme close-up of a young Chinese swordsman, his face filling the right side as he fixes an intense gaze past the blade toward the left. His black hair and ivory-gold sleeve edges stream in the same direction, but his face remains stable and sharply focused. Brows draw together, eyes widen slightly, and his lips remain closed, producing restrained fury rather than a shout. Natural skin texture and faint perspiration keep the portrait human.\n\nA single straight sword crosses the lower face and chest, its cold steel catching a narrow line of light just below his cheek. One hand grips the dark wrapped hilt at the lower right; the visible fingers wrap naturally, though the guard partly conceals their exact overlap. His other hand is outside the composition, and its action is not visible. The blade continues left until it disappears behind a sleeve and loose hair.\n\nA fixed camera at eye level places his nose and eyes on a shallow diagonal, with negative space opening to the left. The background is reduced to blurred vermilion drapery and deep blue night shapes, with no readable figures or architecture. Foreground collar fabric partly overlaps his jaw, adding depth without hiding the mouth or eyes.\n\nHard warm light from the upper left models his forehead, nose bridge, and cheekbone, while the right side of his face falls into warm brown shadow. The blade receives a cooler, sharper highlight than skin or cloth. Black hair, ivory fabric, honey skin, muted red, and deep blue form a compact high-contrast palette.\n\nControlled oil-paint texture appears in the robe's granular weave and the dragged edges of the background, while the steel has clean reflective bands. Hair strands, fabric folds, and skin are rendered differently despite their shared movement. Shallow focus keeps the eyes, nose, and blade dominant, with all distant elements softened into color.\n\nThe wide composition succeeds because the horizontal blade cuts beneath the vertical intensity of his face, directing the eye left before returning to the stark highlight on his eyes.",
+        "krea2_start_at_step": 0,
+        "krea2_seed": 71009
+      },
+      "pair_id": "S09",
+      "fixed_parameters": {
+        "source_sha256": "d05726d0533255ca5aea6f10b4afb4bf31a09602de0e7010fda18a83ec748e65",
+        "prompt": "A wide horizontal cinematic Eastern fantasy extreme close-up of a young Chinese swordsman, his face filling the right side as he fixes an intense gaze past the blade toward the left. His black hair and ivory-gold sleeve edges stream in the same direction, but his face remains stable and sharply focused. Brows draw together, eyes widen slightly, and his lips remain closed, producing restrained fury rather than a shout. Natural skin texture and faint perspiration keep the portrait human.\n\nA single straight sword crosses the lower face and chest, its cold steel catching a narrow line of light just below his cheek. One hand grips the dark wrapped hilt at the lower right; the visible fingers wrap naturally, though the guard partly conceals their exact overlap. His other hand is outside the composition, and its action is not visible. The blade continues left until it disappears behind a sleeve and loose hair.\n\nA fixed camera at eye level places his nose and eyes on a shallow diagonal, with negative space opening to the left. The background is reduced to blurred vermilion drapery and deep blue night shapes, with no readable figures or architecture. Foreground collar fabric partly overlaps his jaw, adding depth without hiding the mouth or eyes.\n\nHard warm light from the upper left models his forehead, nose bridge, and cheekbone, while the right side of his face falls into warm brown shadow. The blade receives a cooler, sharper highlight than skin or cloth. Black hair, ivory fabric, honey skin, muted red, and deep blue form a compact high-contrast palette.\n\nControlled oil-paint texture appears in the robe's granular weave and the dragged edges of the background, while the steel has clean reflective bands. Hair strands, fabric folds, and skin are rendered differently despite their shared movement. Shallow focus keeps the eyes, nose, and blade dominant, with all distant elements softened into color.\n\nThe wide composition succeeds because the horizontal blade cuts beneath the vertical intensity of his face, directing the eye left before returning to the stark highlight on his eyes.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S09_STEP3",
+      "variant": "baseline",
+      "graph": "X1_S09_STEP3",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T009_M1_00001_.png",
+      "source_image": "X1_S09_STEP3.png",
+      "source_sha256": "d05726d0533255ca5aea6f10b4afb4bf31a09602de0e7010fda18a83ec748e65",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T009_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy extreme close-up of a young Chinese swordsman, his face filling the right side as he fixes an intense gaze past the blade toward the left. His black hair and ivory-gold sleeve edges stream in the same direction, but his face remains stable and sharply focused. Brows draw together, eyes widen slightly, and his lips remain closed, producing restrained fury rather than a shout. Natural skin texture and faint perspiration keep the portrait human.\n\nA single straight sword crosses the lower face and chest, its cold steel catching a narrow line of light just below his cheek. One hand grips the dark wrapped hilt at the lower right; the visible fingers wrap naturally, though the guard partly conceals their exact overlap. His other hand is outside the composition, and its action is not visible. The blade continues left until it disappears behind a sleeve and loose hair.\n\nA fixed camera at eye level places his nose and eyes on a shallow diagonal, with negative space opening to the left. The background is reduced to blurred vermilion drapery and deep blue night shapes, with no readable figures or architecture. Foreground collar fabric partly overlaps his jaw, adding depth without hiding the mouth or eyes.\n\nHard warm light from the upper left models his forehead, nose bridge, and cheekbone, while the right side of his face falls into warm brown shadow. The blade receives a cooler, sharper highlight than skin or cloth. Black hair, ivory fabric, honey skin, muted red, and deep blue form a compact high-contrast palette.\n\nControlled oil-paint texture appears in the robe's granular weave and the dragged edges of the background, while the steel has clean reflective bands. Hair strands, fabric folds, and skin are rendered differently despite their shared movement. Shallow focus keeps the eyes, nose, and blade dominant, with all distant elements softened into color.\n\nThe wide composition succeeds because the horizontal blade cuts beneath the vertical intensity of his face, directing the eye left before returning to the stark highlight on his eyes.",
+        "krea2_start_at_step": 3,
+        "krea2_seed": 71009
+      },
+      "pair_id": "S09",
+      "fixed_parameters": {
+        "source_sha256": "d05726d0533255ca5aea6f10b4afb4bf31a09602de0e7010fda18a83ec748e65",
+        "prompt": "A wide horizontal cinematic Eastern fantasy extreme close-up of a young Chinese swordsman, his face filling the right side as he fixes an intense gaze past the blade toward the left. His black hair and ivory-gold sleeve edges stream in the same direction, but his face remains stable and sharply focused. Brows draw together, eyes widen slightly, and his lips remain closed, producing restrained fury rather than a shout. Natural skin texture and faint perspiration keep the portrait human.\n\nA single straight sword crosses the lower face and chest, its cold steel catching a narrow line of light just below his cheek. One hand grips the dark wrapped hilt at the lower right; the visible fingers wrap naturally, though the guard partly conceals their exact overlap. His other hand is outside the composition, and its action is not visible. The blade continues left until it disappears behind a sleeve and loose hair.\n\nA fixed camera at eye level places his nose and eyes on a shallow diagonal, with negative space opening to the left. The background is reduced to blurred vermilion drapery and deep blue night shapes, with no readable figures or architecture. Foreground collar fabric partly overlaps his jaw, adding depth without hiding the mouth or eyes.\n\nHard warm light from the upper left models his forehead, nose bridge, and cheekbone, while the right side of his face falls into warm brown shadow. The blade receives a cooler, sharper highlight than skin or cloth. Black hair, ivory fabric, honey skin, muted red, and deep blue form a compact high-contrast palette.\n\nControlled oil-paint texture appears in the robe's granular weave and the dragged edges of the background, while the steel has clean reflective bands. Hair strands, fabric folds, and skin are rendered differently despite their shared movement. Shallow focus keeps the eyes, nose, and blade dominant, with all distant elements softened into color.\n\nThe wide composition succeeds because the horizontal blade cuts beneath the vertical intensity of his face, directing the eye left before returning to the stark highlight on his eyes.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S09_STEP5",
+      "variant": "baseline",
+      "graph": "X1_S09_STEP5",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T009_M1_00001_.png",
+      "source_image": "X1_S09_STEP5.png",
+      "source_sha256": "d05726d0533255ca5aea6f10b4afb4bf31a09602de0e7010fda18a83ec748e65",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T009_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy extreme close-up of a young Chinese swordsman, his face filling the right side as he fixes an intense gaze past the blade toward the left. His black hair and ivory-gold sleeve edges stream in the same direction, but his face remains stable and sharply focused. Brows draw together, eyes widen slightly, and his lips remain closed, producing restrained fury rather than a shout. Natural skin texture and faint perspiration keep the portrait human.\n\nA single straight sword crosses the lower face and chest, its cold steel catching a narrow line of light just below his cheek. One hand grips the dark wrapped hilt at the lower right; the visible fingers wrap naturally, though the guard partly conceals their exact overlap. His other hand is outside the composition, and its action is not visible. The blade continues left until it disappears behind a sleeve and loose hair.\n\nA fixed camera at eye level places his nose and eyes on a shallow diagonal, with negative space opening to the left. The background is reduced to blurred vermilion drapery and deep blue night shapes, with no readable figures or architecture. Foreground collar fabric partly overlaps his jaw, adding depth without hiding the mouth or eyes.\n\nHard warm light from the upper left models his forehead, nose bridge, and cheekbone, while the right side of his face falls into warm brown shadow. The blade receives a cooler, sharper highlight than skin or cloth. Black hair, ivory fabric, honey skin, muted red, and deep blue form a compact high-contrast palette.\n\nControlled oil-paint texture appears in the robe's granular weave and the dragged edges of the background, while the steel has clean reflective bands. Hair strands, fabric folds, and skin are rendered differently despite their shared movement. Shallow focus keeps the eyes, nose, and blade dominant, with all distant elements softened into color.\n\nThe wide composition succeeds because the horizontal blade cuts beneath the vertical intensity of his face, directing the eye left before returning to the stark highlight on his eyes.",
+        "krea2_start_at_step": 5,
+        "krea2_seed": 71009
+      },
+      "pair_id": "S09",
+      "fixed_parameters": {
+        "source_sha256": "d05726d0533255ca5aea6f10b4afb4bf31a09602de0e7010fda18a83ec748e65",
+        "prompt": "A wide horizontal cinematic Eastern fantasy extreme close-up of a young Chinese swordsman, his face filling the right side as he fixes an intense gaze past the blade toward the left. His black hair and ivory-gold sleeve edges stream in the same direction, but his face remains stable and sharply focused. Brows draw together, eyes widen slightly, and his lips remain closed, producing restrained fury rather than a shout. Natural skin texture and faint perspiration keep the portrait human.\n\nA single straight sword crosses the lower face and chest, its cold steel catching a narrow line of light just below his cheek. One hand grips the dark wrapped hilt at the lower right; the visible fingers wrap naturally, though the guard partly conceals their exact overlap. His other hand is outside the composition, and its action is not visible. The blade continues left until it disappears behind a sleeve and loose hair.\n\nA fixed camera at eye level places his nose and eyes on a shallow diagonal, with negative space opening to the left. The background is reduced to blurred vermilion drapery and deep blue night shapes, with no readable figures or architecture. Foreground collar fabric partly overlaps his jaw, adding depth without hiding the mouth or eyes.\n\nHard warm light from the upper left models his forehead, nose bridge, and cheekbone, while the right side of his face falls into warm brown shadow. The blade receives a cooler, sharper highlight than skin or cloth. Black hair, ivory fabric, honey skin, muted red, and deep blue form a compact high-contrast palette.\n\nControlled oil-paint texture appears in the robe's granular weave and the dragged edges of the background, while the steel has clean reflective bands. Hair strands, fabric folds, and skin are rendered differently despite their shared movement. Shallow focus keeps the eyes, nose, and blade dominant, with all distant elements softened into color.\n\nThe wide composition succeeds because the horizontal blade cuts beneath the vertical intensity of his face, directing the eye left before returning to the stark highlight on his eyes.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S10_STEP0",
+      "variant": "baseline",
+      "graph": "X1_S10_STEP0",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T010_M1_00001_.png",
+      "source_image": "X1_S10_STEP0.png",
+      "source_sha256": "d6e3d9a68a2750b9ed1e2d7cdd9bf850a0dcdf3563991755c1619984827995c5",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T010_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character scene of a jubilant Chinese musician in a dark green and gold robe striking a bronze bell with a long wooden mallet. He stands on the right, smiling broadly toward the bell array at left, his dark green soft cap and open expression clearly visible above the raised arm. One sleeve reveals a vivid crimson lining, while the other carries blue-green outer cloth and dense gold patterning.\n\nHis right hand holds the pale wooden mallet in a natural grip, the arm extending forward and upward. The dark mallet head hovers just short of the nearest bell, making contact uncertain at this instant. His left hand is hidden by his sleeve and the bell rack, so its gesture is not visible. His lower robe and feet are cropped by the composition and obscured by the heavy garment.\n\nA fixed camera at chest height places the overlapping bronze bells across the left half, with the largest bell cut by the lower edge and smaller bells receding upward. The rack's dark timber beams, hooks, and red lacquer remain visible between the instruments. Raised studs and horizontal casting bands give the bells a tangible ancient surface. Warm lanterns hang behind him without introducing another subject.\n\nAmber and orange-red light warms his face and the bronze, while green patina stays cool in the crevices. Highlights gather on the mallet, the nearest bell's rounded shoulder, and the folds of his sleeve. Deep red architecture, dark green cloth, brown wood, turquoise corrosion, and pale gold light remain clearly separated.\n\nControlled oil-paint texture emphasizes mottled metal, worn lacquer, and the robe's woven sheen. Realistic East Asian facial expression and hand anatomy keep the action immediate. The nearest bell is crisply modeled, the rack recedes through overlapping planes, and the farther lanterns dissolve into soft bokeh.\n\nThe wide composition succeeds because the right-to-left mallet line unites the smiling musician with the dense bell array, and the eye comes to rest in the narrow gap between mallet head and bronze.",
+        "krea2_start_at_step": 0,
+        "krea2_seed": 71010
+      },
+      "pair_id": "S10",
+      "fixed_parameters": {
+        "source_sha256": "d6e3d9a68a2750b9ed1e2d7cdd9bf850a0dcdf3563991755c1619984827995c5",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character scene of a jubilant Chinese musician in a dark green and gold robe striking a bronze bell with a long wooden mallet. He stands on the right, smiling broadly toward the bell array at left, his dark green soft cap and open expression clearly visible above the raised arm. One sleeve reveals a vivid crimson lining, while the other carries blue-green outer cloth and dense gold patterning.\n\nHis right hand holds the pale wooden mallet in a natural grip, the arm extending forward and upward. The dark mallet head hovers just short of the nearest bell, making contact uncertain at this instant. His left hand is hidden by his sleeve and the bell rack, so its gesture is not visible. His lower robe and feet are cropped by the composition and obscured by the heavy garment.\n\nA fixed camera at chest height places the overlapping bronze bells across the left half, with the largest bell cut by the lower edge and smaller bells receding upward. The rack's dark timber beams, hooks, and red lacquer remain visible between the instruments. Raised studs and horizontal casting bands give the bells a tangible ancient surface. Warm lanterns hang behind him without introducing another subject.\n\nAmber and orange-red light warms his face and the bronze, while green patina stays cool in the crevices. Highlights gather on the mallet, the nearest bell's rounded shoulder, and the folds of his sleeve. Deep red architecture, dark green cloth, brown wood, turquoise corrosion, and pale gold light remain clearly separated.\n\nControlled oil-paint texture emphasizes mottled metal, worn lacquer, and the robe's woven sheen. Realistic East Asian facial expression and hand anatomy keep the action immediate. The nearest bell is crisply modeled, the rack recedes through overlapping planes, and the farther lanterns dissolve into soft bokeh.\n\nThe wide composition succeeds because the right-to-left mallet line unites the smiling musician with the dense bell array, and the eye comes to rest in the narrow gap between mallet head and bronze.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S10_STEP3",
+      "variant": "baseline",
+      "graph": "X1_S10_STEP3",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T010_M1_00001_.png",
+      "source_image": "X1_S10_STEP3.png",
+      "source_sha256": "d6e3d9a68a2750b9ed1e2d7cdd9bf850a0dcdf3563991755c1619984827995c5",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T010_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character scene of a jubilant Chinese musician in a dark green and gold robe striking a bronze bell with a long wooden mallet. He stands on the right, smiling broadly toward the bell array at left, his dark green soft cap and open expression clearly visible above the raised arm. One sleeve reveals a vivid crimson lining, while the other carries blue-green outer cloth and dense gold patterning.\n\nHis right hand holds the pale wooden mallet in a natural grip, the arm extending forward and upward. The dark mallet head hovers just short of the nearest bell, making contact uncertain at this instant. His left hand is hidden by his sleeve and the bell rack, so its gesture is not visible. His lower robe and feet are cropped by the composition and obscured by the heavy garment.\n\nA fixed camera at chest height places the overlapping bronze bells across the left half, with the largest bell cut by the lower edge and smaller bells receding upward. The rack's dark timber beams, hooks, and red lacquer remain visible between the instruments. Raised studs and horizontal casting bands give the bells a tangible ancient surface. Warm lanterns hang behind him without introducing another subject.\n\nAmber and orange-red light warms his face and the bronze, while green patina stays cool in the crevices. Highlights gather on the mallet, the nearest bell's rounded shoulder, and the folds of his sleeve. Deep red architecture, dark green cloth, brown wood, turquoise corrosion, and pale gold light remain clearly separated.\n\nControlled oil-paint texture emphasizes mottled metal, worn lacquer, and the robe's woven sheen. Realistic East Asian facial expression and hand anatomy keep the action immediate. The nearest bell is crisply modeled, the rack recedes through overlapping planes, and the farther lanterns dissolve into soft bokeh.\n\nThe wide composition succeeds because the right-to-left mallet line unites the smiling musician with the dense bell array, and the eye comes to rest in the narrow gap between mallet head and bronze.",
+        "krea2_start_at_step": 3,
+        "krea2_seed": 71010
+      },
+      "pair_id": "S10",
+      "fixed_parameters": {
+        "source_sha256": "d6e3d9a68a2750b9ed1e2d7cdd9bf850a0dcdf3563991755c1619984827995c5",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character scene of a jubilant Chinese musician in a dark green and gold robe striking a bronze bell with a long wooden mallet. He stands on the right, smiling broadly toward the bell array at left, his dark green soft cap and open expression clearly visible above the raised arm. One sleeve reveals a vivid crimson lining, while the other carries blue-green outer cloth and dense gold patterning.\n\nHis right hand holds the pale wooden mallet in a natural grip, the arm extending forward and upward. The dark mallet head hovers just short of the nearest bell, making contact uncertain at this instant. His left hand is hidden by his sleeve and the bell rack, so its gesture is not visible. His lower robe and feet are cropped by the composition and obscured by the heavy garment.\n\nA fixed camera at chest height places the overlapping bronze bells across the left half, with the largest bell cut by the lower edge and smaller bells receding upward. The rack's dark timber beams, hooks, and red lacquer remain visible between the instruments. Raised studs and horizontal casting bands give the bells a tangible ancient surface. Warm lanterns hang behind him without introducing another subject.\n\nAmber and orange-red light warms his face and the bronze, while green patina stays cool in the crevices. Highlights gather on the mallet, the nearest bell's rounded shoulder, and the folds of his sleeve. Deep red architecture, dark green cloth, brown wood, turquoise corrosion, and pale gold light remain clearly separated.\n\nControlled oil-paint texture emphasizes mottled metal, worn lacquer, and the robe's woven sheen. Realistic East Asian facial expression and hand anatomy keep the action immediate. The nearest bell is crisply modeled, the rack recedes through overlapping planes, and the farther lanterns dissolve into soft bokeh.\n\nThe wide composition succeeds because the right-to-left mallet line unites the smiling musician with the dense bell array, and the eye comes to rest in the narrow gap between mallet head and bronze.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X1_S10_STEP5",
+      "variant": "baseline",
+      "graph": "X1_S10_STEP5",
+      "output_stages": [
+        "M2"
+      ],
+      "source_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\output\\ZMF_CREATIVE20_20261128_T010_M1_00001_.png",
+      "source_image": "X1_S10_STEP5.png",
+      "source_sha256": "d6e3d9a68a2750b9ed1e2d7cdd9bf850a0dcdf3563991755c1619984827995c5",
+      "source_asset_id": "ZMF_CREATIVE20_20261128_T010_M1_00001_.png",
+      "parameters": {
+        "prompt": "A wide horizontal cinematic Eastern fantasy character scene of a jubilant Chinese musician in a dark green and gold robe striking a bronze bell with a long wooden mallet. He stands on the right, smiling broadly toward the bell array at left, his dark green soft cap and open expression clearly visible above the raised arm. One sleeve reveals a vivid crimson lining, while the other carries blue-green outer cloth and dense gold patterning.\n\nHis right hand holds the pale wooden mallet in a natural grip, the arm extending forward and upward. The dark mallet head hovers just short of the nearest bell, making contact uncertain at this instant. His left hand is hidden by his sleeve and the bell rack, so its gesture is not visible. His lower robe and feet are cropped by the composition and obscured by the heavy garment.\n\nA fixed camera at chest height places the overlapping bronze bells across the left half, with the largest bell cut by the lower edge and smaller bells receding upward. The rack's dark timber beams, hooks, and red lacquer remain visible between the instruments. Raised studs and horizontal casting bands give the bells a tangible ancient surface. Warm lanterns hang behind him without introducing another subject.\n\nAmber and orange-red light warms his face and the bronze, while green patina stays cool in the crevices. Highlights gather on the mallet, the nearest bell's rounded shoulder, and the folds of his sleeve. Deep red architecture, dark green cloth, brown wood, turquoise corrosion, and pale gold light remain clearly separated.\n\nControlled oil-paint texture emphasizes mottled metal, worn lacquer, and the robe's woven sheen. Realistic East Asian facial expression and hand anatomy keep the action immediate. The nearest bell is crisply modeled, the rack recedes through overlapping planes, and the farther lanterns dissolve into soft bokeh.\n\nThe wide composition succeeds because the right-to-left mallet line unites the smiling musician with the dense bell array, and the eye comes to rest in the narrow gap between mallet head and bronze.",
+        "krea2_start_at_step": 5,
+        "krea2_seed": 71010
+      },
+      "pair_id": "S10",
+      "fixed_parameters": {
+        "source_sha256": "d6e3d9a68a2750b9ed1e2d7cdd9bf850a0dcdf3563991755c1619984827995c5",
+        "prompt": "A wide horizontal cinematic Eastern fantasy character scene of a jubilant Chinese musician in a dark green and gold robe striking a bronze bell with a long wooden mallet. He stands on the right, smiling broadly toward the bell array at left, his dark green soft cap and open expression clearly visible above the raised arm. One sleeve reveals a vivid crimson lining, while the other carries blue-green outer cloth and dense gold patterning.\n\nHis right hand holds the pale wooden mallet in a natural grip, the arm extending forward and upward. The dark mallet head hovers just short of the nearest bell, making contact uncertain at this instant. His left hand is hidden by his sleeve and the bell rack, so its gesture is not visible. His lower robe and feet are cropped by the composition and obscured by the heavy garment.\n\nA fixed camera at chest height places the overlapping bronze bells across the left half, with the largest bell cut by the lower edge and smaller bells receding upward. The rack's dark timber beams, hooks, and red lacquer remain visible between the instruments. Raised studs and horizontal casting bands give the bells a tangible ancient surface. Warm lanterns hang behind him without introducing another subject.\n\nAmber and orange-red light warms his face and the bronze, while green patina stays cool in the crevices. Highlights gather on the mallet, the nearest bell's rounded shoulder, and the folds of his sleeve. Deep red architecture, dark green cloth, brown wood, turquoise corrosion, and pale gold light remain clearly separated.\n\nControlled oil-paint texture emphasizes mottled metal, worn lacquer, and the robe's woven sheen. Realistic East Asian facial expression and hand anatomy keep the action immediate. The nearest bell is crisply modeled, the rack recedes through overlapping planes, and the farther lanterns dissolve into soft bokeh.\n\nThe wide composition succeeds because the right-to-left mallet line unites the smiling musician with the dense bell array, and the eye comes to rest in the narrow gap between mallet head and bronze.",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler": "er_sde",
+        "scheduler": "beta"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    }
+  ],
+  "item_count": 30
+}

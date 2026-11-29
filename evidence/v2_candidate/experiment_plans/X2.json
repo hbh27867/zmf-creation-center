@@ -1,0 +1,1684 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "X2",
+  "status": "ready_for_dry_run",
+  "run": false,
+  "output_count": 54,
+  "items": [
+    {
+      "id": "X2_T01_ZH",
+      "variant": "baseline",
+      "graph": "X2_T01_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s01",
+      "parameters": {
+        "prompt": "这是一幅用于东方奇幻影视世界观的横幅写实数字场景，画面中只有一名身着古装的女子，她站在画面下方偏中央、巨大金色圆环的前方，身体侧向右侧，仰头望向高处，并抬起手臂将一根细长杆状物斜指星空。人物、圆环与月体构成明确的近景、中景和远景层次，云海从画面底部与左侧围拢过来，部分遮住台面、袍摆和圆环下缘。\n\n女子留着黑色长发，头上戴着金色冠饰，面部朝向画面右侧，视线沿抬起的杆向上；由于人物距离较远，五官和表情并不清晰，不能确定细微神情。她的上身以浅色衣料为主，宽大的袖口和肩部轮廓向两侧展开，内层可见偏蓝的衣料与一条深红色长摆，红色部分从腰间向下垂落，在白色外层之间形成细长而醒目的色块。衣领、束腰和头饰带有金色细节，但具体纹样无法逐项辨认。\n\n她靠近杆的手与杆身接触，杆从手边斜向星空延伸，末端没有清楚显示出刃、尖饰或其他可辨认结构，末端未见可辨认的刃口或尖饰，无法确定是杖、剑或其他杆状物。另一只手被衣袖、垂落布料与身体角度部分遮挡，其姿势和所持物不确定。女子站在一块浅色台面上，长袍和云气覆盖了脚部，无法看清鞋履、双脚以及精确的支撑位置。\n\n构图为宽幅横向，人物虽位于视觉中心附近，体量却远小于环境。巨型金色圆环从左上方向下弯曲，再从右下方向后围合，形成包围人物和月体的弧形边界；圆环有一部分位于月体之前，造成清楚的前后遮挡。巨大的球形月体占据右上区域，局部超出画幅，月面与人物之间隔着深色星空。画面下缘是层叠云海，云团既托起人物所在的浅色台面，也遮住圆环和月体下方的空间。\n\n主光来自画面右上方，与月体所在方向一致，给人物右侧轮廓、杆身、圆环凸起和云顶带来明亮的暖金色边缘光。人物正面和左侧衣料更多接受冷色环境光，因而显得偏暗、偏蓝；月面右上方较亮，左下与环形阴影较深。云层受光的一面呈乳白和浅金，背光和下方转为灰蓝、灰褐，画面没有均匀铺亮的平光效果。\n\n色彩以金色和月面的暖象牙色为主，深青蓝夜空作为最大面积的辅助色，两者形成清晰的冷暖关系。浅白云团、女子的白衣与蓝色衣袖处于中间亮度，深红色内摆是唯一明显的红色点缀，黑色长发则压住人物轮廓。整体不是高饱和的金黄，而是一种带旧金属感的暖金，与低明度蓝绿、薄雾灰共同构成庄重而清冷的夜空。\n\n圆环具有厚实的金属体积，表面不是纯色亮片，而是由多层金、铜色阴影和细密浮雕组成。环带可见平行轮廓、卷曲云纹、波浪状纹饰以及不规则的凹凸雕刻，受光处呈现尖锐与柔和交替的高光，暗部保留深褐色层次。左侧环带较接近画面外缘，右侧环带斜向穿过月体下方，雕刻细节在亮部更清楚，在阴影中则融入暗金。\n\n月体呈现粗糙的球面岩石质感，分布着大小不一的环形山、凹坑与斑驳明暗，没有光滑瓷面或平面贴图的感觉。月面边缘从乳黄过渡到灰金，左上和左下区域更暗，右上与边缘更亮。月体下方的深蓝天空中有稀疏星点，星光细小而分散，没有组成可辨认的星座；靠近月体的天空略被暖色照亮，远离月体后转为深青蓝。\n\n女子的白衣带有轻薄、半透与多层叠压的观感，袖口和长帛边缘能看见细褶与垂坠方向，受光后呈象牙白，阴影处泛蓝灰。黑色长发表面有连续柔亮，冠饰和束腰的小面积金色与衣袖材质不同，更接近坚硬饰物。脚下台面呈浅灰米色，表面有平板和台阶状结构；云海则是柔软、成团且有纵深的水汽质感，前后云层在交界处留下朦胧灰影。\n\n圆环与云海的交界并非整齐切割，左侧云团贴住环带外侧，底部云气漫过台面边缘，使坚硬金属、石质台面与柔软云层形成材质对照。月体表面偏干燥粗糙，人物衣料偏轻盈流动，金属环带偏沉重密实。杆身细而直，在星空背景上保持清晰的深色轮廓，但没有足够信息判断其材质。\n\n近处云团轮廓较实，能分辨团块起伏，远处云层则逐渐溶入灰蓝空气，形成层层退后的空间。圆环左侧外缘的金色云团被暖光照亮，与环带之间的暗部勾勒出厚度；画面右下方的云海更平、更暗，像低垂的雾层。月体与圆环交界处保留清楚的遮挡线，人物衣袖边缘则较柔软，三种轮廓共同强化尺度差异。\n\n整体气氛安静、辽阔而带有仪式感，人物没有奔跑或激烈动作，只是驻足仰望并举起细长物。巨大的月体、环带和云海强调人的渺小，冷暖光与红、蓝衣色又让画面不至于沉入完全冷峻的宇宙空间。画面采用写实数字绘景式的细节、体积光和电影式明暗对比，不见明显笔触或绘画肌理，保留石材、金属、岩石、布料和水汽各自的表面特征，呈现庄严、空灵、略带孤独的东方幻想格调。",
+        "moss_seed": 78001
+      },
+      "pair_id": "T01",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "7472062cb0a68c77dd3f854f2aba149f722fa5339e082c949c21ae1eee442e70",
+        "pair_text_sha256": {
+          "zh": "08bf121a891949bac810a008045c59c5a861f5928556e240cdc65d3e27e60f98",
+          "en": "400404f97a7eb8992bc6f39a883c5d3dfe454fdd2a9c0e699d5e1ec3d044bdc3"
+        },
+        "title": "金环近月",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T01_EN",
+      "variant": "baseline",
+      "graph": "X2_T01_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s01",
+      "parameters": {
+        "prompt": "A widescreen photorealistic digital scene depicts an East Asian fantasy world. One woman stands near the lower center before a colossal golden circular frame, turning right to look up and angle a slender rod-shaped object starward. Clouds partly cover the pale platform, her robe, and the frame's lower edge.\n\nShe has long black hair and a golden headdress, facing right along the raised rod; distant features and expression are unclear. Broad pale sleeves overlap blue inner clothing, with deep-red fabric falling between white folds. Gold marks collar and waist, patterns unresolved. One hand grips the rod, whose tip lacks an identifiable blade or ornament, so staff or sword is uncertain. Her other hand is obscured; robe and clouds hide her feet and exact support position.\n\nThe frame curves from upper left to lower right, enclosing her and the moon, with parts passing before it. An enormous spherical moon fills the upper right beyond the image, separated from her by dark starry sky. Layered clouds surround the platform and conceal the space beneath frame and moon.\n\nDominant light comes from upper right, aligned with the moon. Warm gold rims her right side, the rod, relief, and cloud tops; cool ambient light darkens and blues her front and left clothing. The moon brightens upper right and darkens lower left. Lit clouds become cream and pale gold above gray-blue, gray-brown undersides. Gold and warm ivory dominate against the deep teal-blue sky; white and blue clothing hold intermediate tones, deep red provides the accent, and black hair outlines the figure. Aged gold, blue-green, and mist gray create solemn coolness.\n\nThe thick metal frame bears parallel contours, cloud curls, waves, and recesses. Sharp and soft highlights cross gold and copper shadows, with deep brown preserving depth. Its left band lies nearer the edge; the right crosses below the moon, ornament clearer in light, fading into dark gold in shade.\n\nThe moon is rough, cratered rock, grading from creamy yellow to gray-gold. Sparse stars dot the blue sky without constellations. A warm lift near the moon deepens to teal-blue farther away.\n\nWhite robes appear light, semi-transparent, and layered, fine folds turning ivory in light and blue-gray in shade. Black hair carries soft sheen; gold ornaments read as hard surfaces. Pale gray-beige slabs and steps meet soft clouds. Foreground clouds show rounded contours; distant layers dissolve into gray-blue air. Bright golden clouds outside the frame's left edge reveal its thickness through darkness. The lower-right cloud sea is flatter and darker, like low mist. Clear moon-frame occlusion contrasts with soft sleeve edges, reinforcing scale. Dry moon, flowing fabric, heavy metal, and the thin straight rod remain distinct, though the rod's material is unclear.\n\nThe mood is quiet, vast, and ceremonial, emphasizing human smallness while red-blue clothing preserves warmth. Photorealistic digital environments, volumetric light, and cinematic contrast show no brushwork. Metal, stone, rock, fabric, hair, and vapor retain distinct surfaces, creating a solemn, ethereal, slightly solitary East Asian fantasy atmosphere.",
+        "moss_seed": 78001
+      },
+      "pair_id": "T01",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "7472062cb0a68c77dd3f854f2aba149f722fa5339e082c949c21ae1eee442e70",
+        "pair_text_sha256": {
+          "zh": "08bf121a891949bac810a008045c59c5a861f5928556e240cdc65d3e27e60f98",
+          "en": "400404f97a7eb8992bc6f39a883c5d3dfe454fdd2a9c0e699d5e1ec3d044bdc3"
+        },
+        "title": "金环近月",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T02_ZH",
+      "variant": "baseline",
+      "graph": "X2_T02_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s01",
+      "parameters": {
+        "prompt": "真人风格画面。中央1名红衣女性双手握长剑，左侧1名人物仅局部入画，后方有多名古装人物和摄影师。红蓝轻纱在左前与下方遮挡，左侧人物和右下兵器受画面边缘裁切。冷蓝环境光配顶部暖光，红金刺绣、金属和轻纱材质清晰，无拟人角色。",
+        "moss_seed": 78002
+      },
+      "pair_id": "T02",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "926c829781b6ad3728d3102d35b0cd395520c979d53f907c66393d6ca9b6bbfe",
+        "pair_text_sha256": {
+          "zh": "53f4a36795187fd548ecea1a5d340d3230f0dc0327c8aeef71d636c9613dab65",
+          "en": "0e0c75b6134b12af51e053659b169399fdb0c2e4f648e953413fccbfbf6ef16f"
+        },
+        "title": "红金剑阵",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T02_EN",
+      "variant": "baseline",
+      "graph": "X2_T02_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s01",
+      "parameters": {
+        "prompt": "Live-action style frame. One red-robed woman with gold ornament stands at center holding a long sword. One figure is partially visible at the left edge, with multiple period-costumed people and photographers behind. Red and blue gauze crosses the left foreground and lower edge. The left figure and lower-right weapon are cropped. Cool blue ambient light meets warm overhead light. Materials include red-and-gold embroidery, metal, and sheer gauze. No anthropomorphic character.",
+        "moss_seed": 78002
+      },
+      "pair_id": "T02",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "926c829781b6ad3728d3102d35b0cd395520c979d53f907c66393d6ca9b6bbfe",
+        "pair_text_sha256": {
+          "zh": "53f4a36795187fd548ecea1a5d340d3230f0dc0327c8aeef71d636c9613dab65",
+          "en": "0e0c75b6134b12af51e053659b169399fdb0c2e4f648e953413fccbfbf6ef16f"
+        },
+        "title": "红金剑阵",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T03_ZH",
+      "variant": "baseline",
+      "graph": "X2_T03_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s02",
+      "parameters": {
+        "prompt": "宽幅神话场景中，一位身着白金长裙的女子站在左下侧深色岩台上，向右侧巨龙抬起右手。女子与龙是两个主体：女子占左侧约三分之一，巨龙盘踞右侧并延伸至上方中央。她的右掌朝向镜头，指尖上方散开一簇金色光点，形成明确的施法或召唤姿态。\n\n女子正面朝向观众，脸部略向上抬，目光落在右掌光点与右侧龙头之间。黑色长发披落并被气流吹向身体两侧，部分发丝横过脸前。金色头饰像放射状细枝冠固定在发顶，中央和两侧有珠饰，没有遮住整张脸。\n\n右手从肘部向上抬起，前臂近乎垂直，手腕放松，五指张开，金色微粒集中在掌心与指尖。左手自然垂向身体下方，手部被袖摆部分遮住，是否触碰衣料或岩台不确定。双脚被长裙遮住，鞋形和落点不可见。\n\n服装以米白、浅金和橙金为主，外层纱衣宽大半透明，袖口从肩部拖展到左下。内层长裙呈柔和白色与香槟色，金色束带收腰。橙金布片从腰部向右下旋转铺开，一部分覆盖岩台，一部分与云气混合，形成连续流动线条。\n\n右侧巨龙具有清楚的东方龙形态：头部朝左并略转向观众，犄角分叉，金鬃和长须飞扬，嘴部张开。蓝金鳞片覆盖头颈和盘绕躯干，眼部、鼻端与牙齿可辨。身体在右上弯成大弧，再向中部盘回，后段被云层遮住。\n\n龙的四肢在云间时隐时现，中下部一只前爪伸出云面，爪趾弯曲。其余肢体被躯干挡住或没入云雾，完整数量与接触关系不确定。龙悬在云气中，没有踩在地面或岩台，与女子之间保留空隙。\n\n最近联系是右掌光点、龙首方向和飘动须毛。女子从左下向中央抬臂，龙头在右侧中部，弯身占右上，金色云涡沿下方和右侧包围二者。平视略仰的视角同时保留人物全身与龙头，脸、手掌和龙头均在无遮挡通道上。\n\n光源集中在金色光点、龙头边缘和云层受光面，形成由中心向外扩散的暖光。女子脸部与白衣明亮，眼窝和褶皱保留柔和阴影。蓝鳞在暗部深沉，金边反射云光，背景天空清透蓝灰，上方较暗，下方云海较亮。\n\n女子橙金衣摆、龙身曲线和云层旋涡互相穿插。衣摆主要覆盖左下岩台，龙鬃越过云面，须毛伸向女子一侧。覆盖关系保持稳定，没有让发光粒子遮住五官，也没有把人物与龙错误合成到同一平面。\n\n材质差异明确：女子纱衣轻薄透明，长发柔韧，头饰坚硬金属；龙鳞细密有硬质反光，须毛丝状，云气蓬松。岩台粗糙深色，与上方发光云层形成重量对比。白金衣裙在暖光中仍保留白色层次，不被金色完全吞没。\n\n岩台位于最左下，粗糙深色表面承接衣摆与金边光。平台之外没有可辨地面，人物与龙的悬空关系由云层和体量表达。左手被袖摆部分遮住并向下垂落，不与右手形成对称动作，身体重心没有明显偏移。\n\n巨龙张口、犄角、眼部和须毛确定头部方向，身体沿右上向中央盘回。金鬃覆盖部分蓝鳞，颈部和躯干鳞片连续，云层只遮后段。伸出的前爪与云雾保持层次，没有踩在女子岩台上。\n\n金色粒子由掌心向外逐渐变疏，指尖附近较亮，发丝和云缘只有少量微光。它们不是额外人物或物件，而是动作光效。女子白衣、龙鳞与云层亮度依次变化，召唤成为唯一集中事件。\n\n女子的橙金衣摆覆盖部分岩台，龙鬃越过云面，须毛伸向女子一侧。脸、手掌和龙头处于无遮挡通道。透视平视略仰，同时保留人物全身、龙头和盘绕龙身，三者不合成同一平面。\n\n画面庄严神秘，像一次正在发生的召唤。女子没有迈步，动作集中在抬掌和释放光点；巨龙盘绕悬停，头部朝向女子。女子的白金衣装与巨龙的蓝金鳞甲形成主体反差，金色粒子又把二者联系起来。近处掌心光点最亮，远处云缘微光渐弱，形成由动作向环境扩散的层次。龙鬃与女子发丝朝不同方向飘动，金边在两者表面形成相似光泽，盘绕云涡则保持连续流动。星点沿发丝、掌心、龙鬃和云缘分布，增强微弱运动，没有新增其他人物或物件，整体保持安静而强烈的神话张力。",
+        "moss_seed": 78003
+      },
+      "pair_id": "T03",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "6d4a7c32eb6b959432b939d5bfb9972267d9cbec65c99860a4297ea927ce70d9",
+        "pair_text_sha256": {
+          "zh": "c7b93aac99b744f5534ba9d6c04cd266a604a29d992959e72c1e41c6c6166279",
+          "en": "fd0b4ad62de7063b9294af6e1e11de0d022f668ffbca9f8359d0f48a3f0c8647"
+        },
+        "title": "举袖对龙",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T03_EN",
+      "variant": "baseline",
+      "graph": "X2_T03_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s02",
+      "parameters": {
+        "prompt": "In a wide mythical scene, a woman in a white-and-gold dress stands on a dark ledge at the lower left and raises her right hand toward a great dragon. She occupies the left third; the dragon coils on the right and extends into the upper center. Her palm faces the viewer, with golden points of light opening above her fingertips in a clear spellcasting or summoning gesture.\n\nShe faces forward, her face slightly lifted, gazing between the light above her palm and the dragon's head. Black hair streams to both sides, some strands crossing her face. Fine branching gold ornaments form a crown, with beads at its center and sides, leaving her face visible.\n\nHer right forearm rises nearly vertically, wrist relaxed and fingers open, with golden particles gathered around the palm. Her left hand hangs lower, partly hidden by a sleeve; whether it touches cloth or the ledge is uncertain. Long skirts conceal both feet and their exact placement.\n\nCream, pale gold, and orange-gold define her clothing. A broad translucent outer robe trails toward the lower left, over a soft white and champagne inner dress gathered by a gold belt. Orange-gold fabric rotates from the waist toward the lower right, covering part of the rock and merging with clouds in continuous flowing lines.\n\nThe dragon is clearly Eastern in form. Its head faces left and turns slightly toward the viewer, with branching horns, golden mane, long whiskers, and an open mouth. Blue-gold scales cover its head, neck, and coiled body; eyes, nose, and teeth are discernible. The body arcs across the upper right and coils back toward the center, its rear hidden by clouds.\n\nLimbs appear through the mist. One foreclaw near the lower middle extends above the clouds with curved toes. Other limbs are obscured by the body or clouds, leaving their full number and contacts uncertain. The dragon is airborne, with a gap between it and the woman.\n\nHer raised arm, the dragon's turned head, and drifting whiskers link them visually. The composition rises from her lower-left position to the head on the right and the curved body above. A level-to-low view preserves her full figure and the dragon's head. Her face, palm, and the dragon's head remain unobstructed.\n\nLight concentrates on the particles, the dragon's head edge, and illuminated clouds, spreading warmth outward. Her face and pale clothing are bright, with soft shadows in the eyes and folds. Blue scales darken in shadow while gold edges reflect the cloud light. The sky is clear blue-gray, darker above and brighter below.\n\nOrange-gold fabric, the dragon's curves, and cloud vortices interweave. Her hem covers the lower-left rock, the mane crosses cloud surfaces, and whiskers extend toward her. Visible layers overlap throughout; particles leave the facial features uncovered, and the woman and dragon appear on separate planes.\n\nGauze, hair, metal, scales, whiskers, clouds, and rough rock remain materially distinct. The scene feels solemn and mysterious: a still woman, a suspended dragon, and a summoning concentrated in her palm.",
+        "moss_seed": 78003
+      },
+      "pair_id": "T03",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "6d4a7c32eb6b959432b939d5bfb9972267d9cbec65c99860a4297ea927ce70d9",
+        "pair_text_sha256": {
+          "zh": "c7b93aac99b744f5534ba9d6c04cd266a604a29d992959e72c1e41c6c6166279",
+          "en": "fd0b4ad62de7063b9294af6e1e11de0d022f668ffbca9f8359d0f48a3f0c8647"
+        },
+        "title": "举袖对龙",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T04_ZH",
+      "variant": "baseline",
+      "graph": "X2_T04_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s03",
+      "parameters": {
+        "prompt": "真人风格秀场。中央及后方有多名黑色西装、白色内搭人物，双手或单手持长剑向前走，摄影师在左右两侧边缘。前后人物互相遮挡，左右设备被裁切。冷蓝顶光从上方照下，红毯反光，烟雾呈体积光。材质为西装布料、金属和地毯，无拟人角色。",
+        "moss_seed": 78004
+      },
+      "pair_id": "T04",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "306feb41d537d31e6762efd1c8dded3ebf3b33a638083357b8d22edbc89e7e82",
+        "pair_text_sha256": {
+          "zh": "a5ab3b4800a74f1aa77ee55b81ad4e539f2c7f224b87024d7421e059e757fd27",
+          "en": "46ce8da98e893bedb89680e83d4bea7e5fb7ac04a7c1f83fcfe82fa0c140ab05"
+        },
+        "title": "西装长剑红毯",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T04_EN",
+      "variant": "baseline",
+      "graph": "X2_T04_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s03",
+      "parameters": {
+        "prompt": "Live-action runway frame. Several people in black suits and white inner garments walk toward the camera along a red carpet, holding long swords. Photographers and equipment occupy both side edges. Foreground figures partly hide those behind, and side equipment is cropped. Cool blue overhead lights pass through haze above the reflective carpet. Materials include suiting fabric, white cloth, metal and carpet. No anthropomorphic character.",
+        "moss_seed": 78004
+      },
+      "pair_id": "T04",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "306feb41d537d31e6762efd1c8dded3ebf3b33a638083357b8d22edbc89e7e82",
+        "pair_text_sha256": {
+          "zh": "a5ab3b4800a74f1aa77ee55b81ad4e539f2c7f224b87024d7421e059e757fd27",
+          "en": "46ce8da98e893bedb89680e83d4bea7e5fb7ac04a7c1f83fcfe82fa0c140ab05"
+        },
+        "title": "西装长剑红毯",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T05_ZH",
+      "variant": "baseline",
+      "graph": "X2_T05_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s03",
+      "parameters": {
+        "prompt": "宽幅高空云海之上，一条宽阔的白色石阶长桥从画面底部向中央偏上的宫殿延伸。桥面、台阶和两侧栏杆构成强烈中轴对称，宫殿坐落在阶梯尽头的高台上。下部有两名人物，一前一后沿台阶上行，红衣披风人物在近处，浅色长袍人物在稍远处。\n\n近处人物披着完整展开的红色长披风，衣摆向左下后方飘起。头部和上半身从背后可见，具体性别、年龄与面部特征不确定，因为始终背对镜头。身体朝宫殿方向前倾，步伐正在向上，靠近镜头的脚似乎落在台阶上。\n\n另一只脚的状态被披风和台阶边缘部分遮住。稍远处人物穿浅色或米白长袍，轮廓较窄，位于红衣人物右后方，同样背向镜头、面向宫殿前行。头部发型和帽饰无法辨认，双臂被衣袖与距离遮住，手部动作不确定。\n\n两人保持约一个身位的距离，没有牵手、碰撞或明显互动。由于视角来自背后，两人的视线都不可见，只能由身体朝向推断前进方向。红衣人物与台阶的接触较明确，浅色人物的落脚点较小，细节受栏杆投影影响。\n\n石阶从前景向远处逐渐变窄，两人没有离开桥面。红色披风虽然越出身体轮廓，却没有遮住后方浅色人物。近景台阶边缘、石缝和鞋附近接触区最清楚，远处人物只能辨认衣色、体态和朝向前进的方向。\n\n宫殿位于中央偏上，由多层重檐大殿、侧翼楼阁和宽阔平台组成。主殿屋顶为深青绿色，屋脊和檐角带金饰，墙体在云光中呈暖褐与白色。正对阶梯的入口形成纵向焦点，前方没有额外人物。\n\n白色石桥两侧排列连续雕花栏杆和立柱，柱头有圆润兽形或莲瓣状雕刻，近处清楚、远处简化。栏杆随透视向宫殿收拢，桥下不是水面，而是翻涌云海。桥面洁白，局部台阶边缘带浅蓝阴影，显示高度和厚度。\n\n云层覆盖左右及下方，在桥两侧形成厚重白与蓝灰团块，远处逐渐变薄。宫殿像浮在云海尽头，左右建筑部分被云雾吞没。近景栏杆与台阶清晰，中景人物较小，远景宫殿和云海层次依次减弱。\n\n天空占上半部，清澈深蓝，靠近地平线渐变为淡青与粉桃。左上方有一条细长流星或彗星尾迹，从边缘斜向右上，亮度不高但轮廓清楚。它位于宫殿上方，不接触建筑。云顶和栏杆受低角度暖光照射，背光面保持冷蓝。\n\n主色为石桥米白、宫殿深青绿、天空蓝和云层灰白，红色披风是下方唯一强烈暖色点。光从右后方照来，在白色石材上留下金边。石阶平滑但有磨损层次，栏杆雕刻坚硬，宫殿木构与瓦片清晰，云气柔软无固定边缘。\n\n红衣人物身体向宫殿前进，披风向坐下后方展开；浅色人物没有相同披风，轮廓更像直立长袍。两人都背向观众，不补写五官和视线，只依靠头肩角度、衣摆和前后位置判断上行。\n\n石桥中轴从底部指向宫殿入口，两侧栏杆对称延伸。近处柱头和踏步完整，远处逐渐简化，云海从桥下和两侧包围。主殿高于侧翼，入口、阶梯与云层开口形成连续通道，没有其他道路分叉。\n\n流星尾迹在天空左上，与桥的中轴分开，不落在宫殿屋脊上。右后方暖光塑造白色石材边缘，红披风因面积小而醒目。浅色人物在红衣人物后方的台阶上，衣色和距离始终可区分。\n\n白色桥面、深青屋顶、蓝天空和灰白云层构成主色，红披风是下方唯一强暖色。近景石缝与脚部接触清楚，中景人物较小，远景宫殿渐隐。比例从脚步延伸到天宫，没有额外人物或建筑动作。\n\n整体安静辽阔，带有向高处前进的仪式感。两人没有激烈动作，只有沿石阶上行；长桥提供方向，宫殿提供终点，云海提供悬浮高度。红色披风在近处展开，浅色长袍在后方收拢，一前一后的节奏清楚。白色栏杆从中轴向两侧展开，宫殿入口正对来路，流星只在天空留下细长尾迹。近处石材的磨损与远处瓦片的细密形成距离变化，云层在桥下翻涌却不覆盖踏步。比例稳定，红与浅色服装区分明确，空间从近处脚步延伸到远处天宫，云海与石桥共同强化不断上升的纵深感和天宫尺度。",
+        "moss_seed": 78005
+      },
+      "pair_id": "T05",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "b3491e08b85da1ff2bdb5abf48329ab0348c394d8abcf8aed4eb6b71c34d5789",
+        "pair_text_sha256": {
+          "zh": "091a06bd53ccd1eeaca6e9f68cdf0b0f3db1fda021155c961b4e70f9c07c2c01",
+          "en": "2a791c459aa2932ea5210485cdccbe10251af8091ce7c4e2c027673c96cb8fcb"
+        },
+        "title": "云台远阶",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T05_EN",
+      "variant": "baseline",
+      "graph": "X2_T05_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s03",
+      "parameters": {
+        "prompt": "Above a wide sea of clouds, a broad white stone stairway runs from the bottom toward a palace in the upper center. The deck, steps, and railings create strong central symmetry, with the palace on a high platform at the far end. Two figures walk uphill in the lower distance: a red-cloaked figure is nearer, and a pale-robed figure follows.\n\nThe nearer figure wears a fully spread red cloak, its hem lifting toward the lower left. The back of the head and torso are visible, but exact sex, age, and facial features are uncertain because the figure faces away. The body leans toward the palace while stepping upward, and the foot closer to the viewer appears to touch a step.\n\nThe other foot is partly hidden by the cloak and stair edge. The farther figure wears a pale or cream robe and has a narrower silhouette, standing behind and slightly to the right. This person also faces away and walks toward the palace. Hair and headwear cannot be identified; sleeves and distance conceal the arms and hand actions.\n\nThe pair remains about one body length apart, without holding hands, colliding, or interacting overtly. Their gaze is invisible from behind, so direction is inferred from body orientation. Contact with the steps is clearer for the red figure; the pale figure's foot placement is smaller and affected by railing shadows.\n\nThe stairway narrows into the distance while both figures remain on the bridge. The red cloak extends beyond its wearer without covering the pale person behind. Nearby step edges, stone joints, and foot contacts are clear, while distant figures show mainly clothing color, posture, and direction.\n\nThe palace consists of a multi-tiered main hall, side towers, and broad platforms. Dark teal-green roofs have golden ridges and upturned corners; walls appear warm brown and white in the cloud light. The entrance facing the stairway forms a vertical focal point, with no extra people before it.\n\nWhite railings and carved posts line both sides. Rounded beast-like or lotus-like capitals are detailed nearby and simplified farther away. The railings converge toward the palace. Clouds rather than water lie beneath the bridge. The white deck carries pale blue shadows along step edges, emphasizing height and thickness.\n\nClouds fill both sides and the lower frame in dense white and blue-gray masses, thinning farther away. Side buildings disappear into mist. Railings and steps are crisp nearby, figures small in the middle distance, and palace and clouds recede in successive layers.\n\nThe upper sky is deep blue, fading to pale cyan and peach near the horizon. A thin meteor or comet trail slants from the upper-left edge toward the upper right, dim but distinct and separate from the palace. Low warm light catches cloud tops and railings, while shaded surfaces remain cool blue.\n\nCream stone, teal roofs, blue sky, and clouds frame the red cloak. Golden edges, worn steps, hard carvings, and soft vapor create a quiet, ceremonially upward journey toward the distant palace.",
+        "moss_seed": 78005
+      },
+      "pair_id": "T05",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "b3491e08b85da1ff2bdb5abf48329ab0348c394d8abcf8aed4eb6b71c34d5789",
+        "pair_text_sha256": {
+          "zh": "091a06bd53ccd1eeaca6e9f68cdf0b0f3db1fda021155c961b4e70f9c07c2c01",
+          "en": "2a791c459aa2932ea5210485cdccbe10251af8091ce7c4e2c027673c96cb8fcb"
+        },
+        "title": "云台远阶",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T06_ZH",
+      "variant": "baseline",
+      "graph": "X2_T06_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s04",
+      "parameters": {
+        "prompt": "真人风格舞台，白虎是真实动物而非画中角色。左侧前景1只白虎，中央有多名白蓝古装人物，后方有摄影师、白色车辆和青城书法标牌。白虎遮挡左下区域，人物前后重叠，左右边缘设备略有裁切。冷蓝舞台光照亮中央，毛皮、轻纱、纸牌和摄影设备材质清楚。",
+        "moss_seed": 78006
+      },
+      "pair_id": "T06",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "8d103ae509a821fb4b386f10dc17a64883a68e4cc9892afcab8606d6c09ac620",
+        "pair_text_sha256": {
+          "zh": "5553ba76af063732defc32a557e622460c54bf3ee3bb1a3dd80ff9ac1613d61b",
+          "en": "a5c5f91e218a684dbdbb48e03804b89d61a83beb385c00e1939c130ca36fa641"
+        },
+        "title": "青城白虎台",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T06_EN",
+      "variant": "baseline",
+      "graph": "X2_T06_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s04",
+      "parameters": {
+        "prompt": "Live-action stage frame with a white tiger, a real animal rather than a painted character, resting in the left foreground. Several people in pale blue and white period clothing gather at center, with photographers, a white vehicle and calligraphy reading Qingcheng behind. The tiger hides part of the lower-left area; figures overlap, and side equipment is slightly cropped. Cool blue stage light brightens the center. Fur, gauze, calligraphy board and camera equipment are visible.",
+        "moss_seed": 78006
+      },
+      "pair_id": "T06",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "8d103ae509a821fb4b386f10dc17a64883a68e4cc9892afcab8606d6c09ac620",
+        "pair_text_sha256": {
+          "zh": "5553ba76af063732defc32a557e622460c54bf3ee3bb1a3dd80ff9ac1613d61b",
+          "en": "a5c5f91e218a684dbdbb48e03804b89d61a83beb385c00e1939c130ca36fa641"
+        },
+        "title": "青城白虎台",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T07_ZH",
+      "variant": "baseline",
+      "graph": "X2_T07_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s04",
+      "parameters": {
+        "prompt": "宽幅画面中，一名身着宽袖红色古装长袍的女子背对镜头，独自站在云海之上的白色石栏旁，远处是由层叠宫殿、金色屋顶和漫长石阶构成的中式天宫建筑群。女子乌黑长发披至腰下，发丝与衣摆被风持续吹向画面左侧，她是画面中唯一清晰可辨的近景人物，面部完全不可见。\n\n她的站姿稳定而安静，双脚落在前方石台上，身体略微朝向正前方，红色外袍从肩背垂落并在身后向左侧大幅展开，袖口与裙摆形成连续而松弛的弧线。长发没有束起，浓密发束在颈后分成数股，部分被风拉成细长线条，和红色衣袖交织；她没有抬手，也没有明显的手部动作。\n\n镜头从她身后略高处观察，人物位于画面下方中央，头顶与远殿之间保留完整的天空与云层距离。她没有回头，肩背形成清晰的深色轮廓。红色衣袖在左侧反复翻卷，较窄的一侧贴近身体，较宽的一侧几乎碰到白色栏杆，衣袖与栏杆因此在局部发生前后遮挡。\n\n建筑群沿画面中轴层层退向远方，最高处是一座体量最大的宫殿，重檐与屋脊在天空下形成清晰的横向轮廓。下方屋顶高低错落，越靠近画面下方越宽，越靠近远处越密集，形成由近及远的纵深，而不是平铺排列。\n\n一条很长的中央石阶从女子所站的平台通向远处主殿，两侧排列着规整的低矮栏墙与小灯柱。石阶表面被照亮成浅金色，中线笔直，成为整幅画面最明确的透视引导线；远处石阶上似乎有数个极小的移动人影，但距离太远，数量和身份均不确定。\n\n主殿屋脊在逆光中呈深褐色，正面门窗被雾气和距离压缩成细小暗格。两侧配殿的金色屋檐随透视逐渐收窄，栏杆转角与灯柱的排列重复却不完全相同，显示建筑同时向高处和远处延伸，而不是只有一座孤立宫殿。\n\n画面最前方是白色石质回廊与护栏，左侧阶梯向下延伸，右侧护栏沿平台转折，柱头与栏杆细节完整。它们从下缘包围女子，却不过度遮挡她的背部；女子身后留出大片通向宫殿的空间，脚边与栏杆之间没有其他大型道具。\n\n云海从左侧和右侧涌入，低处云团遮住部分宫殿基座，高处云团则在主殿周围散开。近景云层厚实、呈团块状，远景云层轻薄，使建筑像漂浮在云层之上。云与建筑的交界没有生硬切断，而是彼此渗透。\n\n天空占据上半部，主色为深蓝与青蓝，云隙中透出大片暖橙、浅金和淡粉。左上方的蓝黑天幕中有一道细长亮迹斜穿而过，周围散布少量细小亮点，像流星余晖；具体成因不明，只保留其细长、明亮、斜向的视觉形态。\n\n左右云量并不完全对称，左侧更低更厚，右侧更高更散。天空中央保留一条通透的蓝色通道，使中央石阶和主殿不被云层吞没；暖色云团沿通道两侧堆叠，让视线仍能向远处集中。\n\n主光来自右上方偏后的位置，照亮金色屋顶、白色石栏和云顶边缘，在主殿墙面与屋檐下留下较深的阴影。女子背部没有受到同等强度的正面补光，红袍整体偏暗，只有局部边缘被暖光提亮，形成安静的深色背影。\n\n色彩以朱红、鎏金、象牙白和青蓝为主，红色集中在女子长袍及风中翻卷的衣摆，金色分布在屋顶、灯柱和石阶反光，白色用于近处石栏与部分云层，青蓝则贯穿天空和阴影中的远处屋檐。暖色与冷色没有互相覆盖，而是按区域形成对照。\n\n宫殿屋顶呈现金属覆瓦的细密光泽，屋脊与檐角有清晰的结构起伏；白色石栏带轻微风化和雕刻纹理，边缘被阳光照得干净。女子红袍则是柔软的织物，表面有细碎纹样与厚重垂褶，和坚硬的石木建筑形成材质差异。\n\n衣料纹样只在局部反光中显露，不构成额外图案主体。石栏雕花在近处清楚，到了中景便融成连续的白色带；这种清晰度变化让女子、脚下平台与远处天宫呈现不同景深，人物的背影轮廓在背景细节中依然清楚。\n\n画面具有电影式大场景构图和东方幻想氛围，细节丰富但观看中心始终是女子的背影与远方宫殿。云层体积、建筑透视和飘动衣摆共同造成缓慢上升的视觉感受，整体庄严、辽远，带有静默等待或即将远行的情绪，不出现写实城市元素，也不把画面处理成平面装饰画。",
+        "moss_seed": 78007
+      },
+      "pair_id": "T07",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "ce0cee4408ecc9d0d4eccb689ca197dada555583f08fe3009fe386f17cc6157d",
+        "pair_text_sha256": {
+          "zh": "57872ef1e4373c5bce214b3528ffb1da6aa8d9a5bc6de959731cc9337f23c3d6",
+          "en": "5151bf8162f3a234137fd598eee5fd5db7afd650fc3288c90809e4b5a2a35de4"
+        },
+        "title": "红袍临阶",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T07_EN",
+      "variant": "baseline",
+      "graph": "X2_T07_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s04",
+      "parameters": {
+        "prompt": "In a wide frame, a woman in a crimson ancient-style robe stands alone beside a white railing above the clouds, seen from behind. Beyond her is a monumental Chinese palace complex with golden roofs and a long staircase. Her black hair reaches her waist and streams left. She is the only clear near figure; her face is invisible.\n\nHer feet are planted, her body facing the palace. The robe spreads leftward, while sleeves and hem curve in the wind. Dark hair crosses the fabric. Her hands are lowered without a gesture or object. The camera looks slightly down from behind; one broad sleeve nearly meets the railing, creating partial overlap.\n\nThe architectural complex recedes along the central axis. The largest hall sits at the highest point, its stacked eaves forming a broad, unmistakable silhouette. Smaller roofs overlap below it, becoming denser and narrower toward the distance. Their arrangement creates strong depth rather than a flat skyline.\n\nA straight staircase connects the woman's terrace to the main hall. Regular low parapets and slender lamp posts line both sides. Sunlit stone treads form a bright golden path and the principal perspective guide. Several minute moving figures may appear far up the stairs, but their number and identity are unclear at this distance.\n\nWhite corridors frame the foreground. Steps descend left, while the railing turns right without hiding her back. Clouds from both sides conceal palace foundations. Near clouds are thick; distant clouds are thin around upper roofs. Their blending boundaries make the architecture appear suspended.\n\nDeep blue sky opens between warm orange, gold, and pink clouds. A thin luminous streak crosses the upper-left sky with sparse sparks; its cause is unclear. Clouds are lower and denser left, higher and more scattered right.\n\nLight comes from the upper right behind the scene, catching tiles, railings, and cloud edges. Eaves remain shaded. The woman's back receives little frontal fill, leaving her robe dark except at selected edges.\n\nVermilion, gold, ivory white, and cyan blue dominate. Red concentrates on the robe; gold covers roofs, lamps, and stair reflections. White defines stonework and cloud, while blue runs through sky and shaded eaves.\n\nRoof tiles have metallic sheen and crisp ridges. Railings show carving and worn edges. The robe is soft cloth with small patterns and heavy folds, contrasting with masonry and timber. Near carvings merge into white bands at middle distance.\n\nThis cinematic fantasy vista centers on the woman's back and distant palace. Clouds, deep perspective, and drifting cloth suggest solemn, remote anticipation or departure without adding figures or becoming flat decorative art.",
+        "moss_seed": 78007
+      },
+      "pair_id": "T07",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "ce0cee4408ecc9d0d4eccb689ca197dada555583f08fe3009fe386f17cc6157d",
+        "pair_text_sha256": {
+          "zh": "57872ef1e4373c5bce214b3528ffb1da6aa8d9a5bc6de959731cc9337f23c3d6",
+          "en": "5151bf8162f3a234137fd598eee5fd5db7afd650fc3288c90809e4b5a2a35de4"
+        },
+        "title": "红袍临阶",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T08_ZH",
+      "variant": "baseline",
+      "graph": "X2_T08_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s05",
+      "parameters": {
+        "prompt": "真人风格长镜头。中央1名红衣女性手提灯笼，周围有多名古装人物，前后形成长队。两侧红幔和前排人物遮挡后排，左右边缘人物被裁切。红金暖光从灯笼和上方灯位照下，刺绣袍服、灯笼和幔帐质感突出。上方有唐字横幅，无拟人角色。",
+        "moss_seed": 78008
+      },
+      "pair_id": "T08",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "99365d8ae1949ae9993be78d4708e7d86041e36023b8a7300686b509a83da124",
+        "pair_text_sha256": {
+          "zh": "b3fb30b73fc3436b41ed0f3e2aed6786ae22c3f5b0831e1046de451101097bf8",
+          "en": "59a2b8473f7f3cf35ff1cf80d2bf879fbe98772dfd41e45cad54d80646d3ed43"
+        },
+        "title": "唐字红幔长队",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T08_EN",
+      "variant": "baseline",
+      "graph": "X2_T08_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s05",
+      "parameters": {
+        "prompt": "Live-action continuous fashion frame. One woman in red holds a lantern at center, surrounded by many period-costumed figures arranged in a deep procession. Red drapes and front rows hide people behind; figures at both edges are cropped. Warm red-and-gold light comes from lanterns and overhead sources. Embroidered robes, lanterns and drapes dominate the materials. A banner above contains Tang calligraphy. No anthropomorphic character.",
+        "moss_seed": 78008
+      },
+      "pair_id": "T08",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "99365d8ae1949ae9993be78d4708e7d86041e36023b8a7300686b509a83da124",
+        "pair_text_sha256": {
+          "zh": "b3fb30b73fc3436b41ed0f3e2aed6786ae22c3f5b0831e1046de451101097bf8",
+          "en": "59a2b8473f7f3cf35ff1cf80d2bf879fbe98772dfd41e45cad54d80646d3ed43"
+        },
+        "title": "唐字红幔长队",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T09_ZH",
+      "variant": "baseline",
+      "graph": "X2_T09_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s05",
+      "parameters": {
+        "prompt": "宽幅画面里，一名身穿象牙白与浅金古装长裙的年轻女子位于画面右侧，身体略微侧转，脸正对镜头并稍向左偏。她处在红白花瓣、浅色布带与金蓝色涡流环绕的中心，乌黑长发挽成高髻，仍有长发丝垂落面颊，双手的动作被旋转衣料部分遮挡。\n\n她的头微微向右倾，眉毛、眼睛和鼻梁都清晰可见，目光看向镜头方向，嘴唇轻闭。左侧面颊被碎发与半透明花瓣擦过，发丝贴在额前和太阳穴附近，右侧长发沿肩后披落。面部没有被布料遮住主要五官，但周边花屑密度很高。\n\n镜头以较近距离拍摄半身与上部衣裙，她的面部处在画面右侧三分之一区域，头部上方留出不多的蓝色空间。高髻只露出部分发簪式结构，具体饰品形态不清楚；黑发在暖光下呈细腻光泽，与周围明亮花瓣形成明暗分隔。\n\n女子穿着低领、宽袖、层叠式长裙，胸前与袖缘有精细的金色纹饰，腰间可见浅色束带。布料从肩部向两侧打开，在身体周围形成宽阔的漩涡，一部分遮挡腰腹，另一部分拖向画面下方。衣料并非静止垂落，而是像被气流托起并不断旋转。\n\n她的右手在画面右下区域抬起，手指握住一团浅色织物或飘带，具体握持物与手指交叠关系不清楚。左手藏在胸前的衣料与花瓣之间，无法确认是否也在抓握布带；两只手都没有触碰明确道具，只与旋转中的衣裙发生接触。\n\n右前臂从宽袖口伸出，手腕附近有花瓣和浅色飘带交错，手指因此只露出局部。肘部被另一层衣料遮住，无法判断手臂弯曲角度；腰侧布料则同时压住部分前臂，使手、袖与飘带的前后关系保持一定模糊。\n\n画面的视觉中心偏向左侧，红白相间的花瓣与细小碎屑沿弧线从左上向下再向右回卷，形成逆时针旋转的动势。女子并不位于涡心，而是被这股旋流包围在右侧，身体轮廓因此偶尔与花瓣叠合，但脸部和肩膀仍保持可辨。\n\n大量白色、淡粉色花朵和花瓣在前后景同时出现。前景花瓣尺寸较大、边缘失焦，呈半透明薄膜状；中景花瓣细小锐利，紧贴女子的头发、肩部和裙面；远景花瓣则被压缩成金白色纹理。无法准确判断花的总数，只能用大量与若干描述。\n\n旋流各层的运动方向并不完全一致，外侧花瓣较分散，内侧红色带更连续，靠近女子身体的白色花瓣则附着在衣褶间。前景模糊花片偶尔切过画面边缘，中景细小花屑贴着她的轮廓，远景只留下流动纹理，层次因此分明。\n\n女子身后是深蓝与青蓝交织的空旷背景，只有少量暗色区域从旋流缝隙中透出。红白花带在蓝底上形成强烈的冷暖对照，金色闪点散布其间。背景没有可辨认的建筑或树木，空间更像抽象的天光与花风交织之处。\n\n光线从画面右上方照向女子的脸和肩部，在她的鼻翼、下巴与颈部留下柔和但明确的阴影。白光同时穿透近景花瓣，使花瓣边缘发亮。左侧旋转花流较暗，红绸内部呈深酒红，只有凸起的褶皱边缘获得高光。\n\n主色为象牙白、浅金、朱红、深红与青蓝，另有少量淡粉。女子的衣裙和部分布带接近白金色，与左侧的大面积红色形成分层；青蓝只从背景与少量反光布面露出，没有被红白花流完全覆盖。\n\n白色衣料轻薄、半透明，褶皱处叠加出多层阴影，金色纹样细密但不生硬。红色布带表面光滑，转动时出现连续的高光带。花瓣与花屑质感脆弱，边缘薄而透光，和人体肌肤、发丝及织物的光滑度形成区别。\n\n女子皮肤保持自然肤色与柔和肤质，鼻梁和颧骨处有细小高光，没有被花光染成纯白或纯金。黑发呈束状，表面反光比红白布带更集中；半透明花瓣则允许背景颜色透过，三种材质在同一条轮廓线上叠压，却没有失去各自差异。\n\n整体是高饱和、强动势的东方幻想人像，采用人物与旋流错位叠压的构图。女子的面容清晰而克制，周围花瓣和衣带却高速翻卷，形成静与动的反差。画面保留电影镜头般的景深、细腻皮肤和真实布料，不增加头饰珠宝、动物或其他物件，也不把人物改成正面端坐姿势。",
+        "moss_seed": 78009
+      },
+      "pair_id": "T09",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "ce58167833fad49dfdcbb666e9cf4bc9a3e9b0cd7cc1dd5701634cc64e94eade",
+        "pair_text_sha256": {
+          "zh": "8228381e79be463ace7d3b833730dca72272e24fe5d2726dddbefe33f8e0b98d",
+          "en": "5c7ce47340505c22c63b8aea46f46bfe7792ec0a8efb76dc7c690eb31a92b438"
+        },
+        "title": "回首绸涡",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T09_EN",
+      "variant": "baseline",
+      "graph": "X2_T09_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s05",
+      "parameters": {
+        "prompt": "In a wide frame, a young woman in an ivory-and-pale-gold ancient-style dress occupies the right, her torso turned slightly while her face looks toward the camera, angled left. She is surrounded by red-and-white petals, pale ribbons, and a blue-and-gold vortex. Her black hair is in a high bun with loose strands beside her cheeks; both hands are partly hidden by moving fabric.\n\nHer head tilts right. Her eyebrows, eyes, nose, and closed lips are clear as she looks at the viewer. Hair and translucent petals brush her left cheek; longer locks fall behind her right shoulder. The close framing places her face at the right third, with little blue space above. A small hair ornament is only partly visible and its form is unclear.\n\nShe wears a layered, low-neckline dress with wide sleeves, gold patterns at the chest and cuffs, and a pale waist sash. Cloth opens from her shoulders into a broad swirl, covering her abdomen and sweeping downward. It is lifted and turned by air rather than hanging still.\n\nHer right hand rises at lower right and appears to hold pale fabric or ribbon, but the object and finger overlap are unclear. Her left hand is hidden behind chest-level cloth and petals. Her right forearm emerges from a sleeve; petals and streamers cross the wrist, while other cloth hides the elbow and obscures its angle.\n\nThe vortex's visual center is left of the woman. Petals and debris curve downward and back toward the right. Outer petals are scattered, inner red bands more continuous, and white petals cling to folds near her body. Blurred foreground blossoms cut across the frame edges, midground petals cross her outline, and distant petals become flowing gold-white texture. Their total number is indefinite.\n\nBehind her, deep and cyan blue alternate with darker gaps. Red-and-white bands contrast with the cool background, and golden flecks scatter between them. No building or tree is identifiable, leaving an abstract space of sky-light and flower-bearing wind.\n\nLight from the upper right illuminates her face and shoulder, leaving soft shadows at the nose, chin, and neck. Foreground petals glow at their rims. The left current is darker, while deep wine-red ribbon folds alternate with narrow highlights.\n\nIvory white, pale gold, vermilion, deep red, cyan blue, and blush pink dominate. Her white-gold dress separates from the broad red mass on the left; blue appears in the background and a few reflective folds.\n\nThe thin white dress is partly translucent, with layered fold shadows and fine gold ornament. Red ribbons are smooth and continuously highlighted. Petals have fragile translucent edges. Her skin remains natural, with small highlights on the nose and cheekbones; bundled black hair reflects more strongly than the fabric.\n\nThis highly saturated East Asian fantasy portrait overlaps the woman with the rushing current. Her expression stays calm against moving petals and ribbons, with cinematic depth, detailed skin, and believable cloth. No jewelry, animals, or new objects are added, and the pose is not changed into a frontal seated portrait.",
+        "moss_seed": 78009
+      },
+      "pair_id": "T09",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "ce58167833fad49dfdcbb666e9cf4bc9a3e9b0cd7cc1dd5701634cc64e94eade",
+        "pair_text_sha256": {
+          "zh": "8228381e79be463ace7d3b833730dca72272e24fe5d2726dddbefe33f8e0b98d",
+          "en": "5c7ce47340505c22c63b8aea46f46bfe7792ec0a8efb76dc7c690eb31a92b438"
+        },
+        "title": "回首绸涡",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T10_ZH",
+      "variant": "baseline",
+      "graph": "X2_T10_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s06",
+      "parameters": {
+        "prompt": "真人风格中近景。中央1名浅色古装女性持细长兵器，背景有多名相似着装人物和摄影师。前景宽袖与发丝遮挡部分身体，背景被浅蓝散景柔化。左侧人物局部裁切，兵器伸向右缘。柔和正面光配浅蓝高光，轻纱、金属和散景材质清楚，无拟人角色。",
+        "moss_seed": 78010
+      },
+      "pair_id": "T10",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "ea05de2ea2f098dcab9173cfb6ffaf96cf322a60c22fd560a78b68b822633d58",
+        "pair_text_sha256": {
+          "zh": "180399d7b8239046fe82e28e81e20df1635c89ea430dd78da6818a92cd246c53",
+          "en": "5ca0273188d32db4f8b207dbc45f9566238cee9a96ee24210623057601b58363"
+        },
+        "title": "浅蓝花瓣剑影",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T10_EN",
+      "variant": "baseline",
+      "graph": "X2_T10_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s06",
+      "parameters": {
+        "prompt": "Live-action medium close-up. One woman in pale period clothing holds a slender weapon at center, with similarly dressed figures and photographers behind. Foreground sleeves and hair partly cover her body; the background is softened by pale blue bokeh. A left-side figure is cropped and the weapon extends toward the right edge. Soft frontal light combines with pale blue highlights. Gauze, metal and bokeh textures are visible. No anthropomorphic character.",
+        "moss_seed": 78010
+      },
+      "pair_id": "T10",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "ea05de2ea2f098dcab9173cfb6ffaf96cf322a60c22fd560a78b68b822633d58",
+        "pair_text_sha256": {
+          "zh": "180399d7b8239046fe82e28e81e20df1635c89ea430dd78da6818a92cd246c53",
+          "en": "5ca0273188d32db4f8b207dbc45f9566238cee9a96ee24210623057601b58363"
+        },
+        "title": "浅蓝花瓣剑影",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T11_ZH",
+      "variant": "baseline",
+      "graph": "X2_T11_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s06",
+      "parameters": {
+        "prompt": "宽幅画面中，一名穿红色长袍、黑发披腰的女子背对镜头，站在一座狭窄石桥的前段，正对远处巨大的金色与蓝色漩涡。漩涡位于画面中央偏上，像由水浪、云雾和发光颗粒共同卷成的圆环，女子脚下的桥通向环内深处。\n\n近景女子是画面最明确的主体，她静止站立，身体正面朝向前方圆环，头部略微低垂，长发从头顶直落腰际。红色外袍覆盖肩背，浅金、白色和蓝色的长飘带从袍身处被风拉出，向画面右侧和左下方向舒展。\n\n她的双手藏在宽袖与飘带之间，没有可见的持物动作。衣摆在下部展开成较宽的红色区域，和身后浅色桥面形成对比。脚部被袍摆与桥栏局部遮挡，具体鞋履无法看清，只能确认她与石桥表面保持接触。\n\n从她的肩背向下看，外层红袍在腰后形成较深的折沟，浅色飘带则从折沟之间穿过，有的贴在袍面，有的悬到桥栏上方。发尾落在外袍中央，与右侧飘带方向相反，显示头发主要向后垂落，而布带更多受侧向风力影响。人物下摆遮住桥面中线的一部分，袍摆边缘与右侧桥栏之间仍有可见间隙，却没有遮住通向圆环的整体路径。\n\n石桥从画面下方中央向远处延伸，两侧有低矮石栏，桥面狭窄且略有磨损。桥身在云海与深渊之间形成一条清晰的水平纵深线，最后进入圆环中心。桥的远端与漩涡底部相接，但连接处的细节被强光和云雾遮住。\n\n桥面在近处较宽，向远处迅速收窄，栏墙因此形成两条向圆环底部汇聚的边线。左侧栏墙在女子身后仍连续可见，右侧栏墙则被她的红袍和飘带切断。石面接缝随透视逐渐变细，远端桥面几乎与金色水雾融为一体，只剩中央浅色通道提示它的存在。\n\n画面左侧远处还有一名身穿浅色衣服的人影，独立站在桥边或相邻平台上，尺寸远小于近景女子。该人影面向圆环方向，姿态和性别均不明确，也无法判断是否正在行走；只保留其孤立、静止于远方的可见轮廓。\n\n巨大漩涡占据中上部，多层金色水花和泡沫沿环形边缘翻卷，环内呈深蓝与灰褐色，中心有一个更暗的空洞。水流从圆环外缘向下甩落，细碎飞沫与发光尘点环绕周围，形成顺时针向内的旋转纹理。\n\n漩涡左侧连接着漂浮的岩体与断裂地形，岩壁呈垂直切面，顶部有薄云。远处还能看到低矮山脉和散落建筑轮廓，但数量与形制不确定。它们都处在圆环后方或侧方，不抢占近景女子的位置。\n\n云海填满桥下与画面底部，白色和浅金色云团被光从内部照亮。靠近圆环的云更亮、更密集，两侧远景云较薄，能透出下方深色空间。女子和石桥像悬在云层之上，没有可见的陆地支撑。\n\n强光主要来自圆环，向上照亮天空中的细尘，向下照亮女子的头发、红袍边缘和桥面。圆环金边产生耀眼高光，内部则明显变暗。人物不是被正面均匀照亮，而是接受来自前方上方的暖色逆光，轮廓被镶上一层亮边。\n\n色彩由深蓝、青蓝、鎏金、暖白和朱红组成。蓝色集中在环内、天空和飘带，金色集中在水花与光尘，暖白来自云层，朱红来自近景女子的长袍。暗部并不纯黑，仍保留蓝褐色层次。\n\n圆环中的水花有湿润、翻卷、泡沫化的质感，边缘不断碎成水滴；云层柔软且具有体积，桥面则是粗糙石材，接缝和磨损可见。女子衣袍柔软，浅色飘带半透明并带织物纹理，与水流、云雾和石桥形成清楚区分。\n\n圆环内缘的泡沫呈细小颗粒，外缘水幕则更连续，两种水花在强光下都带金色，但边缘清晰度不同。女子红袍吸光较多，因此比金色圆环更暗；浅色飘带受光后接近半透明，在深蓝天空前显出细窄亮边。近处石栏粗糙，远处水面反光平顺，使桥的纵深感进一步加强。\n\n整体是面向巨型天象的东方幻想场景，人物背影、狭窄桥面和中央圆环构成稳定的纵向构图。画面强调尺度和方向感，女子像是准备穿过或正被圆环吸引，但具体动机不明。氛围壮丽、紧张而安静，不添加武器、坐骑、额外人物或明确的结果，也不把旋涡简化成平面图案。",
+        "moss_seed": 78011
+      },
+      "pair_id": "T11",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "86f7dc17e1010f81dbd3b2d64e5dcf876e6ca5079a109a9e9bd6ffa5c69a78ca",
+        "pair_text_sha256": {
+          "zh": "b7a1c7d0b3bcba5c1447cbbc2237d77f1c35fe727da05ef165979ec06ac71bef",
+          "en": "52676112b2302891bdefdf94f5e34a004ce196ded1340c714570fa42b96b5168"
+        },
+        "title": "重环云门",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T11_EN",
+      "variant": "baseline",
+      "graph": "X2_T11_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s06",
+      "parameters": {
+        "prompt": "In a wide frame, a woman with waist-length black hair and a crimson robe stands on a narrow stone bridge, seen from behind and facing a huge blue-and-gold vortex slightly above center. The ring appears formed from water, cloud, and luminous particles, and the bridge leads toward its dark interior.\n\nShe stands still, head slightly lowered, facing the ring. A red outer robe covers her back. Pale-gold, white, and blue streamers stretch rightward and lower left. Deep folds cross her waist as hair falls down the robe's center, opposing the sideward ribbons.\n\nHer hands are hidden by sleeves and streamers, with no visible object. The broad red hem contrasts with the pale bridge. Her feet are partly covered by cloth and railing; shoes are unclear, though contact with the stone is apparent.\n\nThe bridge narrows toward the ring, with parapets forming converging edges. The left railing remains visible behind her; the right is interrupted by her robe and ribbons. Stone joints become finer with distance, and the far deck merges into glare and mist at the ring's base.\n\nA much smaller person in pale clothing stands far left, on the bridge or an adjoining platform. The figure seems to face the vortex, but gender, posture, and movement are unclear.\n\nThe vortex fills the upper middle. Golden spray and foam curl around its rim, enclosing deep-blue and gray-brown water with a darker hollow. Water falls outward, while droplets and glowing dust travel inward in circular paths.\n\nFloating rock and broken terrain attach to the vortex's left, with sheer faces and thin cloud above. Low mountains and scattered building outlines may appear beyond, but their number and form are uncertain. They remain behind or beside the ring.\n\nCloud fills below the bridge and along the bottom. White and pale-gold masses brighten near the ring, while thinner side clouds reveal dark depth. The woman and bridge seem suspended without visible ground support.\n\nMost light comes from the ring, illuminating dust above and the woman's hair, robe edges, and bridge below. The golden rim is intensely bright and the interior dark. Warm light from ahead and above gives the woman a narrow bright outline rather than even frontal illumination.\n\nDeep blue, cyan, metallic gold, warm white, and vermilion dominate. Blue fills the ring, sky, and some streamers; gold marks spray and dust; warm white defines cloud; red belongs to the robe. Shadows retain blue-brown variation.\n\nInner foam is granular, while the outer water curtain is continuous. The red robe absorbs light and stays darker than the golden ring. Pale streamers become translucent with narrow bright edges against the blue sky. Rough near railings contrast with smooth distant reflections, increasing the bridge's depth.\n\nThis East Asian fantasy vista emphasizes scale and direction through the woman's back, narrow bridge, and central ring. She may be approaching or drawn toward the vortex, but her motive is unclear. The mood is magnificent, tense, and quiet, without weapons, mounts, extra figures, a resolved outcome, or a flattened graphic vortex.",
+        "moss_seed": 78011
+      },
+      "pair_id": "T11",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "86f7dc17e1010f81dbd3b2d64e5dcf876e6ca5079a109a9e9bd6ffa5c69a78ca",
+        "pair_text_sha256": {
+          "zh": "b7a1c7d0b3bcba5c1447cbbc2237d77f1c35fe727da05ef165979ec06ac71bef",
+          "en": "52676112b2302891bdefdf94f5e34a004ce196ded1340c714570fa42b96b5168"
+        },
+        "title": "重环云门",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T12_ZH",
+      "variant": "baseline",
+      "graph": "X2_T12_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s08",
+      "parameters": {
+        "prompt": "真人风格动作画面。中央1名红衣女性双手持长剑，后方有多名红衣人物和摄影师。右侧前景红纱遮挡部分衣摆与后排人物，左侧兵器受边缘裁切。红金暖光照亮主体，冷蓝光来自背景。刺绣、金属与薄纱材质清楚，无拟人角色。",
+        "moss_seed": 78012
+      },
+      "pair_id": "T12",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "fa93a0de1355f18fed5768d6afe3053b1e765c43223eae9703b6972b5c3b3dc2",
+        "pair_text_sha256": {
+          "zh": "71dccb4b7d89f1118a8cd29405646d1a8617ec002f4ecca21c8e4a2441eafa78",
+          "en": "2f2c3d5029f8cca5bce3e4169d017a58828f46cddbc9042c5c9e35f6606d132d"
+        },
+        "title": "红纱持剑",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T12_EN",
+      "variant": "baseline",
+      "graph": "X2_T12_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s08",
+      "parameters": {
+        "prompt": "Live-action action frame. One woman in red holds a long sword at center, with red-robed figures and photographers behind. Red gauze crosses the right foreground, covering part of her robe and people behind; the left weapon is cropped. Warm red-and-gold light illuminates the subject against a cool blue background. Embroidery, metal and sheer fabric are visible. No anthropomorphic character.",
+        "moss_seed": 78012
+      },
+      "pair_id": "T12",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "fa93a0de1355f18fed5768d6afe3053b1e765c43223eae9703b6972b5c3b3dc2",
+        "pair_text_sha256": {
+          "zh": "71dccb4b7d89f1118a8cd29405646d1a8617ec002f4ecca21c8e4a2441eafa78",
+          "en": "2f2c3d5029f8cca5bce3e4169d017a58828f46cddbc9042c5c9e35f6606d132d"
+        },
+        "title": "红纱持剑",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T13_ZH",
+      "variant": "baseline",
+      "graph": "X2_T13_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s07",
+      "parameters": {
+        "prompt": "宽幅画面中，一名黑发女子身穿白色长裙、外披红蓝浅色长袍，独自站在画面右侧的临水高台上，身体侧对镜头，望向左侧宏伟的金色宫殿。宫殿占据左半幅，女子与高台占据右半幅，两者之间没有其他清晰人物，云海从宫殿后方一直铺向远处。\n\n女子位于画面横向约四分之三处，体型不大却轮廓清楚。她背对右侧空间，脸部转向左侧，只能看到侧脸与部分下颌，双眼注视宫殿方向。右手自然垂在身侧，左手被衣裙或身体遮挡，无法确认是否持物；她没有明显迈步，双脚站在台面边缘。\n\n她的头顶与上方檐口之间留有云层和天空，脚边则是完整的台面边缘，因此人物在竖直方向也被安放在建筑与云海之间。右侧没有可辨的同行者，画面之外的空间不纳入构图；女子的深色头发和红蓝拖尾让她在明亮宫殿前保持明确轮廓。\n\n她的长发从头顶披至腰下，发尾在女子身后被风拉向右侧。白色内裙垂落至脚边，外层长袍从肩部向画面右下方拖曳，红色、蓝色与象牙白布面形成宽大的尾摆，部分越过台面后悬向外侧。\n\n左侧宫殿由多层楼阁、密集立柱、深挑屋檐和金色装饰构成，建筑前缘从画面左上方斜向延伸到中部。金色立柱带有蓝色或深色纹饰，檐下悬挂细长灯串与流苏，楼层之间夹有云气。屋顶层层压低视线，把观看方向引回中央亮处。\n\n最近的一层屋檐从左上方向右下倾斜，柱列在它下方形成连续竖线；再往后，屋檐边缘逐渐被云雾柔化。建筑内部的亮部与外部蓝天交错，使柱身既不完全清楚也不完全隐没。女子与宫殿之间没有遮挡物，只有台面上的反光把两侧联系起来。\n\n宫殿前方垂落大量细长金色链条，连接上方檐口与下方华丽吊灯。链条数量众多，具体总数无法准确判断；部分近乎垂直，部分因透视略斜。吊灯分布在画面中左部，灯体有多个分支和下垂装饰，在云层前形成重复节奏。\n\n女子所站的高台是平整的浅色石面，右侧边缘以外没有实体地面，只有向下延伸的云海与远处山峦。台面光滑到能够映出女子与宫殿的局部倒影，倒影被细微波纹拉长。她的鞋与台面接触处基本可见，但被拖尾衣摆遮住一部分。\n\n倒影中女子的深色头发位于红蓝衣摆上方，和真实人物的上下关系相反；宫殿倒影则只在左侧出现，没有延伸到女子脚下。台面横向跨度很大，纵向纵深较浅，因此人物虽站在边缘，仍有足够石面承托她的站姿。\n\n背景天空从左侧的暖金色过渡到右侧的深蓝与青蓝，云层在宫殿之间翻涌，又在右下方形成厚重的白色堆积。远处山脉只在云隙中露出少量轮廓，山顶和山脚都被雾气切断，无法判断完整地形。\n\n主要光源来自左上方和宫殿内部，照亮金柱、屋檐与吊灯，产生密集的暖色反射。女子背部处于侧逆光中，白色衣裙边缘明亮，面部则保留较柔和的阴影。水面反光从下方照亮衣摆下缘，形成第二条较冷的亮带。\n\n色彩以鎏金、深蓝、青蓝、暖白和象牙白为主，女子的红色与蓝色拖尾是少量但鲜明的冷暖点缀。宫殿金色偏橙，天空蓝色偏青，云层近白，三者交界处保留细腻过渡，没有变成单一色块。\n\n金属构件有清晰高光和暗部，链条细而密，吊灯雕刻繁复。宫殿墙面与石台带轻微粗糙感，台面则因平整而呈镜面反射。女子衣裙轻薄，垂褶柔软，外层拖尾半透明，能看到布料层次与风造成的波纹。\n\n近处吊灯的金属分支最清楚，远处链条则逐渐变成细密金线；女子头发的细节比宫殿内部装饰更锐利。衣裙右侧拖尾因离开身体而显得更薄，靠近肩背的部分褶皱更密。倒影削弱了这些细节，形成与真实表面不同的模糊版本。\n\n画面具有电影式东方幻想广景构图，建筑的繁密与女子的简洁形成体量对照。宫殿灯火、云海和倒影共同营造华丽而空旷的氛围，女子像在安静眺望或等待，但没有明确行动结果。画面只保留可见建筑、人物、云水和灯具，不增加动物、文字牌匾或其他叙事道具。宫殿的繁密轮廓在云气中仍保留清楚层次，不会退成人物身后的纯色剪影。",
+        "moss_seed": 78013
+      },
+      "pair_id": "T13",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "c2971e24a5be3a12f48bbc68b25b4beebd74ee04ba6ffee8dc600ed9a7de31be",
+        "pair_text_sha256": {
+          "zh": "5db4d752dc9a348b960c6178042599aeb48545a836fd23461e01be8062b17278",
+          "en": "9fd021a1e93491855ad7bde90d8385e629de99ca5a14d68f2bbf1578077da18d"
+        },
+        "title": "檐下垂金",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T13_EN",
+      "variant": "baseline",
+      "graph": "X2_T13_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s07",
+      "parameters": {
+        "prompt": "In a wide frame, a black-haired woman in a white dress and red, blue, and pale outer robe stands alone on a right-side terrace, turned sideways toward a golden palace on the left. The palace fills the left half; the woman fills the right. No one stands between them; clouds extend behind the palace.\n\nShe is small but sharply outlined at the right third. Her back faces right, her face turns left in profile, and she looks toward the palace. Her right hand hangs at her side; her left is concealed, with no held object confirmed. She stands still at the terrace edge, between the eaves above and the cloud sea below.\n\nHer hair reaches her waist and streams right. A white skirt reaches the floor, while the outer robe trails toward the lower right. Red, blue, and ivory cloth spread into a broad train that partly hangs beyond the terrace edge.\n\nThe left palace has tiered halls, dense columns, deep eaves, and gold ornament. Its front slopes from upper left toward the middle. Golden columns carry blue or dark patterns; lantern strings and tassels hang below. Clouds pass between levels. The nearest eave tilts downward to the right, while distant eaves soften into mist.\n\nNumerous thin gold chains descend to elaborate chandeliers. Their total number is uncertain. Some hang vertically, others slant with perspective, repeating a branching rhythm against the clouds. Nothing obscures the space between woman and palace except their shared reflections below.\n\nThe pale stone terrace is flat and smooth, reflecting parts of the woman and palace in ripple-stretched fragments. Beyond its right edge are only clouds and mountains. Her feet touch the surface, partly hidden by the train. The woman's reflection lies above the inverted cloth colors; the palace reflection remains mainly to the left. The terrace is broad horizontally but shallow in depth.\n\nWarm gold on the left changes to deep and cyan blue on the right. Clouds churn between palace levels and gather densely at lower right. Only interrupted mountain fragments appear through mist, so the full terrain is unclear.\n\nLight comes from the upper left and palace interior, creating warm reflections on columns, eaves, and chandeliers. The woman's back is side- and backlit; white cloth edges glow while her face stays softly shaded. Cooler reflected light traces the lower hem.\n\nMetallic gold, deep blue, cyan blue, warm white, and ivory white dominate, with red and blue accents in the train. Palace gold leans orange, sky blue cyan, and nearby cloud almost white, with careful transitions.\n\nNear chandeliers show crisp metal highlights and branching detail; distant chains reduce to gold lines. Her hair is sharper than palace ornament. The right train becomes thinner away from her body, while folds gather near the shoulders. Reflections blur these surfaces into a second version.\n\nThis cinematic East Asian fantasy panorama contrasts dense architecture with her silhouette. Palace lights, clouds, and reflections create opulent openness. She quietly watches or waits without outcome. No animals, signs, or props appear.",
+        "moss_seed": 78013
+      },
+      "pair_id": "T13",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "c2971e24a5be3a12f48bbc68b25b4beebd74ee04ba6ffee8dc600ed9a7de31be",
+        "pair_text_sha256": {
+          "zh": "5db4d752dc9a348b960c6178042599aeb48545a836fd23461e01be8062b17278",
+          "en": "9fd021a1e93491855ad7bde90d8385e629de99ca5a14d68f2bbf1578077da18d"
+        },
+        "title": "檐下垂金",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T14_ZH",
+      "variant": "baseline",
+      "graph": "X2_T14_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s09",
+      "parameters": {
+        "prompt": "真人风格正面群像。中央1名黑斗篷人物戴墨镜，前后有多名金色僧袍人物，左右边缘有摄影师。前排人物遮挡后排，设备遮挡两侧边缘人物。金色暖光与冷蓝侧光并存，黑色前景更暗。斗篷、墨镜、僧袍和设备材质清楚，无拟人角色。",
+        "moss_seed": 78014
+      },
+      "pair_id": "T14",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "4f1cbc6c3aeef095af98b0db5d962445e011b9c104cdd00006a4ca129e19615d",
+        "pair_text_sha256": {
+          "zh": "0ee55e4769173d0fbcaa6f147d4b7c226ce7be8123156bedee89c26741c35f21",
+          "en": "cec608bd31600d9a3f245f5b684f439f1defb3b8ae8759eb25e05185ef4b82fe"
+        },
+        "title": "黑金僧侣行进",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T14_EN",
+      "variant": "baseline",
+      "graph": "X2_T14_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s09",
+      "parameters": {
+        "prompt": "Live-action frontal group frame. One figure in a black cloak and sunglasses stands at center, surrounded by gold-robed figures in front and behind, with photographers at both edges. Front rows hide people behind and equipment obscures side figures. Warm gold light combines with cool blue side light, while the black foreground remains darker. Cloak, sunglasses, robes and camera equipment are visible. No anthropomorphic character.",
+        "moss_seed": 78014
+      },
+      "pair_id": "T14",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "4f1cbc6c3aeef095af98b0db5d962445e011b9c104cdd00006a4ca129e19615d",
+        "pair_text_sha256": {
+          "zh": "0ee55e4769173d0fbcaa6f147d4b7c226ce7be8123156bedee89c26741c35f21",
+          "en": "cec608bd31600d9a3f245f5b684f439f1defb3b8ae8759eb25e05185ef4b82fe"
+        },
+        "title": "黑金僧侣行进",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T15_ZH",
+      "variant": "baseline",
+      "graph": "X2_T15_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s08",
+      "parameters": {
+        "prompt": "宽幅画面中，一名身穿暗红色长袍、黑发及腰的女子背对镜头，独自站在画面中央偏下的浅水石台上。上方是垂落的金色水帘，左右两侧由深色与金色宫殿立柱、檐口围合，女子脚下水面映出破碎的金光与蓝天，整个空间像被水幕笼罩的室内天井。\n\n女子是唯一清晰人物，身体正对前方水帘，头部略低，站姿静止。长发从头顶直落背部并延伸至腰际，部分发束被水汽压向两侧，红色长袍覆盖肩背，衣摆在下部向外展开，双脚被袍摆与浅水局部遮挡。\n\n她的双手没有清晰可见的动作，右臂贴近身体，左臂可能被衣袖遮住，无法确认是否握有布带或其他物件。肩后的红色布料呈现厚重垂褶，靠近水面的部分则较平顺，和不断流下的水帘形成静与动的对比。\n\n从背后观察，她的右袖比左袖更贴近背部，袖口边缘在暗红布料上留下一条较浅折线。左臂的轮廓被宽袖和水雾共同削弱，因此不能判断手肘位置。她没有撑扶石栏，也没有向前伸臂，身体主要依靠自身站姿保持在画面中央。\n\n金色水帘从画面上方贯穿至下方，中央区域由密集细流组成，两侧水幕更宽、更厚重，表面带明显的向下拉伸纹理。水流在落到石台前碎成泡沫与飞沫，女子背部正对水幕较亮的中段，水花在她身后形成发亮的纵向背景。\n\n左右建筑结构从画面边缘向内延伸，多层立柱与横梁构成框架。左侧柱体较粗，柱身带深蓝、褐色与金色纹饰；右侧柱列在透视中逐渐缩小，部分被水幕遮住。檐下细节繁复，但水面和金色水流挡住了柱脚，无法看清完整基座。\n\n两侧框架并非完全对称，左侧柱体在画面中更近、更暗，右侧空间则更多被水光填满。横梁从上方压住画面，水帘从中部垂落，石台与水面从下方承托人物，四组边界共同把视线锁在女子背影与金色水流之间。\n\n水帘内部并不是均匀平面，蓝色水面、建筑倒影、白云与金色反光互相扭结，形成类似液体镜面的折射效果。局部水纹被拉成竖直长条，局部则呈旋涡状弯曲，因此后方建筑只显出不连续的轮廓。\n\n女子脚下的浅水向画面下方铺开，水面颜色从近处的深蓝过渡到中央的金褐反光，靠近左右柱脚的位置又变暗。石台接缝在浅水下隐约可见，水面波纹细密，泡沫集中在落水带边缘。\n\n女子脚下的倒影被落水打散，只能看见深色头发与红色衣摆的破碎轮廓。越靠近画面下缘，水面越平静，细碎金光逐渐连成长条；越靠近水帘底部，白色泡沫越密集，并遮住部分石台接缝，使脚下接触区域保持若隐若现。\n\n主光来自上方水帘和建筑内部，金白高光从女子头顶向下洒落，照亮发丝边缘与红袍表面。水幕后方偏蓝，左右柱廊偏暗，女子的红色衣袍因此在明暗之间保持稳定辨识度，没有变成纯黑剪影。\n\n色彩以深蓝、青蓝、鎏金、暖褐和暗红为主。蓝色主要来自水面与折射天光，金色来自密集水流和反光，暖褐来自柱体与石台，暗红集中在女子长袍。整体高光呈奶油金，阴影则带蓝绿层次。\n\n水流具有透明、湿润、连续坠落并撞击破碎的质感，水帘边缘可见细小水滴和水汽。石台表面坚硬但被水浸润，产生局部镜面反光；柱木有金属镶饰和磨损纹理。红袍是哑光织物，厚重褶皱吸收部分高光，与周围强烈水光形成材质差异。\n\n近处水帘边缘锐利，细小水珠清楚可辨；稍远水幕更亮但纹理更密，逐渐失去单条水流的边界。女子发丝在水汽中仍保留束状结构，红袍褶皱则保持较暗的漫反射。水面倒影最模糊，三者清楚区分出固体、透明液体和镜面反光。这些差异在强反光下仍然清楚可辨，不会被统一处理成单一金色表面。\n\n画面采用人物居中、建筑与水流对称包围的宽幅构图，重点在水幕、倒影和人物背影之间的关系。氛围神秘、安静而略带压迫感，女子可能正站在落水处感受水流，但没有证据表明她在祈祷、施法或准备离开。画面不添加动物、法器、其他人物或清晰文字，也不将水帘处理成干燥的金色帘幕。",
+        "moss_seed": 78015
+      },
+      "pair_id": "T15",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "b6752f8030178e5d473ff92d18b3002a4e16e019215a4eb69420b21edacad12e",
+        "pair_text_sha256": {
+          "zh": "77b54ac05930ecb7501cb6a98477b53c489b493dcd5c578513549fbfbd6819af",
+          "en": "257412368fbdbe372566c29c4c33308d2dfbf64ab1bb065d3183f643730fa183"
+        },
+        "title": "金幕逆影",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T15_EN",
+      "variant": "baseline",
+      "graph": "X2_T15_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s08",
+      "parameters": {
+        "prompt": "In a wide frame, a woman in a dark crimson robe with waist-length black hair stands alone on a shallow stone platform in the lower center, seen from behind. A golden water curtain falls above her. Dark and golden columns and eaves enclose both sides, and broken gold-and-blue reflections spread across the water at her feet.\n\nShe is the only clear person, facing the cascade with her head slightly lowered and her stance still. Hair descends down her back, pushed sideways by mist. The red robe covers her shoulders and spreads into a wide hem; her feet are partly hidden by cloth and water.\n\nHer right arm stays close to her body; the left is obscured by the sleeve, so no held object is confirmed. The right sleeve lies closer to her back, while the left outline fades into mist. Heavy shoulder folds contrast with smoother lower cloth. She neither holds a railing nor reaches forward.\n\nThe golden curtain runs from top to platform. Fine dense streams fill its center; heavier masses occupy both sides. Vertical textures break into foam and spray, with the bright middle directly behind the woman.\n\nColumns and beams frame both edges. Left columns are thicker and darker, with blue, brown, and gold patterns. The right colonnade shrinks with perspective and disappears partly behind water. Beams above, cascade in the middle, and water below confine the gaze to her back.\n\nInside the cascade, blue water, architectural reflections, white cloud forms, and gold highlights twist like a liquid mirror. Vertical bands alternate with local spirals, leaving only discontinuous outlines of the buildings behind.\n\nShallow water shifts from near deep blue to central gold-brown and dark tones beside the columns. Stone joints show faintly beneath fine ripples. Her reflected hair and hem break into fragments. Near the bottom, gold light forms longer streaks; denser foam near the cascade obscures paving and her exact foot contact.\n\nLight comes mainly from the cascade and palace interior. Gold-white highlights brighten her hair and robe. Water behind is bluish, side colonnades dark, and her clothing remains legible rather than becoming a black silhouette.\n\nDeep blue, cyan, metallic gold, warm brown, and dark red dominate. Blue belongs to water and refracted sky, gold to streams and reflections, brown to columns and stone, and red to the robe. Highlights are creamy gold; shadows retain blue-green variation.\n\nNear water edges are sharp, with visible droplets; farther curtain is brighter and denser, losing individual stream boundaries. Hair remains bundled, robe folds stay matte, and reflections are softest. The wet stone has small mirror patches; timber carries worn metal inlay.\n\nThe wide composition centers her within an asymmetric architectural and water enclosure. Cascade, reflections, and back create a mysterious, quiet, slightly imposing mood. No prayer, spellcasting, or departure is established. No animals, ritual objects, other people, or inscriptions are added, and the water never becomes a dry golden drape.",
+        "moss_seed": 78015
+      },
+      "pair_id": "T15",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "b6752f8030178e5d473ff92d18b3002a4e16e019215a4eb69420b21edacad12e",
+        "pair_text_sha256": {
+          "zh": "77b54ac05930ecb7501cb6a98477b53c489b493dcd5c578513549fbfbd6819af",
+          "en": "257412368fbdbe372566c29c4c33308d2dfbf64ab1bb065d3183f643730fa183"
+        },
+        "title": "金幕逆影",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T16_ZH",
+      "variant": "baseline",
+      "graph": "X2_T16_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s10",
+      "parameters": {
+        "prompt": "真人风格近景。中央1名女性用浅蓝薄纱遮住口鼻，后方有多名相似遮面人物。前景纱幔、手和兵器遮挡胸前，后排相互重叠且左右边缘被裁切。冷蓝光从上方和前方照下。薄纱、衣料和金属质感突出，无拟人角色。",
+        "moss_seed": 78016
+      },
+      "pair_id": "T16",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "9c41f3b593c68b95f4367b6fc1cf72f770bb02f9115a9a5b285fd538646d1cbd",
+        "pair_text_sha256": {
+          "zh": "9b9539b1c75a5d86ebe1b13967b6114f28f01a261833fbb26275a69b3c33e520",
+          "en": "9b521ef0ba176435bd8ba7eda11c1c02c88afe287e6b0d22273951746f4475fb"
+        },
+        "title": "浅蓝遮面近景",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T16_EN",
+      "variant": "baseline",
+      "graph": "X2_T16_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s10",
+      "parameters": {
+        "prompt": "Live-action close-up. One woman at center covers her mouth and nose with pale blue gauze, while similarly veiled figures stand in rows behind. Foreground gauze, a hand and a slender weapon cover part of her chest; background figures overlap and are cropped at the sides. Cool blue light comes from above and in front. Sheer gauze, clothing and metal are distinct. No anthropomorphic character.",
+        "moss_seed": 78016
+      },
+      "pair_id": "T16",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "9c41f3b593c68b95f4367b6fc1cf72f770bb02f9115a9a5b285fd538646d1cbd",
+        "pair_text_sha256": {
+          "zh": "9b9539b1c75a5d86ebe1b13967b6114f28f01a261833fbb26275a69b3c33e520",
+          "en": "9b521ef0ba176435bd8ba7eda11c1c02c88afe287e6b0d22273951746f4475fb"
+        },
+        "title": "浅蓝遮面近景",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T17_ZH",
+      "variant": "baseline",
+      "graph": "X2_T17_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s09",
+      "parameters": {
+        "prompt": "宽幅画面中，一位身着红蓝相间古装长裙的年轻女子处于左前景，身体侧向画面右侧，正望向远处云海中央的宫殿；她与宫殿之间由一条宽阔长桥连接，桥上有两名白衣人物向前行走。女子乌黑长发垂落至腰际，发顶束起并装饰金色发簪与垂坠饰物，侧脸轮廓清晰，目光沿桥梁投向宫殿，发丝被迎面而来的气流托向左侧。她的外衣以深红为底，袖口、衣襟和裙摆出现大面积宝蓝与青绿纹样，内层为浅色薄纱；一只前臂向右伸出，手指轻捻一片飘动的半透明纱帛，另一只手与身体被前景织物部分遮住，具体手势不清晰。构图上，女子占据左侧前景，长桥从画面下方中央向地平线延伸，宫殿落在中央消失点，两名白衣人物位于桥梁中段，形成由近及远的三层人物关系；左侧与右侧山崖、楼阁和云层夹住中央通道，画面边缘保持密集而中央保留纵深。\n\n女子的衣裙不是静止垂落，而是向右前方和画面深处连续展开：红色长袖向外扬起，蓝色披帛从肩后绕过身体，裙摆被风拉成斜向后方；伸出的手与纱帛边缘相接，构成这一帧中最明确的手部动作。她的脚踏在画面外或前景织物之后，可见的下半身没有完整呈现，因此不补写鞋履与步态，只保留上半身侧行、手臂前伸和衣料随动作摆动的状态。\n\n背景宫殿为多层中式殿宇，正殿坐落在云海尽头，屋顶、台阶、围栏和廊柱沿中轴排列，两侧较低的建筑沿山势抬升；更远的楼阁嵌在岩壁上，尺度逐渐缩小。长桥两侧有连续栏杆，桥面铺着红、蓝、金三色花纹地毯，地毯边缘和桥栏在透视中向宫殿收束，两名白衣人物一前一后，距离相近，均背向镜头。\n\n光线从云层裂隙与宫殿上方落下，中央远处有一道近似垂直的明亮光柱，照向桥面和宫殿；近景女子身上则混合了暖金色侧光、蓝青色环境反光与红色衣料透出的柔和亮部。高光集中在发簪、桥栏、纱帛和云朵受光面，阴影落在衣袖褶皱、桥下空间与山体背面，明暗对比强但细节仍然可见。\n\n整体色彩以深红、宝蓝、青绿和土金为主，宫殿与云层偏暖金，天空和远山偏冷蓝，女子的红袖与蓝色披帛在画面左侧形成最醒目的互补色带；地毯的繁复红蓝纹样延续这一配色，但没有覆盖中央通道。金色不是均匀铺满，而是作为屋檐、饰品、栏杆和局部刺绣的反光出现。\n\n材质上，女子的外袍具有厚实织物的垂坠感，宝蓝披帛和手边纱帛更薄、更透，边缘能在逆光中显出纤维；黑发是一束束有重量的长发，金饰小而密。桥面织物纹样紧密，栏杆呈金属或镀金木石的硬亮质感，远处宫殿屋顶、云海与岩壁则分别呈现瓦面、柔软云体和粗糙山石的不同表面。\n\n左前景的大片红蓝纱帛和半透明褶皱从画面左下角斜向扫入，遮住女子腰部以下、部分裙摆与桥边，形成强烈的前景遮挡；这些布料边缘翻卷，内部叠加多层透明与不透明区域。女子身后的长发与衣袖没有被前景布料完全覆盖，右伸的手臂和手边纱帛留在遮挡边缘之外，保证动作读得清楚。\n\n云雾在两侧山体之间翻涌，靠近镜头的部分厚重、明亮，边缘被风拉成长条；靠近宫殿的部分逐渐变薄、变蓝，和天空融为一体。岩壁上附着若干中式楼阁，楼体尺度小而密集，屋顶层层错落，云层不时从建筑前方穿过，使它们看起来悬浮在深谷之上。\n\n宫殿正中央的台阶和门洞被逆光照亮，檐下深处较暗，细节不展开为额外陈设；桥面花纹向远处逐渐压缩，远处两名白衣人物只保留白色长衣、黑色长发与向前的背影，面部、首饰和手指均不清晰。数量仅按可见的两人描写，不增加其他人物。\n\n画面的视觉重心从左侧女子的红蓝衣袖，经她伸出的手与飘带，移动到中央桥梁和远处宫殿；透视长线、弯曲衣料与垂直光柱共同维持向心结构。前景遮挡较重，中景桥面清晰，远景建筑朦胧，空间不是平面拼贴，而是有明确前后层次的深景。\n\n女子的红色衣袖与宝蓝披帛在身体前方形成数层交叠，浅色内纱从两层之间露出；她右手附近的纱帛边缘最薄，能看见后方云层的颜色，而靠近身体的外袍褶皱更厚。桥栏上的重复短柱和地毯边缘为画面提供连续节奏，云层则从这些规则线条的前方穿过，保留柔软的遮挡关系。\n\n整体呈现高细节、写实材质感的东方奇幻影像，云海、古建、人物衣饰与长桥共享同一套冷暖光色；气氛庄严而带有行进感，风持续把纱帛、长发和云层吹向画面左侧，画面中的一切保持在这一瞬间的相对位置，不加入额外生物、符号或叙事物件。",
+        "moss_seed": 78017
+      },
+      "pair_id": "T17",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "fd62fc46f4bda606051c966ce09a8a33f0ff7c0d4948b1af2907c58f21c81793",
+        "pair_text_sha256": {
+          "zh": "18955cefc49b14b3d97526b68bb70cbe7341eab13fa8bcdeb8d885c542887c9f",
+          "en": "f543fa058d1e80a65cdaa4e8baa7d30d16a9cce47f6f36f293ae0319f2f0ac79"
+        },
+        "title": "阶前回望",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T17_EN",
+      "variant": "baseline",
+      "graph": "X2_T17_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s09",
+      "parameters": {
+        "prompt": "A wide frame shows a young woman in red and blue ancient-style robes in the left foreground, turned right toward a palace at the center of a cloud sea. A broad bridge connects her to the palace, where two white-robed figures walk away.\n\nHer long black hair falls to her waist, gathered with golden hairpins and dangling ornaments. Her clear side profile faces right, her gaze following the bridge while loose strands stream leftward.\n\nThe dark red robe carries sweeping sapphire and teal patterns over pale gauze. One forearm extends rightward, fingers touching a translucent ribbon. Her other hand and lower body are partly hidden by foreground fabric, leaving that gesture unclear.\n\nShe occupies the left foreground, the bridge runs from the lower center toward the palace, and the two figures stand on its middle section. Their white robes, long dark hair, and backs are visible, but faces and hands are unclear. Cliffs, pavilions, and clouds frame the passage.\n\nThe multi-tiered Chinese palace aligns with the bridge and disappears into mist. Smaller buildings cling to the cliffs. Red, blue, and gold carpeting runs between continuous railings, narrowing through perspective toward the distant figures.\n\nCloud openings release a nearly vertical shaft of light above the palace. Warm side light, cool blue reflections, and transmitted red cloth illuminate the woman. Highlights gather on ornaments, gauze, railings, and clouds, while folds and valleys retain detail.\n\nDeep red, sapphire, teal, and earthy gold dominate. Palace walls and clouds are warm gold; sky and mountains are cool blue. Her red sleeves and blue silk form the strongest color passage, echoed by the carpet.\n\nThe outer robe has thick woven weight, while the blue silk and ribbon are thin and translucent. Hair falls in heavy strands. The carpet is densely patterned, railings have hard gilded surfaces, and clouds, cliffs, and roofs remain texturally distinct.\n\nLarge red and blue fabrics sweep in from the lower-left corner, covering her waist, skirt, and part of the bridge. Rolled edges overlap in layers. Her face, extended arm, and touched ribbon remain outside the densest occlusion.\n\nClouds are thick and bright near the lens, becoming thin and blue near the palace. Mist passes before lower pavilion floors, while the distant steps and doorway glow in backlight. The patterned carpet compresses toward the two small figures.\n\nThe composition moves from her colored sleeves through the ribbon to the bridge and palace. Perspective lines, curved cloth, and the light shaft hold the scene together. The result is a detailed, realistic-material oriental fantasy image with solemn forward movement, preserving every figure, fabric layer, and occlusion in this instant.",
+        "moss_seed": 78017
+      },
+      "pair_id": "T17",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "fd62fc46f4bda606051c966ce09a8a33f0ff7c0d4948b1af2907c58f21c81793",
+        "pair_text_sha256": {
+          "zh": "18955cefc49b14b3d97526b68bb70cbe7341eab13fa8bcdeb8d885c542887c9f",
+          "en": "f543fa058d1e80a65cdaa4e8baa7d30d16a9cce47f6f36f293ae0319f2f0ac79"
+        },
+        "title": "阶前回望",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T18_ZH",
+      "variant": "baseline",
+      "graph": "X2_T18_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s11",
+      "parameters": {
+        "prompt": "真人风格舞台，熊猫为真实动物。中央偏左前景1只熊猫抱竹，后方有多名青蓝古装人物。熊猫和竹子遮挡后排下部，人物相互重叠。竹子近左缘，右下设备被裁切。冷蓝舞台光照亮熊猫，毛皮、竹叶、轻纱和设备材质清楚。",
+        "moss_seed": 78018
+      },
+      "pair_id": "T18",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "cdad3b871e641504a187e133932157594413d5f442b7cae490d6352e85a8adf9",
+        "pair_text_sha256": {
+          "zh": "fa25461b1b44fded0e97ac3f69b6afb0d35cb1c77f0784ba8ff578788f23cd62",
+          "en": "c5d3d2a2bcbd16205d07c93229aac0f94cad374b1e6d2f5c4e4a86a89d39adbe"
+        },
+        "title": "青城熊猫舞台",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T18_EN",
+      "variant": "baseline",
+      "graph": "X2_T18_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s11",
+      "parameters": {
+        "prompt": "Live-action stage frame with one real giant panda holding bamboo in the left-of-center foreground. Several people in cyan-blue period clothing stand behind. The panda and bamboo hide the lower parts of rear figures, which overlap. Bamboo is near the left edge and camera equipment is cropped at lower right. Cool blue stage light brightens the panda. Fur, bamboo leaves, gauze and equipment are visible.",
+        "moss_seed": 78018
+      },
+      "pair_id": "T18",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "cdad3b871e641504a187e133932157594413d5f442b7cae490d6352e85a8adf9",
+        "pair_text_sha256": {
+          "zh": "fa25461b1b44fded0e97ac3f69b6afb0d35cb1c77f0784ba8ff578788f23cd62",
+          "en": "c5d3d2a2bcbd16205d07c93229aac0f94cad374b1e6d2f5c4e4a86a89d39adbe"
+        },
+        "title": "青城熊猫舞台",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T19_ZH",
+      "variant": "baseline",
+      "graph": "X2_T19_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s10",
+      "parameters": {
+        "prompt": "宽幅画面中，一位身穿红金刺绣古装长裙的年轻女子位于右侧前景，身体朝向右前方，正仰望或望向画面上方的星云；她的长发与衣摆向左侧展开，右手自然垂在身侧，左手的具体位置被衣袖遮挡，手势不清晰。女子乌黑长发梳成高髻，髻上插有金色发簪、步摇和细密垂饰，鬓边发丝贴着脸颊，侧脸朝向画面右侧，鼻梁、唇形和下颌线在星光下清晰可见。\n\n她的姿态是向右前方缓慢行进或刚刚停步，重心落在可见的下半身，右臂贴着身体下垂，手指略微弯曲并靠近裙摆；红色外袍的宽袖从肩部滑落，金色纹样沿衣襟和袖缘分布，内层为浅色薄纱。她的脚步被长裙和前景平台遮住，不能确定鞋履与精确步幅，只保留侧身向前、衣袖与裙摆向后的运动趋势。\n\n构图由一枚巨大的金色圆环贯穿画面上部与两侧，圆环内侧是深蓝紫色星空和旋涡状星云，星云中心偏上，亮核带橙金与淡粉色；女子站在圆环下方偏右，远处一名白衣人物位于画面中下部，沿蓝色桥梁走向星云下方的宫殿。圆环、桥梁和女子的侧身轮廓形成从上方天象到前景人物的纵向连接，左右金色建筑分列两侧。\n\n两侧建筑是悬浮于云海之上的中式宫殿与楼阁，左侧近景屋顶深而大，右侧建筑沿圆环外缘层层升高；中央远处的殿宇、塔状楼阁和平台被云气包围。桥梁从画面下方向中央延伸，桥栏与桥面装饰在透视中逐渐缩小，白衣人物背向镜头，长发和衣摆形成小小轮廓。\n\n光线以星云的冷蓝、紫和粉为环境底光，再叠加宫殿、圆环与桥栏的暖金反光；女子脸部受来自左上方的柔和亮光照亮，红袍边缘有金色轮廓光，发饰反射细小亮点。画面没有均匀白光，亮部主要集中在圆环、星云亮核、屋檐和人物衣饰，暗部保留深蓝层次。\n\n色彩以深蓝星空、紫红星云、暖金建筑和女子身上的朱红长裙为主，红色衣袖与蓝色桥梁形成冷暖对照；女子的金色刺绣比建筑金色更细碎，星云中的橙粉色光带从左上向右下旋转，圆环边缘的高光呈蜂蜜金，云层则呈乳白与淡金。\n\n材质方面，女子外袍是带有明显织纹和刺绣轮廓的红金布料，袖口薄纱半透明，金色发饰坚硬而反光；桥梁和建筑台基有石质或金饰的硬表面，屋檐边缘细节密集。云体柔软蓬松，星云呈弥散发光的气体状，圆环虽为金色，却带有古老金属与装饰浮雕般的粗糙亮面，不是光滑塑料。\n\n女子的长发从高髻后方披到腰下，强风把发束和红色衣袖拉向画面左侧，部分发丝横过肩背，少量贴到脸侧；她的右手没有被头发遮住，垂在红袍外侧，能够看见手指轮廓。长裙下摆与左侧衣袖形成连续斜线，遮住平台的一部分，但不遮住面部和伸向前方的身体轮廓。\n\n远处白衣人物只保留白色长衣、黑色长发与向前行走的背影，面部、手部和服饰细节因距离与云雾而不清晰；人物数量按可见的一人处理。其脚下的蓝桥向星云方向收束，桥两侧的云气和宫殿栏杆不断遮挡远景下层空间，形成明显的大气透视。\n\n巨大圆环从左侧近景斜入，绕过顶部星空，再从右侧建筑后方延伸出去，环面有重复的雕饰、铆点和明暗起伏；它没有完全闭合在画面内，左右两端都被建筑或画幅边缘截断。星云位于环内最深处，细密星点分布在深蓝底上，旋臂结构清楚，云带从环的下缘垂落。\n\n画面近景的女子、红色衣料与左侧建筑纹理最实，中景桥梁与云层次之，远景宫殿和星云最朦胧；女子的侧脸和手臂从繁复背景中被金色轮廓光分离。所有装饰都围绕圆环和桥梁的透视排列，没有额外主体插入画面中央。\n\n女子的红色衣料在右前景形成连续的横向与斜向褶皱，金色刺绣随着布料起伏断续发亮，浅色内纱在袖口和领口露出。她的高髻位于画面上部偏右，与星云亮核形成呼应，垂饰则沿脸侧落下；没有被风吹起的饰品保持细小垂直状态。红色衣袖向左后方拖曳，部分遮住身体与平台边缘，但脸部、右臂和垂下的手仍清楚可见。\n\n圆环内侧的星点密度并不均匀，旋涡亮核附近最密，外围逐渐稀疏；星云下方堆叠的乳白云团遮住宫殿最深处，使桥梁起点若隐若现。左右建筑的屋顶边缘不断被云气穿过，近景部分保留清楚瓦面，远景部分只剩金色轮廓，画面因此同时具有宇宙空间的辽阔与宫殿近景的细密质感。\n\n整体是高细节、写实材质感的东方奇幻影像，庄严宫殿与宇宙星云同处一个空间，气氛宁静、辽阔而带有向前行进的方向感；风持续吹动女子的发丝和衣摆，她保持望向星云的侧身姿态，画面锁定在这一瞬，不添加新的天象、人物或道具。",
+        "moss_seed": 78019
+      },
+      "pair_id": "T19",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "9fc380795f150cf0af89d5d1b2198932a386bd5600d7ef10e76ed702ba6dac49",
+        "pair_text_sha256": {
+          "zh": "d6962519460b41c9cb30c7e3610dba43582540541a6a67f43ac9107340f50d7f",
+          "en": "4db968ee985d8d79298d0959f7e8b01cd65b20edec2f14cd153f2c0ba91bec9f"
+        },
+        "title": "天弧夹檐",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T19_EN",
+      "variant": "baseline",
+      "graph": "X2_T19_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s10",
+      "parameters": {
+        "prompt": "A wide frame places a young woman in red and gold embroidered robes in the right foreground, facing right toward a spiral nebula. Her hair and skirt stream leftward, while her right arm hangs beside her; the other hand is obscured and unclear.\n\nHer black hair forms a high updo with golden hairpins and dangling ornaments. A few strands touch her cheeks. Her clear right-facing profile, nose, lips, and jaw are defined against cool starlight.\n\nShe appears to move slowly rightward or pause mid-step. Her right fingers bend near the skirt. Feet and exact stride are hidden by the long robe and platform, so only forward-facing posture and backward-moving cloth are specified.\n\nA gigantic golden ring spans the upper frame and sides. Deep blue and purple space surrounds an orange-gold and pink nebula. She stands below the ring on the right, while one white-robed figure walks away along a blue bridge toward a palace beneath the nebula.\n\nChinese palaces and towers float in clouds on both sides. A large dark roof fills the left foreground, and buildings rise along the right edge. The distant palace, tower, and terraces sit beyond the bridge, with railings and patterns shrinking through perspective.\n\nCool blue, violet, and pink nebula light mixes with warm gold from the ring, architecture, and bridge. Her face receives soft upper-left light, and her robe edges glow. Highlights gather on ornaments and eaves, while deep blue shadow detail remains visible.\n\nDeep blue space, purple-red nebula, warm gold buildings, and her vermilion dress define the palette. Red sleeves contrast with the blue bridge, and fine embroidery remains smaller than architectural gilding. Clouds are ivory and pale gold beneath the darker sky.\n\nThe robe has woven texture and raised embroidery, with translucent sleeves and reflective gold ornaments. Bridge and palace bases have hard stone-like surfaces. Clouds are soft, the nebula diffuse, and the ring has weathered relief-covered metal rather than a plastic sheen.\n\nLong hair falls from the updo to her waist, swept left across her shoulders. Some strands touch her face, but her right arm and hanging fingers remain readable. Her skirt and left sleeve partly cover the platform without hiding her profile.\n\nThe distant figure wears white with long black hair and a walking-away silhouette; face, hands, and costume details are unclear. Clouds and railings obscure the lower bridge. No other figure appears there.\n\nThe ring enters from the near left, arcs around the starfield, and exits behind the right architecture, leaving both ends cropped. Its reliefs catch small highlights, while dense stars cluster near the nebula's bright core.\n\nThe woman and red fabric are sharpest, the bridge and clouds form the middle distance, and the palace and nebula recede into haze. The result is a detailed, realistic-material oriental fantasy joining ceremonial architecture to a cosmic sky, quiet and expansive, with wind carrying her hair and robes through this preserved moment.",
+        "moss_seed": 78019
+      },
+      "pair_id": "T19",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "9fc380795f150cf0af89d5d1b2198932a386bd5600d7ef10e76ed702ba6dac49",
+        "pair_text_sha256": {
+          "zh": "d6962519460b41c9cb30c7e3610dba43582540541a6a67f43ac9107340f50d7f",
+          "en": "4db968ee985d8d79298d0959f7e8b01cd65b20edec2f14cd153f2c0ba91bec9f"
+        },
+        "title": "天弧夹檐",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T20_ZH",
+      "variant": "baseline",
+      "graph": "X2_T20_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s13",
+      "parameters": {
+        "prompt": "真人风格低机位群像。中央1名女性穿白色上衣和牛仔裤，周围有多名现代服饰人物持长剑。中央腿部遮挡后排，左侧兵器横穿前景，两侧人物和发丝受边缘裁切。冷蓝环境光照向亮色背景屏。衣料、牛仔布和金属材质清楚，无拟人角色。",
+        "moss_seed": 78020
+      },
+      "pair_id": "T20",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "128513a8372d7f45c1f224f01e7680933c3d8ded1bd78a2bafc84032c5306e7f",
+        "pair_text_sha256": {
+          "zh": "be7c530e7d46ba49ecbce05092c159b331484e8032fb3ff753846c94f0a8792b",
+          "en": "33fda3ee8256747dde1ffe52c61393e92b064735e825812da2689d7257ef45d8"
+        },
+        "title": "街头低机位剑群",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T20_EN",
+      "variant": "baseline",
+      "graph": "X2_T20_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s13",
+      "parameters": {
+        "prompt": "Live-action low-angle group frame. One woman in a white top and jeans stands at center, surrounded by people in modern clothing holding long swords. Her legs hide rear figures, a weapon crosses the left foreground, and side figures and hair are cropped. Cool blue ambient light meets a bright background screen. Cotton, denim and metal are visible. No anthropomorphic character.",
+        "moss_seed": 78020
+      },
+      "pair_id": "T20",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "128513a8372d7f45c1f224f01e7680933c3d8ded1bd78a2bafc84032c5306e7f",
+        "pair_text_sha256": {
+          "zh": "be7c530e7d46ba49ecbce05092c159b331484e8032fb3ff753846c94f0a8792b",
+          "en": "33fda3ee8256747dde1ffe52c61393e92b064735e825812da2689d7257ef45d8"
+        },
+        "title": "街头低机位剑群",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T21_ZH",
+      "variant": "baseline",
+      "graph": "X2_T21_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s11",
+      "parameters": {
+        "prompt": "宽幅画面中，一位身穿白色与浅蓝古装长裙的年轻女子站在右下方岩石台地上，身体朝向左前方，目光望向左侧宏伟的多层木构宫殿；她的黑色长发挽成高髻，发饰简洁，长发从髻后垂落，红色披帛从肩部向右后方拖曳。女子的衣裙以白色为主，袖口和裙边带浅蓝灰纹样，外罩深色腰封，红色披帛薄而长，在身体右侧形成鲜明色块。\n\n她一只手轻扶身前的横向木栏杆，手指扣在栏杆上沿，前臂自然弯曲，手与栏杆的接触点清楚；另一只手的动作被宽袖、披帛和栏杆后的空间遮挡，无法确定具体位置。她保持站立姿态，肩膀略向左转，视线越过栏杆投向宫殿，衣摆与披帛被从右向左的风持续牵引，下半身没有明显迈步。\n\n构图上，巨型宫殿占据左半幅和左上角，女子位于右下角，两者之间没有直接接触；一条由红、蓝、白三色长带组成的弧形结构从宫殿内部或下方伸出，横越画面中部，再向右下方延伸到女子附近。宫殿、飘带、栏杆与女子形成由左上到右下的对角关系，背景是深谷、云海、远山和右侧开阔蓝天。\n\n宫殿为多层中式木构建筑，朱红立柱粗大，斗拱、栏杆、门窗和檐角层层叠加，屋顶覆盖深蓝绿色瓦片，局部边缘泛金；建筑左侧与前方被云雾包围，下部结构向画面深处延伸。画面左侧的巨大柱体与梁架形成强烈的垂直节奏，横梁和斗拱则在透视中向宫殿内部收束。\n\n光线主要从左侧和上方照入，宫殿朱红木柱、蓝绿屋顶与金饰被暖光勾亮，女子白色衣裙受冷蓝环境光影响，红色披帛在逆光中呈现半透明的亮边。右上方天空明亮但不过曝，云层内部有柔和白光，深谷与木构阴影处保留青蓝和赭石色层次。\n\n整体色彩由宫殿的朱红、深蓝绿、木褐与金色，女子的白色、浅蓝和披帛的鲜红构成；右侧天空是清透蓝，云海为乳白和浅金，远处山体呈青灰蓝。红色披帛与蓝色飘带在画面中央交叉，成为连接建筑与人物的重要色线，其余颜色保持相对克制。\n\n材质上，宫殿梁柱有清晰木纹、漆面反光和磨损边缘，斗拱与栏杆呈坚硬的榫接结构；女子的白色衣裙是柔软垂坠的织物，浅蓝部分有细腻纹样，红色披帛轻薄、可透光。岩石台地粗糙，带冷灰蓝矿物色，云层呈柔软积云状，远处屋瓦则以细小、紧密的硬质表面出现。\n\n红、蓝、白三条长带并非普通衣带，而是宽幅、有厚度的柔软织物或布幔，表面带明显褶皱和褶皱之间的明暗；它们从左侧建筑方向层层抛出，在画面中央形成上弧和下弧，部分遮挡宫殿下层、云海和远处山脊。靠近女子的一端继续延伸到画面右缘，遮住栏杆的一部分与她的右后方，但不遮住她扶栏的手和侧脸。\n\n女子脚下是深灰蓝色岩石与薄云，栏杆位于她身前，横向木杆从画面左缘延伸到右缘；她的手停在栏杆左段附近，衣袖在腕边堆叠。台地边缘被云雾遮住，不能看清脚下完整支撑面，因此只保留她站在岩石高台上的稳定接触，不补写台阶或地面装饰。\n\n背景云海从宫殿底部向画面中央和右下方铺开，远处可见密集的低层建筑、山脊与层层山峦；这些远景在蓝灰大气中逐渐失去对比。右侧天空有一道长条状薄云，与中央厚重的积云分开，保持上方的开阔感。\n\n女子的高髻、黑色垂发和浅色衣裙在暗色宫殿前显得清楚，面部朝左，眼鼻与唇部细节可见但没有过度特写；她的另一只手、鞋履和裙摆最下端均被栏杆、披帛、衣袖或画幅边缘遮挡，画面中不存在需要额外补足的动作。\n\n女子的白色衣料在胸前和袖口形成柔软交叠，浅蓝灰纹样沿衣边断续延伸，深色腰封把上下衣层分开；红色披帛从肩后绕过身体，在栏杆附近被风拉成细长的飘带。她的黑色垂发落在白衣后方，发束末端随气流向右抬起，与披帛方向一致，但没有遮住扶栏的手。栏杆木面有连续节疤、漆色磨损和细小反光，手部接触处最清楚，栏杆下方则被云雾与台地阴影吞没。\n\n宫殿的朱红立柱并非完整显露，画面左侧最近的一根只保留中下段，斗拱与横梁从画幅上缘切入；柱身上的浅色雕刻、金属包边和阴影层次被暖光照亮。三色长带在宫殿前方交错时保持各自厚度，白色带偏亮、蓝色带偏冷、红色带在暗处呈砖红，三者没有融合成同一条布料。女子与最近横梁之间隔着云气与布带，距离关系明确，不存在肢体接触宫殿的动作。\n\n整体呈现高细节、写实材质感的东方奇幻影像，巨型木构宫殿、跨越云海的长布带和右前景的白衣女子共享同一组冷暖光色；气氛静谧而带有高处风声，建筑体量厚重，布带轻盈，人物克制，所有遮挡与飘动方向都保持在这一帧内。",
+        "moss_seed": 78021
+      },
+      "pair_id": "T21",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "493f162da849c31b0ff496317d4790cd9e1b8c99ffac9c2dbcd762d34c448f0a",
+        "pair_text_sha256": {
+          "zh": "06722b8269f2dc8a8b8edffc9d4f7789ae3295799016503f4c6120ecb7a36d7b",
+          "en": "6e9696d9498f07075e95b676461190bffc6a0ca740f34acb1f7195458f3ca3b7"
+        },
+        "title": "跨云长帛",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T21_EN",
+      "variant": "baseline",
+      "graph": "X2_T21_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s11",
+      "parameters": {
+        "prompt": "A wide frame shows a young woman in white and pale blue ancient-style robes on a rocky terrace in the lower right, facing left toward a monumental wooden palace. Her black hair is gathered high, with loose lengths behind, and a long red cloak trails rightward.\n\nHer white dress has pale blue-gray borders, a dark waist sash, and a thin red outer layer. One hand rests on the horizontal wooden railing, fingers curved over its edge. The other hand is hidden by sleeve, cloak, and background space, leaving its gesture unclear.\n\nShe stands with her shoulders slightly turned left, looking across the railing. Wind pulls her hem and cloak from right to left, but her lower body shows no clear step. Hand-to-rail contact remains the defining action.\n\nThe palace fills the left half and upper-left corner, while she occupies the lower right. Broad red, blue, and white bands arc from the building across the middle distance toward her, creating an upper-left to lower-right diagonal against valleys, clouds, and open blue sky.\n\nMassive vermilion columns, layered brackets, windows, railings, and upturned eaves form the structure. Dark blue-green tiles cover the roofs, with gold on selected edges. Columns and beams create strong rhythms as lower floors recede into mist.\n\nUpper-left light warms the red columns, blue-green roofs, and gold details. Her white dress receives cool blue ambient light, while the red cloak glows along translucent backlit edges. Bright clouds contrast with dark wooden recesses and blue-gray valleys.\n\nVermilion, dark blue-green, wood brown, and gold define the palace; white, pale blue, and vivid red define the woman. Clear blue sky, ivory-gold clouds, and blue-gray mountains complete the palette. Red and blue bands provide the central color connection.\n\nWood grain, lacquer, worn edges, and interlocking brackets give the palace hard tactile surfaces. Her dress falls softly, pale blue patterns remain fine, and the red cloak transmits light. The rough gray-blue terrace contrasts with thick billowing clouds.\n\nThree thick fabric bands carry dense folds and overlap before lower palace floors, clouds, and ridges. They extend toward the right edge, partly covering the railing and the space behind her, but not her face or the hand on the rail.\n\nHer hand rests on the left portion of the railing, with cloth gathered at the wrist. Gray-blue rock and thin cloud support her, but the terrace edge is hidden, so no stairs or extra floor decoration appear.\n\nClouds spread from the palace base toward the center and lower right. Distant buildings and mountain layers lose contrast in blue haze, while a long thin cloud remains high on the right.\n\nHer updo, falling hair, and pale clothes stand out against the palace. Her face turns left with visible features. The other hand, shoes, and lowest skirt sections remain hidden by rail, cloak, sleeves, or frame edge.\n\nThe result is a realistic-material oriental fantasy. Massive timber, airborne fabrics, and a restrained white-clad figure share a cool-warm palette. Heavy architecture balances against light moving cloth, preserving direction and occlusion.",
+        "moss_seed": 78021
+      },
+      "pair_id": "T21",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "493f162da849c31b0ff496317d4790cd9e1b8c99ffac9c2dbcd762d34c448f0a",
+        "pair_text_sha256": {
+          "zh": "06722b8269f2dc8a8b8edffc9d4f7789ae3295799016503f4c6120ecb7a36d7b",
+          "en": "6e9696d9498f07075e95b676461190bffc6a0ca740f34acb1f7195458f3ca3b7"
+        },
+        "title": "跨云长帛",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T22_ZH",
+      "variant": "baseline",
+      "graph": "X2_T22_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s15",
+      "parameters": {
+        "prompt": "真人风格中近景。中央1名女性穿青蓝水墨渐变服饰和白色内搭，左右展开宽袖，后方有摄影师和人群。右袖遮挡右侧设备，背景虚化，左袖近边缘、右侧设备局部裁切。冷蓝顶光配正面柔光，水墨衣料、白布、饰品和设备材质清楚。",
+        "moss_seed": 78022
+      },
+      "pair_id": "T22",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "8d294dbd306231ecdb1e917d093b858868614b3a8ea8ae8890cb898ab19895a3",
+        "pair_text_sha256": {
+          "zh": "8f7d4cca185167131c43060ddacab1949ccf372808f537833f8b63ed0cc8ad6f",
+          "en": "b3499bac4d54468851819e5bce1660a5202d538ad8d81c0fb0bb9b1cbcc39855"
+        },
+        "title": "水墨宽袖侠影",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T22_EN",
+      "variant": "baseline",
+      "graph": "X2_T22_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s15",
+      "parameters": {
+        "prompt": "Live-action medium close-up. One woman wears cyan-blue ink-wash gradient clothing over a white inner garment at center, with wide sleeves extended sideways. Photographers and a crowd stand behind. Her right sleeve hides equipment at right; the background is soft, the left sleeve nears the edge and right equipment is cropped. Cool blue overhead light combines with soft frontal light. Ink-wash fabric, white cloth, ornaments and cameras are visible.",
+        "moss_seed": 78022
+      },
+      "pair_id": "T22",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "8d294dbd306231ecdb1e917d093b858868614b3a8ea8ae8890cb898ab19895a3",
+        "pair_text_sha256": {
+          "zh": "8f7d4cca185167131c43060ddacab1949ccf372808f537833f8b63ed0cc8ad6f",
+          "en": "b3499bac4d54468851819e5bce1660a5202d538ad8d81c0fb0bb9b1cbcc39855"
+        },
+        "title": "水墨宽袖侠影",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T23_ZH",
+      "variant": "baseline",
+      "graph": "X2_T23_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s12",
+      "parameters": {
+        "prompt": "宽幅画面中，一名身穿红白相间古装长裙的年轻女子位于画面下方中央，背向镜头，双臂向两侧张开，小臂抬起；她站在云雾与岩石构成的平台上，仰头望向正前方被巨大金色布幔占据的空间。女子的黑色长发挽起，红色外袍从肩部延伸到地面，白色内裙和红色披帛在动作中向左右展开，具体鞋履被裙摆与前景遮挡，不能确定。\n\n她的双手都离开身体，手臂形成开阔的横向姿势，手指姿态因距离较小而略显模糊；红色衣袖随手臂抬起，白色袖口在逆光中发亮。布幔上投射出一个巨人般的人形暗影，头部位于画面中央偏上，双臂展开，姿态与她相呼应；暗影是布面上的光影轮廓，不是画面中新增的站立人物，其具体投影来源在可见画面中不明确。\n\n构图以两侧高耸岩崖夹住中央布幔：左侧崖顶建有中式木构楼阁，右侧崖壁陡峭且呈深蓝灰色，中央巨幅金色织物从上方垂落并向前鼓起，几乎填满画面中部。女子处在布幔下方的云台边缘，人物尺度远小于岩崖和布幔，形成强烈大小对比。\n\n多根细长绳索从左侧楼阁、崖壁和画幅外缘斜向穿过画面，与布幔的褶皱方向相交，部分绳索在布面前后若隐若现；它们看起来用于牵拉或悬挂布幔，但具体系结方式与施力者在画面中不清楚，不补写隐藏人物或机关。\n\n光线从岩崖之间和布幔背后照入，金色织物被强逆光照成半透明状态，褶皱高处近于乳白，褶皱深处转为琥珀与棕褐；女子的红色衣袍和白色袖口获得较亮的边缘光，脸部因背向镜头而不可见。右侧崖壁受冷蓝光照，左侧楼阁与岩壁偏暖金，明暗在布幔上形成宽大的横向与纵向色带。\n\n色彩以金色、琥珀、乳白为主，女子的红袍是中央下方最浓郁的红，白色内裙与云气相接；右侧岩壁和天空为深蓝、青灰，左侧木构建筑为暗褐与朱红。布幔内部并非单一金色，而由米白、淡黄、橙棕和青灰阴影共同构成，红色披帛在下方形成细小但明确的运动线。\n\n材质上，中央布幔极薄，带有密集折痕、纤维感和透光层次，鼓起处光滑，下垂处沉重；女子的红袍较厚，表面有织纹，白色衣袖半透明，黑色发丝柔韧。绳索细而紧，呈纤维编织质感，左侧楼阁的木材、榫接和屋檐为硬质结构，岩壁则是粗糙、带风化层次的石块。\n\n巨大人形暗影覆盖布幔中央，能辨认头部、肩部、胸腹与向两侧伸展的手臂轮廓，手臂末端和指节不够清楚；暗影边缘随布幔褶皱发生弯曲和断开，部分被前景布面遮住。暗影没有独立材质，也不添加眼睛、服装或面部细节，只保留布面投影的形态。\n\n左侧崖顶楼阁规模较小，飞檐、立柱和栏杆朝向画面内部，下方云雾遮住建筑基座；右侧岩壁从画面右缘向中央倾斜，表面有深色裂缝和层叠纹理。布幔从两崖之间向下铺展，下摆堆叠在云台上，形成乳白与金色相间的巨大褶皱，遮住女子身后的部分空间。\n\n女子前方的云层和布幔下摆遮挡她的鞋、脚踝与裙摆底部，红色长袍只能看到上半段和展开的下摆；她的手臂没有被布幔完全挡住，双臂轮廓清楚。红色披帛从身体两侧向后飘起，与布幔褶皱大致平行，但不与绳索混为同一物体。\n\n画面最前方是布幔下摆和云气，中央是巨幅织物与人形暗影，后方是岩崖、楼阁和蓝天；空间层次依靠遮挡、透光和透视建立。女子的红色衣服在庞大金色背景中保持醒目，却没有取代布幔成为视觉中心，暗影与布幔的明暗结构仍是画面核心。\n\n女子的红色外袍在双臂下方形成两块展开的袖片，白色内裙从中间露出，红色披帛从身体两侧向后上方飘起；她的黑色发束集中在背部上方，因背光只保留轮廓。手臂动作与布幔人影大致对应，但人物本身没有触到布面，手与布幔之间隔着云雾和明显距离。布幔最下方的前排褶皱遮住她的膝部与脚部，云气又从下方补上遮挡，使她像站在一幅巨大光影幕布之前。\n\n绳索在画面左侧较密集，向右逐渐减少；靠近楼阁的几根沿崖壁下行，穿过布幔前方时留下细暗线，绕到背后时则被透光织物柔化。右侧岩壁没有与绳索混接，蓝灰色石面保持连续。布幔顶部超出画幅或在两崖之间被截断，下摆堆叠在云台上，边缘厚重且带多层翻卷，中央鼓起部分最薄、最亮。\n\n整体呈现高细节、写实材质感的东方奇幻影像，岩崖、木楼、巨幅布幔、绳索与渺小人物组成稳定的戏剧性场景；气氛雄浑而安静，风使布幔持续鼓动，女子的双臂保持张开，所有人物、投影和遮挡关系都锁定在这一瞬间，不增加新的实体或解释性符号。",
+        "moss_seed": 78023
+      },
+      "pair_id": "T23",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "eb0f5b683d2581931635a69f7014d65402db5856e1d366f4ba3c45d5894d017e",
+        "pair_text_sha256": {
+          "zh": "484fedbdefafb74ef7c95e9ebb80311c7ccc4552e52379f1a95dddf2c983ba6d",
+          "en": "b140f96a5ef19e02e2d5ad611216cfc756276c0a2cfbc4b3a3e1a11414b1010c"
+        },
+        "title": "金帘巨影",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T23_EN",
+      "variant": "baseline",
+      "graph": "X2_T23_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s12",
+      "parameters": {
+        "prompt": "A wide frame places a young woman in red and white ancient-style robes at the lower center, seen from behind with both arms open and lifted sideways. She stands on cloud and rock, looking toward a huge golden fabric screen. Her shoes are hidden and remain uncertain.\n\nHer black hair is tied up. A red outer robe reaches the ground, with a white inner skirt and red trailing cloth spreading left and right. Both hands are away from her body; individual finger positions are less distinct at this distance.\n\nA giant human-shaped shadow falls across the cloth, its head near the upper center and arms extended in a pose echoing hers. It is a projected silhouette, not another standing figure. The exact projection source is unclear within the visible scene.\n\nTall cliffs frame the drapery. A small Chinese wooden pavilion sits on the left cliff, while a steep dark blue-gray cliff rises on the right. Gold fabric hangs from above and billows forward across the middle. Her small scale contrasts with the cliffs and cloth.\n\nThin ropes descend from the pavilion, cliff, and off-frame edges, crossing folds at different depths. They appear to tension or suspend the fabric, but their knots and the hidden pulling force are unclear. No unseen operator or mechanism is added.\n\nStrong backlight passes through the golden cloth. Raised folds become ivory, while deep folds turn amber and brown. Her red robe and white cuffs catch bright edges, though her face is unseen. The right cliff stays cool blue, and the left pavilion glows warm gold.\n\nGold, amber, and ivory dominate, with her red robe the strongest saturated accent. The white skirt merges visually with cloud. Deep blue and blue-gray define the right cliff and sky, while dark brown and vermilion mark the pavilion.\n\nThe fabric is extremely thin, with dense creases, visible fibers, and layered translucency. Smooth bulges contrast with heavy folds. Her robe is thicker woven cloth, cuffs are translucent, and hair is soft black. Ropes are taut and fibrous; wood and rock are hard and weathered.\n\nThe silhouette reveals head, shoulders, torso, and outstretched arms, but hands and fingers are indistinct. Its edges bend and break over folds. Foreground cloth partly covers it, and no facial features, clothing, or separate material are assigned to the shadow.\n\n\n\nCloud and the nearest folds cover her feet, ankles, and lower skirt. Only the upper robe and spreading hem remain visible, while both arms stay clear. Red ribbons stream behind her roughly parallel to the folds without becoming the ropes.\n\nForeground cloth and cloud lead to the illuminated silhouette, then cliffs, pavilion, and sky. The red figure stands out but does not replace the cloth as the visual center. Depth comes from overlap, transmitted light, and perspective.\n\nThe scene is a realistic-material oriental fantasy, solemn and quiet. Cliffs, timber, drapery, ropes, and the small figure form one stable arrangement. Wind keeps the fabric swelling while her arms remain open, preserving every projection and occlusion in this instant.",
+        "moss_seed": 78023
+      },
+      "pair_id": "T23",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "eb0f5b683d2581931635a69f7014d65402db5856e1d366f4ba3c45d5894d017e",
+        "pair_text_sha256": {
+          "zh": "484fedbdefafb74ef7c95e9ebb80311c7ccc4552e52379f1a95dddf2c983ba6d",
+          "en": "b140f96a5ef19e02e2d5ad611216cfc756276c0a2cfbc4b3a3e1a11414b1010c"
+        },
+        "title": "金帘巨影",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T24_ZH",
+      "variant": "baseline",
+      "graph": "X2_T24_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s18",
+      "parameters": {
+        "prompt": "真人风格标题场景。中央1名男性和1名女性并肩，左前1只真实白虎，右后1只真实白虎，后方有飞机、摄影师和设备。左虎遮挡左下，底部设备裁切，双人衣摆重叠。冷蓝夜色配顶部暖白机灯，长袍、毛皮、飞机和设备材质清楚。",
+        "moss_seed": 78024
+      },
+      "pair_id": "T24",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "b4fbecdf0c77b0b308e9f5a66d71b1b77be7daacda4d34572d5c6c41e11cb631",
+        "pair_text_sha256": {
+          "zh": "e9306ab9250162ada8050a7154721afe9a05926b8bddac2b53def4e0203c986b",
+          "en": "9ed3fab8d3489a2e66399240b0794de8bf91c50cbb65ba372a50060d2d133430"
+        },
+        "title": "华山双人白虎",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T24_EN",
+      "variant": "baseline",
+      "graph": "X2_T24_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s18",
+      "parameters": {
+        "prompt": "Live-action title-scene frame. One man in white and one woman in blue stand together at center. One real white tiger rests at the left foreground and another stands behind at right, with an airplane, photographers and equipment behind. The left tiger hides the lower-left corner, bottom equipment is cropped and the robes overlap. Cool blue night light combines with warm overhead aircraft lights. Robes, fur, airplane and cameras are visible.",
+        "moss_seed": 78024
+      },
+      "pair_id": "T24",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "b4fbecdf0c77b0b308e9f5a66d71b1b77be7daacda4d34572d5c6c41e11cb631",
+        "pair_text_sha256": {
+          "zh": "e9306ab9250162ada8050a7154721afe9a05926b8bddac2b53def4e0203c986b",
+          "en": "9ed3fab8d3489a2e66399240b0794de8bf91c50cbb65ba372a50060d2d133430"
+        },
+        "title": "华山双人白虎",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T25_ZH",
+      "variant": "baseline",
+      "graph": "X2_T25_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s13",
+      "parameters": {
+        "prompt": "宽幅画面中，两名年轻女子在古建回廊下近距离相对而立，左侧女子身穿深红刺绣古装，右侧女子身穿浅金与香槟色薄纱长裙；两人身体微微前倾，脸靠近彼此，左侧女子看向右侧女子，右侧女子回望左侧女子。左侧女子的乌黑长发挽成高髻，发上插有金色花形冠饰和垂坠珠串，右侧女子同样将长发束起，额前与鬓边留有碎发，长发放下后向右上方和画面右侧飞扬。\n\n左侧女子外袍为深红底，衣襟、袖口和裙身遍布金、蓝、绿细密刺绣，内搭浅色交领衣衫，腰间束深色宽腰带并挂饰物；她的脸略向右侧转，眼神落在对方眼部附近。右侧女子穿浅金薄纱长裙，肩部与上臂可见，衣料带蓝金刺绣和半透明层叠，黑色长发部分越过脸颊，遮住一侧眼睛附近，但她仍侧脸向左凝视对方。\n\n两人的手在画面下部中央靠近并接触，左侧女子的手伸向右侧女子的手或手腕，右侧女子的手被衣袖与前景纱料遮住一部分；手指交叠的具体深度不清晰，但能看见两只手相连的动作。其余手臂没有明确指向其他物件，左侧手臂被红袍宽袖包裹，右侧手臂和衣袖向画面右下延伸，身体接触与衣料流动共同表现亲密而克制的姿态。\n\n构图为近距离双人画面，两张脸分别位于画面左侧中部与右侧中部，视线在中央相遇；两人的肩部、衣袍和长发向画幅边缘延伸，头部上方是垂挂的珠串、花枝与回廊木构，左下与右下则是被裁切的衣袖、腰带和前景薄纱。背景没有明显天空主体，只有木构缝隙间露出的冷蓝天空。\n\n光线从画面上方和右后方斜射下来，照亮两名女子的发丝、金饰和衣料边缘；左侧女子面部受较柔和的暖光照亮，右侧女子侧脸带明亮轮廓光，头发丝在逆光中呈金褐色。背景挂饰和花枝形成密集散景亮点，木构深处较暗，蓝色天光从缝隙透入，整体是明亮的日间光感。\n\n色彩以深红、金色、香槟色、象牙白和冷蓝为主；左侧女子的红袍最浓重，右侧女子的浅金衣裙最明亮，两人发饰和刺绣共享金色，背景花枝带粉白与淡金，回廊木构为深蓝褐。蓝色天光与背景暗部平衡大面积暖色衣料，前景纱料带浅金和灰蓝阴影。\n\n材质上，左侧红袍是织纹清晰的厚实刺绣布料，金色纹样有凸起和反光，腰带与佩饰坚硬；右侧女子的薄纱长裙层层叠叠，边缘半透明，能看见内部刺绣和皮肤色块，发丝乌黑柔顺且被风吹起。背景珠串、金属挂饰和木质廊柱各有人工制品的细密反光，花瓣与叶片柔软，前景薄纱轻盈。\n\n右侧女子的长发从脸侧向右横飞，遮住她的部分额头、眼睛附近和肩部；左下前景的红袖与手遮住左侧女子腰腹的一部分，右下前景的浅金薄纱斜向遮住右侧女子的下半身与部分衣袖。两人的脸和相接触的手没有被完全遮挡，视线与手部关系仍清楚。\n\n左后方可见一名穿深色衣服的虚化人物，面部、发型、手部和服装细节因失焦与遮挡而不清晰；该人物站在回廊深处，身体朝向画面内侧，没有可辨认的具体动作，不将其写成额外主体。更远处是深色木门、栏杆和错落灯点，细节保持在散景状态。\n\n两人头顶悬挂成串的透明或浅色珠饰与细链，从画幅上缘垂下，穿插粉色花枝和金色叶片；这些饰物在阳光下形成细小亮点，部分落在头发与肩部前方。回廊屋檐和木雕只保留边缘与局部，中央不被额外陈设填满。\n\n左侧女子的垂饰与发髻边缘有轻微晃动感，右侧女子的长发和薄纱则明显向右流动；两人的手保持接触，肩膀和头部轻微靠近，没有拥抱、亲吻或其他新增动作。画面聚焦在面部、发饰、衣料和相连的手上，背景保持浅景深。\n\n左侧女子的红色衣袖在画面左下形成厚重的褶皱，袖缘金线在弯折处断续闪光，腰带上的垂饰落到手边但不与手部动作争夺焦点；右侧女子的浅金衣袖则轻薄得多，边缘透出背景蓝色与花枝颜色。两人的发饰都集中在头顶偏后，金色花形与细链随头部朝向微微偏向画面中央，垂珠在脸侧形成细小遮挡，却没有盖住主要眼神。\n\n背景粉色花枝从上方和后方伸入，花瓣与叶片在强光下呈现半透明边缘；透明珠串垂在两人之间偏上的位置，部分与头发重叠。回廊深处的深色人物、木门和灯点只提供纵深，不补充可辨认面孔或动作。前景浅金纱料斜切画面右下，衣料上的刺绣随褶皱改变方向，使右侧女子的下半身被裁切而不是完整展示。\n\n整体呈现高细节、写实质感与柔和散景的东方古装影像，亲密的人物关系通过相互凝视、前倾身体和轻握的手建立；回廊、花枝与珠光营造华丽而温暖的气氛，所有人物朝向、手部接触、发丝方向和前景遮挡均保持在这一帧内，不加入新人物、道具或情节。",
+        "moss_seed": 78025
+      },
+      "pair_id": "T25",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "33181d13a3b6929f6099ef53952b589949ea91195833af4a2192bdf924b09bef",
+        "pair_text_sha256": {
+          "zh": "ef54f8e64c3e2512c7ca5fd09ad1b5e32575b13b99ac29f9ea8142bae8d699f5",
+          "en": "05009fc021c7a4f299fc2a9572b34cb4ef90aa75460b18e9b48ae588deaa79fd"
+        },
+        "title": "近面相望",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T25_EN",
+      "variant": "baseline",
+      "graph": "X2_T25_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s13",
+      "parameters": {
+        "prompt": "A wide frame shows two young women close together beneath an ancient-style covered corridor. The left woman wears deep red embroidered robes; the right wears pale gold and champagne gauze. They lean forward, faces close, and look directly at each other.\n\nThe left woman's black hair is arranged high with golden floral ornaments and dangling bead strings. Her red robe has dense gold, blue, and green embroidery over a pale crossed collar and dark wide sash. Her face turns right toward the other woman's eyes.\n\nThe right woman's black hair is partly tied up, with loose strands flying rightward. Her pale gold gown is layered, translucent, and embroidered in blue and gold. Hair crosses part of her face, yet she turns left and returns the gaze. Her shoulders and upper arms remain visible.\n\nTheir hands meet near the lower center. The left hand reaches toward the other hand or wrist, while the right hand is partly covered by sleeve and foreground gauze. Exact finger overlap is unclear. Other arms show only wide sleeves, forward inclination, and drifting cloth.\n\nTwo faces occupy the left and right middle areas, eyelines crossing centrally. Shoulders, robes, and hair extend toward the edges. Beads, flowering branches, and dark timber fill the upper background; sleeves, sashes, and pale silk crop the lower corners. Cool blue sky appears only through gaps.\n\nLight falls from above and upper right, catching hair, ornaments, and cloth. Warm light softens the left face; the right profile has a bright rim. Blossoms create bokeh, recesses stay dark, and blue daylight enters through gaps.\n\nDeep red, gold, champagne, ivory, and cool blue define the image. The left robe is darkest, the right gown brightest. Both share gold details. Pink-white blossoms and dark wood sit behind pale gold and blue-gray silk.\n\nThe left robe is thick, woven, and richly embroidered, with hard belt ornaments. The right gown is layered translucent gauze with visible blue-gold embroidery. Hair is glossy and windblown. Beads, metal, timber, petals, and silk have distinct surfaces.\n\nThe right woman's hair crosses part of her forehead, eye area, and shoulder. The left woman's red sleeve and joined hand obscure part of her waist. Pale gold silk across the lower right hides much of the other woman's lower body and sleeve, while both faces and hand contact remain readable.\n\nA blurred figure in dark clothing stands deeper on the left. Face, hands, and clothing details are unclear from focus and occlusion, with no specific action assigned. Doors, railings, and lights remain background forms.\n\n\n\nThe left woman's ornaments suggest slight movement, while the right woman's hair and gauze stream clearly rightward. Hands stay joined and faces remain close, without an embrace, kiss, or other new gesture. Focus rests on faces, ornaments, cloth, and connected hands.\n\nThe result is a detailed, realistic-material oriental costume image with bokeh. Mutual gaze, forward inclination, and joined hands create intimacy. Corridor, blossoms, and bead light form a warm, ornate atmosphere, preserving orientations, hair directions, hand contact, and foreground obstruction.",
+        "moss_seed": 78025
+      },
+      "pair_id": "T25",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "33181d13a3b6929f6099ef53952b589949ea91195833af4a2192bdf924b09bef",
+        "pair_text_sha256": {
+          "zh": "ef54f8e64c3e2512c7ca5fd09ad1b5e32575b13b99ac29f9ea8142bae8d699f5",
+          "en": "05009fc021c7a4f299fc2a9572b34cb4ef90aa75460b18e9b48ae588deaa79fd"
+        },
+        "title": "近面相望",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T26_ZH",
+      "variant": "baseline",
+      "graph": "X2_T26_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s19",
+      "parameters": {
+        "prompt": "真人风格双人近景。左侧1名女性和右侧1名男性都穿白绒衣、戴墨镜，背景有摄影师和人群。两人肩领重叠，右男遮挡部分设备，左发丝和右肩与兵器近边缘。冷蓝环境光配侧面高光，毛绒、墨镜和金属材质突出。",
+        "moss_seed": 78026
+      },
+      "pair_id": "T26",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "4d3440fb561c671170c3024951b6145d4c82b3c48205c0c7fa377f35737746a8",
+        "pair_text_sha256": {
+          "zh": "b2e06cfe8c9afba532123f081c2ac5a8f4a9be3a1bfa86934af1feb2c50b9cfe",
+          "en": "07cab87144564d04599691f0dd660bb4e03058155fa72bac596a5fc30c8b0c09"
+        },
+        "title": "白绒墨镜双人",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T26_EN",
+      "variant": "baseline",
+      "graph": "X2_T26_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BV1ny1jzjEti/s19",
+      "parameters": {
+        "prompt": "Live-action two-person close-up. One woman on the left and one man on the right wear white fur and sunglasses, with photographers and a crowd behind. Their shoulders and fur collars overlap; the man hides some equipment at right. Hair at left and the right shoulder and weapon approach the edges. Cool blue ambient light combines with side highlights. Fur, sunglasses and metal are visible. No anthropomorphic character.",
+        "moss_seed": 78026
+      },
+      "pair_id": "T26",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "4d3440fb561c671170c3024951b6145d4c82b3c48205c0c7fa377f35737746a8",
+        "pair_text_sha256": {
+          "zh": "b2e06cfe8c9afba532123f081c2ac5a8f4a9be3a1bfa86934af1feb2c50b9cfe",
+          "en": "07cab87144564d04599691f0dd660bb4e03058155fa72bac596a5fc30c8b0c09"
+        },
+        "title": "白绒墨镜双人",
+        "series": "真人武侠秀场"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T27_ZH",
+      "variant": "baseline",
+      "graph": "X2_T27_ZH",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s14",
+      "parameters": {
+        "prompt": "宽幅画面里，一位身着露肩层叠长裙的年轻女子在云海之上起舞，米白、蜜金与朱砂红的长绸从她身后和腰间向画面两端舒展。她不是站在实地上，衣裙下摆与云气相接，整个人物处在高空云层之间。\n\n女子的黑发高高束成发髻，余下长发被风拉向右侧，发间点缀数支细长金色发饰。她的脸朝向画面偏右，头微微仰起并侧转，双眼轻合，眉形细长，唇色柔和，神情安静而舒展。\n\n她的左臂从身体左侧向上斜举，上臂与前臂形成自然弧线，手腕略弯，五指分开。手掌朝向画面上方，指尖没有僵硬伸直，像正在牵引从头顶附近经过的白色纱带。\n\n她的右臂向画面右侧平伸，肘部保持松弛，手掌停在胸腹前方的延长线上，手指微微向下。两条手臂都离开躯干，形成一高一低、向两侧打开的姿势，肩线、手腕与指节均有清楚轮廓。\n\n她穿浅色露肩上衣，胸前与腰侧有淡金刺绣和红色花纹内衬，外披轻薄广袖。衣袖从肩部向外鼓起，在前臂下方形成宽阔袖口，袖摆随动作向右翻卷，双手始终露在布料之外。\n\n三条主要飘带从不同位置展开：左侧朱砂红长绸占据上半部并向中下部弯回；中间米白纱绸从头顶附近绕向左侧，遮住部分肩背；右侧蜜金长绸越过腰际伸向画边，与红绸形成交叉层次。\n\n主体位于画面中偏右，头顶靠近右上方的红色花枝。花枝从右上角伸入，深红花瓣与少量散落花瓣分布在画面边缘；人物脚下是层叠暖白云海，衣裙下摆被云气和绸带共同遮住。\n\n背景是高处晴空，蓝色从中央深靛青过渡到左侧云层的浅青。云团集中在下方与左下角，人物背后保留大片纯净天空，使抬起的手臂、面部与飘带不被复杂景物分割。\n\n光线从人物后方及左上方照来，形成强烈金色轮廓光。发丝、肩头与右侧绸带边缘被照得近乎透明，脸部仍保留柔和明暗；下方云层被夕阳染成蜜桃色，局部亮部接近柔白。\n\n整体色彩由深蓝天空、米白纱衣、蜜金光泽和朱砂红飘带组成。红色花枝与左侧红绸遥相呼应，却没有覆盖人物面部；金色只停留在发饰、刺绣与逆光边缘，面积克制而集中。\n\n纱料轻薄通透，褶皱细碎连续，红绸更厚实，表面有纵向纤维和波浪形反光。长发呈黑褐色，发丝被风梳成多股弧线；花枝树皮粗糙，花瓣边缘略薄，远处云层柔软而没有明确边界。\n\n白色纱带从人物肩后掠过，只在肩背和上臂留下半透明遮挡，没有盖住伸出的双手；朱砂红绸从左侧绕过腰际，在米白裙外形成宽幅红色弧面；蜜金绸带则贴着右侧衣袖向前延展。三条布料的前后关系清楚，交叉处仍保留各自的褶皱方向，而不是混成一团。\n\n人物面部、双手和头顶附近的花枝处在较亮的轮廓光中，身体正面与腰下裙摆相对沉静。右侧长发与纱带朝同一方向展开，左侧红绸则反向弯回，动作因此有张力却没有断裂感。云海只在人物脚下和画面左下聚拢，右上角仍留给花枝与纯净蓝天。\n\n飘带的边缘并不都是同等明亮，靠近人物背光的一侧颜色更实，转向天空的一侧则因透光而变浅。红色长绸的阴影落在米白袖上，蜜金长绸又在腰间形成较亮的横向反光。她的肩、肘和手腕没有额外装饰遮挡，动作轮廓因此完整；只有肩背和腰际被轻纱与长绸部分覆盖。花枝没有垂到人物脸部，散落花瓣也主要停留在右上及画面边缘，使面部周围保持干净。\n\n画面保留电影古装写实质感，细节清晰但不刻板。人物与布料的瞬时动作、花枝的静止和云海的辽阔共同形成轻盈华丽的东方意境；镜头为平视略低视角，宽幅空间完整，没有额外人物或新增物件。近处红绸保留清楚的纤维层次，米白纱料在逆光下显出细密经纬，长发则分成无数细小光丝。人物皮肤没有被金色轮廓光完全吞没，面部仍有柔和的肤色过渡；衣褶的亮面与暗面连续，手部没有因透光纱料而失去轮廓。背景云层只保留柔和大形，不分散对面部、双手和花枝的注意，画面边缘也没有加入新的景物，近景与远景仍保持清楚的虚实差别。",
+        "moss_seed": 78027
+      },
+      "pair_id": "T27",
+      "fixed_parameters": {
+        "language": "zh",
+        "source_frame_sha256": "35561283540d61b8f76055ba3cc0c89ac96c6b9dcbc092fc6dc9b06b257b1f9f",
+        "pair_text_sha256": {
+          "zh": "66efc4cb8d51152a82c74e9e2a94ede08b1d00cf5959dc0911bb28bde1ac3640",
+          "en": "70cdb5fa30db3f34e75ddbc3bb77e976e885253520a3c0e0201322f111ee7a1e"
+        },
+        "title": "举袂横云",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "X2_T27_EN",
+      "variant": "baseline",
+      "graph": "X2_T27_EN",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "BVZMFSTATIC0/s14",
+      "parameters": {
+        "prompt": "In a wide frame, a young woman in layered off-shoulder robes dances above a sea of clouds as ivory, honey-gold, and vermilion ribbons unfold from behind and around her waist. Her skirt hem merges with the mist, placing her entirely among high clouds rather than on visible ground.\n\nHer black hair is gathered into a high bun, the remaining length swept right by the wind, with several slender gold ornaments. Her face turns slightly right beneath a lifted, tilted head. Her eyes are gently closed, brows fine, lips softly colored, and expression calm.\n\nHer left arm rises diagonally in a natural arc, wrist lightly curved and fingers separated rather than stiff. The palm faces upward, appearing to guide a white gauze ribbon passing near the top of her head.\n\nHer right arm extends toward the right side of the frame, elbow relaxed and fingers angled down. Both arms remain clear of her torso, creating a one-high-one-low open pose with distinct shoulders, wrists, and finger joints.\n\nShe wears a pale off-shoulder top with pale-gold embroidery and red patterned lining beneath translucent wide sleeves. The sleeves billow from her shoulders, opening below her forearms and rolling right with the movement, while both hands remain exposed.\n\nThree main ribbons unfold from different points. A vermilion stream fills the upper left and curves back toward the lower center; ivory gauze loops from near her head across her left shoulder; honey-gold silk crosses her waist toward the right edge, layering across the red.\n\nThe woman stands slightly right of center beneath a red flowering branch entering from the upper-right corner. Deep red blossoms and scattered petals form a clear edge anchor. Warm clouds gather below, concealing her skirt hem together with the flowing cloth.\n\nBehind her is open high sky, shifting from deep blue at center to pale cyan around the left clouds. Clouds concentrate below and at the lower left, leaving a clean area that keeps her face, raised arm, and ribbons visually separated.\n\nBacklighting from behind and slightly above creates strong golden rim light. Hair, shoulder, and right ribbon edges become nearly translucent, while her face retains soft modeling. Low clouds turn peach, with the brightest areas approaching soft white.\n\nThe palette combines deep blue sky, ivory gauze, honey-gold sheen, and vermilion silk. Red blossoms answer the left ribbon without covering her face. Gold remains restrained to hair ornaments, embroidery, and illuminated edges.\n\nThe gauze is thin and translucent with fine continuous folds; red silk is heavier with longitudinal fibers and wave-like reflections. Her black-brown hair forms swept arcs. The branch has rough bark and thin-edged petals, while distant clouds dissolve without hard boundaries.\n\nThe image retains realistic cinematic period-film texture with clear but unforced detail. Her suspended gesture, the still branch, and vast clouds create a light, ornate Eastern atmosphere from a slightly low, level viewpoint, with no additional people or objects.",
+        "moss_seed": 78027
+      },
+      "pair_id": "T27",
+      "fixed_parameters": {
+        "language": "en",
+        "source_frame_sha256": "35561283540d61b8f76055ba3cc0c89ac96c6b9dcbc092fc6dc9b06b257b1f9f",
+        "pair_text_sha256": {
+          "zh": "66efc4cb8d51152a82c74e9e2a94ede08b1d00cf5959dc0911bb28bde1ac3640",
+          "en": "70cdb5fa30db3f34e75ddbc3bb77e976e885253520a3c0e0201322f111ee7a1e"
+        },
+        "title": "举袂横云",
+        "series": "壁纸级图片"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    }
+  ],
+  "item_count": 54
+}

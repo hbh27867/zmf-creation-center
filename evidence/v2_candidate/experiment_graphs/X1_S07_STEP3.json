@@ -1,0 +1,357 @@
+{
+  "19": {
+    "inputs": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 1,
+      "multiple": 8
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "分辨率选择器",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "66": {
+    "inputs": {
+      "conditioning": [
+        "75",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "条件零化",
+      "cnr_id": "comfy-core",
+      "ver": "0.9.2"
+    }
+  },
+  "75": {
+    "inputs": {
+      "text": [
+        "76",
+        0
+      ],
+      "clip": [
+        "270",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "76": {
+    "inputs": {
+      "value": "A wide horizontal cinematic Eastern fantasy character portrait of an ancient Chinese demoness seated on a wet dark rock at the right side of an autumn ravine, stitching with a fine needle and pale thread. Her red-and-gold cross-collared dress spreads over the stone in heavy folds, densely patterned with botanical gold embroidery. Black hair rises into an elaborate crown hung with beads and long tassels. Her face turns toward the left, a faint knowing smile softening her concentrated eyes.\n\nShe holds the needle between her right thumb and forefinger, drawing a bright thread taut toward the left. Her left hand supports the embroidered cloth near her knee, fingers visible against the crimson fabric. The needle is extremely fine, but its contact with the thread remains legible. Her feet and lower legs disappear beneath the skirt and the rock's edge.\n\nA fixed camera at seated height keeps her on the right third while the stream, wet stones, and forest fill the left. A giant golden-brown spider-like guardian crouches behind her among the roots, its long jointed limbs crossing the trunks and rock. Its body is partly hidden by branches, and the total number of limbs cannot be determined. It is the only accompanying creature, watchful and still.\n\nAmber light from the upper left illuminates her face, the gold embroidery, and the spider's armored back. The forest sinks into blue-green shadow, and the shallow stream reflects broken red leaves and narrow cold highlights. Her red dress is the largest warm color field, echoed rather than duplicated by the scattered leaves.\n\nControlled oil-paint texture suits the wet bark, rough stone, and glossy arachnid shell, while her silk retains a restrained sheen. Realistic skin and hands make the delicate sewing action readable despite the dark setting. Fine white threads cross the empty space between her hand and the forest, establishing depth without forming a large web.\n\nThe wide composition succeeds because the bright needlework pulls the eye leftward from her illuminated face into the ravine, while the guardian's darker silhouette returns it to the seated figure."
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "字符串（多行）",
+      "cnr_id": "comfy-core",
+      "ver": "0.16.3"
+    }
+  },
+  "77": {
+    "inputs": {
+      "pixels": [
+        "441",
+        0
+      ],
+      "vae": [
+        "271",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE编码",
+      "cnr_id": "comfy-core",
+      "ver": "0.42.0"
+    }
+  },
+  "85": {
+    "inputs": {
+      "anything": [
+        "277",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "清理显存占用",
+      "cnr_id": "comfyui-easy-use",
+      "aux_id": "yolain/ComfyUI-Easy-Use",
+      "ver": "b0b47ca1372117fce575d9e744655344ebff6bef"
+    }
+  },
+  "269": {
+    "inputs": {
+      "unet_name": "Krea2\\krea2_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器",
+      "cnr_id": "comfy-core",
+      "ver": "0.9.2"
+    }
+  },
+  "270": {
+    "inputs": {
+      "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+      "type": "krea2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.9.2"
+    }
+  },
+  "271": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.9.2"
+    }
+  },
+  "276": {
+    "inputs": {
+      "add_noise": "enable",
+      "noise_seed": 71007,
+      "steps": [
+        "358",
+        0
+      ],
+      "cfg": [
+        "360",
+        0
+      ],
+      "sampler_name": "er_sde",
+      "scheduler": "beta",
+      "start_at_step": 3,
+      "end_at_step": 99,
+      "return_with_leftover_noise": "disable",
+      "model": [
+        "436",
+        0
+      ],
+      "positive": [
+        "75",
+        0
+      ],
+      "negative": [
+        "66",
+        0
+      ],
+      "latent_image": [
+        "77",
+        0
+      ]
+    },
+    "class_type": "KSamplerAdvanced",
+    "_meta": {
+      "title": "K采样器（高级）",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "277": {
+    "inputs": {
+      "samples": [
+        "276",
+        0
+      ],
+      "vae": [
+        "271",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "355": {
+    "inputs": {
+      "value": 1.5
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "浮点数",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "356": {
+    "inputs": {
+      "value": 35
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "整数",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "357": {
+    "inputs": {
+      "value": 2.5
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "浮点数",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "358": {
+    "inputs": {
+      "value": 8
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "整数",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "360": {
+    "inputs": {
+      "value": 1
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "浮点数",
+      "cnr_id": "comfy-core",
+      "ver": "0.41.0"
+    }
+  },
+  "407": {
+    "inputs": {
+      "filename_prefix": "MODE02_MOSS_Krea2_20261128163636",
+      "images": [
+        "277",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.14.1"
+    }
+  },
+  "419": {
+    "inputs": {
+      "image": "X1_S07_STEP3.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.42.4"
+    }
+  },
+  "420": {
+    "inputs": {
+      "aspect_ratio": "original",
+      "proportional_width": 1,
+      "proportional_height": 1,
+      "fit": "letterbox",
+      "method": "lanczos",
+      "round_to_multiple": "8",
+      "scale_to_side": "longest",
+      "scale_to_length": 2048,
+      "background_color": "#000000",
+      "image": [
+        "419",
+        0
+      ]
+    },
+    "class_type": "LayerUtility: ImageScaleByAspectRatio V2",
+    "_meta": {
+      "title": "图层工具：按宽高比缩放 V2",
+      "cnr_id": "comfyui_layerstyle",
+      "ver": "51977b27869af9369e3d11a75d6fe8eb706f9821"
+    }
+  },
+  "433": {
+    "inputs": {
+      "lora_name": "krea2\\TJFilmStyleKrea2_V2.safetensors",
+      "strength_model": 0.9000000000000001,
+      "model": [
+        "269",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA加载器（仅模型）",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.2"
+    }
+  },
+  "435": {
+    "inputs": {
+      "lora_name": "krea2\\krea2-Cc-MJ-影视柔光.safetensors",
+      "strength_model": 0.5500000000000002,
+      "model": [
+        "433",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA加载器（仅模型）",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.2"
+    }
+  },
+  "436": {
+    "inputs": {
+      "lora_name": "krea2\\krea2-Cc-MJ-风格滤镜.safetensors",
+      "strength_model": 0.8,
+      "model": [
+        "435",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA加载器（仅模型）",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.2"
+    }
+  },
+  "441": {
+    "inputs": {
+      "upscale_method": "bicubic",
+      "scale_by": [
+        "355",
+        0
+      ],
+      "image": [
+        "419",
+        0
+      ]
+    },
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "缩放图像（比例）",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.2"
+    }
+  }
+}

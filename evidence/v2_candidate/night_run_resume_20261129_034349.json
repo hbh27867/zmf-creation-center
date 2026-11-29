@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "recorded_at": "2026-11-29T03:43:49+08:00",
+  "status": "night_run_resumed_and_next_prompt_accepted",
+  "authorization": "用户明确授权继续下一步并启动夜跑",
+  "resume": {
+    "mode": "resume_existing_run",
+    "reason": "保留已零生成恢复的 X1_S01_STEP0 成果，沿用原 406 输出上限和截止时间",
+    "controller_pid": 12880,
+    "started_at": "2026-11-29T03:43:49+08:00",
+    "deadline_at": "2026-11-29T07:32:24+00:00",
+    "max_outputs": 406,
+    "done_before_start": 1,
+    "accepted_after_start": 1,
+    "queue_after_start": {"running": 1, "pending": 0},
+    "global_lock_busy": true
+  }
+}

@@ -4,12 +4,14 @@
 """
 import copy
 import hashlib
+import ipaddress
 import json
 import os
 import re
 import time
 import glob
 import shutil
+import sys
 import tempfile
 import threading
 import urllib.request
@@ -24,6 +26,8 @@ HANDRAW = r'C:/Users/hello Teng/.zcode/skills/handraw-skill'
 COMFY = 'http://127.0.0.1:8188'
 MANIFEST = os.path.join(TMP, 'gallery', 'manifest.json')  # 独立清单，避免与 8191 旧实例互踩
 HERE = os.path.dirname(os.path.abspath(__file__))
+# python -I excludes the script directory, but sibling modules remain required.
+sys.path.insert(0, HERE)
 
 SAFE_IMG = re.compile(r'^(?:MODE0[12]|ZMF_[A-Za-z0-9_\-]+)_[A-Za-z0-9_\-]+\.png$')
 SAFE_IMG_CHARS = re.compile(r'^[A-Za-z0-9_\-]+\.(png|jpg|jpeg|webp)$')
@@ -56,12 +60,34 @@ import importlib.util
 _spec = importlib.util.spec_from_file_location('rating_feedback', os.path.join(HERE,'rating_feedback.py'))
 feedback = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(feedback)
+_spec = importlib.util.spec_from_file_location('wallpaper_spec', os.path.join(HERE, 'wallpaper_spec.py'))
+wallpaper_spec = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(wallpaper_spec)
+_spec = importlib.util.spec_from_file_location('workflow_v2', os.path.join(HERE, 'workflow_v2.py'))
+workflow_v2 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(workflow_v2)
+import task_output
+import task_review
+import experiment_review
+import night_experiment_control
+LOCAL_MODEL_PROFILE = os.path.join(HERE, 'model_profile.json')
+MODEL_PROFILE = (LOCAL_MODEL_PROFILE if os.path.exists(LOCAL_MODEL_PROFILE)
+                 else os.path.join(HERE, '..', 'evidence', 'real-samples-20261128', 'model_profile.json'))
+LOCAL_MODEL_PROFILE_V2 = os.path.join(HERE, 'model_profile_v2.json')
+MODEL_PROFILE_V2 = (LOCAL_MODEL_PROFILE_V2 if os.path.exists(LOCAL_MODEL_PROFILE_V2)
+                    else os.path.join(HERE, '..', 'evidence', 'real-samples-20261128', 'model_profile_v2.json'))
+GALLERY_PORT = int(os.environ.get('ZMF_GALLERY_PORT', '8191'))
+GALLERY_READONLY = os.environ.get('ZMF_GALLERY_READONLY', '0') == '1'
 
 def feedback_view(hub, body=None):
-    return feedback.view(HERE, MANIFEST, OUT, hub, img_allowed, body)
+    root = os.path.dirname(MANIFEST)
+    if not os.path.exists(os.path.join(root, '人物挑片映射.json')) and os.path.exists(os.path.join(HERE, '人物挑片映射.json')):
+        root = HERE
+    return feedback.view(root, MANIFEST, OUT, hub, img_allowed, body)
 
 def load_hub(raw=False):
-    s = open(HUB_DATA, encoding='utf-8').read()
+    with open(HUB_DATA, encoding='utf-8') as file:
+        s = file.read()
     i = s.index('{')
     depth = 0; in_str = False; esc = False
     for j in range(i, len(s)):
@@ -124,7 +150,8 @@ def recipe_exclusions(hub):
 
 
 def recipe_pool(hub, denied):
-    return [q for q in hub.get('RECIPES', []) if not denied.intersection(q['sources'])]
+    return [q for q in hub.get('RECIPES', [])
+            if not denied.intersection(q['sources']) and not wallpaper_spec.is_blocked_style(q.get('style', ''))]
 
 
 def active_catalog(hub, denied):
@@ -141,6 +168,7 @@ def active_catalog(hub, denied):
         support = [q for q in pool if q['style'] == st['number']]
         if support:
             result['STYLES'].append({**st, 'img': support[0]['img'], 'reference': support[0]['source'],
+                                     'representative_id': support[0]['id'],
                                      'sources': sorted({key for q in support for key in q['sources']})})
     result['LAMP'] = {c['id']: hub['LAMP'][c['id']] for c in result['COLORS']}
     result['COMPGUIDE'] = {l['id']: hub['COMPGUIDE'][l['id']] for l in result['LAYOUTS']}
@@ -150,6 +178,44 @@ def active_catalog(hub, denied):
 def current_catalog():
     hub = load_hub()
     return active_catalog(hub, recipe_exclusions(hub))
+
+
+def compile_generation_prompt(body, hub=None, profile=None):
+    hub = hub or current_catalog()
+    compiled = wallpaper_spec.compile_request(body, hub, profile or MODEL_PROFILE)
+    return compiled['prompt'], {key: value for key, value in compiled.items() if key != 'prompt'}
+
+
+def spec_error_payload(exc):
+    return {'ok': False, 'msg': str(exc),
+            'code': getattr(exc, 'code', 'invalid_spec'),
+            'field': getattr(exc, 'field', None),
+            'source_ids': getattr(exc, 'source_ids', [])}
+
+
+def inject_compiled_negative(graph, compile_meta):
+    negative = compile_meta.get('negative_prompt')
+    if negative:
+        graph['26']['inputs']['text'] = negative
+
+
+def build_v2_generation_graph(body, hub=None):
+    prompt, compile_meta = compile_generation_prompt(body, hub, MODEL_PROFILE_V2)
+    seed = body.get('seed')
+    if seed is None:
+        seed = int(time.time()) % 2**31
+    tag = re.sub(r'[^A-Za-z0-9_\-]', '', str(body.get('tag') or ''))[:40] or str(seed)
+    parameters = {
+        'prompt': prompt,
+        'moss_negative_prompt': compile_meta['negative_prompt'],
+        'moss_seed': body.get('moss_seed', seed),
+        'krea2_seed': body.get('krea2_seed', seed),
+        'krea2_start_at_step': body.get('krea2_start_at_step', 5),
+        'm1_prefix': 'ZMF_V2_%s_M1' % tag,
+        'm2_prefix': 'ZMF_V2_%s_M2' % tag,
+    }
+    graph = workflow_v2.build_parameterized_graph(parameters)
+    return graph, compile_meta, parameters
 
 
 def recipe_revision(hub, denied):
@@ -294,12 +360,11 @@ def assemble_recipe(hub, recipe, theme):
     layout = next(l for l in hub['LAYOUTS'] if l['id'] == recipe['layout'])
     style = next(s for s in hub['STYLES'] if s['number'] == recipe['style'])
     lid, cid = layout['id'], color['id']
-    lamp = hub['LAMP'][cid]
-    sk = (f'横幅东方幻想壁纸。画面主体：{theme.rstrip("。！；，.")}。\n\n'
-          f'{layout["mechanism"]}。{hub["COMPGUIDE"][lid]}。\n\n'
-          f'{style["traits"]}\n\n{color["prompt_zh"]}避开{lamp[4]}。'
-          '画面没有题字、水印、装饰边框或界面叠层。')
-    return {'skeleton': sk, 'color': cid, 'comp': lid, 'style': style['number'], 'lamp': lamp,
+    compiled = wallpaper_spec.compile_wallpaper_spec(
+        wallpaper_spec.spec_from_recipe(hub, recipe, theme, MODEL_PROFILE), hub, MODEL_PROFILE)
+    return {'skeleton': compiled['prompt'], 'prompt': compiled['prompt'], 'spec': compiled['spec'],
+            'prompt_chars': compiled['prompt_chars'], 'compiler_version': compiled['compiler_version'],
+            'color': cid, 'comp': lid, 'style': style['number'], 'lamp': compiled['spec']['lamp'],
             'series_style': style['generation_name'], 'theme': theme, 'env': recipe['series'],
             'recipe': recipe['id'], 'source': recipe['source'], 'version': hub.get('VERSION', '')}
 
@@ -344,6 +409,7 @@ def recipe_response(hub, denied, path, body):
         raise ValueError('需要 JSON 对象')
     pool = recipe_pool(hub, denied)
     revision = recipe_revision(hub, denied)
+    hub = active_catalog(hub, denied)
     if body.get('pool_revision') is not None and body['pool_revision'] != revision:
         return 409, {'ok': False, 'msg': '配置或不借鉴清单已更新，请重新选参', 'pool_revision': revision}
     if path == '/api/assemble':
@@ -576,7 +642,7 @@ def _night_gallery_captions():
         if source not in denied:
             if source in captions:
                 raise ValueError('图鉴来源重复')
-            captions[source] = (row.get('ann') or {}).get('prompt_en')
+            captions[source] = (row.get('ann') or {}).get('prompt_moss')
     return captions
 
 
@@ -726,14 +792,38 @@ class Handler(BaseHTTPRequestHandler):
     ALLOWED_ORIGINS = {'http://127.0.0.1:8191', 'http://localhost:8191',
                        'http://127.0.0.1:8192', 'http://localhost:8192'}
 
+    def _loopback_request(self):
+        raw = self.headers.get('Host', '')
+        if not raw or any(char in raw for char in '/?#@'):
+            return False
+        try:
+            parsed = urlparse('//' + raw)
+            hostname = parsed.hostname
+            port = parsed.port
+        except ValueError:
+            return False
+        if parsed.username is not None or parsed.password is not None:
+            return False
+        if hostname != 'localhost':
+            try:
+                if not ipaddress.ip_address(hostname).is_loopback:
+                    return False
+            except ValueError:
+                return False
+        actual_port = self.server.server_address[1]
+        return port == actual_port
+
     def _cors_origin(self):
+        if not self._loopback_request():
+            return None
         origin = self.headers.get('Origin', '')
         if origin in self.ALLOWED_ORIGINS:
             return origin
         try:
             parsed = urlparse(origin)
             host = urlparse('//' + self.headers.get('Host', '')).netloc
-            if parsed.scheme in ('http', 'https') and parsed.netloc == host:
+            if (self._loopback_request() and parsed.scheme in ('http', 'https')
+                    and parsed.netloc == host):
                 return origin
         except ValueError:
             pass
@@ -759,7 +849,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Access-Control-Allow-Origin', ao)
             self.send_header('Vary', 'Origin')
             self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-            self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+            self.send_header('Access-Control-Allow-Headers', 'Content-Type, X-ZMF-Night-Token')
         self.send_header('Content-Length', '0')
         self.end_headers()
 
@@ -780,7 +870,39 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         path = unquote(u.path)
         if path == '/api/night/status': return self._send(200, night.status())
+        if path == '/night-experiment':
+            return self._file(os.path.join(HERE, 'night_experiment_control.html'), 'text/html; charset=utf-8', cache=False)
+        if path == '/api/night-experiment/status':
+            if not self._loopback_request():
+                return self._send(403, {'ok': False, 'msg': '仅允许本机 Host'})
+            try:
+                return self._send(200, night_experiment_control.status())
+            except (night_experiment_control.ControlError, OSError, ValueError) as exc:
+                return self._send(503, {'ok': False, 'msg': str(exc)[:200]})
         if path == '/api/ratings': return self.rating_api()
+        if path == '/task-review':
+            return self._file(os.path.join(HERE, 'task_review.html'), 'text/html; charset=utf-8', cache=False)
+        if path == '/experiment-review':
+            return self._file(os.path.join(HERE, 'experiment_review.html'), 'text/html; charset=utf-8', cache=False)
+        if path == '/api/v2/experiment-review':
+            try:
+                result = experiment_review.load_run(parse_qs(u.query).get('run_dir', [''])[0])
+                return self._send(200, {'ok': True, **result})
+            except experiment_review.ReviewError as exc:
+                return self._send(400, {'ok': False, 'msg': str(exc)})
+        if path == '/api/v2/experiment-image':
+            try:
+                query = parse_qs(u.query)
+                image = experiment_review.read_image(query.get('run_dir', [''])[0], query.get('filename', [''])[0])
+                return self._send(200, image, 'image/png')
+            except experiment_review.ReviewError as exc:
+                return self._send(404, {'ok': False, 'msg': str(exc)})
+        if path == '/api/v2/review':
+            try:
+                result = task_review.load_run(parse_qs(u.query).get('run_dir', [''])[0])
+                return self._send(200, {'ok': True, **result})
+            except (task_review.ReviewError, task_output.RecordError) as exc:
+                return self._send(400, {'ok': False, 'msg': str(exc)})
         if path in ('/', '/zmf.html'):
             self.send_response(302)
             self.send_header('Location', '/handraw/gallery/zmf.html')
@@ -1046,6 +1168,28 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
+        if u.path in ('/api/night-experiment/start', '/api/night-experiment/stop'):
+            if GALLERY_READONLY:
+                return self._send(403, {'ok': False, 'msg': '图库为只读模式'})
+            if not self._loopback_request():
+                return self._send(403, {'ok': False, 'msg': '仅允许本机 Host'})
+            if self.headers.get('Origin') and not self._cors_origin():
+                return self._send(403, {'ok': False, 'msg': '来源不允许'})
+            if not night_experiment_control.authorized(self.headers.get('X-ZMF-Night-Token')):
+                return self._send(403, {'ok': False, 'msg': '控制令牌无效'})
+            try:
+                if self.headers.get_content_type() != 'application/json' or self.headers.get('Transfer-Encoding') or not 0 < int(self.headers.get('Content-Length', '0')) <= 2048:
+                    raise ValueError('需要不超过 2KB 的 JSON')
+                body = json.loads(self._read_body().decode('utf-8'), object_pairs_hook=feedback.unique)
+                if not isinstance(body, dict):
+                    raise ValueError('需要 JSON 对象')
+                if body.get('confirm') is not True:
+                    raise ValueError('需要显式确认')
+                action = u.path.rsplit('/', 1)[-1]
+                result = night_experiment_control.start(True) if action == 'start' else night_experiment_control.stop(True)
+                return self._send(200, result)
+            except (night_experiment_control.ControlError, ValueError, UnicodeDecodeError, OSError) as exc:
+                return self._send(400, {'ok': False, 'msg': str(exc)[:200]})
         if u.path in ('/api/night/preview', '/api/night/start', '/api/night/stop', '/api/night/resume'):
             if self.headers.get('Origin') and not self._cors_origin():
                 return self._send(403, {'ok': False, 'msg': '来源不允许'})
@@ -1065,6 +1209,21 @@ class Handler(BaseHTTPRequestHandler):
             except (ValueError, KeyError, TypeError, OSError, ImportError) as exc:
                 return self._send(400, {'ok': False, 'msg': str(exc)[:200]})
         if u.path == '/api/ratings': return self.rating_api(True)
+        if u.path == '/api/v2/experiment-review':
+            if GALLERY_READONLY:
+                return self._send(403, {'ok': False, 'msg': '图库为只读模式'})
+            if self.headers.get('Origin') and not self._cors_origin():
+                return self._send(403, {'ok': False, 'msg': '来源不允许'})
+            try:
+                if self.headers.get_content_type() != 'application/json' or self.headers.get('Transfer-Encoding') or not 0 < int(self.headers.get('Content-Length', 0)) <= 4096:
+                    raise ValueError('需要不超过 4KB 的 JSON')
+                body = json.loads(self._read_body().decode('utf-8'))
+                if not isinstance(body, dict):
+                    raise ValueError('需要 JSON 对象')
+                output = experiment_review.save_selection(body.get('run_dir'), body.get('output_id'), body.get('selection'))
+                return self._send(200, {'ok': True, 'output': output})
+            except (experiment_review.ReviewError, ValueError, UnicodeDecodeError) as exc:
+                return self._send(400, {'ok': False, 'msg': str(exc)})
         body = {}
         raw = self._read_body()
         if raw:
@@ -1072,6 +1231,15 @@ class Handler(BaseHTTPRequestHandler):
                 body = json.loads(raw.decode('utf-8'))
             except Exception:
                 body = {}
+        if u.path == '/api/v2/review':
+            if self.headers.get('Origin') and not self._cors_origin():
+                return self._send(403, {'ok': False, 'msg': '来源不允许'})
+            try:
+                updated_outputs = task_review.save_selection(
+                    body.get('run_dir'), body.get('output_id'), body.get('selection'))
+                return self._send(200, {'ok': True, 'outputs': updated_outputs, 'output': updated_outputs[0]})
+            except (task_review.ReviewError, task_output.RecordError, AttributeError) as exc:
+                return self._send(400, {'ok': False, 'msg': str(exc)})
         if u.path == '/api/refresh':
             m = build_manifest()
             return self._send(200, {'ok': True, 'generated': m['generated'],
@@ -1140,7 +1308,10 @@ class Handler(BaseHTTPRequestHandler):
             entry = {
                 'ts': time.strftime('%Y-%m-%d %H:%M:%S'),
                 'theme': body.get('theme', ''), 'color': body.get('color', ''),
-                **{k: body[k] for k in ('recipe', 'source', 'pick_seed', 'cursor', 'seed', 'config_version') if k in body},
+                **{k: body[k] for k in ('recipe', 'source', 'pick_seed', 'cursor', 'seed', 'config_version',
+                                       'spec', 'pool_revision', 'compiler_version', 'model_profile_hash',
+                                       'source_data_hash', 'prompt_precheck', 'visual_constraint_check',
+                                       'human_gallery_selection', 'reviewer_type', 'selection_scope') if k in body},
                 'comp': body.get('comp', ''), 'style': body.get('style', ''),
                 'file': body.get('file', ''), 'mode': body.get('mode', ''),
                 'scores': body.get('scores', {}), 'verdict': body.get('verdict', ''),
@@ -1234,9 +1405,21 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {'ok': True, 'endpoint': cfg.get('endpoint', ''),
                                     'model': cfg.get('model', ''), 'hasKey': bool(key),
                                     'keyMasked': (key[:8] + '...' + key[-4:]) if len(key) > 16 else key})
+        if u.path == '/api/compile':
+            try:
+                prompt, meta = compile_generation_prompt(body)
+            except (wallpaper_spec.SpecError, OSError, ValueError) as exc:
+                return self._send(400, spec_error_payload(exc))
+            return self._send(200, {'ok': True, 'prompt': prompt, **meta})
         if u.path == '/api/generate':
             prompt = (body.get('prompt') or '').strip()
-            if not prompt:
+            compile_meta = {}
+            if (body.get('mode') or 'moss') != 'krea2':
+                try:
+                    prompt, compile_meta = compile_generation_prompt(body)
+                except (wallpaper_spec.SpecError, OSError, ValueError) as exc:
+                    return self._send(400, spec_error_payload(exc))
+            elif not prompt:
                 return self._send(400, {'ok': False, 'msg': '提示词为空'})
             seed = body.get('seed') or int(time.time()) % 2**31
             # 2026-11-18：默认快稿改走 MOSS 首采厚涂路（纯 Krea2 turbo 偏动漫/CG）。
@@ -1251,13 +1434,15 @@ class Handler(BaseHTTPRequestHandler):
                 if not os.path.exists(tpl):
                     return self._send(500, {'ok': False, 'msg': '缺 api_graph_moss.json'})
                 graph = json.load(open(tpl, encoding='utf-8'))
+                wallpaper_spec.sanitize_graph_negatives(graph)
+                inject_compiled_negative(graph, compile_meta)
                 graph['76']['inputs']['value'] = prompt
                 graph['16']['inputs']['seed'] = seed
                 graph['415']['inputs']['value'] = False
                 r = self._comfy('/prompt', {'prompt': graph, 'client_id': 'zmf-create'})
                 if r.get('error'):
                     return self._send(502, {'ok': False, 'msg': '提交失败', 'detail': r.get('error')})
-                return self._send(200, {'ok': True, 'prompt_id': r.get('prompt_id'), 'mode': 'moss'})
+                return self._send(200, {'ok': True, 'prompt_id': r.get('prompt_id'), 'mode': 'moss', **compile_meta})
             # 2026-11-18 修复风格跑偏：对齐 MJ4.5 工作流 Krea2 二采的已验证配方。
             # 旧版无 LoRA + euler/simple + 空负向 → 出写实/动漫图（非 ZMF）。
             # 现补 3 个风格 LoRA（TJFilmStyleKrea2_V2@0.9 / 影视柔光@0.55 / 风格滤镜@0.8）
@@ -1282,9 +1467,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(502, {'ok': False, 'msg': 'ComfyUI 未运行或提交失败', 'detail': r.get('error')})
             return self._send(200, {'ok': True, 'prompt_id': r.get('prompt_id')})
         if u.path == '/api/generate_moss':
-            prompt = (body.get('prompt') or '').strip()
-            if not prompt:
-                return self._send(400, {'ok': False, 'msg': '提示词为空'})
+            try:
+                prompt, compile_meta = compile_generation_prompt(body)
+            except (wallpaper_spec.SpecError, OSError, ValueError) as exc:
+                return self._send(400, spec_error_payload(exc))
             qb = queue_busy()
             if not qb['reachable']:
                 return self._send(502, {'ok': False, 'msg': 'ComfyUI 不可达'})
@@ -1294,6 +1480,8 @@ class Handler(BaseHTTPRequestHandler):
             if not os.path.exists(tpl_path):
                 return self._send(500, {'ok': False, 'msg': '缺 api_graph_moss.json 模板'})
             graph = json.load(open(tpl_path, encoding='utf-8'))
+            wallpaper_spec.sanitize_graph_negatives(graph)
+            inject_compiled_negative(graph, compile_meta)
             seed = body.get('seed') or int(time.time()) % 2**31
             graph['76']['inputs']['value'] = prompt
             graph['16']['inputs']['seed'] = seed
@@ -1301,8 +1489,9 @@ class Handler(BaseHTTPRequestHandler):
             r = self._comfy('/prompt', {'prompt': graph, 'client_id': 'zmf-create-moss'})
             if r.get('error'):
                 return self._send(502, {'ok': False, 'msg': '提交失败', 'detail': r.get('error')})
-            return self._send(200, {'ok': True, 'prompt_id': r.get('prompt_id'), 'mode': 'moss'})
+            return self._send(200, {'ok': True, 'prompt_id': r.get('prompt_id'), 'mode': 'moss', **compile_meta})
         if u.path == '/api/generate_dual':
+            current = None
             if 'recipe' in body or 'pool_revision' in body:
                 qid, rev = body.get('recipe'), body.get('pool_revision')
                 if not isinstance(qid, str) or not qid or not isinstance(rev, str) or not rev:
@@ -1313,9 +1502,10 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(500, {'ok': False, 'msg': '创作配置或不借鉴清单读取失败'})
                 if rev != current['POOL_REVISION'] or not any(q['id'] == qid and q['auto'] for q in current['RECIPES']):
                     return self._send(409, {'ok': False, 'msg': '配方已更改或被排除，未提交队列'})
-            prompt = (body.get('prompt') or '').strip()
-            if not prompt:
-                return self._send(400, {'ok': False, 'msg': '提示词为空'})
+            try:
+                prompt, compile_meta = compile_generation_prompt(body, current)
+            except (wallpaper_spec.SpecError, OSError, ValueError) as exc:
+                return self._send(400, spec_error_payload(exc))
             qb = queue_busy()
             if not qb['reachable']:
                 return self._send(502, {'ok': False, 'msg': 'ComfyUI 不可达'})
@@ -1325,6 +1515,8 @@ class Handler(BaseHTTPRequestHandler):
             if not os.path.exists(tpl_path):
                 return self._send(500, {'ok': False, 'msg': '缺 api_graph_dual.json 模板'})
             graph = json.load(open(tpl_path, encoding='utf-8'))
+            wallpaper_spec.sanitize_graph_negatives(graph)
+            inject_compiled_negative(graph, compile_meta)
             seed = body.get('seed')
             if seed is None:
                 seed = int(time.time()) % 2**31
@@ -1361,7 +1553,39 @@ class Handler(BaseHTTPRequestHandler):
             r = self._comfy('/prompt', {'prompt': graph, 'client_id': 'zmf-create-dual'})
             if r.get('error'):
                 return self._send(502, {'ok': False, 'msg': '提交失败', 'detail': r.get('error')})
-            return self._send(200, {'ok': True, 'prompt_id': r.get('prompt_id'), 'mode': 'dual'})
+            return self._send(200, {'ok': True, 'prompt_id': r.get('prompt_id'), 'mode': 'dual', **compile_meta})
+        if u.path == '/api/generate_dual_v2':
+            if body.get('mp') or body.get('ref_image'):
+                return self._send(400, {'ok': False, 'msg': '候选 V2 暂不支持 MP 或参考图覆盖'})
+            current = None
+            if 'recipe' in body or 'pool_revision' in body:
+                qid, rev = body.get('recipe'), body.get('pool_revision')
+                if not isinstance(qid, str) or not qid or not isinstance(rev, str) or not rev:
+                    return self._send(400, {'ok': False, 'msg': '自动出图缺少配方或配置版本'})
+                try:
+                    current = current_catalog()
+                except (ValueError, TypeError, OSError, KeyError):
+                    return self._send(500, {'ok': False, 'msg': '创作配置或不借鉴清单读取失败'})
+                if rev != current['POOL_REVISION'] or not any(q['id'] == qid and q['auto'] for q in current['RECIPES']):
+                    return self._send(409, {'ok': False, 'msg': '配方已更改或被排除，未提交队列'})
+            try:
+                graph, compile_meta, parameters = build_v2_generation_graph(body, current)
+            except (wallpaper_spec.SpecError, OSError, ValueError) as exc:
+                return self._send(400, spec_error_payload(exc))
+            qb = queue_busy()
+            if not qb['reachable']:
+                return self._send(502, {'ok': False, 'msg': 'ComfyUI 不可达'})
+            if qb['running'] or qb['pending']:
+                return self._send(409, {'ok': False, 'msg': '队列占用，让队', **qb})
+            r = self._comfy('/prompt', {'prompt': graph, 'client_id': 'zmf-create-dual-v2'})
+            if r.get('error'):
+                return self._send(502, {'ok': False, 'msg': '提交失败', 'detail': r.get('error')})
+            return self._send(200, {
+                'ok': True, 'prompt_id': r.get('prompt_id'), 'mode': 'dual_v2',
+                'workflow_graph_sha256': workflow_v2.CANDIDATE_GRAPH_SHA256,
+                'moss_seed': parameters['moss_seed'], 'krea2_seed': parameters['krea2_seed'],
+                'krea2_start_at_step': parameters['krea2_start_at_step'], **compile_meta,
+            })
         if u.path == '/api/upload_ref':
             # 代理上传参考图到 ComfyUI input（角色一致性用）
             # 注意：do_POST 开头已读过 body，这里必须复用 raw，二次读取会阻塞
@@ -1501,16 +1725,43 @@ def realtime_loop():
         time.sleep(30)
 
 
+def print_startup_contract():
+    hub = current_catalog()
+    paths = {
+        'hub': HUB_DATA,
+        'model_profile': MODEL_PROFILE,
+        'compiler_config': str(wallpaper_spec.CONFIG_PATH),
+        'schema': os.path.join(HERE, 'wallpaper_spec.schema.json'),
+        'version': os.path.join(HANDRAW, 'references', 'version.json'),
+        'model_capabilities': os.path.join(HANDRAW, 'references', 'model_capabilities.json'),
+    }
+    sources = {name: {'path': path, 'sha256': wallpaper_spec.sha256_file(path) if os.path.exists(path) else None}
+               for name, path in paths.items()}
+    audit = {
+        'compiler_version': wallpaper_spec.COMPILER_VERSION,
+        'schema_version': wallpaper_spec.SCHEMA_VERSION,
+        'pool_revision': hub.get('POOL_REVISION'),
+        'source_data_hash': wallpaper_spec.source_data_hash(hub),
+        'model_profile_hash': wallpaper_spec.model_profile_hash(MODEL_PROFILE),
+        'sources': sources,
+    }
+    print('[contract] ' + json.dumps(audit, ensure_ascii=False, sort_keys=True), flush=True)
+
+
 if __name__ == '__main__':
     load_adopted()
-    if not os.path.exists(MANIFEST):
-        # 首次运行：从旧清单继承，保证已有数据不丢
-        try:
-            shutil.copy(os.path.join(TMP, 'gallery', 'manifest.json'), MANIFEST)
-        except Exception:
-            pass
-        build_manifest()
-    srv = ThreadingHTTPServer(('127.0.0.1', 8191), Handler)
-    threading.Thread(target=realtime_loop, daemon=True).start()
-    print('gallery v2 on http://127.0.0.1:8191/  (realtime sync: 30s)')
+    print_startup_contract()
+    if not GALLERY_READONLY:
+        if not os.path.exists(MANIFEST):
+            # 首次运行：从旧清单继承，保证已有数据不丢
+            try:
+                shutil.copy(os.path.join(TMP, 'gallery', 'manifest.json'), MANIFEST)
+            except Exception:
+                pass
+            build_manifest()
+    srv = ThreadingHTTPServer(('127.0.0.1', GALLERY_PORT), Handler)
+    if not GALLERY_READONLY:
+        threading.Thread(target=realtime_loop, daemon=True).start()
+    mode = 'readonly candidate' if GALLERY_READONLY else 'realtime sync: 30s'
+    print(f'gallery v2 on http://127.0.0.1:{GALLERY_PORT}/  ({mode})')
     srv.serve_forever()

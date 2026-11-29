@@ -39,10 +39,10 @@ class Worker:
     def verify_gallery(self, row, captions):
         source = row.get('source')
         caption = row.get('caption')
-        if (not isinstance(source, str) or row.get('track') != 'prompt_en'
+        if (not isinstance(source, str) or row.get('track') != 'prompt_moss'
                 or row.get('id') != 'TJ-' + source.replace('/', '-')
                 or not isinstance(caption, str) or not caption.strip() or captions.get(source) != caption):
-            raise ValueError('未绑定配方的条目必须是当前未排除的图鉴英文轨原文')
+            raise ValueError('未绑定配方的条目必须是当前未排除的图鉴中文 MOSS 轨原文')
 
     def prepare(self, body):
         items = body.get('items')
@@ -75,7 +75,7 @@ class Worker:
                 ident, caption, recipe = self.c.check(x, recipes)
             if used.has(ident,caption): skipped.append(ident); continue
             used.add(ident,caption)
-            rows.append(dict(id=ident,caption=caption,recipe=recipe,**({'source':source,'track':'prompt_en'} if source else {}),state='waiting',tag='NIGHT_'+secrets.token_hex(12),seed=secrets.randbelow(2**31-1)+1))
+            rows.append(dict(id=ident,caption=caption,recipe=recipe,**({'source':source,'track':'prompt_moss'} if source else {}),state='waiting',tag='NIGHT_'+secrets.token_hex(12),seed=secrets.randbelow(2**31-1)+1))
         return rows[:cap], skipped, hours
 
     def start(self, body, preview=False):
@@ -282,6 +282,14 @@ class Worker:
         waiting.update(state='submitting',submitted_at=time.time()); d['message']='提交 '+waiting['id']; self.save(d)
         try:
             payload = dict(prompt=waiting['caption'], tag=waiting['tag'], seed=waiting['seed'])
+            if waiting['recipe'] is not None:
+                payload.update(recipe=waiting['recipe'],pool_revision=h['POOL_REVISION'])
+            compiled=c.api(c.GALLERY,'/api/compile',payload)
+            waiting['caption']=compiled['prompt']
+            waiting['spec']=compiled.get('spec')
+            waiting['compiler_version']=compiled.get('compiler_version')
+            self.save(d)
+            payload={'spec':compiled['spec'],'tag':waiting['tag'],'seed':waiting['seed']}
             if waiting['recipe'] is not None:
                 payload.update(recipe=waiting['recipe'],pool_revision=h['POOL_REVISION'])
             res=c.api(c.GALLERY,'/api/generate_dual',payload)

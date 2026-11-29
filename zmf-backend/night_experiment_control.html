@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZMF 共享夜跑控制台</title>
+<style>
+:root{color-scheme:light;--bg:#f4f1ea;--panel:#fffdf8;--ink:#26241f;--muted:#746f64;--line:#ddd7ca;--accent:#8a3d2d;--soft:#efe9dd;--ok:#2f6b4f;--warn:#8a641f;--bad:#8a3d2d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(244,241,234,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.bar{max-width:1280px;margin:auto;padding:14px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:18px;margin:0;font-weight:650}.grow{flex:1}.muted{color:var(--muted);font-size:12px}
+main{max-width:1280px;margin:auto;padding:18px 20px 60px}.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.6fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 5px 20px rgba(50,42,28,.04)}.status-line{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.badge{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;background:var(--soft)}.badge.ok{color:var(--ok);border-color:#b9d0c1}.badge.warn{color:var(--warn);border-color:#dbc89f}.badge.bad{color:var(--bad);border-color:#d8b7ae}.big{font-size:30px;font-weight:680;letter-spacing:-.03em}.sub{color:var(--muted);font-size:12px}.progress{height:8px;border-radius:99px;background:#e7e0d4;overflow:hidden;margin:12px 0 6px}.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.metric{background:var(--soft);border-radius:10px;padding:9px}.metric b{display:block;font-size:17px}.metric span{color:var(--muted);font-size:11px}.controls{display:grid;gap:9px}.controls label{display:flex;gap:7px;align-items:flex-start;color:var(--muted);font-size:12px}.controls input{margin-top:3px}button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:9px 12px;cursor:pointer;font:inherit}button:hover:not(:disabled){background:var(--soft)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.danger{color:var(--bad);border-color:#d8b7ae}.actions{display:flex;gap:8px;flex-wrap:wrap}.section{margin-top:14px}.section h2{font-size:14px;margin:0 0 10px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:550}tbody tr:last-child td{border-bottom:0}.num{text-align:right;font-variant-numeric:tabular-nums}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kv{display:grid;grid-template-columns:110px 1fr;gap:5px 10px;font-size:12px}.kv dt{color:var(--muted)}.kv dd{margin:0;word-break:break-all}pre{margin:0;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:11px/1.5 ui-monospace,Consolas,monospace;color:var(--muted)}.message{min-height:20px;margin-top:10px;color:var(--muted);font-size:12px}.message.error{color:var(--bad)}a{color:var(--accent)}
+@media(max-width:850px){.hero,.grid2{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.bar,main{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><h1>ZMF 共享夜跑控制台</h1><div class="grow muted">所有窗口共用同一进程、同一运行目录和同一份台账</div><a href="/night-experiment?role=controller">控制窗口</a><a href="/night-experiment">只读窗口</a><a id="reviewLink" href="/experiment-review" target="_blank" rel="noopener">人工验收页</a></div></header>
+<main>
+<section class="hero">
+  <article class="card">
+    <div class="status-line"><span id="state" class="badge">读取中</span><span id="role" class="badge">只读观察</span><span id="pid" class="muted"></span><span id="updated" class="muted"></span></div>
+    <div><span id="done" class="big">0</span><span class="muted"> / <span id="planned">406</span> 个完成输出</span></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div id="progressText" class="sub">0%</div>
+    <div class="metrics">
+      <div class="metric"><b id="accepted">0</b><span>已受理输出</span></div>
+      <div class="metric"><b id="selected">0</b><span>人工入选</span></div>
+      <div class="metric"><b id="queue">—</b><span>ComfyUI 运行 / 等待</span></div>
+      <div class="metric"><b id="lock">—</b><span>全局写入锁</span></div>
+    </div>
+  </article>
+  <aside class="card controls">
+    <h2>单写入者控制</h2>
+    <div class="muted">任一窗口都可发起请求，但同一时间只允许一个夜跑进程。建议只在一个窗口操作，另一个窗口保持查看。关闭任一窗口都不会停止独立夜跑进程。</div>
+    <label><input id="confirm" type="checkbox">我确认启动或继续 406 项、12 小时上限的真实夜跑</label>
+    <div class="actions"><button id="start" class="primary" disabled>启动 / 继续</button><button id="stop" class="danger" disabled>请求停止</button></div>
+    <div id="message" class="message" role="status">不会自动启动夜跑。</div>
+  </aside>
+</section>
+<section class="card section">
+  <h2>计划进度</h2>
+  <div class="table-wrap"><table><thead><tr><th>计划</th><th class="num">计划输出</th><th class="num">台账行</th><th class="num">完成输出</th><th class="num">已受理输出</th><th class="num">提交不明</th><th class="num">人工入选</th></tr></thead><tbody id="plans"></tbody></table></div>
+  <p class="muted">完成数来自 ledger 状态，不在此页重校图片哈希；自动结果不等于人工入选。</p>
+</section>
+<section class="grid2 section">
+  <article class="card"><h2>运行信息</h2><dl id="info" class="kv"></dl></article>
+  <article class="card"><h2>最近日志</h2><pre id="log">尚无日志</pre></article>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let busy=false;let snapshot=null;let controlToken='';const canControl=new URLSearchParams(location.search).get('role')==='controller';
+const labels={idle:'未启动',starting:'启动中',running:'运行中',stopping:'正在停止',exited:'进程已退出',invalid:'状态文件异常'};
+text('role',canControl?'控制窗口':'只读观察');$('confirm').disabled=!canControl;if(!canControl)$('message').textContent='当前为只读观察窗口；关闭窗口不会停止夜跑。';
+function text(id,value){$(id).textContent=value==null?'—':String(value)}
+function badge(value){const node=$('state');node.textContent=labels[value]||value||'未知';node.className='badge '+(value==='running'?'ok':value==='stopping'||value==='starting'?'warn':value==='exited'||value==='invalid'?'bad':'')}
+function render(j){snapshot=j;controlToken=j.control_token||'';if(j.run_root)$('reviewLink').href='/experiment-review?run_dir='+encodeURIComponent(j.run_root);const c=j.controller||{},t=j.totals||{},q=j.queue||{};badge(c.status);text('pid',c.active?'PID '+c.pid:'无活动进程');text('updated',j.generated_at?'更新于 '+new Date(j.generated_at).toLocaleTimeString():'');text('done',t.done_outputs||0);text('planned',t.planned_outputs||406);$('bar').style.width=(t.progress_percent||0)+'%';text('progressText',(t.progress_percent||0)+'%');text('accepted',(j.plans||[]).reduce((n,p)=>n+(p.accepted_outputs||0),0));text('selected',t.selected||0);text('queue',q.reachable?`${q.running} / ${q.pending}`:'不可达');text('lock',c.global_lock_busy?'占用中':'空闲');$('start').disabled=busy||!canControl||c.active||!$('confirm').checked;$('stop').disabled=busy||!canControl||!c.active;
+const body=$('plans');body.replaceChildren();for(const p of j.plans||[]){const tr=document.createElement('tr');for(const value of [p.id,p.planned_outputs,p.ledger_rows,p.done_outputs,p.accepted_outputs,p.submitting_rows,p.selected]){const td=document.createElement('td');td.textContent=value;if(value!==p.id)td.className='num';tr.append(td)}body.append(tr)}
+const run=j.run||{},info=$('info');info.replaceChildren();const pairs=[['共享目录',j.run_root],['夜跑状态',run.status||'尚无 night_state.json'],['开始时间',run.started_at],['截止时间',run.deadline_at],['已提交输出',run.submitted_outputs],['当前计划',run.current_plan],['停止请求',c.stop_requested?'已发送，等待当前项完成':'无'],['最近错误',run.error&&run.error.message]];for(const [k,v] of pairs){const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v==null?'—':v;info.append(dt,dd)}$('log').textContent=j.log_tail||'尚无日志'}
+async function poll(){try{const r=await fetch('/api/night-experiment/status',{cache:'no-store'});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.msg||'状态读取失败');render(j)}catch(e){$('message').textContent=e.message;$('message').classList.add('error')}}
+async function action(name){if(!canControl||busy)return;busy=true;$('message').classList.remove('error');$('message').textContent=name==='start'?'正在启动独立夜跑进程…':'正在发送停止请求…';render(snapshot||{controller:{},totals:{},plans:[],queue:{}});try{const r=await fetch('/api/night-experiment/'+name,{method:'POST',headers:{'Content-Type':'application/json','X-ZMF-Night-Token':controlToken},body:JSON.stringify({confirm:true})});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.msg||'操作失败');$('message').textContent=name==='start'?'夜跑进程已启动；可关闭本窗口，夜跑继续运行。':'停止请求已发送；当前已受理项会先对账，不再提交新项。';render(j)}catch(e){$('message').textContent=e.message;$('message').classList.add('error')}finally{busy=false;await poll()}}
+$('start').onclick=()=>action('start');$('stop').onclick=()=>action('stop');$('confirm').onchange=()=>{if(snapshot)render(snapshot)};poll();setInterval(poll,2000);
+</script>
+</body>
+</html>

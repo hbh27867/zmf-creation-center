@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "recorded_at": "2026-11-29T03:15:00+08:00",
+  "status": "fixed_and_verified_night_run_not_restarted",
+  "root_cause": "prepare_plan wrote fixed M2 source images only to the runner inputs directory, but ComfyUI LoadImage resolves bare filenames from its own input namespace.",
+  "fix": {
+    "file": "zmf-backend/experiment_v2.py",
+    "behavior": "Upload each fixed source image through POST /upload/image before checking the queue or submitting the prompt.",
+    "multipart_fields": ["image", "overwrite"],
+    "failure_behavior": "Upload failure stops before ledger submitting state and before POST /prompt.",
+    "compatibility_note": "The current ComfyUI build returns HTTP 500 when the multipart includes type=input; omitting type returns HTTP 200 with type=input in the response."
+  },
+  "verification": {
+    "targeted_tests": {"ran": 44, "passed": 44, "failed": 0},
+    "full_tests": {"ran": 142, "passed": 141, "skipped": 1, "failed": 0},
+    "real_upload": {
+      "file": "X1_S01_STEP0.png",
+      "response": {"name": "X1_S01_STEP0.png", "subfolder": "", "type": "input"},
+      "target_exists": true,
+      "sha256_match": true
+    },
+    "queue": {"running": 0, "pending": 0},
+    "generation_submitted": false,
+    "night_run_restarted": false
+  }
+}

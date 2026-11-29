@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-29T02:36:20+08:00",
+  "status": "deployed_and_restart_verified_night_run_not_started",
+  "scope": "按用户明确授权部署 r3 候选并重启 8191；只做只读部署后验证。未调用夜跑启动/停止接口，未提交生成，未修改正式工作流、四库或拼装器。",
+  "authorization": {
+    "deploy_r3": true,
+    "restart_8191": true,
+    "real_night_run": false,
+    "submit_generation": false
+  },
+  "candidate": {
+    "package": "C:\\tmp_zmf\\zmf_v2_candidate_20261129_night_controller_r3",
+    "deployment_target": "C:\\tmp_zmf\\gallery",
+    "file_count": 22,
+    "candidate_hash_mismatches": 0,
+    "target_pre_activation_drift": 0,
+    "deployed_hash_mismatches": 0,
+    "deployment_manifest_sha256": "3a6a132a959a73ab45534672b64a0bfdb545633d41c4fc3a49dae07d9f1734f9",
+    "isolated_import": "passed"
+  },
+  "service": {
+    "old_pid": 7984,
+    "new_pid": 25288,
+    "started_at": "2026-11-29T02:35:16.4108698+08:00",
+    "listener": "127.0.0.1:8191",
+    "command": "pythonw.exe -I C:\\tmp_zmf\\gallery\\server.py",
+    "stdout_log": "C:\\tmp_zmf\\gallery\\server_8191_r3.stdout.log",
+    "stderr_log": "C:\\tmp_zmf\\gallery\\server_8191_r3.stderr.log",
+    "stderr_bytes": 0
+  },
+  "rollback": {
+    "backup": "C:\\tmp_zmf\\gallery\\_backup_v2_20261129_023450",
+    "backup_exists": true,
+    "previously_existing_files_backed_up": 20,
+    "new_files_in_r3": [
+      "night_experiment_control.py",
+      "night_experiment_control.html"
+    ],
+    "activation_record": "C:\\tmp_zmf\\gallery\\v2_activation_record.json"
+  },
+  "http_verification": {
+    "/": 200,
+    "/handraw/gallery/zmf.html": 200,
+    "/night-experiment?role=controller": 200,
+    "/night-experiment": 200,
+    "/api/night-experiment/status": 200,
+    "/experiment-review": 200,
+    "/task-review": 200,
+    "/api/v2/review?run_dir=C:\\tmp_zmf\\zmf_v2_smoke_live_20261128_190018": 200,
+    "/api/ratings": 200,
+    "/api/v2/experiment-review?run_dir=C:\\tmp_zmf\\zmf_review_ui_test_20261128": 200,
+    "/api/v2/experiment-image?run_dir=C:\\tmp_zmf\\zmf_review_ui_test_20261128": 200,
+    "cache_control": "no-store",
+    "review_outputs_loaded": 2,
+    "review_image_hashes_match_disk": 2,
+    "task_review_outputs_loaded": 6
+  },
+  "night_controller": {
+    "status": "idle",
+    "active": false,
+    "pid": null,
+    "stop_requested": false,
+    "global_lock_busy": false,
+    "plan_count": 7,
+    "planned_outputs": 406,
+    "done_outputs": 0,
+    "progress_percent": 0.0,
+    "shared_run_root": "C:\\tmp_zmf\\zmf_v2_night_run",
+    "shared_run_root_exists": false,
+    "start_api_invoked": false,
+    "stop_api_invoked": false
+  },
+  "comfyui": {
+    "queue_running": 0,
+    "queue_pending": 0,
+    "generation_submitted": false
+  },
+  "unchanged_hashes": {
+    "formal_workflow": "265897939c77c6ca44e3a06fe8336c2bfce6b132072cd9eac392342afb69d96a",
+    "live_zmf_data_js": "f1bff8c3a9a1a906fe979e8a411ab2f46e8d71711e88cfa5f8d8eea314b37a8b",
+    "candidate_api_graph": "b7247dfb3b07f22c32269578fd4bc6c3cb66b7f446d314b60c851ba06ffb3d77"
+  },
+  "safety": {
+    "real_night_run_started": false,
+    "generation_submitted": false,
+    "formal_workflow_modified": false,
+    "formal_catalog_or_four_libraries_modified": false,
+    "assembler_modified": false,
+    "remote_write_performed": false
+  }
+}

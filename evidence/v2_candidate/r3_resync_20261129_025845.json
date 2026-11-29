@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-29T02:59:20+08:00",
+  "status": "r3_resynced_and_8191_restarted_night_run_not_started",
+  "scope": "按用户更新后的明确授权，在重启后重新同步同一 r3 候选并重启 8191。未启动、恢复或提交夜跑，未操作用户 ComfyUI 进程。",
+  "residual_check": {
+    "night_runner_processes": 0,
+    "gallery_service_before_restart_pid": 5600,
+    "shared_run_root": "C:\\tmp_zmf\\zmf_v2_night_run",
+    "previous_controller_pid": 19332,
+    "previous_controller_process_exists": false,
+    "previous_night_state_status": "failed",
+    "ledger_rows": 1,
+    "submitting_rows": 1,
+    "accepted_rows": 0,
+    "done_rows": 0,
+    "failed_rows": 0,
+    "prompt_ids": 0,
+    "action": "preserved_without_recovery"
+  },
+  "candidate_verification": {
+    "package": "C:\\tmp_zmf\\zmf_v2_candidate_20261129_night_controller_r3",
+    "files": 22,
+    "candidate_hash_mismatches": 0,
+    "deployment_manifest_sha256": "3a6a132a959a73ab45534672b64a0bfdb545633d41c4fc3a49dae07d9f1734f9",
+    "formal_workflow_sha256": "265897939c77c6ca44e3a06fe8336c2bfce6b132072cd9eac392342afb69d96a",
+    "formal_workflow_matches": true
+  },
+  "resync": {
+    "method": "controlled_copy_of_identical_r3_files",
+    "target": "C:\\tmp_zmf\\gallery",
+    "original_activation_script_bypassed_due_to_expected_pre_activation_drift": true,
+    "candidate_modified": false,
+    "original_activation_record_modified": false,
+    "backup": "C:\\tmp_zmf\\gallery\\_backup_v2_r3_resync_20261129_025845",
+    "backup_files": 22,
+    "deployed_files": 22,
+    "deployed_hash_mismatches": 0
+  },
+  "service": {
+    "old_pid": 5600,
+    "new_pid": 2248,
+    "started_at": "2026-11-29T02:58:54.2676785+08:00",
+    "listener": "127.0.0.1:8191",
+    "stdout_log": "C:\\tmp_zmf\\gallery\\server_8191_r3_resync_20261129_025845.stdout.log",
+    "stderr_log": "C:\\tmp_zmf\\gallery\\server_8191_r3_resync_20261129_025845.stderr.log",
+    "stderr_bytes": 0
+  },
+  "http_verification": {
+    "/": "302 redirect to /handraw/gallery/zmf.html",
+    "/handraw/gallery/zmf.html": 200,
+    "/night-experiment?role=controller": 200,
+    "/night-experiment": 200,
+    "/api/night-experiment/status": 200,
+    "/experiment-review": 200,
+    "/api/v2/experiment-review?run_dir=C:\\tmp_zmf\\zmf_review_ui_test_20261128": 200,
+    "/task-review": 200
+  },
+  "night_controller_after_restart": {
+    "status": "exited",
+    "active": false,
+    "global_lock_busy": false,
+    "stop_requested": false,
+    "planned_outputs": 406,
+    "done_outputs": 0,
+    "plan_count": 7,
+    "night_run_started_or_resumed": false
+  },
+  "comfyui": {
+    "port_8188_listening": false,
+    "queue_reachable": false,
+    "process_touched": false,
+    "generation_submitted": false
+  },
+  "unchanged_hashes": {
+    "live_zmf_data_js": "f1bff8c3a9a1a906fe979e8a411ab2f46e8d71711e88cfa5f8d8eea314b37a8b",
+    "candidate_api_graph": "b7247dfb3b07f22c32269578fd4bc6c3cb66b7f446d314b60c851ba06ffb3d77"
+  }
+}

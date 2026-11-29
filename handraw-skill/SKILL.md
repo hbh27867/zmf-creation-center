@@ -6,6 +6,7 @@ description: 内置300多个画风，图型，主题色。支持纯图模式，�
 description_zh: 内置300多个画风，图型，主题色。支持纯图模式，图文模式，可以给文章做封面，批量制作插图。可以批量制作海报，漫画，小红书组图。信息图，ip设计稿，电商图甚至真人摄影都随意拿捏。
 description_en: Built-in 300+ styles, layouts, and theme colors. Supports pure image mode, text-and-image mode, article covers, batch illustrations, posters, comics, Xiaohongshu card sets, infographics, IP designs, e-commerce visuals, and realistic photography.
 version: 1.0.3
+pool_revision: content-derived
 author: "牙仔"
 examples_zh:
   - "风格：FA-013 主题：猫咪在咖啡馆喝咖啡"

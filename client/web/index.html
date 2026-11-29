@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <title>ZMF 国风壁纸创作中心</title>
+  <link rel="icon" href="/img/logo-sm.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="shell" class="shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-nav-toggle" class="icon-btn" type="button" title="展开/收起导航" aria-label="展开或收起导航">☰</button>
+        <div class="brand">
+          <img src="/img/logo-sm.svg" alt="" class="brand-logo">
+          <span class="brand-name">ZMF 创作中心</span>
+        </div>
+        <button id="btn-cmd" class="cmd-trigger" type="button">
+          <span>搜索画风、配方、作品或输入命令…</span>
+          <kbd>⌘K</kbd>
+        </button>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-quick-create" class="pill-btn pill-quick-create" type="button" popovertarget="quick-create-popover" title="快速新建画风、图型或开始生图">
+          <span>＋ 新建</span>
+        </button>
+        <div id="quick-create-popover" class="quick-create-popover" popover="auto" role="menu" aria-label="快速新建">
+          <button type="button" class="qc-item" role="menuitem" data-quick-create="style">
+            <span class="qc-ico" aria-hidden="true">🎨</span>
+            <span class="qc-meta">
+              <strong>新建我的画风</strong>
+              <small>从参考图或提示词定义专属视觉风格</small>
+            </span>
+          </button>
+          <button type="button" class="qc-item" role="menuitem" data-quick-create="layout">
+            <span class="qc-ico" aria-hidden="true">📐</span>
+            <span class="qc-meta">
+              <strong>新建我的图型</strong>
+              <small>定义可复用的画面构图与排版结构</small>
+            </span>
+          </button>
+          <div class="qc-sep" role="separator"></div>
+          <button type="button" class="qc-item" role="menuitem" data-quick-create="create">
+            <span class="qc-ico" aria-hidden="true">✨</span>
+            <span class="qc-meta">
+              <strong>去生图工作台</strong>
+              <small>开始单图或系列图创作</small>
+            </span>
+          </button>
+        </div>
+        <button id="btn-queue" class="pill-btn hidden" type="button" title="后台任务队列">
+          <span class="dot-pulse"></span>
+          <span id="queue-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside id="sidebar" class="sidebar" aria-label="主导航">
+        <nav id="nav-list" class="nav-list"></nav>
+        <div class="sidebar-foot">
+          <button class="nav-item" data-view="settings" type="button">
+            <span class="nav-ico">⚙</span>
+            <span class="nav-label">设置</span>
+          </button>
+        </div>
+      </aside>
+      <div id="sidebar-resizer" class="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整导航栏宽度" title="拖动调整宽度，双击自适应"></div>
+
+      <main id="main" class="main" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <dialog id="cmd-dialog" class="modal modal-cmd" closedby="any" aria-labelledby="cmd-title">
+    <div class="cmd-box">
+      <h2 id="cmd-title" class="sr-only">命令面板</h2>
+      <input id="cmd-input" class="cmd-input" type="text" placeholder="输入 FA-013 直达画风，/配方名 主题 快速生成，或搜作品/命令…" autocomplete="off" autofocus>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </dialog>
+
+  <dialog id="app-dialog" class="modal" closedby="any" aria-labelledby="app-dialog-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="app-dialog-title" class="modal-title"></h2>
+        <form method="dialog"><button class="icon-btn" value="close" aria-label="关闭">✕</button></form>
+      </div>
+      <div id="app-dialog-body" class="modal-body"></div>
+      <div id="app-dialog-foot" class="modal-foot"></div>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

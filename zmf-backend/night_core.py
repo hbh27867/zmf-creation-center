@@ -13,6 +13,8 @@ import time
 import unicodedata
 from urllib.request import urlopen, Request
 
+import wallpaper_spec as ws
+
 ROOT = Path('C:/tmp_zmf')
 GALLERY = 'http://127.0.0.1:8191'
 COMFY = 'http://127.0.0.1:8188'
@@ -229,12 +231,13 @@ def run(args):
                 print('跳过已用题材或词', ident)
                 continue
             used.add(ident, caption)
-            accepted.append((ident, caption, recipe))
+            accepted.append(row)
         print(f'预检通过 {len(accepted)} 条；本次最多提交 {min(args.max_groups,len(accepted))} 组。', flush=True)
         if not args.run:
             return
         deadline = time.monotonic() + args.hours * 3600
-        for ident, caption, recipe in accepted[:args.max_groups]:
+        for item in accepted[:args.max_groups]:
+            ident, caption, recipe = item['id'], item['caption'].strip(), item['recipe']
             q = api(GALLERY, '/api/queue')
             if time.monotonic() >= deadline or not q.get('reachable') or q.get('running') or q.get('pending'):
                 print('到点或队列不可用，停止提交。'); return
@@ -247,9 +250,16 @@ def run(args):
                     break
             row = dict(id=ident, caption=caption, recipe=recipe, tag=tag,
                        seed=secrets.randbelow(2**31-1)+1, status='submitting')
+            body = {'prompt': caption, 'recipe': recipe, 'pool_revision': h['POOL_REVISION']}
+            for field in ws.REQUEST_FIELDS:
+                if field in item:
+                    body[field] = item[field]
+            compiled = api(GALLERY, '/api/compile', body)
+            row.update(caption=compiled['prompt'], spec=compiled.get('spec'),
+                       compiler_version=compiled.get('compiler_version'))
             state.append(row)
             save(ledger, state)
-            res = api(GALLERY, '/api/generate_dual', {'prompt': caption, 'recipe': recipe,
+            res = api(GALLERY, '/api/generate_dual', {'spec': compiled['spec'], 'recipe': recipe,
                       'pool_revision': h['POOL_REVISION'], 'tag': tag, 'seed': row['seed']})
             if not res.get('ok') or not res.get('prompt_id'):
                 raise ValueError('未拿到任务 ID；先人工核对，不重提：' + tag)

@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-11-28",
+  "status": "candidate_executor_and_all_experiment_plans_ready_for_dry_run",
+  "scope": "只新增候选代码、冻结实验图、真实源图与真实成稿计划及 mock 测试；未部署、未重启、未提交 ComfyUI。",
+  "implementation": {
+    "entrypoint": "zmf-backend/experiment_v2.py",
+    "plan_builder": "scripts/build_night_experiment_plans.py",
+    "graph_manifest": "evidence/v2_candidate/experiment_graphs/manifest.json",
+    "safety": [
+      "默认 dry-run；真实执行同时要求 --run 与 --confirm-live-write",
+      "只接受登记且文件哈希、规范哈希、参数化结构三处一致的实验图",
+      "固定 M1 源图按 SHA-256 核对后复制到候选输入目录",
+      "提交前要求队列空闲；串行等待 history 并核对每个保存节点的唯一文件",
+      "输出记录文件名、字节数和 SHA-256",
+      "submitting 状态不明、队列占用、超时、输出不唯一均停止，不自动重发",
+      "非 ready_for_dry_run 计划禁止进入真实执行",
+      "自动结果不写人工 selection"
+    ]
+  },
+  "plans": [
+    {
+      "id": "X1",
+      "status": "ready_for_dry_run",
+      "items": 30,
+      "outputs": 30,
+      "source_run": "ZMF_CREATIVE20_20261128",
+      "fixed_source_count": 10,
+      "arms_per_source": 3,
+      "variable": "krea2_start_at_step=0,3,5",
+      "fixed": ["M1 source SHA-256", "prompt", "Krea2 seed", "steps=8", "cfg=1", "sampler=er_sde", "scheduler=beta"]
+    },
+    {
+      "id": "X7",
+      "status": "ready_for_dry_run",
+      "items": 10,
+      "outputs": 10,
+      "fixed_source_count": 5,
+      "arms": ["bicubic_only", "bicubic_plus_qwen_vae_roundtrip"],
+      "fixed": ["M1 source SHA-256", "prompt", "Krea2 seed", "1.5x bicubic"]
+    },
+    {
+      "id": "X4",
+      "status": "ready_for_dry_run",
+      "items": 23,
+      "outputs": 23,
+      "arm": "moss_negative_prompt 清空，仅 M1",
+      "note": "MOSS 负向支持与否定语义反应仍为 unverified；本计划不做严格同 seed 基线配对。"
+    },
+    {
+      "id": "X6",
+      "status": "ready_for_dry_run",
+      "items": 160,
+      "outputs": 160,
+      "pairs": 80,
+      "arms": ["WITH_LORA", "NO_LORA"],
+      "stages": ["M1"],
+      "variable": "仅节点 394/395 的 strength_model 在基线与 0 之间变化",
+      "fixed": ["真实生产 prompt", "同对 MOSS seed", "Balanced merge_info", "节点 396 完全不变"]
+    },
+    {
+      "id": "X2",
+      "status": "ready_for_dry_run",
+      "items": 54,
+      "outputs": 54,
+      "pairs": 27,
+      "arms": ["ZH", "EN"],
+      "source": "正式 data.js 中现有 ann.prompt_moss 与 ann.prompt_en 成稿",
+      "fixed": ["同对 MOSS seed", "source_frame_sha256", "标题与系列"],
+      "text_lock": "每臂提示词 SHA-256 必须与 pair_text_sha256 对应值一致；未使用机翻补齐。"
+    },
+    {
+      "id": "X3",
+      "status": "ready_for_dry_run",
+      "items": 120,
+      "outputs": 120,
+      "pairs": 60,
+      "arms": ["NATURAL", "BBOX"],
+      "source": "440 条真实每日 catalog 与当前 hub 配方，编译去重后取 60 个独立主题",
+      "fixed": ["同对 MOSS seed", "WallpaperSpec 主体与来源", "compiler_version"],
+      "variable": "output_mode=natural 或 bbox"
+    },
+    {
+      "id": "Y_PROBE",
+      "status": "ready_for_dry_run",
+      "items": 9,
+      "outputs": 9,
+      "pairs": 3,
+      "arms": ["TOP", "CENTER", "BOTTOM"],
+      "variable": "bbox focal_position",
+      "bbox_coord_space": "abs_centralized",
+      "bbox_format": "yxyx",
+      "note": "独立 y 轴实测探针，额外 9 输出，不计入原 397 输出夜跑预算。"
+    }
+  ],
+  "budget": {
+    "original_full_night_outputs_excluding_y_probe": 397,
+    "y_probe_additional_outputs": 9,
+    "all_plans_total_outputs": 406
+  },
+  "verification": {
+    "regression_tests": 72,
+    "regression_passed": 72,
+    "source_checked_dry_runs": {
+      "X1": {"outputs": 30, "submitted": 0},
+      "X7": {"outputs": 10, "submitted": 0},
+      "X4": {"outputs": 23, "submitted": 0},
+      "X6": {"outputs": 160, "submitted": 0},
+      "X2": {"outputs": 54, "submitted": 0},
+      "X3": {"outputs": 120, "submitted": 0},
+      "Y_PROBE": {"outputs": 9, "submitted": 0}
+    },
+    "blocked_inputs": {},
+    "formal_ui_workflow_sha256": "265897939c77c6ca44e3a06fe8336c2bfce6b132072cd9eac392342afb69d96a",
+    "formal_ui_workflow_unchanged": true,
+    "formal_api_variant_sha256": "92a233d9b91b6b5a4f22b53b9644d2658b7bccdf276e8506e567ec8d118009d3",
+    "formal_api_variant_unchanged": true,
+    "queue_running": 0,
+    "queue_pending": 0,
+    "dry_run_output_directories_created": 0,
+    "live_submissions": 0
+  }
+}

@@ -12,3 +12,9 @@ __pycache__/
 *.pyc
 .thumb_cache/
 night_state/
+.local/
+migrations/backups/
+evidence/v2_candidate/audit_backups/
+evidence/v2_candidate/human_review_summary_*.json
+client/build/
+client/dist/

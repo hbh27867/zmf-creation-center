@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-11-29",
+  "status": "planned_not_run",
+  "production_workflow_sha256": "78992238130316f39bbbe70170e58e8f3072dfe13b13e1eb9bfbafb982cc83fd",
+  "candidate_workflow_sha256": "b7247dfb3b07f22c32269578fd4bc6c3cb66b7f446d314b60c851ba06ffb3d77",
+  "budget": {
+    "without_x6_full_x3": 237,
+    "without_x6_reduced_x3": 197,
+    "with_x6_full_x3": 397,
+    "with_x6_reduced_x3": 357
+  },
+  "execution": {
+    "run": false,
+    "restart_8191": false,
+    "modify_formal_workflow": false,
+    "entrypoint": "scripts/run_night_experiments.py",
+    "summary_entrypoint": "scripts/summarize_night_experiments.py",
+    "plan_order": ["X1", "X7", "X4", "X2", "X3", "X6", "Y_PROBE"],
+    "global_max_outputs": 406,
+    "global_max_hours": 12,
+    "note": "本文件只描述夜间实验任务包；任何真实提交须另行明确批准。"
+  },
+  "experiments": [
+    {
+      "id": "X5",
+      "title": "提示词 token 与截断审计",
+      "kind": "audit_only",
+      "outputs": 0,
+      "requires_generation": false,
+      "evidence": [
+        "tokenizer",
+        "max_length",
+        "special_tokens",
+        "truncation_behavior"
+      ]
+    },
+    {
+      "id": "X1",
+      "title": "Krea2 start_at_step 对照",
+      "kind": "m2_only",
+      "source_m1_count": 10,
+      "variants_per_source": 3,
+      "outputs": 30,
+      "requires_generation": true,
+      "guard": "只改 start_at_step；M1 源图、prompt、seed、CFG、sampler、scheduler 固定"
+    },
+    {
+      "id": "X7",
+      "title": "缩放与 VAE 往返损失对照",
+      "kind": "paired_control",
+      "task_count": 5,
+      "arms": [
+        "bicubic_only",
+        "bicubic_plus_qwen_vae_roundtrip"
+      ],
+      "outputs": 10,
+      "requires_generation": true,
+      "guard": "两臂使用同一 M1 源图与同一 1.5× bicubic 缩放"
+    },
+    {
+      "id": "X4",
+      "title": "负向词条件清理对照",
+      "kind": "m1_only",
+      "outputs": 23,
+      "requires_generation": true,
+      "guard": "MOSS 负向支持与否定语义反应仍标为未核实；自动分不得写人工字段"
+    },
+    {
+      "id": "X2",
+      "title": "中英文成稿对照",
+      "kind": "paired_control",
+      "task_count": 27,
+      "arms": ["ZH", "EN"],
+      "outputs": 54,
+      "requires_generation": true,
+      "guard": "使用正式 data.js 现有中英文成稿；同对 seed 固定，只改变语言文本"
+    },
+    {
+      "id": "X3",
+      "title": "natural 与 bbox 输出模式对照",
+      "kind": "paired_control",
+      "task_count": 60,
+      "arms": ["NATURAL", "BBOX"],
+      "outputs": 120,
+      "requires_generation": true,
+      "guard": "bbox 仅实验模式；y 轴探针完成前不得作为默认"
+    },
+    {
+      "id": "X6",
+      "title": "MOSS LoRA 消融",
+      "kind": "paired_control",
+      "task_count": 80,
+      "arms": ["WITH_LORA", "NO_LORA"],
+      "stages": ["M1"],
+      "outputs": 160,
+      "requires_generation": true,
+      "guard": "只消融两个 M1 LoRA；同对 seed 固定，Balanced 逐层权重与节点 396 冻结"
+    }
+  ],
+  "supplemental_experiments": [
+    {
+      "id": "Y_PROBE",
+      "title": "bbox y 轴坐标探针",
+      "kind": "paired_control",
+      "task_count": 3,
+      "arms": ["TOP", "CENTER", "BOTTOM"],
+      "outputs": 9,
+      "requires_generation": true,
+      "included_in_original_budget": false,
+      "guard": "abs_centralized / yxyx；仅用于实测坐标方向，不改变默认输出模式"
+    }
+  ],
+  "review": {
+    "entrypoint": "zmf-backend/experiment_review.py",
+    "page": "/experiment-review",
+    "ledger": "ledger.json",
+    "selection_scope": "每个实验臂独立 selected / backup / rejected",
+    "automatic_verdict_writes_human_fields": false
+  }
+}

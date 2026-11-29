@@ -1,0 +1,729 @@
+package server
+
+import (
+	"bytes"
+	"context"
+	"encoding/base64"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync/atomic"
+	"testing"
+
+	"github.com/yang0/handraw-client/internal/secrets"
+	"github.com/yang0/handraw-client/internal/settings"
+)
+
+func addInspirationTextProvider(t *testing.T, h http.Handler, token, baseURL string) {
+	t.Helper()
+	rr := doReq(t, h, token, http.MethodPost, "/api/providers", map[string]any{
+		"id": "inspiration-text", "name": "本地灵感整理", "kind": "openai", "purpose": "text",
+		"baseUrl": baseURL + "/v1", "apiKey": "test-key", "enabled": true,
+		"models": []map[string]any{{"id": "organizer", "label": "organizer", "kind": "text"}},
+	})
+	if rr.Code != http.StatusOK {
+		t.Fatalf("save inspiration text provider failed: %d %s", rr.Code, rr.Body.String())
+	}
+}
+
+func TestInspirationsCRUDClipAndProviderOrganize(t *testing.T) {
+	var siteCalls atomic.Int32
+	var providerCalls atomic.Int32
+
+	mockSite := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siteCalls.Add(1)
+		http.Error(w, "site must not be called", http.StatusBadGateway)
+	}))
+	defer mockSite.Close()
+	mockProvider := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch {
+		case r.Method == http.MethodPost && r.URL.Path == "/v1/chat/completions":
+			providerCalls.Add(1)
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"choices": []map[string]any{{"message": map[string]any{
+					"role": "assistant",
+					"content": `{
+					"title": "手绘雨夜暖灯小书店",
+					"prompt": "Warm editorial ink and watercolor bookstore on a rainy evening, glowing window, orange cat sleeping",
+					"promptZh": "暖纸手绘水彩风格，雨夜亮着暖灯的小书店，一只橘猫在橱窗里打盹",
+					"slots": [
+						{"key": "subject", "label": "主角", "defaultValue": "橘猫"},
+						{"key": "scene", "label": "地点", "defaultValue": "雨夜小书店"}
+					],
+					"tags": ["手绘", "书店", "治愈"],
+					"suggestedStyle": "FA-001"
+				}`,
+				}}},
+			})
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer mockProvider.Close()
+
+	srv, cancel := setupTestServer(t, mockSite.URL)
+	defer cancel()
+	if err := secrets.Delete(secrets.SiteToken); err != nil {
+		t.Fatal(err)
+	}
+	h := srv.Handler()
+	addInspirationTextProvider(t, h, srv.Token, mockProvider.URL)
+
+	// 1. Chrome clip bridge CORS + auth checks.
+	clipTok := settings.EnsureClipToken()
+	if clipTok == "" {
+		t.Fatal("expected non-empty clip token")
+	}
+
+	// Preflight OPTIONS from chrome-extension:// should succeed with CORS headers.
+	optReq := httptest.NewRequest(http.MethodOptions, "http://127.0.0.1:8787/api/inspirations/clip", nil)
+	optReq.Host = "127.0.0.1:8787"
+	optReq.Header.Set("Origin", "chrome-extension://abcdefghijklmnop")
+	optRec := httptest.NewRecorder()
+	h.ServeHTTP(optRec, optReq)
+	if optRec.Code != http.StatusNoContent {
+		t.Fatalf("expected 204 for clip OPTIONS, got %d", optRec.Code)
+	}
+	if optRec.Header().Get("Access-Control-Allow-Origin") != "chrome-extension://abcdefghijklmnop" {
+		t.Fatalf("missing CORS allow-origin header: %q", optRec.Header().Get("Access-Control-Allow-Origin"))
+	}
+
+	// Missing clip token should be rejected with 403.
+	badClip := httptest.NewRequest(http.MethodPost, "http://127.0.0.1:8787/api/inspirations/clip", strings.NewReader(`{"rawText":"test"}`))
+	badClip.Host = "127.0.0.1:8787"
+	badClip.Header.Set("Origin", "chrome-extension://abcdefghijklmnop")
+	badClipRec := httptest.NewRecorder()
+	h.ServeHTTP(badClipRec, badClip)
+	if badClipRec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 for missing clip token, got %d", badClipRec.Code)
+	}
+
+	// Valid clip from Chrome extension succeeds!
+	imgDataURL := "data:image/png;base64," + base64.StdEncoding.EncodeToString(tinyPNG(t))
+	clipBody, _ := json.Marshal(map[string]any{
+		"title":        "X 推文灵感",
+		"imageDataUrl": imgDataURL,
+		"rawText":      "🔥 Amazing prompt!! Warm bookstore on rainy night #AIart #prompt",
+		"sourceUrl":    "https://x.com/artist/status/123456",
+		"sourceAuthor": "@artist",
+		"autoOrganize": false,
+	})
+	clipReq := httptest.NewRequest(http.MethodPost, "http://127.0.0.1:8787/api/inspirations/clip", bytes.NewReader(clipBody))
+	clipReq.Host = "127.0.0.1:8787"
+	clipReq.Header.Set("Origin", "chrome-extension://abcdefghijklmnop")
+	clipReq.Header.Set("X-Handraw-Clip-Token", clipTok)
+	clipRec := httptest.NewRecorder()
+	h.ServeHTTP(clipRec, clipReq)
+	if clipRec.Code != http.StatusOK {
+		t.Fatalf("expected 200 for valid clip, got %d: %s", clipRec.Code, clipRec.Body.String())
+	}
+	var clipResp struct {
+		OK   bool            `json:"ok"`
+		Item inspirationItem `json:"item"`
+	}
+	if err := json.Unmarshal(clipRec.Body.Bytes(), &clipResp); err != nil || clipResp.Item.ID == "" {
+		t.Fatalf("invalid clip response: %s", clipRec.Body.String())
+	}
+	if clipResp.Item.Source != "x" {
+		t.Fatalf("expected source 'x' inferred from x.com URL, got %q", clipResp.Item.Source)
+	}
+	inspID := clipResp.Item.ID
+
+	// 2. AI 1-click organize
+	orgRec := doReq(t, h, srv.Token, http.MethodPost, "/api/inspirations/"+inspID+"/organize", map[string]any{})
+	if orgRec.Code != http.StatusOK {
+		t.Fatalf("organize failed: %d %s", orgRec.Code, orgRec.Body.String())
+	}
+	var orgResp struct {
+		OK   bool            `json:"ok"`
+		Item inspirationItem `json:"item"`
+	}
+	_ = json.Unmarshal(orgRec.Body.Bytes(), &orgResp)
+	if !orgResp.Item.AIOrganized || orgResp.Item.Title != "手绘雨夜暖灯小书店" || len(orgResp.Item.Slots) != 2 {
+		t.Fatalf("unexpected organized item: %+v", orgResp.Item)
+	}
+
+	// 3. Local list/update/delete remain fully functional.
+	listRec := doReq(t, h, srv.Token, http.MethodGet, "/api/inspirations", nil)
+	var listResp struct {
+		Items []inspirationItem `json:"items"`
+	}
+	if listRec.Code != http.StatusOK || json.Unmarshal(listRec.Body.Bytes(), &listResp) != nil || len(listResp.Items) != 1 || listResp.Items[0].ID != inspID {
+		t.Fatalf("organized inspiration was not listed locally: %d %s", listRec.Code, listRec.Body.String())
+	}
+	patchRec := doReq(t, h, srv.Token, http.MethodPatch, "/api/inspirations/"+inspID, map[string]any{"notes": "本地修改"})
+	if patchRec.Code != http.StatusOK {
+		t.Fatalf("local inspiration update failed: %d %s", patchRec.Code, patchRec.Body.String())
+	}
+	updated, err := srv.readInspiration(inspID)
+	if err != nil || updated.Notes != "本地修改" {
+		t.Fatalf("local update was not persisted: %+v err=%v", updated, err)
+	}
+	if rr := doReq(t, h, srv.Token, http.MethodDelete, "/api/inspirations/"+inspID, nil); rr.Code != http.StatusOK {
+		t.Fatalf("local inspiration delete failed: %d %s", rr.Code, rr.Body.String())
+	}
+	if _, err := srv.readInspiration(inspID); err == nil {
+		t.Fatal("deleted inspiration is still readable")
+	}
+	if got := providerCalls.Load(); got != 1 {
+		t.Fatalf("expected one provider organize call, got %d", got)
+	}
+	if got := siteCalls.Load(); got != 0 {
+		t.Fatalf("local inspiration CRUD and provider organize made %d website requests", got)
+	}
+}
+
+func TestInspirationsWebsiteRoutesDisabledBeforeSiteCalls(t *testing.T) {
+	var siteCalls atomic.Int32
+	mockSite := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siteCalls.Add(1)
+		http.Error(w, "site must not be called", http.StatusBadGateway)
+	}))
+	defer mockSite.Close()
+
+	srv, cancel := setupTestServer(t, mockSite.URL)
+	defer cancel()
+	if err := secrets.Set(secrets.SiteToken, "hwt_disabled_inspirations"); err != nil {
+		t.Fatal(err)
+	}
+	item, err := srv.saveInspiration("", inspirationData{Title: "本地灵感", Prompt: "Local prompt", Source: "local"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := srv.Handler()
+	for _, tc := range []struct {
+		method string
+		target string
+	}{
+		{http.MethodGet, "/api/site/inspirations"},
+		{http.MethodPost, "/api/site/inspirations/insp_01/unlock"},
+		{http.MethodGet, "/api/site/creator-earnings"},
+		{http.MethodGet, "/api/site/inspirations/insp_01/comments"},
+		{http.MethodPost, "/api/site/inspirations/insp_01/comments"},
+		{http.MethodPost, "/api/inspirations/" + item.ID + "/publish"},
+	} {
+		t.Run(tc.method+" "+tc.target, func(t *testing.T) {
+			rr := doReq(t, h, srv.Token, tc.method, tc.target, map[string]any{"price": 5, "text": "评论"})
+			requireWebsiteFeatureDisabled(t, rr)
+		})
+	}
+	if got := siteCalls.Load(); got != 0 {
+		t.Fatalf("disabled inspiration routes made %d website requests", got)
+	}
+}
+
+func TestInspirationsSiteAIOrganizeDisabledBeforeSiteCalls(t *testing.T) {
+	var siteCalls atomic.Int32
+	mockSite := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siteCalls.Add(1)
+		_, _ = w.Write([]byte(`{"ok":true,"content":"{\"title\":\"网站整理\"}"}`))
+	}))
+	defer mockSite.Close()
+
+	srv, cancel := setupTestServer(t, mockSite.URL)
+	defer cancel()
+	if err := secrets.Set(secrets.SiteToken, "hwt_disabled_inspiration_ai"); err != nil {
+		t.Fatal(err)
+	}
+	item, err := srv.saveInspiration("", inspirationData{Title: "本地灵感", RawText: "Warm bookstore at night", Source: "local"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	rr := doReq(t, srv.Handler(), srv.Token, http.MethodPost, "/api/inspirations/"+item.ID+"/organize", map[string]any{})
+	if rr.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 for disabled site AI organize, got %d %s", rr.Code, rr.Body.String())
+	}
+	if got := siteCalls.Load(); got != 0 {
+		t.Fatalf("disabled inspiration AI made %d website requests", got)
+	}
+}
+
+func TestInspirationsRawTextFallbackAndLocalBatchDelete(t *testing.T) {
+	var siteCalls atomic.Int32
+	mockSite := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siteCalls.Add(1)
+		http.Error(w, "site must not be called", http.StatusBadGateway)
+	}))
+	defer mockSite.Close()
+
+	srv, cancel := setupTestServer(t, mockSite.URL)
+	defer cancel()
+	h := srv.Handler()
+	imgDataURL := "data:image/png;base64," + base64.StdEncoding.EncodeToString(tinyPNG(t))
+	rawText := "Warm hand-drawn coffee shop at dusk, ink linework"
+	create := func(body map[string]any) inspirationItem {
+		t.Helper()
+		rr := doReq(t, h, srv.Token, http.MethodPost, "/api/inspirations", body)
+		if rr.Code != http.StatusOK {
+			t.Fatalf("create inspiration failed: %d %s", rr.Code, rr.Body.String())
+		}
+		var out struct {
+			Item inspirationItem `json:"item"`
+		}
+		if err := json.Unmarshal(rr.Body.Bytes(), &out); err != nil || out.Item.ID == "" {
+			t.Fatalf("invalid create response: %s err=%v", rr.Body.String(), err)
+		}
+		return out.Item
+	}
+	rawOnly := create(map[string]any{
+		"title": "仅原文灵感", "imageDataUrl": imgDataURL, "rawText": rawText, "source": "x",
+	})
+	standard := create(map[string]any{
+		"title": "森林小屋插画", "imageDataUrl": imgDataURL,
+		"prompt": "Watercolor cabin in autumn woods, warm paper texture", "source": "local",
+	})
+	if rawOnly.Prompt != rawText || rawOnly.RawText != rawText {
+		t.Fatalf("rawText fallback was not applied locally: %+v", rawOnly)
+	}
+	for _, item := range []inspirationItem{rawOnly, standard} {
+		stored, err := srv.readInspiration(item.ID)
+		if err != nil || stored.Prompt == "" || stored.PublishedID != "" || stored.PublishedPrice != 0 {
+			t.Fatalf("invalid local inspiration state: %+v err=%v", stored, err)
+		}
+	}
+	batch := doReq(t, h, srv.Token, http.MethodPost, "/api/inspirations/batch-delete", map[string]any{
+		"ids": []string{rawOnly.ID, standard.ID},
+	})
+	if batch.Code != http.StatusOK {
+		t.Fatalf("local batch delete failed: %d %s", batch.Code, batch.Body.String())
+	}
+	for _, id := range []string{rawOnly.ID, standard.ID} {
+		if _, err := srv.readInspiration(id); err == nil {
+			t.Fatalf("batch-deleted inspiration %s is still readable", id)
+		}
+	}
+	if got := siteCalls.Load(); got != 0 {
+		t.Fatalf("local inspiration batch operations made %d website requests", got)
+	}
+}
+
+func TestResolveClipperExtensionDir(t *testing.T) {
+	writeManifest := func(dir string) string {
+		t.Helper()
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			t.Fatalf("mkdir %s: %v", dir, err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "manifest.json"), []byte(`{"manifest_version":3}`), 0o644); err != nil {
+			t.Fatalf("write manifest: %v", err)
+		}
+		abs, _ := filepath.Abs(dir)
+		return abs
+	}
+
+	// 1. Packaged layout: extensions/handraw-clipper alongside executable
+	t1 := t.TempDir()
+	want1 := writeManifest(filepath.Join(t1, "extensions", "handraw-clipper"))
+	got1, ok1 := resolveClipperExtensionDirFrom(filepath.Join(t1, "handraw.exe"), t.TempDir(), t.TempDir())
+	if !ok1 || got1 != want1 {
+		t.Fatalf("packaged layout: got (%q, %v), want (%q, true)", got1, ok1, want1)
+	}
+
+	// 2. Dev dist/ layout: <repo>/dist/handraw.exe -> <repo>/extensions/handraw-clipper
+	t2 := t.TempDir()
+	want2 := writeManifest(filepath.Join(t2, "extensions", "handraw-clipper"))
+	got2, ok2 := resolveClipperExtensionDirFrom(filepath.Join(t2, "dist", "handraw.exe"), t.TempDir(), t.TempDir())
+	if !ok2 || got2 != want2 {
+		t.Fatalf("dist layout: got (%q, %v), want (%q, true)", got2, ok2, want2)
+	}
+
+	// 3. macOS .app bundle layout: Contents/MacOS/handraw -> Contents/Resources/extensions/handraw-clipper
+	t3 := t.TempDir()
+	want3 := writeManifest(filepath.Join(t3, "Handraw.app", "Contents", "Resources", "extensions", "handraw-clipper"))
+	got3, ok3 := resolveClipperExtensionDirFrom(filepath.Join(t3, "Handraw.app", "Contents", "MacOS", "handraw"), t.TempDir(), t.TempDir())
+	if !ok3 || got3 != want3 {
+		t.Fatalf("macOS bundle layout: got (%q, %v), want (%q, true)", got3, ok3, want3)
+	}
+
+	// 4. Fallback when missing: still returns absolute path alongside executable with exists=false
+	t4 := t.TempDir()
+	got4, ok4 := resolveClipperExtensionDirFrom(filepath.Join(t4, "handraw.exe"), t.TempDir(), t.TempDir())
+	want4, _ := filepath.Abs(filepath.Join(t4, "extensions", "handraw-clipper"))
+	if ok4 || got4 != want4 || !filepath.IsAbs(got4) {
+		t.Fatalf("missing fallback: got (%q, %v), want (%q, false)", got4, ok4, want4)
+	}
+
+	// 5. Verify both API endpoints expose absolute clipExtensionDir and pre-paired defaults.json (#185)
+	srv, cancel := setupTestServer(t, "http://127.0.0.1:1")
+	defer cancel()
+	h := srv.Handler()
+	for _, ep := range []string{"/api/inspirations", "/api/settings"} {
+		rec := doReq(t, h, srv.Token, http.MethodGet, ep, nil)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("GET %s failed: %d %s", ep, rec.Code, rec.Body.String())
+		}
+		var payload map[string]any
+		_ = json.Unmarshal(rec.Body.Bytes(), &payload)
+		dir, _ := payload["clipExtensionDir"].(string)
+		exists, _ := payload["clipExtensionExists"].(bool)
+		if dir == "" || !filepath.IsAbs(dir) || !exists {
+			t.Fatalf("GET %s returned invalid clipExtensionDir=(%q, %v)", ep, dir, exists)
+		}
+	}
+
+	// 6. Verify POST /api/settings/clipper/prepare writes pre-paired defaults.json and rotate syncs it.
+	prepRec := doReq(t, h, srv.Token, http.MethodPost, "/api/settings/clipper/prepare", map[string]any{"openFolder": false})
+	if prepRec.Code != http.StatusOK {
+		t.Fatalf("POST /api/settings/clipper/prepare failed: %d %s", prepRec.Code, prepRec.Body.String())
+	}
+	var prep struct {
+		Dir       string `json:"clipExtensionDir"`
+		ClipToken string `json:"clipToken"`
+		PrePaired bool   `json:"prePaired"`
+	}
+	_ = json.Unmarshal(prepRec.Body.Bytes(), &prep)
+	if !prep.PrePaired || prep.Dir == "" || prep.ClipToken == "" {
+		t.Fatalf("unexpected prepare payload: %+v", prep)
+	}
+	defBytes, err := os.ReadFile(filepath.Join(prep.Dir, "defaults.json"))
+	if err != nil || !strings.Contains(string(defBytes), prep.ClipToken) {
+		t.Fatalf("expected pre-paired defaults.json with token %q, err=%v content=%s", prep.ClipToken, err, string(defBytes))
+	}
+	rotRec := doReq(t, h, srv.Token, http.MethodPost, "/api/settings/clip-token/rotate", map[string]any{})
+	if rotRec.Code != http.StatusOK {
+		t.Fatalf("POST /api/settings/clip-token/rotate failed: %d %s", rotRec.Code, rotRec.Body.String())
+	}
+	var rot struct {
+		ClipToken string `json:"clipToken"`
+	}
+	_ = json.Unmarshal(rotRec.Body.Bytes(), &rot)
+	defBytes2, err := os.ReadFile(filepath.Join(prep.Dir, "defaults.json"))
+	if err != nil || rot.ClipToken == "" || !strings.Contains(string(defBytes2), rot.ClipToken) {
+		t.Fatalf("expected rotated token %q synced into defaults.json, err=%v content=%s", rot.ClipToken, err, string(defBytes2))
+	}
+}
+
+func TestInspirationCategoryTaxonomyAndFilter(t *testing.T) {
+	cases := []struct {
+		title string
+		tags  []string
+		want  string
+	}{
+		{"明制红梅祈福雪景古风摄影", []string{"古风摄影", "明制汉服"}, "人物写真"},
+		{"一张自拍生成12种美姿", []string{"自拍姿势", "3x4网格", "人像摄影"}, "人物写真"},
+		{"结构即版式：自然科学编辑海报", []string{"自然科学海报", "标本档案"}, "科普信息图"},
+		{"负空间植物艺术海报模板", []string{"负空间", "植物海报", "极简排版"}, "海报排版"},
+		{"电影级角色设定参考图", []string{"角色设定图", "角色三视图"}, "角色设定"},
+		{"手绘儿童绘本插画", []string{"儿童绘本"}, "插画绘本"},
+		{"创意反差视觉广告", []string{"反差创意"}, "创意脑洞"},
+	}
+	for _, tc := range cases {
+		got := inferInspirationCategory(inspirationData{Title: tc.title, Tags: tc.tags})
+		if got != tc.want {
+			t.Errorf("inferInspirationCategory(%q, %v) = %q, want %q", tc.title, tc.tags, got, tc.want)
+		}
+	}
+
+	norm := normalizeInspirationTags([]string{"#人物写真", "人物写真", " #古风 ", "汉服", "多维标签"})
+	if len(norm) != 4 || norm[0] != "人物写真" || norm[1] != "古风" || norm[2] != "汉服" || norm[3] != "多维标签" {
+		t.Fatalf("unexpected normalizeInspirationTags output: %v", norm)
+	}
+
+	srv, cancel := setupTestServer(t, "http://127.0.0.1:1")
+	defer cancel()
+	h := srv.Handler()
+	if _, err := srv.saveInspiration("", inspirationData{Title: "明制汉服摄影", Tags: []string{"古风摄影", "明制汉服"}, Prompt: "p1", Source: "x"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := srv.saveInspiration("", inspirationData{Title: "负空间艺术海报", Tags: []string{"负空间", "植物海报"}, Prompt: "p2", Source: "x"}); err != nil {
+		t.Fatal(err)
+	}
+
+	rec := doReq(t, h, srv.Token, http.MethodGet, "/api/inspirations?category="+url.QueryEscape("海报排版"), nil)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("GET /api/inspirations?category failed: %d %s", rec.Code, rec.Body.String())
+	}
+	var resp struct {
+		TotalCount int               `json:"totalCount"`
+		Items      []inspirationItem `json:"items"`
+		Categories []struct {
+			Category string `json:"category"`
+			Count    int    `json:"count"`
+		} `json:"categories"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("decode response: %v", err)
+	}
+	if resp.TotalCount != 2 {
+		t.Fatalf("expected totalCount=2, got %d", resp.TotalCount)
+	}
+	if len(resp.Items) != 1 || resp.Items[0].Category != "海报排版" {
+		t.Fatalf("expected 1 filtered item in 海报排版, got %+v", resp.Items)
+	}
+	if len(resp.Categories) != 2 {
+		t.Fatalf("expected 2 non-empty categories, got %+v", resp.Categories)
+	}
+}
+
+func TestDefaultBridgePortAndCleanClipEndpoint(t *testing.T) {
+	if DefaultPort != 18520 {
+		t.Fatalf("expected DefaultPort 18520 matching Chrome clipper default, got %d", DefaultPort)
+	}
+	srv, cancel := setupTestServer(t, "http://127.0.0.1:1")
+	defer cancel()
+
+	// Pick a free preferred port via Listen(ctx, 0), close it, then verify Listen binds it and falls back when occupied.
+	ctx1, cancel1 := context.WithCancel(context.Background())
+	defer cancel1()
+	addr, err := srv.Listen(ctx1, 0)
+	if err != nil {
+		t.Fatalf("listen failed: %v", err)
+	}
+	h := srv.Handler()
+	rec := doReq(t, h, srv.Token, http.MethodGet, "/api/inspirations", nil)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("GET /api/inspirations failed: %d", rec.Code)
+	}
+	var resp struct {
+		ClipEndpoint string `json:"clipEndpoint"`
+	}
+	_ = json.Unmarshal(rec.Body.Bytes(), &resp)
+	if resp.ClipEndpoint != addr {
+		t.Fatalf("expected clipEndpoint to be clean base URL %q, got %q", addr, resp.ClipEndpoint)
+	}
+	if strings.Contains(resp.ClipEndpoint, "/api/inspirations/clip") {
+		t.Fatalf("clipEndpoint must not include /api/inspirations/clip suffix: %q", resp.ClipEndpoint)
+	}
+
+	settRec := doReq(t, h, srv.Token, http.MethodGet, "/api/settings", nil)
+	var settResp struct {
+		ClipEndpoint string `json:"clipEndpoint"`
+	}
+	_ = json.Unmarshal(settRec.Body.Bytes(), &settResp)
+	if settResp.ClipEndpoint != addr {
+		t.Fatalf("expected /api/settings clipEndpoint %q, got %q", addr, settResp.ClipEndpoint)
+	}
+}
+
+func TestInspirationCustomFoldersBatchMoveAndMultiTagFilter(t *testing.T) {
+	var siteCalls atomic.Int32
+	var providerCalls atomic.Int32
+	mockSite := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siteCalls.Add(1)
+		http.Error(w, "site must not be called", http.StatusBadGateway)
+	}))
+	defer mockSite.Close()
+	mockProvider := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if r.Method != http.MethodPost || r.URL.Path != "/v1/chat/completions" {
+			http.NotFound(w, r)
+			return
+		}
+		providerCalls.Add(1)
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"choices": []map[string]any{{"message": map[string]any{
+				"content": `{
+					"title": "秋日茶饮海报",
+					"prompt": "Warm hand-drawn tea shop poster",
+					"promptZh": "暖纸手绘茶饮海报",
+					"folder": "茶饮客户",
+					"tags": ["水彩", "封面", "茶饮"],
+					"slots": []
+				}`,
+			}}},
+		})
+	}))
+	defer mockProvider.Close()
+
+	srv, cancel := setupTestServer(t, mockSite.URL)
+	defer cancel()
+	if err := secrets.Delete(secrets.SiteToken); err != nil {
+		t.Fatal(err)
+	}
+	h := srv.Handler()
+	addInspirationTextProvider(t, h, srv.Token, mockProvider.URL)
+
+	// 0. Fresh DB auto-seeds the 7 default editable folders and lets users edit/delete them freely.
+	initRec := doReq(t, h, srv.Token, http.MethodGet, "/api/inspirations", nil)
+	var initResp struct {
+		Folders []string `json:"folders"`
+	}
+	_ = json.Unmarshal(initRec.Body.Bytes(), &initResp)
+	if len(initResp.Folders) != len(inspirationCategoryRules) {
+		t.Fatalf("expected %d default editable folders on fresh DB, got %v", len(inspirationCategoryRules), initResp.Folders)
+	}
+	// Delete one default folder ("创意脑洞") and verify it stays deleted (never re-seeded).
+	delDef := doReq(t, h, srv.Token, http.MethodDelete, "/api/inspirations/folders?name="+url.QueryEscape("创意脑洞"), nil)
+	if delDef.Code != http.StatusOK {
+		t.Fatalf("delete default folder failed: %d %s", delDef.Code, delDef.Body.String())
+	}
+
+	// 1. Create custom folders + verify reserved/duplicate names are rejected
+	rec := doReq(t, h, srv.Token, http.MethodPost, "/api/inspirations/folders", map[string]any{"name": "茶饮客户"})
+	if rec.Code != http.StatusOK {
+		t.Fatalf("create folder failed: %d %s", rec.Code, rec.Body.String())
+	}
+	rec2 := doReq(t, h, srv.Token, http.MethodPost, "/api/inspirations/folders", map[string]any{"name": "空分组测试"})
+	if rec2.Code != http.StatusOK {
+		t.Fatalf("create second folder failed: %d %s", rec2.Code, rec2.Body.String())
+	}
+	dupRec := doReq(t, h, srv.Token, http.MethodPost, "/api/inspirations/folders", map[string]any{"name": "茶饮客户"})
+	if dupRec.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 on duplicate folder, got %d", dupRec.Code)
+	}
+	resvRec := doReq(t, h, srv.Token, http.MethodPost, "/api/inspirations/folders", map[string]any{"name": "未分组"})
+	if resvRec.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 on reserved folder name, got %d", resvRec.Code)
+	}
+
+	// 2. Seed 3 items: 1 in 茶饮客户 (tags 水彩, 封面), 1 in 茶饮客户 (tags 水彩), 1 ungrouped (tags 封面)
+	it1, err := srv.saveInspiration("", inspirationData{Title: "A-水彩封面", Folder: "茶饮客户", Tags: []string{"水彩", "封面"}, Prompt: "p1", Source: "local"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	it2, err := srv.saveInspiration("", inspirationData{Title: "B-仅水彩", Folder: "茶饮客户", Tags: []string{"水彩"}, Prompt: "p2", Source: "local"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	it3, err := srv.saveInspiration("", inspirationData{Title: "C-未分组", Folder: "", Tags: []string{"封面"}, Prompt: "p3", Source: "import"})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// 3. List all: verify 6 remaining default folders + 2 custom folders (including 0-count 空分组测试) & deleted default stays gone
+	listRec := doReq(t, h, srv.Token, http.MethodGet, "/api/inspirations", nil)
+	var listResp struct {
+		TotalCount     int `json:"totalCount"`
+		UngroupedCount int `json:"ungroupedCount"`
+		FolderItems    []struct {
+			Name  string `json:"name"`
+			Count int    `json:"count"`
+		} `json:"folderItems"`
+		Items []inspirationItem `json:"items"`
+	}
+	_ = json.Unmarshal(listRec.Body.Bytes(), &listResp)
+	if listResp.TotalCount != 3 || listResp.UngroupedCount != 1 {
+		t.Fatalf("unexpected counts: total=%d ungrouped=%d", listResp.TotalCount, listResp.UngroupedCount)
+	}
+	wantFolderTotal := len(inspirationCategoryRules) - 1 + 2
+	if len(listResp.FolderItems) != wantFolderTotal {
+		t.Fatalf("expected %d folderItems, got %+v", wantFolderTotal, listResp.FolderItems)
+	}
+	byName := map[string]int{}
+	for _, fi := range listResp.FolderItems {
+		byName[fi.Name] = fi.Count
+	}
+	if _, stillExists := byName["创意脑洞"]; stillExists {
+		t.Fatalf("deleted default folder 创意脑洞 must not be re-seeded: %+v", listResp.FolderItems)
+	}
+	if byName["茶饮客户"] != 2 {
+		t.Fatalf("expected 茶饮客户 count=2, got %+v", listResp.FolderItems)
+	}
+	if c, ok := byName["空分组测试"]; !ok || c != 0 {
+		t.Fatalf("expected 空分组测试 present with count=0, got %+v", listResp.FolderItems)
+	}
+
+	// 4. Filter by folder + multi-tag intersection (tags=水彩,封面 -> only it1)
+	multiRec := doReq(t, h, srv.Token, http.MethodGet, "/api/inspirations?folder="+url.QueryEscape("茶饮客户")+"&tags="+url.QueryEscape("水彩,封面"), nil)
+	var multiResp struct {
+		Items []inspirationItem `json:"items"`
+	}
+	_ = json.Unmarshal(multiRec.Body.Bytes(), &multiResp)
+	if len(multiResp.Items) != 1 || multiResp.Items[0].ID != it1.ID {
+		t.Fatalf("expected only it1 for folder+multi-tag intersection, got %+v", multiResp.Items)
+	}
+
+	// 5. Filter by __ungrouped__ -> only it3
+	ungRec := doReq(t, h, srv.Token, http.MethodGet, "/api/inspirations?folder=__ungrouped__", nil)
+	var ungResp struct {
+		Items []inspirationItem `json:"items"`
+	}
+	_ = json.Unmarshal(ungRec.Body.Bytes(), &ungResp)
+	if len(ungResp.Items) != 1 || ungResp.Items[0].ID != it3.ID {
+		t.Fatalf("expected only it3 for __ungrouped__, got %+v", ungResp.Items)
+	}
+
+	// 6. AI organize on ungrouped item recommends existing folder 茶饮客户 without inventing new ones
+	orgRec := doReq(t, h, srv.Token, http.MethodPost, "/api/inspirations/"+it3.ID+"/organize", map[string]any{})
+	if orgRec.Code != http.StatusOK {
+		t.Fatalf("organize failed: %d %s", orgRec.Code, orgRec.Body.String())
+	}
+	got3, _ := srv.readInspiration(it3.ID)
+	if got3.Folder != "茶饮客户" {
+		t.Fatalf("expected AI organize to assign existing folder 茶饮客户, got %q", got3.Folder)
+	}
+
+	// 7. Batch move it2 + it3 into a new folder 新提案分组
+	bmRec := doReq(t, h, srv.Token, http.MethodPost, "/api/inspirations/batch-folder", map[string]any{
+		"ids":    []string{it2.ID, it3.ID},
+		"folder": "新提案分组",
+	})
+	if bmRec.Code != http.StatusOK {
+		t.Fatalf("batch-folder failed: %d %s", bmRec.Code, bmRec.Body.String())
+	}
+	got2, _ := srv.readInspiration(it2.ID)
+	got3, _ = srv.readInspiration(it3.ID)
+	if got2.Folder != "新提案分组" || got3.Folder != "新提案分组" {
+		t.Fatalf("expected batch moved items in 新提案分组, got %q / %q", got2.Folder, got3.Folder)
+	}
+
+	// 8. Rename folder 新提案分组 -> 正式提案 and verify items updated
+	renRec := doReq(t, h, srv.Token, http.MethodPatch, "/api/inspirations/folders", map[string]any{
+		"oldName": "新提案分组",
+		"newName": "正式提案",
+	})
+	if renRec.Code != http.StatusOK {
+		t.Fatalf("rename folder failed: %d %s", renRec.Code, renRec.Body.String())
+	}
+	got2, _ = srv.readInspiration(it2.ID)
+	if got2.Folder != "正式提案" {
+		t.Fatalf("expected renamed folder 正式提案 on it2, got %q", got2.Folder)
+	}
+
+	// 9. Delete folder 正式提案 -> items safely move back to ungrouped (Folder=="") and are NOT deleted
+	delRec := doReq(t, h, srv.Token, http.MethodDelete, "/api/inspirations/folders?name="+url.QueryEscape("正式提案"), nil)
+	if delRec.Code != http.StatusOK {
+		t.Fatalf("delete folder failed: %d %s", delRec.Code, delRec.Body.String())
+	}
+	got2, err = srv.readInspiration(it2.ID)
+	if err != nil || got2.Folder != "" {
+		t.Fatalf("expected it2 preserved and moved to ungrouped, err=%v folder=%q", err, got2.Folder)
+	}
+
+	// 10. Deleting ALL remaining folders persists [] (must NOT re-seed defaults on next list).
+	for _, f := range srv.loadSavedInspirationFolders() {
+		dRec := doReq(t, h, srv.Token, http.MethodDelete, "/api/inspirations/folders?name="+url.QueryEscape(f), nil)
+		if dRec.Code != http.StatusOK {
+			t.Fatalf("delete folder %q failed: %d", f, dRec.Code)
+		}
+	}
+	emptyListRec := doReq(t, h, srv.Token, http.MethodGet, "/api/inspirations", nil)
+	var emptyListResp struct {
+		Folders []string `json:"folders"`
+	}
+	_ = json.Unmarshal(emptyListRec.Body.Bytes(), &emptyListResp)
+	if len(emptyListResp.Folders) != 0 {
+		t.Fatalf("expected 0 folders after deleting all, got %v", emptyListResp.Folders)
+	}
+
+	// 11. Fresh server with pre-existing ungrouped item backfills matching default folder ONCE on first init.
+	srv2, cancel2 := setupTestServer(t, mockSite.URL)
+	defer cancel2()
+	legacyItem, err := srv2.saveInspiration("", inspirationData{
+		Title:  "手绘水彩猫咪绘本",
+		Tags:   []string{"水彩", "绘本"},
+		Prompt: "Watercolor cat storybook",
+		Source: "local",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	bfRec := doReq(t, srv2.Handler(), srv2.Token, http.MethodGet, "/api/inspirations", nil)
+	if bfRec.Code != http.StatusOK {
+		t.Fatalf("backfill list failed: %d", bfRec.Code)
+	}
+	gotLegacy, err := srv2.readInspiration(legacyItem.ID)
+	if err != nil || gotLegacy.Folder != "插画绘本" {
+		t.Fatalf("expected legacy ungrouped item backfilled to 插画绘本, got folder=%q err=%v", gotLegacy.Folder, err)
+	}
+	if got := providerCalls.Load(); got != 1 {
+		t.Fatalf("expected one provider organize call, got %d", got)
+	}
+	if got := siteCalls.Load(); got != 0 {
+		t.Fatalf("folder CRUD and provider organize made %d website requests", got)
+	}
+}

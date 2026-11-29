@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "recorded_at": "2026-11-29T03:10:00+08:00",
+  "status": "start_attempt_failed_first_prompt_timeout_no_retry",
+  "authorization": "single_start_only",
+  "start_requests": 1,
+  "retry_started": false,
+  "parallel_cli_started": false,
+  "controller": {
+    "status": "exited",
+    "active": false,
+    "pid": 3820,
+    "started_at": "2026-11-29T03:04:58+08:00",
+    "stop_requested": false,
+    "global_lock_busy": false
+  },
+  "run": {
+    "status": "failed",
+    "started_at": "2026-11-28T19:05:01+00:00",
+    "deadline_at": "2026-11-29T07:05:01+00:00",
+    "deadline_at_local": "2026-11-29T15:05:01+08:00",
+    "finished_at": "2026-11-29T03:06:01+08:00",
+    "max_outputs": 406,
+    "planned_outputs": 406,
+    "hours": 12,
+    "plan_count": 7,
+    "plan_order": ["X1", "X7", "X4", "X2", "X3", "X6", "Y_PROBE"],
+    "submitted_outputs": 1,
+    "accepted_outputs": 0,
+    "done_outputs": 0,
+    "failed_ledger_rows": 0,
+    "submitting_rows": 1,
+    "selected": 0,
+    "current_plan": "X1",
+    "error": {
+      "type": "TimeoutError",
+      "message": "timed out",
+      "stage": "POST /prompt",
+      "request_timeout_seconds": 60
+    }
+  },
+  "comfyui": {
+    "pid": 2928,
+    "process_created_at": "2026-11-29T03:00:42+08:00",
+    "process_exists": true,
+    "port": 8188,
+    "listening": true,
+    "queue_api": "timeout",
+    "system_stats_api": "timeout",
+    "history_api": "timeout",
+    "object_info_api": "timeout",
+    "log_path": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\comfyui_mj40_cute.log",
+    "log_last_write_at": "2026-11-29T03:01:45.802+08:00",
+    "prompt_logged_in_comfyui_log": false,
+    "queue_counts_verified": false
+  },
+  "preservation": {
+    "history_deleted": false,
+    "run_directory_retained": "C:\\tmp_zmf\\zmf_v2_night_run",
+    "runner_log_retained": "C:\\tmp_zmf\\zmf_v2_night_run\\night_runner.log",
+    "ledger_retained": "C:\\tmp_zmf\\zmf_v2_night_run\\X1\\ledger.json",
+    "comfyui_process_modified": false,
+    "formal_workflow_modified": false,
+    "plan_or_budget_modified": false
+  }
+}

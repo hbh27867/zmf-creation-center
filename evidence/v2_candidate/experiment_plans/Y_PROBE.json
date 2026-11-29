@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "Y_PROBE",
+  "status": "ready_for_dry_run",
+  "run": false,
+  "output_count": 9,
+  "items": [
+    {
+      "id": "YPROBE_T01_TOP",
+      "variant": "baseline",
+      "graph": "YPROBE_T01_TOP",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZR3-A09-T03-V1",
+      "parameters": {
+        "prompt": "{\"bbox_coord_space\":\"abs_centralized\",\"bbox_format\":\"yxyx\",\"items\":[{\"bbox\":[-384,-204,77,204],\"caption\":\"渔童半坐在石岸看水鸟理羽,远栈边留一只小鸟，A fishing child half-sits on the stone bank watching water birds preen; a small bird remains by the distant pier\",\"label\":\"object\"}],\"summary\":{\"canvas\":\"single\",\"caption\":\"近处鸟落在中右前景，第二只鸟较小、站在右；top，主体占画高60%，安静区top。；暖光只勾近处羽缘和袖边；远处水面反射较弱；羽层背面和近水之间保持暗面。；近鸟用层叠成束的羽片；远鸟以细剪影为主\",\"meta\":[\"wallpaper\"]}}",
+        "moss_seed": 80001,
+        "moss_negative_prompt": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark"
+      },
+      "pair_id": "Y01",
+      "fixed_parameters": {
+        "focal_position": "top",
+        "bbox": [
+          -384,
+          -204,
+          77,
+          204
+        ],
+        "bbox_coord_space": "abs_centralized",
+        "bbox_format": "yxyx"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "YPROBE_T01_CENTER",
+      "variant": "baseline",
+      "graph": "YPROBE_T01_CENTER",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZR3-A09-T03-V1",
+      "parameters": {
+        "prompt": "{\"bbox_coord_space\":\"abs_centralized\",\"bbox_format\":\"yxyx\",\"items\":[{\"bbox\":[-230,-204,230,204],\"caption\":\"渔童半坐在石岸看水鸟理羽,远栈边留一只小鸟，A fishing child half-sits on the stone bank watching water birds preen; a small bird remains by the distant pier\",\"label\":\"object\"}],\"summary\":{\"canvas\":\"single\",\"caption\":\"近处鸟落在中右前景，第二只鸟较小、站在右；center，主体占画高60%，安静区top。；暖光只勾近处羽缘和袖边；远处水面反射较弱；羽层背面和近水之间保持暗面。；近鸟用层叠成束的羽片\",\"meta\":[\"wallpaper\"]}}",
+        "moss_seed": 80001,
+        "moss_negative_prompt": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark"
+      },
+      "pair_id": "Y01",
+      "fixed_parameters": {
+        "focal_position": "center",
+        "bbox": [
+          -230,
+          -204,
+          230,
+          204
+        ],
+        "bbox_coord_space": "abs_centralized",
+        "bbox_format": "yxyx"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "YPROBE_T01_BOTTOM",
+      "variant": "baseline",
+      "graph": "YPROBE_T01_BOTTOM",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZR3-A09-T03-V1",
+      "parameters": {
+        "prompt": "{\"bbox_coord_space\":\"abs_centralized\",\"bbox_format\":\"yxyx\",\"items\":[{\"bbox\":[-77,-204,384,204],\"caption\":\"渔童半坐在石岸看水鸟理羽,远栈边留一只小鸟，A fishing child half-sits on the stone bank watching water birds preen; a small bird remains by the distant pier\",\"label\":\"object\"}],\"summary\":{\"canvas\":\"single\",\"caption\":\"近处鸟落在中右前景，第二只鸟较小、站在右；bottom，主体占画高60%，安静区top。；暖光只勾近处羽缘和袖边；远处水面反射较弱；羽层背面和近水之间保持暗面。；近鸟用层叠成束的羽片\",\"meta\":[\"wallpaper\"]}}",
+        "moss_seed": 80001,
+        "moss_negative_prompt": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark"
+      },
+      "pair_id": "Y01",
+      "fixed_parameters": {
+        "focal_position": "bottom",
+        "bbox": [
+          -77,
+          -204,
+          384,
+          204
+        ],
+        "bbox_coord_space": "abs_centralized",
+        "bbox_format": "yxyx"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "YPROBE_T02_TOP",
+      "variant": "baseline",
+      "graph": "YPROBE_T02_TOP",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZR4-021-T03-V1",
+      "parameters": {
+        "prompt": "{\"bbox_coord_space\":\"abs_centralized\",\"bbox_format\":\"yxyx\",\"items\":[{\"bbox\":[-384,-204,77,204],\"caption\":\"空药铺的屉墙前留一张斜案,两端搁着不同大小的陶瓶，Before the drawer wall of an empty apothecary shop\",\"label\":\"object\"}],\"summary\":{\"canvas\":\"single\",\"caption\":\"左侧屉墙密，右侧开窗疏；斜案横入前景；top，主体占画高60%，安静区top。；暖橙落在木柜、柜把和前案一角；环境光服从上述明暗分布；暗部延续上述明暗关系。；屉格和近桌用硬直细线\",\"meta\":[\"wallpaper\"]}}",
+        "moss_seed": 80002,
+        "moss_negative_prompt": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark"
+      },
+      "pair_id": "Y02",
+      "fixed_parameters": {
+        "focal_position": "top",
+        "bbox": [
+          -384,
+          -204,
+          77,
+          204
+        ],
+        "bbox_coord_space": "abs_centralized",
+        "bbox_format": "yxyx"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "YPROBE_T02_CENTER",
+      "variant": "baseline",
+      "graph": "YPROBE_T02_CENTER",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZR4-021-T03-V1",
+      "parameters": {
+        "prompt": "{\"bbox_coord_space\":\"abs_centralized\",\"bbox_format\":\"yxyx\",\"items\":[{\"bbox\":[-230,-204,230,204],\"caption\":\"空药铺的屉墙前留一张斜案,两端搁着不同大小的陶瓶，Before the drawer wall of an empty apothecary shop\",\"label\":\"object\"}],\"summary\":{\"canvas\":\"single\",\"caption\":\"左侧屉墙密，右侧开窗疏；斜案横入前景；center，主体占画高60%，安静区top。；暖橙落在木柜、柜把和前案一角；环境光服从上述明暗分布；暗部延续上述明暗关系。；屉格和近桌用硬直细线\",\"meta\":[\"wallpaper\"]}}",
+        "moss_seed": 80002,
+        "moss_negative_prompt": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark"
+      },
+      "pair_id": "Y02",
+      "fixed_parameters": {
+        "focal_position": "center",
+        "bbox": [
+          -230,
+          -204,
+          230,
+          204
+        ],
+        "bbox_coord_space": "abs_centralized",
+        "bbox_format": "yxyx"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "YPROBE_T02_BOTTOM",
+      "variant": "baseline",
+      "graph": "YPROBE_T02_BOTTOM",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZR4-021-T03-V1",
+      "parameters": {
+        "prompt": "{\"bbox_coord_space\":\"abs_centralized\",\"bbox_format\":\"yxyx\",\"items\":[{\"bbox\":[-77,-204,384,204],\"caption\":\"空药铺的屉墙前留一张斜案,两端搁着不同大小的陶瓶，Before the drawer wall of an empty apothecary shop\",\"label\":\"object\"}],\"summary\":{\"canvas\":\"single\",\"caption\":\"左侧屉墙密，右侧开窗疏；斜案横入前景；bottom，主体占画高60%，安静区top。；暖橙落在木柜、柜把和前案一角；环境光服从上述明暗分布；暗部延续上述明暗关系。；屉格和近桌用硬直细线\",\"meta\":[\"wallpaper\"]}}",
+        "moss_seed": 80002,
+        "moss_negative_prompt": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark"
+      },
+      "pair_id": "Y02",
+      "fixed_parameters": {
+        "focal_position": "bottom",
+        "bbox": [
+          -77,
+          -204,
+          384,
+          204
+        ],
+        "bbox_coord_space": "abs_centralized",
+        "bbox_format": "yxyx"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "YPROBE_T03_TOP",
+      "variant": "baseline",
+      "graph": "YPROBE_T03_TOP",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZR4-145-T02-V1",
+      "parameters": {
+        "prompt": "{\"bbox_coord_space\":\"abs_centralized\",\"bbox_format\":\"yxyx\",\"items\":[{\"bbox\":[-384,-204,77,204],\"caption\":\"俯视一名旅人抬眼系紧衣结,浅长袖压住画面两角，Overhead view of a traveler looking up while tying a garment knot\",\"label\":\"object\"}],\"summary\":{\"canvas\":\"single\",\"caption\":\"由上向下看，脸靠中上；top，主体占画高60%，安静区top。；暖杏落在手和一侧脸；环境光服从上述明暗分布；暗部延续上述明暗关系。；用宽弧褶面包住更窄的内层；俯视一名旅人抬眼系紧衣结。\",\"meta\":[\"wallpaper\"]}}",
+        "moss_seed": 80003,
+        "moss_negative_prompt": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark"
+      },
+      "pair_id": "Y03",
+      "fixed_parameters": {
+        "focal_position": "top",
+        "bbox": [
+          -384,
+          -204,
+          77,
+          204
+        ],
+        "bbox_coord_space": "abs_centralized",
+        "bbox_format": "yxyx"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "YPROBE_T03_CENTER",
+      "variant": "baseline",
+      "graph": "YPROBE_T03_CENTER",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZR4-145-T02-V1",
+      "parameters": {
+        "prompt": "{\"bbox_coord_space\":\"abs_centralized\",\"bbox_format\":\"yxyx\",\"items\":[{\"bbox\":[-230,-204,230,204],\"caption\":\"俯视一名旅人抬眼系紧衣结,浅长袖压住画面两角，Overhead view of a traveler looking up while tying a garment knot\",\"label\":\"object\"}],\"summary\":{\"canvas\":\"single\",\"caption\":\"由上向下看，脸靠中上；center，主体占画高60%，安静区top。；暖杏落在手和一侧脸；环境光服从上述明暗分布；暗部延续上述明暗关系。；用宽弧褶面包住更窄的内层；俯视一名旅人抬眼系紧衣结。\",\"meta\":[\"wallpaper\"]}}",
+        "moss_seed": 80003,
+        "moss_negative_prompt": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark"
+      },
+      "pair_id": "Y03",
+      "fixed_parameters": {
+        "focal_position": "center",
+        "bbox": [
+          -230,
+          -204,
+          230,
+          204
+        ],
+        "bbox_coord_space": "abs_centralized",
+        "bbox_format": "yxyx"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    },
+    {
+      "id": "YPROBE_T03_BOTTOM",
+      "variant": "baseline",
+      "graph": "YPROBE_T03_BOTTOM",
+      "output_stages": [
+        "M1"
+      ],
+      "source_path": null,
+      "source_image": null,
+      "source_sha256": null,
+      "source_asset_id": "ZR4-145-T02-V1",
+      "parameters": {
+        "prompt": "{\"bbox_coord_space\":\"abs_centralized\",\"bbox_format\":\"yxyx\",\"items\":[{\"bbox\":[-77,-204,384,204],\"caption\":\"俯视一名旅人抬眼系紧衣结,浅长袖压住画面两角，Overhead view of a traveler looking up while tying a garment knot\",\"label\":\"object\"}],\"summary\":{\"canvas\":\"single\",\"caption\":\"由上向下看，脸靠中上；bottom，主体占画高60%，安静区top。；暖杏落在手和一侧脸；环境光服从上述明暗分布；暗部延续上述明暗关系。；用宽弧褶面包住更窄的内层；俯视一名旅人抬眼系紧衣结。\",\"meta\":[\"wallpaper\"]}}",
+        "moss_seed": 80003,
+        "moss_negative_prompt": "2D anime, cel shading, cartoon face, oversized anime eyes, thick outlines, flat shading, exaggerated facial proportions, mature woman, sharp jawline, prominent cheekbones, heavy makeup, doll-like plastic skin, waxy skin, rigid hair clumps, artificial hair strands, excessive sharpness, harsh contrast, oversaturated colors, flat lighting, cluttered background, multiple characters, text, watermark"
+      },
+      "pair_id": "Y03",
+      "fixed_parameters": {
+        "focal_position": "bottom",
+        "bbox": [
+          -77,
+          -204,
+          384,
+          204
+        ],
+        "bbox_coord_space": "abs_centralized",
+        "bbox_format": "yxyx"
+      },
+      "human_review": {
+        "selection": null,
+        "selected": false
+      }
+    }
+  ],
+  "item_count": 9
+}

@@ -1,0 +1,6273 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-28T20:01:53+08:00",
+  "scope": "X5 token、模板、分块与截断审计；不加载文本编码器模型，不生成图片。",
+  "sources": {
+    "tasks": "C:\\tmp_zmf\\zmf_v2_smoke_live_20261128_190018\\tasks.json",
+    "tasks_sha256": "cf9d3c8c6c4f6810f58638b8292cef9ed109d3af14a6eb5cfeaf73bb3b6fc816",
+    "active_pool_revision": "05b4ac2abe74340a",
+    "active_source_data_hash": "98d2bcbe3821b4f6e1661639d878e294349eb127d0ff64a1fc0b9ea628c9a004",
+    "active_recipe_count": 33,
+    "model_profile": "C:\\Users\\hello Teng\\Documents\\Qoder\\2026-11-04\\264a3989\\zmf-source-repo\\evidence\\real-samples-20261128\\model_profile_v2.json",
+    "model_profile_sha256": "74aa000669aaaf73904b6c515c7319e0aafe9f06c07acc42e07581a7e1997d2e",
+    "tokenizer_config": "C:\\Users\\hello Teng\\3D Objects\\ComfyUI-aki-v3-IntelArc_20261031\\ComfyUI-aki-v3-IntelArc\\ComfyUI\\comfy\\text_encoders\\qwen35_tokenizer\\tokenizer_config.json",
+    "tokenizer_config_sha256": "ce3cbcd05aaa91d20c1605c5c46de4bacfe439c1c0efd8b27e6b5489de968f2c"
+  },
+  "tokenizer": {
+    "class": "comfy.text_encoders.moss_image.MOSSImageTokenizer",
+    "base_class": "Qwen2Tokenizer",
+    "embedding_key": "qwen35_9b",
+    "tokenizer_max_length": 99999999,
+    "pad_to_max_length": false,
+    "model_max_position_embeddings": 32768,
+    "conditioning_template": "<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n<think>\n",
+    "truncation_behavior": "ComfyUI tokenizer 的 max_length=99999999 且 pad_to_max_length=false；实际路径按该上限分块，不在 77/512/4096 等常见长度截断。Qwen3.5-9B 的位置上限为 32768；tokenizer 不执行该模型上限，超过 32768 token 的模型行为未实测。"
+  },
+  "synthetic_probe": {
+    "purpose": "验证超长文本是否被 tokenizer 截断；不送入模型。",
+    "input": "word repeated 40000 times",
+    "chars": 200000,
+    "utf8_bytes": 200000,
+    "prompt_token_count": 40001,
+    "conditioning_token_count": 40010,
+    "conditioning_direct_token_count": 40010,
+    "template_overhead_tokens": 9,
+    "tokenizer_chunk_count": 1,
+    "tokenizer_chunk_lengths": [
+      40010
+    ],
+    "token_ids_match_direct": true,
+    "truncated_by_tokenizer": false,
+    "within_model_position_limit": false,
+    "model_position_headroom": -7242,
+    "special_token_ids": [
+      248045,
+      248046,
+      248068
+    ],
+    "special_tokens": [
+      "<|im_start|>",
+      "<|im_end|>",
+      "<think>"
+    ]
+  },
+  "summary": {
+    "catalog_structured_default": {
+      "count": 66,
+      "min_conditioning_tokens": 87,
+      "median_conditioning_tokens": 125.0,
+      "mean_conditioning_tokens": 135.076,
+      "max_conditioning_tokens": 231,
+      "max_prompt_chars": 397,
+      "truncated_by_tokenizer_count": 0,
+      "token_id_mismatch_count": 0,
+      "over_model_position_limit_count": 0,
+      "min_model_position_headroom": 32537
+    },
+    "catalog_structured_stress180": {
+      "count": 66,
+      "min_conditioning_tokens": 87,
+      "median_conditioning_tokens": 126.0,
+      "mean_conditioning_tokens": 140.5,
+      "max_conditioning_tokens": 233,
+      "max_prompt_chars": 397,
+      "truncated_by_tokenizer_count": 0,
+      "token_id_mismatch_count": 0,
+      "over_model_position_limit_count": 0,
+      "min_model_position_headroom": 32535
+    },
+    "real_smoke": {
+      "count": 6,
+      "min_conditioning_tokens": 90,
+      "median_conditioning_tokens": 187.0,
+      "mean_conditioning_tokens": 188.667,
+      "max_conditioning_tokens": 294,
+      "max_prompt_chars": 397,
+      "truncated_by_tokenizer_count": 0,
+      "token_id_mismatch_count": 0,
+      "over_model_position_limit_count": 0,
+      "min_model_position_headroom": 32474
+    }
+  },
+  "compile_coverage": {
+    "short_theme:default": {
+      "attempted": 33,
+      "compiled": 0,
+      "failed": 33,
+      "expected_migration_rejections": 33,
+      "unexpected_failures": 0
+    },
+    "short_theme:stress180": {
+      "attempted": 33,
+      "compiled": 0,
+      "failed": 33,
+      "expected_migration_rejections": 33,
+      "unexpected_failures": 0
+    },
+    "structured:default": {
+      "attempted": 33,
+      "compiled": 33,
+      "failed": 0,
+      "expected_migration_rejections": 0,
+      "unexpected_failures": 0
+    },
+    "structured:stress180": {
+      "attempted": 33,
+      "compiled": 33,
+      "failed": 0,
+      "expected_migration_rejections": 0,
+      "unexpected_failures": 0
+    }
+  },
+  "compile_attempts": [
+    {
+      "recipe_id": "ZR2-J02",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-J02",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-J02",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 229,
+      "subject_ratio": 0.5152838427947598,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-J02",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 238,
+      "subject_ratio": 0.5336134453781513,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-J03",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-J03",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-J03",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 233,
+      "subject_ratio": 0.5021459227467812,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-J03",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 242,
+      "subject_ratio": 0.5206611570247934,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-J04",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-J04",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-J04",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 230,
+      "subject_ratio": 0.5130434782608696,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-J04",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 239,
+      "subject_ratio": 0.5313807531380753,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-J05",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-J05",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-J05",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 233,
+      "subject_ratio": 0.5064377682403434,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-J05",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 242,
+      "subject_ratio": 0.5247933884297521,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-J06",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-J06",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-J06",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 229,
+      "subject_ratio": 0.5152838427947598,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-J06",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 238,
+      "subject_ratio": 0.5336134453781513,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-Y01",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-Y01",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-Y01",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 245,
+      "subject_ratio": 0.4816326530612245,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-Y01",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 254,
+      "subject_ratio": 0.5,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-Y02",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-Y02",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-Y02",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 245,
+      "subject_ratio": 0.4857142857142857,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-Y02",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 253,
+      "subject_ratio": 0.5019762845849802,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-Y03",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-Y03",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-Y03",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 245,
+      "subject_ratio": 0.49387755102040815,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-Y03",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 253,
+      "subject_ratio": 0.5098814229249012,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-C01",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-C01",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-C01",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 248,
+      "subject_ratio": 0.4798387096774194,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-C01",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 256,
+      "subject_ratio": 0.49609375,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-C02",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-C02",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-C02",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 230,
+      "subject_ratio": 0.508695652173913,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-C02",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 239,
+      "subject_ratio": 0.5271966527196653,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-C03",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-C03",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-C03",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 244,
+      "subject_ratio": 0.47950819672131145,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-C03",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 253,
+      "subject_ratio": 0.4980237154150198,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-C04",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-C04",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-C04",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 248,
+      "subject_ratio": 0.4717741935483871,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-C04",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 257,
+      "subject_ratio": 0.490272373540856,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-C06",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-C06",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR2-C06",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 247,
+      "subject_ratio": 0.4817813765182186,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR2-C06",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 255,
+      "subject_ratio": 0.4980392156862745,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A01",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A01",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A01",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 271,
+      "subject_ratio": 0.4059040590405904,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A01",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 284,
+      "subject_ratio": 0.43309859154929575,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A02",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A02",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A02",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 225,
+      "subject_ratio": 0.5022222222222222,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A02",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 308,
+      "subject_ratio": 0.4025974025974026,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A03",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A03",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A03",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 222,
+      "subject_ratio": 0.5225225225225225,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A03",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 304,
+      "subject_ratio": 0.4144736842105263,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A04",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A04",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A04",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 222,
+      "subject_ratio": 0.5045045045045045,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A04",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 307,
+      "subject_ratio": 0.40390879478827363,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A05",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A05",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A05",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 230,
+      "subject_ratio": 0.49130434782608695,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A05",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 241,
+      "subject_ratio": 0.5145228215767634,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A06",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A06",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A06",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 295,
+      "subject_ratio": 0.4033898305084746,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A06",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 303,
+      "subject_ratio": 0.41914191419141916,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A07",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A07",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A07",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 218,
+      "subject_ratio": 0.536697247706422,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A07",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 302,
+      "subject_ratio": 0.41721854304635764,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A08",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A08",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A08",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 285,
+      "subject_ratio": 0.40350877192982454,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A08",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 295,
+      "subject_ratio": 0.423728813559322,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A09",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A09",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A09",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 235,
+      "subject_ratio": 0.502127659574468,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A09",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 314,
+      "subject_ratio": 0.40445859872611467,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A10",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A10",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR3-A10",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 231,
+      "subject_ratio": 0.5064935064935064,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR3-A10",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 307,
+      "subject_ratio": 0.41042345276872966,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-010",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-010",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-010",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 227,
+      "subject_ratio": 0.5198237885462555,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-010",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 236,
+      "subject_ratio": 0.538135593220339,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-021",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-021",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-021",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 232,
+      "subject_ratio": 0.5258620689655172,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-021",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 240,
+      "subject_ratio": 0.5416666666666666,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-049",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-049",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-049",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 235,
+      "subject_ratio": 0.5106382978723404,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-049",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 243,
+      "subject_ratio": 0.5267489711934157,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-054",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-054",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-054",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 234,
+      "subject_ratio": 0.5170940170940171,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-054",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 242,
+      "subject_ratio": 0.5330578512396694,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-063",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-063",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-063",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 229,
+      "subject_ratio": 0.5152838427947598,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-063",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 238,
+      "subject_ratio": 0.5336134453781513,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-087",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-087",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-087",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 231,
+      "subject_ratio": 0.5238095238095238,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-087",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 239,
+      "subject_ratio": 0.5397489539748954,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-123",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-123",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-123",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 300,
+      "subject_ratio": 0.4,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-123",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 308,
+      "subject_ratio": 0.4155844155844156,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-135",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-135",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-135",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 243,
+      "subject_ratio": 0.5185185185185185,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-135",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 250,
+      "subject_ratio": 0.532,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-141",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-141",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-141",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 240,
+      "subject_ratio": 0.525,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-141",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 247,
+      "subject_ratio": 0.5384615384615384,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-145",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-145",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+      "ok": false
+    },
+    {
+      "recipe_id": "ZR4-145",
+      "path": "structured",
+      "variant": "default",
+      "ok": true,
+      "prompt_chars": 222,
+      "subject_ratio": 0.5585585585585585,
+      "environment_ratio": 0.0
+    },
+    {
+      "recipe_id": "ZR4-145",
+      "path": "structured",
+      "variant": "stress180",
+      "ok": true,
+      "prompt_chars": 229,
+      "subject_ratio": 0.5720524017467249,
+      "environment_ratio": 0.0
+    }
+  ],
+  "compile_errors": [
+    {
+      "recipe_id": "ZR2-J02",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-J02",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-J03",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-J03",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-J04",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-J04",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-J05",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-J05",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-J06",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-J06",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-Y01",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-Y01",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-Y02",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-Y02",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-Y03",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-Y03",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-C01",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-C01",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-C02",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-C02",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-C03",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-C03",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-C04",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-C04",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-C06",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR2-C06",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A01",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A01",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A02",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A02",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A03",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A03",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A04",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A04",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A05",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A05",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A06",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A06",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A07",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A07",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A08",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A08",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A09",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A09",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A10",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR3-A10",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-010",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-010",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-021",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-021",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-049",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-049",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-054",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-054",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-063",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-063",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-087",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-087",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-123",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-123",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-135",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-135",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-141",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-141",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-145",
+      "path": "short_theme",
+      "variant": "default",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    },
+    {
+      "recipe_id": "ZR4-145",
+      "path": "short_theme",
+      "variant": "stress180",
+      "code": "migration_review_required",
+      "field": "hero_subject",
+      "error": "SpecError: 旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook"
+    }
+  ],
+  "compile_error_classification": {
+    "expected_migration_rejections": 66,
+    "unexpected_failures": 0
+  },
+  "records": [
+    {
+      "dataset": "real_smoke",
+      "record_id": "V2_SMOKE_01:positive",
+      "recipe_id": "ZR2-J02",
+      "kind": "positive",
+      "audit": {
+        "chars": 360,
+        "utf8_bytes": 1026,
+        "prompt_token_count": 274,
+        "conditioning_token_count": 284,
+        "conditioning_direct_token_count": 284,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          284
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32484,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "real_smoke",
+      "record_id": "V2_SMOKE_01:negative",
+      "recipe_id": "ZR2-J02",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "real_smoke",
+      "record_id": "V2_SMOKE_02:positive",
+      "recipe_id": "ZR2-Y01",
+      "kind": "positive",
+      "audit": {
+        "chars": 386,
+        "utf8_bytes": 1104,
+        "prompt_token_count": 284,
+        "conditioning_token_count": 294,
+        "conditioning_direct_token_count": 294,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          294
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32474,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "real_smoke",
+      "record_id": "V2_SMOKE_02:negative",
+      "recipe_id": "ZR2-Y01",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "real_smoke",
+      "record_id": "V2_SMOKE_03:positive",
+      "recipe_id": "ZR2-C01",
+      "kind": "positive",
+      "audit": {
+        "chars": 376,
+        "utf8_bytes": 1072,
+        "prompt_token_count": 274,
+        "conditioning_token_count": 284,
+        "conditioning_direct_token_count": 284,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          284
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32484,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "real_smoke",
+      "record_id": "V2_SMOKE_03:negative",
+      "recipe_id": "ZR2-C01",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-J02:structured:default:positive",
+      "recipe_id": "ZR2-J02",
+      "kind": "positive",
+      "audit": {
+        "chars": 235,
+        "utf8_bytes": 653,
+        "prompt_token_count": 158,
+        "conditioning_token_count": 168,
+        "conditioning_direct_token_count": 168,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          168
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32600,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-J02:structured:default:negative",
+      "recipe_id": "ZR2-J02",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-J02:structured:stress180:positive",
+      "recipe_id": "ZR2-J02",
+      "kind": "positive",
+      "audit": {
+        "chars": 244,
+        "utf8_bytes": 662,
+        "prompt_token_count": 159,
+        "conditioning_token_count": 169,
+        "conditioning_direct_token_count": 169,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          169
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32599,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-J02:structured:stress180:negative",
+      "recipe_id": "ZR2-J02",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-J03:structured:default:positive",
+      "recipe_id": "ZR2-J03",
+      "kind": "positive",
+      "audit": {
+        "chars": 239,
+        "utf8_bytes": 663,
+        "prompt_token_count": 166,
+        "conditioning_token_count": 176,
+        "conditioning_direct_token_count": 176,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          176
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32592,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-J03:structured:default:negative",
+      "recipe_id": "ZR2-J03",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-J03:structured:stress180:positive",
+      "recipe_id": "ZR2-J03",
+      "kind": "positive",
+      "audit": {
+        "chars": 248,
+        "utf8_bytes": 672,
+        "prompt_token_count": 167,
+        "conditioning_token_count": 177,
+        "conditioning_direct_token_count": 177,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          177
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32591,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-J03:structured:stress180:negative",
+      "recipe_id": "ZR2-J03",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-J04:structured:default:positive",
+      "recipe_id": "ZR2-J04",
+      "kind": "positive",
+      "audit": {
+        "chars": 236,
+        "utf8_bytes": 658,
+        "prompt_token_count": 161,
+        "conditioning_token_count": 171,
+        "conditioning_direct_token_count": 171,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          171
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32597,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-J04:structured:default:negative",
+      "recipe_id": "ZR2-J04",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-J04:structured:stress180:positive",
+      "recipe_id": "ZR2-J04",
+      "kind": "positive",
+      "audit": {
+        "chars": 245,
+        "utf8_bytes": 667,
+        "prompt_token_count": 162,
+        "conditioning_token_count": 172,
+        "conditioning_direct_token_count": 172,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          172
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32596,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-J04:structured:stress180:negative",
+      "recipe_id": "ZR2-J04",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-J05:structured:default:positive",
+      "recipe_id": "ZR2-J05",
+      "kind": "positive",
+      "audit": {
+        "chars": 239,
+        "utf8_bytes": 665,
+        "prompt_token_count": 169,
+        "conditioning_token_count": 179,
+        "conditioning_direct_token_count": 179,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          179
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32589,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-J05:structured:default:negative",
+      "recipe_id": "ZR2-J05",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-J05:structured:stress180:positive",
+      "recipe_id": "ZR2-J05",
+      "kind": "positive",
+      "audit": {
+        "chars": 248,
+        "utf8_bytes": 674,
+        "prompt_token_count": 170,
+        "conditioning_token_count": 180,
+        "conditioning_direct_token_count": 180,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          180
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32588,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-J05:structured:stress180:negative",
+      "recipe_id": "ZR2-J05",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-J06:structured:default:positive",
+      "recipe_id": "ZR2-J06",
+      "kind": "positive",
+      "audit": {
+        "chars": 235,
+        "utf8_bytes": 655,
+        "prompt_token_count": 158,
+        "conditioning_token_count": 168,
+        "conditioning_direct_token_count": 168,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          168
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32600,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-J06:structured:default:negative",
+      "recipe_id": "ZR2-J06",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-J06:structured:stress180:positive",
+      "recipe_id": "ZR2-J06",
+      "kind": "positive",
+      "audit": {
+        "chars": 244,
+        "utf8_bytes": 664,
+        "prompt_token_count": 159,
+        "conditioning_token_count": 169,
+        "conditioning_direct_token_count": 169,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          169
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32599,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-J06:structured:stress180:negative",
+      "recipe_id": "ZR2-J06",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-Y01:structured:default:positive",
+      "recipe_id": "ZR2-Y01",
+      "kind": "positive",
+      "audit": {
+        "chars": 251,
+        "utf8_bytes": 703,
+        "prompt_token_count": 176,
+        "conditioning_token_count": 186,
+        "conditioning_direct_token_count": 186,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          186
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32582,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-Y01:structured:default:negative",
+      "recipe_id": "ZR2-Y01",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-Y01:structured:stress180:positive",
+      "recipe_id": "ZR2-Y01",
+      "kind": "positive",
+      "audit": {
+        "chars": 260,
+        "utf8_bytes": 712,
+        "prompt_token_count": 177,
+        "conditioning_token_count": 187,
+        "conditioning_direct_token_count": 187,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          187
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32581,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-Y01:structured:stress180:negative",
+      "recipe_id": "ZR2-Y01",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-Y02:structured:default:positive",
+      "recipe_id": "ZR2-Y02",
+      "kind": "positive",
+      "audit": {
+        "chars": 251,
+        "utf8_bytes": 703,
+        "prompt_token_count": 176,
+        "conditioning_token_count": 186,
+        "conditioning_direct_token_count": 186,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          186
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32582,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-Y02:structured:default:negative",
+      "recipe_id": "ZR2-Y02",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-Y02:structured:stress180:positive",
+      "recipe_id": "ZR2-Y02",
+      "kind": "positive",
+      "audit": {
+        "chars": 259,
+        "utf8_bytes": 711,
+        "prompt_token_count": 177,
+        "conditioning_token_count": 187,
+        "conditioning_direct_token_count": 187,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          187
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32581,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-Y02:structured:stress180:negative",
+      "recipe_id": "ZR2-Y02",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-Y03:structured:default:positive",
+      "recipe_id": "ZR2-Y03",
+      "kind": "positive",
+      "audit": {
+        "chars": 251,
+        "utf8_bytes": 701,
+        "prompt_token_count": 178,
+        "conditioning_token_count": 188,
+        "conditioning_direct_token_count": 188,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          188
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32580,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-Y03:structured:default:negative",
+      "recipe_id": "ZR2-Y03",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-Y03:structured:stress180:positive",
+      "recipe_id": "ZR2-Y03",
+      "kind": "positive",
+      "audit": {
+        "chars": 259,
+        "utf8_bytes": 709,
+        "prompt_token_count": 179,
+        "conditioning_token_count": 189,
+        "conditioning_direct_token_count": 189,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          189
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32579,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-Y03:structured:stress180:negative",
+      "recipe_id": "ZR2-Y03",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-C01:structured:default:positive",
+      "recipe_id": "ZR2-C01",
+      "kind": "positive",
+      "audit": {
+        "chars": 254,
+        "utf8_bytes": 710,
+        "prompt_token_count": 176,
+        "conditioning_token_count": 186,
+        "conditioning_direct_token_count": 186,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          186
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32582,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-C01:structured:default:negative",
+      "recipe_id": "ZR2-C01",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-C01:structured:stress180:positive",
+      "recipe_id": "ZR2-C01",
+      "kind": "positive",
+      "audit": {
+        "chars": 262,
+        "utf8_bytes": 718,
+        "prompt_token_count": 177,
+        "conditioning_token_count": 187,
+        "conditioning_direct_token_count": 187,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          187
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32581,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-C01:structured:stress180:negative",
+      "recipe_id": "ZR2-C01",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-C02:structured:default:positive",
+      "recipe_id": "ZR2-C02",
+      "kind": "positive",
+      "audit": {
+        "chars": 236,
+        "utf8_bytes": 658,
+        "prompt_token_count": 164,
+        "conditioning_token_count": 174,
+        "conditioning_direct_token_count": 174,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          174
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32594,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-C02:structured:default:negative",
+      "recipe_id": "ZR2-C02",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-C02:structured:stress180:positive",
+      "recipe_id": "ZR2-C02",
+      "kind": "positive",
+      "audit": {
+        "chars": 245,
+        "utf8_bytes": 667,
+        "prompt_token_count": 165,
+        "conditioning_token_count": 175,
+        "conditioning_direct_token_count": 175,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          175
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32593,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-C02:structured:stress180:negative",
+      "recipe_id": "ZR2-C02",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-C03:structured:default:positive",
+      "recipe_id": "ZR2-C03",
+      "kind": "positive",
+      "audit": {
+        "chars": 250,
+        "utf8_bytes": 698,
+        "prompt_token_count": 174,
+        "conditioning_token_count": 184,
+        "conditioning_direct_token_count": 184,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          184
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32584,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-C03:structured:default:negative",
+      "recipe_id": "ZR2-C03",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-C03:structured:stress180:positive",
+      "recipe_id": "ZR2-C03",
+      "kind": "positive",
+      "audit": {
+        "chars": 259,
+        "utf8_bytes": 707,
+        "prompt_token_count": 175,
+        "conditioning_token_count": 185,
+        "conditioning_direct_token_count": 185,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          185
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32583,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-C03:structured:stress180:negative",
+      "recipe_id": "ZR2-C03",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-C04:structured:default:positive",
+      "recipe_id": "ZR2-C04",
+      "kind": "positive",
+      "audit": {
+        "chars": 254,
+        "utf8_bytes": 710,
+        "prompt_token_count": 176,
+        "conditioning_token_count": 186,
+        "conditioning_direct_token_count": 186,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          186
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32582,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-C04:structured:default:negative",
+      "recipe_id": "ZR2-C04",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-C04:structured:stress180:positive",
+      "recipe_id": "ZR2-C04",
+      "kind": "positive",
+      "audit": {
+        "chars": 263,
+        "utf8_bytes": 719,
+        "prompt_token_count": 177,
+        "conditioning_token_count": 187,
+        "conditioning_direct_token_count": 187,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          187
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32581,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-C04:structured:stress180:negative",
+      "recipe_id": "ZR2-C04",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-C06:structured:default:positive",
+      "recipe_id": "ZR2-C06",
+      "kind": "positive",
+      "audit": {
+        "chars": 253,
+        "utf8_bytes": 707,
+        "prompt_token_count": 176,
+        "conditioning_token_count": 186,
+        "conditioning_direct_token_count": 186,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          186
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32582,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR2-C06:structured:default:negative",
+      "recipe_id": "ZR2-C06",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-C06:structured:stress180:positive",
+      "recipe_id": "ZR2-C06",
+      "kind": "positive",
+      "audit": {
+        "chars": 261,
+        "utf8_bytes": 715,
+        "prompt_token_count": 177,
+        "conditioning_token_count": 187,
+        "conditioning_direct_token_count": 187,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          187
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32581,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR2-C06:structured:stress180:negative",
+      "recipe_id": "ZR2-C06",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A01:structured:default:positive",
+      "recipe_id": "ZR3-A01",
+      "kind": "positive",
+      "audit": {
+        "chars": 277,
+        "utf8_bytes": 783,
+        "prompt_token_count": 196,
+        "conditioning_token_count": 206,
+        "conditioning_direct_token_count": 206,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          206
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32562,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A01:structured:default:negative",
+      "recipe_id": "ZR3-A01",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A01:structured:stress180:positive",
+      "recipe_id": "ZR3-A01",
+      "kind": "positive",
+      "audit": {
+        "chars": 290,
+        "utf8_bytes": 796,
+        "prompt_token_count": 198,
+        "conditioning_token_count": 208,
+        "conditioning_direct_token_count": 208,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          208
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32560,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A01:structured:stress180:negative",
+      "recipe_id": "ZR3-A01",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A02:structured:default:positive",
+      "recipe_id": "ZR3-A02",
+      "kind": "positive",
+      "audit": {
+        "chars": 231,
+        "utf8_bytes": 643,
+        "prompt_token_count": 155,
+        "conditioning_token_count": 165,
+        "conditioning_direct_token_count": 165,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          165
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32603,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A02:structured:default:negative",
+      "recipe_id": "ZR3-A02",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A02:structured:stress180:positive",
+      "recipe_id": "ZR3-A02",
+      "kind": "positive",
+      "audit": {
+        "chars": 314,
+        "utf8_bytes": 870,
+        "prompt_token_count": 212,
+        "conditioning_token_count": 222,
+        "conditioning_direct_token_count": 222,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          222
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32546,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A02:structured:stress180:negative",
+      "recipe_id": "ZR3-A02",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A03:structured:default:positive",
+      "recipe_id": "ZR3-A03",
+      "kind": "positive",
+      "audit": {
+        "chars": 228,
+        "utf8_bytes": 634,
+        "prompt_token_count": 154,
+        "conditioning_token_count": 164,
+        "conditioning_direct_token_count": 164,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          164
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32604,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A03:structured:default:negative",
+      "recipe_id": "ZR3-A03",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A03:structured:stress180:positive",
+      "recipe_id": "ZR3-A03",
+      "kind": "positive",
+      "audit": {
+        "chars": 310,
+        "utf8_bytes": 860,
+        "prompt_token_count": 211,
+        "conditioning_token_count": 221,
+        "conditioning_direct_token_count": 221,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          221
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32547,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A03:structured:stress180:negative",
+      "recipe_id": "ZR3-A03",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A04:structured:default:positive",
+      "recipe_id": "ZR3-A04",
+      "kind": "positive",
+      "audit": {
+        "chars": 228,
+        "utf8_bytes": 636,
+        "prompt_token_count": 154,
+        "conditioning_token_count": 164,
+        "conditioning_direct_token_count": 164,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          164
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32604,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A04:structured:default:negative",
+      "recipe_id": "ZR3-A04",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A04:structured:stress180:positive",
+      "recipe_id": "ZR3-A04",
+      "kind": "positive",
+      "audit": {
+        "chars": 313,
+        "utf8_bytes": 867,
+        "prompt_token_count": 209,
+        "conditioning_token_count": 219,
+        "conditioning_direct_token_count": 219,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          219
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32549,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A04:structured:stress180:negative",
+      "recipe_id": "ZR3-A04",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A05:structured:default:positive",
+      "recipe_id": "ZR3-A05",
+      "kind": "positive",
+      "audit": {
+        "chars": 236,
+        "utf8_bytes": 660,
+        "prompt_token_count": 158,
+        "conditioning_token_count": 168,
+        "conditioning_direct_token_count": 168,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          168
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32600,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A05:structured:default:negative",
+      "recipe_id": "ZR3-A05",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A05:structured:stress180:positive",
+      "recipe_id": "ZR3-A05",
+      "kind": "positive",
+      "audit": {
+        "chars": 247,
+        "utf8_bytes": 671,
+        "prompt_token_count": 159,
+        "conditioning_token_count": 169,
+        "conditioning_direct_token_count": 169,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          169
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32599,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A05:structured:stress180:negative",
+      "recipe_id": "ZR3-A05",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A06:structured:default:positive",
+      "recipe_id": "ZR3-A06",
+      "kind": "positive",
+      "audit": {
+        "chars": 301,
+        "utf8_bytes": 851,
+        "prompt_token_count": 214,
+        "conditioning_token_count": 224,
+        "conditioning_direct_token_count": 224,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          224
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32544,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A06:structured:default:negative",
+      "recipe_id": "ZR3-A06",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A06:structured:stress180:positive",
+      "recipe_id": "ZR3-A06",
+      "kind": "positive",
+      "audit": {
+        "chars": 309,
+        "utf8_bytes": 859,
+        "prompt_token_count": 215,
+        "conditioning_token_count": 225,
+        "conditioning_direct_token_count": 225,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          225
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32543,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A06:structured:stress180:negative",
+      "recipe_id": "ZR3-A06",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A07:structured:default:positive",
+      "recipe_id": "ZR3-A07",
+      "kind": "positive",
+      "audit": {
+        "chars": 224,
+        "utf8_bytes": 622,
+        "prompt_token_count": 150,
+        "conditioning_token_count": 160,
+        "conditioning_direct_token_count": 160,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          160
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32608,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A07:structured:default:negative",
+      "recipe_id": "ZR3-A07",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A07:structured:stress180:positive",
+      "recipe_id": "ZR3-A07",
+      "kind": "positive",
+      "audit": {
+        "chars": 308,
+        "utf8_bytes": 856,
+        "prompt_token_count": 205,
+        "conditioning_token_count": 215,
+        "conditioning_direct_token_count": 215,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          215
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32553,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A07:structured:stress180:negative",
+      "recipe_id": "ZR3-A07",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A08:structured:default:positive",
+      "recipe_id": "ZR3-A08",
+      "kind": "positive",
+      "audit": {
+        "chars": 291,
+        "utf8_bytes": 823,
+        "prompt_token_count": 201,
+        "conditioning_token_count": 211,
+        "conditioning_direct_token_count": 211,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          211
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32557,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A08:structured:default:negative",
+      "recipe_id": "ZR3-A08",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A08:structured:stress180:positive",
+      "recipe_id": "ZR3-A08",
+      "kind": "positive",
+      "audit": {
+        "chars": 301,
+        "utf8_bytes": 833,
+        "prompt_token_count": 202,
+        "conditioning_token_count": 212,
+        "conditioning_direct_token_count": 212,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          212
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32556,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A08:structured:stress180:negative",
+      "recipe_id": "ZR3-A08",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A09:structured:default:positive",
+      "recipe_id": "ZR3-A09",
+      "kind": "positive",
+      "audit": {
+        "chars": 241,
+        "utf8_bytes": 671,
+        "prompt_token_count": 169,
+        "conditioning_token_count": 179,
+        "conditioning_direct_token_count": 179,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          179
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32589,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A09:structured:default:negative",
+      "recipe_id": "ZR3-A09",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A09:structured:stress180:positive",
+      "recipe_id": "ZR3-A09",
+      "kind": "positive",
+      "audit": {
+        "chars": 320,
+        "utf8_bytes": 890,
+        "prompt_token_count": 223,
+        "conditioning_token_count": 233,
+        "conditioning_direct_token_count": 233,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          233
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32535,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A09:structured:stress180:negative",
+      "recipe_id": "ZR3-A09",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A10:structured:default:positive",
+      "recipe_id": "ZR3-A10",
+      "kind": "positive",
+      "audit": {
+        "chars": 237,
+        "utf8_bytes": 661,
+        "prompt_token_count": 160,
+        "conditioning_token_count": 170,
+        "conditioning_direct_token_count": 170,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          170
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32598,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR3-A10:structured:default:negative",
+      "recipe_id": "ZR3-A10",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A10:structured:stress180:positive",
+      "recipe_id": "ZR3-A10",
+      "kind": "positive",
+      "audit": {
+        "chars": 313,
+        "utf8_bytes": 871,
+        "prompt_token_count": 215,
+        "conditioning_token_count": 225,
+        "conditioning_direct_token_count": 225,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          225
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32543,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR3-A10:structured:stress180:negative",
+      "recipe_id": "ZR3-A10",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-010:structured:default:positive",
+      "recipe_id": "ZR4-010",
+      "kind": "positive",
+      "audit": {
+        "chars": 233,
+        "utf8_bytes": 647,
+        "prompt_token_count": 164,
+        "conditioning_token_count": 174,
+        "conditioning_direct_token_count": 174,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          174
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32594,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-010:structured:default:negative",
+      "recipe_id": "ZR4-010",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-010:structured:stress180:positive",
+      "recipe_id": "ZR4-010",
+      "kind": "positive",
+      "audit": {
+        "chars": 242,
+        "utf8_bytes": 656,
+        "prompt_token_count": 165,
+        "conditioning_token_count": 175,
+        "conditioning_direct_token_count": 175,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          175
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32593,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-010:structured:stress180:negative",
+      "recipe_id": "ZR4-010",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-021:structured:default:positive",
+      "recipe_id": "ZR4-021",
+      "kind": "positive",
+      "audit": {
+        "chars": 238,
+        "utf8_bytes": 664,
+        "prompt_token_count": 162,
+        "conditioning_token_count": 172,
+        "conditioning_direct_token_count": 172,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          172
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32596,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-021:structured:default:negative",
+      "recipe_id": "ZR4-021",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-021:structured:stress180:positive",
+      "recipe_id": "ZR4-021",
+      "kind": "positive",
+      "audit": {
+        "chars": 246,
+        "utf8_bytes": 672,
+        "prompt_token_count": 163,
+        "conditioning_token_count": 173,
+        "conditioning_direct_token_count": 173,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          173
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32595,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-021:structured:stress180:negative",
+      "recipe_id": "ZR4-021",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-049:structured:default:positive",
+      "recipe_id": "ZR4-049",
+      "kind": "positive",
+      "audit": {
+        "chars": 241,
+        "utf8_bytes": 671,
+        "prompt_token_count": 171,
+        "conditioning_token_count": 181,
+        "conditioning_direct_token_count": 181,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          181
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32587,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-049:structured:default:negative",
+      "recipe_id": "ZR4-049",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-049:structured:stress180:positive",
+      "recipe_id": "ZR4-049",
+      "kind": "positive",
+      "audit": {
+        "chars": 249,
+        "utf8_bytes": 679,
+        "prompt_token_count": 172,
+        "conditioning_token_count": 182,
+        "conditioning_direct_token_count": 182,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          182
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32586,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-049:structured:stress180:negative",
+      "recipe_id": "ZR4-049",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-054:structured:default:positive",
+      "recipe_id": "ZR4-054",
+      "kind": "positive",
+      "audit": {
+        "chars": 240,
+        "utf8_bytes": 668,
+        "prompt_token_count": 164,
+        "conditioning_token_count": 174,
+        "conditioning_direct_token_count": 174,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          174
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32594,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-054:structured:default:negative",
+      "recipe_id": "ZR4-054",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-054:structured:stress180:positive",
+      "recipe_id": "ZR4-054",
+      "kind": "positive",
+      "audit": {
+        "chars": 248,
+        "utf8_bytes": 676,
+        "prompt_token_count": 165,
+        "conditioning_token_count": 175,
+        "conditioning_direct_token_count": 175,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          175
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32593,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-054:structured:stress180:negative",
+      "recipe_id": "ZR4-054",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-063:structured:default:positive",
+      "recipe_id": "ZR4-063",
+      "kind": "positive",
+      "audit": {
+        "chars": 235,
+        "utf8_bytes": 653,
+        "prompt_token_count": 160,
+        "conditioning_token_count": 170,
+        "conditioning_direct_token_count": 170,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          170
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32598,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-063:structured:default:negative",
+      "recipe_id": "ZR4-063",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-063:structured:stress180:positive",
+      "recipe_id": "ZR4-063",
+      "kind": "positive",
+      "audit": {
+        "chars": 244,
+        "utf8_bytes": 662,
+        "prompt_token_count": 161,
+        "conditioning_token_count": 171,
+        "conditioning_direct_token_count": 171,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          171
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32597,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-063:structured:stress180:negative",
+      "recipe_id": "ZR4-063",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-087:structured:default:positive",
+      "recipe_id": "ZR4-087",
+      "kind": "positive",
+      "audit": {
+        "chars": 237,
+        "utf8_bytes": 659,
+        "prompt_token_count": 165,
+        "conditioning_token_count": 175,
+        "conditioning_direct_token_count": 175,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          175
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32593,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-087:structured:default:negative",
+      "recipe_id": "ZR4-087",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-087:structured:stress180:positive",
+      "recipe_id": "ZR4-087",
+      "kind": "positive",
+      "audit": {
+        "chars": 245,
+        "utf8_bytes": 667,
+        "prompt_token_count": 166,
+        "conditioning_token_count": 176,
+        "conditioning_direct_token_count": 176,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          176
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32592,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-087:structured:stress180:negative",
+      "recipe_id": "ZR4-087",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-123:structured:default:positive",
+      "recipe_id": "ZR4-123",
+      "kind": "positive",
+      "audit": {
+        "chars": 306,
+        "utf8_bytes": 863,
+        "prompt_token_count": 221,
+        "conditioning_token_count": 231,
+        "conditioning_direct_token_count": 231,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          231
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32537,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-123:structured:default:negative",
+      "recipe_id": "ZR4-123",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-123:structured:stress180:positive",
+      "recipe_id": "ZR4-123",
+      "kind": "positive",
+      "audit": {
+        "chars": 314,
+        "utf8_bytes": 871,
+        "prompt_token_count": 222,
+        "conditioning_token_count": 232,
+        "conditioning_direct_token_count": 232,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          232
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32536,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-123:structured:stress180:negative",
+      "recipe_id": "ZR4-123",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-135:structured:default:positive",
+      "recipe_id": "ZR4-135",
+      "kind": "positive",
+      "audit": {
+        "chars": 249,
+        "utf8_bytes": 695,
+        "prompt_token_count": 175,
+        "conditioning_token_count": 185,
+        "conditioning_direct_token_count": 185,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          185
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32583,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-135:structured:default:negative",
+      "recipe_id": "ZR4-135",
+      "kind": "negative",
+      "audit": {
+        "chars": 376,
+        "utf8_bytes": 376,
+        "prompt_token_count": 77,
+        "conditioning_token_count": 87,
+        "conditioning_direct_token_count": 87,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          87
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32681,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-135:structured:stress180:positive",
+      "recipe_id": "ZR4-135",
+      "kind": "positive",
+      "audit": {
+        "chars": 256,
+        "utf8_bytes": 702,
+        "prompt_token_count": 175,
+        "conditioning_token_count": 185,
+        "conditioning_direct_token_count": 185,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          185
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32583,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-135:structured:stress180:negative",
+      "recipe_id": "ZR4-135",
+      "kind": "negative",
+      "audit": {
+        "chars": 376,
+        "utf8_bytes": 376,
+        "prompt_token_count": 77,
+        "conditioning_token_count": 87,
+        "conditioning_direct_token_count": 87,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          87
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32681,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-141:structured:default:positive",
+      "recipe_id": "ZR4-141",
+      "kind": "positive",
+      "audit": {
+        "chars": 246,
+        "utf8_bytes": 684,
+        "prompt_token_count": 165,
+        "conditioning_token_count": 175,
+        "conditioning_direct_token_count": 175,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          175
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32593,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-141:structured:default:negative",
+      "recipe_id": "ZR4-141",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-141:structured:stress180:positive",
+      "recipe_id": "ZR4-141",
+      "kind": "positive",
+      "audit": {
+        "chars": 253,
+        "utf8_bytes": 691,
+        "prompt_token_count": 165,
+        "conditioning_token_count": 175,
+        "conditioning_direct_token_count": 175,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          175
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32593,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-141:structured:stress180:negative",
+      "recipe_id": "ZR4-141",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-145:structured:default:positive",
+      "recipe_id": "ZR4-145",
+      "kind": "positive",
+      "audit": {
+        "chars": 228,
+        "utf8_bytes": 634,
+        "prompt_token_count": 152,
+        "conditioning_token_count": 162,
+        "conditioning_direct_token_count": 162,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          162
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32606,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_default",
+      "record_id": "ZR4-145:structured:default:negative",
+      "recipe_id": "ZR4-145",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-145:structured:stress180:positive",
+      "recipe_id": "ZR4-145",
+      "kind": "positive",
+      "audit": {
+        "chars": 235,
+        "utf8_bytes": 641,
+        "prompt_token_count": 152,
+        "conditioning_token_count": 162,
+        "conditioning_direct_token_count": 162,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          162
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32606,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    },
+    {
+      "dataset": "catalog_structured_stress180",
+      "record_id": "ZR4-145:structured:stress180:negative",
+      "recipe_id": "ZR4-145",
+      "kind": "negative",
+      "audit": {
+        "chars": 397,
+        "utf8_bytes": 397,
+        "prompt_token_count": 80,
+        "conditioning_token_count": 90,
+        "conditioning_direct_token_count": 90,
+        "template_overhead_tokens": 10,
+        "tokenizer_chunk_count": 1,
+        "tokenizer_chunk_lengths": [
+          90
+        ],
+        "token_ids_match_direct": true,
+        "truncated_by_tokenizer": false,
+        "within_model_position_limit": true,
+        "model_position_headroom": 32678,
+        "special_token_ids": [
+          248045,
+          248046,
+          248068
+        ],
+        "special_tokens": [
+          "<|im_start|>",
+          "<|im_end|>",
+          "<think>"
+        ]
+      }
+    }
+  ],
+  "conclusions": [
+    "真实冒烟提示词与成功编译的结构化探针均未触发 tokenizer 截断。",
+    "short_theme 路径有 66 条预期迁移拒绝；缺结构化字段时不得猜值。",
+    "structured 路径编译 66/66；该路径是 token 审计用的合成结构化样本，不等同于真实日跑计划，也不能替代生产内容验收。",
+    "structured 路径没有意外编译失败；66 条合成样本覆盖当前活动池全部 33 个自动配方。",
+    "MOSS 条件模板会额外加入 <|im_start|>、<|im_end|> 与 <think> 标记，审计以模板后的 token 数为准。",
+    "tokenizer 的 99999999 上限不是模型可接受长度；模型位置上限为 32768 token。",
+    "超过模型位置上限时的实际行为未核实，本审计不把 tokenizer 不截断等同于模型可处理。"
+  ]
+}

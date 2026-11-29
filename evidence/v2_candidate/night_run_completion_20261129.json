@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-11-29T11:23:06+08:00",
+  "run_status": "completed",
+  "submitted_outputs": 406,
+  "finished_at": "2026-11-29T10:02:25+08:00",
+  "deadline_at": "2026-11-29T07:32:24+00:00",
+  "plans": [
+    {
+      "id": "X1",
+      "rows": 30,
+      "files": 30,
+      "done": 30,
+      "selected": 0
+    },
+    {
+      "id": "X7",
+      "rows": 10,
+      "files": 10,
+      "done": 10,
+      "selected": 0
+    },
+    {
+      "id": "X4",
+      "rows": 23,
+      "files": 23,
+      "done": 23,
+      "selected": 0
+    },
+    {
+      "id": "X2",
+      "rows": 54,
+      "files": 54,
+      "done": 54,
+      "selected": 0
+    },
+    {
+      "id": "X3",
+      "rows": 120,
+      "files": 120,
+      "done": 120,
+      "selected": 0
+    },
+    {
+      "id": "X6",
+      "rows": 160,
+      "files": 160,
+      "done": 160,
+      "selected": 0
+    },
+    {
+      "id": "Y_PROBE",
+      "rows": 9,
+      "files": 9,
+      "done": 9,
+      "selected": 0
+    }
+  ],
+  "total_rows": 406,
+  "total_files": 406,
+  "selected": 0,
+  "human_review_null": 406,
+  "errors": [],
+  "verified": true
+}

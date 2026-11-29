@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-28T20:54:27+08:00",
+  "status": "blocked_not_ready_to_run",
+  "scope": "夜间实验只读预检；未提交 ComfyUI 队列，未启动夜跑，未修改正式工作流。",
+  "environment": {
+    "gallery": "http://127.0.0.1:8191",
+    "comfyui": "http://127.0.0.1:8188",
+    "comfyui_version": "0.45.2",
+    "python_version": "3.13.11",
+    "accelerator": "xpu:0 Intel(R) Arc(TM) B580 Graphics",
+    "vram_total_bytes": 12526497792,
+    "vram_free_bytes": 12525815808,
+    "disk_free_gb": 73.23,
+    "queue_running": 0,
+    "queue_pending": 0,
+    "night_python_processes": 0,
+    "old_night_ledger": {
+      "active": false,
+      "rows": 59,
+      "done": 59,
+      "unsettled": 0
+    },
+    "regression": {
+      "tests": 56,
+      "passed": 56
+    },
+    "required_node_types_available": [
+      "LoadImage",
+      "VAEEncode",
+      "KSamplerAdvanced",
+      "SaveImage",
+      "ImageScaleBy",
+      "CLIPTextEncode",
+      "UNETLoader",
+      "DualCLIPLoader",
+      "VAELoader",
+      "LoraLoader",
+      "LoraLoaderModelOnly"
+    ],
+    "baseline_dry_run": {
+      "plan": "evidence/v2_candidate/smoke_plan_20261129.json",
+      "output_dir": "C:\\tmp_zmf\\zmf_v2_preflight_dryrun_20261128",
+      "tasks": 3,
+      "outputs": 6,
+      "dedup_rejected": 0,
+      "submitted": 0
+    }
+  },
+  "experiments": [
+    {
+      "id": "X5",
+      "title": "提示词 token 与截断审计",
+      "planned_outputs": 0,
+      "implementation": "implemented_and_completed",
+      "entrypoint": "scripts/audit_prompt_tokens.py",
+      "evidence": "evidence/v2_candidate/x5_token_audit_20261128.json",
+      "result": "structured default/stress180 均 33/33；66 条短主题全部为预期迁移拒绝；138 条记录零截断、零 token ID 不一致、零超模型上限。",
+      "blocking": false
+    },
+    {
+      "id": "X1",
+      "title": "Krea2 start_at_step 对照",
+      "planned_outputs": 30,
+      "implementation": "partial_parameter_support_only",
+      "entrypoint": "zmf-backend/v2_runner.py",
+      "available": "计划项可设置 krea2_start_at_step；服务端白名单允许 0–7。",
+      "missing": [
+        "10 张固定 M1 源图的实验计划",
+        "M2-only 输出模式",
+        "同一 M1 源图、prompt、seed、CFG、sampler、scheduler 的逐项锁定与对账"
+      ],
+      "blocking": true
+    },
+    {
+      "id": "X7",
+      "title": "缩放与 VAE 往返损失对照",
+      "planned_outputs": 10,
+      "implementation": "planned_only",
+      "entrypoint": null,
+      "missing": [
+        "5 个源任务的配对计划",
+        "bicubic_only 与 bicubic_plus_qwen_vae_roundtrip 两臂执行器",
+        "同一 1.5× bicubic 缩放与源图哈希对账"
+      ],
+      "blocking": true
+    },
+    {
+      "id": "X4",
+      "title": "负向词条件清理对照",
+      "planned_outputs": 23,
+      "implementation": "planned_only",
+      "entrypoint": null,
+      "missing": [
+        "23 条 M1-only 实验计划",
+        "条件清理负向词的执行与结果记录",
+        "MOSS 负向支持及否定语义反应仍须标注未核实"
+      ],
+      "blocking": true
+    },
+    {
+      "id": "X2",
+      "title": "英文散文编译器对照",
+      "planned_outputs": 54,
+      "implementation": "planned_only",
+      "entrypoint": null,
+      "missing": [
+        "中英文同义散文编译器变体",
+        "27 组严格配对计划",
+        "冻结模型、SFT、LoRA、steps、CFG、分辨率的对账"
+      ],
+      "blocking": true
+    },
+    {
+      "id": "X3",
+      "title": "输出模式三臂/两臂对照",
+      "planned_outputs": 120,
+      "implementation": "partial_output_mode_support_only",
+      "entrypoint": "zmf-backend/v2_runner.py",
+      "available": "WallpaperSpec 支持 natural/bbox；runner 可透传 output_mode。",
+      "missing": [
+        "60 任务三臂或 40 任务两臂实验计划",
+        "逐任务输出数量与实验臂对账",
+        "bbox y 轴坐标探针；positive_down_unverified 前不得作为默认"
+      ],
+      "blocking": true
+    },
+    {
+      "id": "X6",
+      "title": "MOSS LoRA 消融",
+      "planned_outputs": 160,
+      "implementation": "blocked_by_workflow_guard",
+      "entrypoint": null,
+      "missing": [
+        "80 任务双输出计划",
+        "仅消融两个 M1 LoRA 的独立候选图与结构哈希",
+        "Balanced 逐层权重冻结证明",
+        "当前白名单不允许 LoRA 强度覆盖，不能绕过守卫直接修改正式图"
+      ],
+      "blocking": true
+    }
+  ],
+  "global_blockers": [
+    {
+      "id": "B1",
+      "severity": "stop",
+      "finding": "X1/X7/X4/X2/X3/X6 没有完整实验计划和专用执行器。",
+      "evidence": [
+        "evidence/v2_candidate 仅包含 smoke_plan、night_experiment_pack、X5 报告和候选图",
+        "scripts 仅包含迁移、候选构建、部署、任务包构建和 X5 审计脚本"
+      ]
+    },
+    {
+      "id": "B2",
+      "severity": "stop",
+      "finding": "V2 runner 只提交并记录 prompt_id，不等待 history、收图或验收；第二组会遭遇队列占用。",
+      "evidence": [
+        "zmf-backend/v2_runner.py:124-169",
+        "zmf-backend/server.py:1487-1492"
+      ]
+    },
+    {
+      "id": "B3",
+      "severity": "stop",
+      "finding": "旧 night_core 使用 /api/generate_dual，不是 V2 候选入口，也没有实验臂控制。",
+      "evidence": [
+        "zmf-backend/night_core.py:190-268"
+      ]
+    },
+    {
+      "id": "B4",
+      "severity": "stop",
+      "finding": "X6 需要新的受控候选图；当前参数白名单不含 LoRA 强度，不能通过运行时覆盖实现。",
+      "evidence": [
+        "zmf-backend/workflow_v2.py:13-24",
+        "zmf-backend/workflow_v2.py:77-100"
+      ]
+    }
+  ],
+  "budget": {
+    "without_x6_full_x3": 237,
+    "without_x6_reduced_x3": 197,
+    "with_x6_full_x3": 397,
+    "with_x6_reduced_x3": 357,
+    "meaning": "输出数量预算，不是墙钟时间估计。",
+    "source": "evidence/v2_candidate/night_experiment_pack_20261129.json"
+  },
+  "safety": {
+    "generation_submitted": false,
+    "night_run_started": false,
+    "formal_workflow_modified": false,
+    "formal_catalog_modified": false,
+    "formal_four_libraries_modified": false,
+    "decision": "保持 planned_not_run；先补齐实验计划、受控执行器、收图对账和停机测试，再申请真实运行授权。"
+  }
+}

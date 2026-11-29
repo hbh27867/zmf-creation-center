@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "recorded_at": "2026-11-29T03:32:23+08:00",
+  "status": "night_run_started_and_first_prompt_accepted",
+  "authorization": "用户明确授权清理残留记录并启动夜跑",
+  "cleanup": {
+    "method": "archive_not_delete",
+    "previous_run_status": "failed",
+    "previous_controller_active": false,
+    "global_lock_busy_before_start": false,
+    "comfy_queue_before_start": {"running": 0, "pending": 0},
+    "archive": "C:\\tmp_zmf\\zmf_v2_night_run_archive_20261129_033223"
+  },
+  "start": {
+    "run_root": "C:\\tmp_zmf\\zmf_v2_night_run",
+    "controller_pid": 4452,
+    "started_at": "2026-11-29T03:32:23+08:00",
+    "max_outputs": 406,
+    "hours": 12,
+    "first_plan": "X1",
+    "first_item": "X1_S01_STEP0",
+    "first_prompt_id": "f9010409-e396-40bc-bd40-d4335f7a9a49",
+    "first_ledger_status": "accepted",
+    "comfy_queue_after_start": {"running": 1, "pending": 0},
+    "global_lock_busy_after_start": true
+  }
+}
