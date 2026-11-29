@@ -46,9 +46,7 @@
 - 406 项人工验收已最终确认：入选 43、备选 23、淘汰 337、最终未标注 3。
 - 三项 `selection=null` 是用户明确确认的最终状态，不是待确认；Y_PROBE 九项全部人工淘汰，不代表任何臂胜出，也不改变 bbox 默认模式。
 - 脱敏摘要与各计划 ledger SHA-256 见 [`evidence/v2_candidate/human_review_final_20261129.json`](evidence/v2_candidate/human_review_final_20261129.json)；原始 ledger 仍只保存在本机夜跑目录。
-- 406 项已最终确认：入选 43、备选 23、淘汰 337、未标注 3。
-- 三项未标注经用户明确确认为最终 `selection=null`，不是遗漏或待确认项。
-- 详见 [最终人工验收汇总](HUMAN_REVIEW_FINAL_20261129.md)。
+- 人读汇总见 [最终人工验收汇总](HUMAN_REVIEW_FINAL_20261129.md)。
 
 ### 2.5 独立桌面客户端
 
