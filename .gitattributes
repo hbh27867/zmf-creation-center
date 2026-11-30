@@ -1,0 +1,4 @@
+# Byte-sensitive assets: never convert line endings. The workflow/profile SHA-256
+# contract is computed over these exact bytes.
+internal/zmf/profile/assets/* -text
+docs/zmf-ported/zmf-data.js -text

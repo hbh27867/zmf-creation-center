@@ -1,0 +1,70 @@
+package server
+
+import (
+	"encoding/json"
+	"net/http"
+
+	"github.com/hbh27867/zmf-creation-center/client/internal/resources"
+	"github.com/hbh27867/zmf-creation-center/client/internal/store"
+)
+
+// zmfCatalogCards lists one v3 track read-only (latest transform version).
+func (s *Server) zmfCatalogCards(w http.ResponseWriter, r *http.Request) (any, error) {
+	track := r.PathValue("track")
+	if !store.ValidV3CatalogTrack(track) {
+		return nil, &apiError{Status: http.StatusNotFound, Code: "unknown_v3_track", Msg: "未知 v3 目录轨：" + track}
+	}
+	cards, err := s.DB.ListV3CardsLatest(track)
+	if err != nil {
+		return nil, err
+	}
+	maps, err := s.DB.ListCatalogMap()
+	if err != nil {
+		return nil, err
+	}
+	byCard := map[string][]map[string]any{}
+	for _, edge := range maps {
+		if edge.V3Track != track {
+			continue
+		}
+		byCard[edge.V3CardID] = append(byCard[edge.V3CardID], map[string]any{
+			"legacy_card_id": edge.LegacyCardID, "action": edge.Action, "reason": edge.Reason,
+		})
+	}
+	items := make([]map[string]any, 0, len(cards))
+	for _, card := range cards {
+		payload := map[string]any{}
+		_ = json.Unmarshal([]byte(card.PayloadJSON), &payload)
+		item := map[string]any{
+			"card_id": card.CardID, "track": card.Track, "status": card.Status, "origin": card.Origin,
+			"selected_n": card.SelectedN, "total_n": card.TotalN, "payload": payload,
+			"catalog_map": byCard[card.CardID], "transform_version": card.TransformVersion,
+		}
+		if card.MotionPassRate != nil {
+			item["motion_pass_rate"] = *card.MotionPassRate
+		} else {
+			item["motion_pass_rate"] = nil
+		}
+		items = append(items, item)
+	}
+	return map[string]any{"items": items, "track": track, "total": len(items)}, nil
+}
+
+// zmfReferenceList lists the embedded reference-only pack read-only. Every row
+// is marked not_for_production so nothing here can feed a production read.
+func (s *Server) zmfReferenceList(w http.ResponseWriter, r *http.Request) (any, error) {
+	kind := r.PathValue("kind")
+	raw, err := resources.BuiltinReferenceJSON(kind)
+	if err != nil {
+		return nil, &apiError{Status: http.StatusNotFound, Code: "unknown_reference_kind", Msg: "未知参考库类型：" + kind}
+	}
+	var rows []map[string]any
+	if err := json.Unmarshal(raw, &rows); err != nil {
+		return nil, err
+	}
+	for _, row := range rows {
+		row["not_for_production"] = true
+		row["reference_library"] = true
+	}
+	return map[string]any{"items": rows, "kind": kind, "not_for_production": true, "total": len(rows)}, nil
+}

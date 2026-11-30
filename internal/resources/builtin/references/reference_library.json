@@ -1,0 +1,6 @@
+{
+  "id": "handraw-builtin-references",
+  "kind": "reference_library",
+  "name": "Handraw builtin legacy references",
+  "not_for_production": true
+}

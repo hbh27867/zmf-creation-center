@@ -1,0 +1,20 @@
+# Local notes that may contain credentials
+需求.md
+.local/
+extensions/handraw-clipper/defaults.json
+
+# Build output
+build/bin/
+dist/
+*.exe
+*.dmg
+*.zip
+
+# Go
+/vendor/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,5 @@
+2026-12-01 03:12 | 89e1864 | w3: ui gap atlas（盘点三视图接口与路由） | 下一步：目录三分页
+2026-12-01 03:15 | f220eba | w3: atlas three tabs（legacy/v3/参考库，参考库零 button） | 下一步：复核视图
+2026-12-01 03:16 | 6dda0e7 | w3: style review view（reason<4 禁用、零写加载、422 原样） | 下一步：世界观下拉
+2026-12-01 03:16 | 95c4d5f | w3: world catalog dropdowns（ST-SG-01 模板、101/101 全绿） | 下一步：收尾 DONE_W3
+2026-12-01 03:16 | 95c4d5f | W3 收尾：DONE_W3.md 与 test-output 已写，未 push | 停止

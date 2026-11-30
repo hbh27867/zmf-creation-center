@@ -1,0 +1,60 @@
+--- FAIL: TestImportAcceptanceReadOnlyIdempotentAndNullExcluded (0.37s)
+    import_test.go:315: rejected evidence changed meaning: {ZMFSpec:{TaskID: RunID: ThemeID: RecipeID: CatalogMode: ModelProfileHash: SourceDataHash: CompilerVersion: SemanticSignature: Prompt: NegativePrompt: Data:[] AutoPass:false Verdict: RejectReason: CreatedAt: UpdatedAt:} SeriesID:<nil> SlotID:<nil> Orientation: RefImagePath: Scope: BatchID: PairID: SourceAssetID: Imported:false}, sql: expected 26 destination arguments in Scan, not 25
+FAIL
+FAIL	github.com/hbh27867/zmf-creation-center/client/internal/importbatch	1.805s
+?   	github.com/hbh27867/zmf-creation-center/client/internal/importbatch/cmd/zmf-import	[no test files]
+--- FAIL: TestZMFProcessSavesBothOutputsAndNeverResubmits (0.16s)
+    zmf_test.go:107: image={ID:img RunID:run Idx:0 Status:failed Path: Thumb: Width:0 Height:0 SHA256: Theme: Prompt: Error:workflow template is missing node 419 RemoteTaskID: CostCents:0 CreatedAt:2026-11-30T18:59:33.6756725Z UpdatedAt:2026-11-30T18:59:33.7002751Z Meta:[123 34 109 111 100 101 108 82 101 102 34 58 34 108 111 99 97 108 58 99 111 109 102 121 117 105 34 44 34 112 114 111 109 112 116 34 58 34 99 111 109 112 105 108 101 100 32 112 111 115 105 116 105 118 101 34 44 34 114 97 116 105 111 34 58 34 34 44 34 122 109 102 83 112 101 99 34 58 123 34 116 97 115 107 73 100 34 58 34 116 97 115 107 34 44 34 99 111 109 102 121 85 114 108 34 58 34 104 116 116 112 58 47 47 49 50 55 46 48 46 48 46 49 58 54 52 48 49 56 34 125 125]} err=<nil>
+FAIL
+FAIL	github.com/hbh27867/zmf-creation-center/client/internal/jobs	3.487s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/localpath	0.513s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/netutil	1.272s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/nightrun	1.754s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/obsidian	1.895s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/plugins	2.221s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/profile	0.582s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/prompt	0.464s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/providers	1.473s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/resources	1.300s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/secrets	0.488s
+--- FAIL: TestZMFGenerateHTTPToQueueToFiles (0.14s)
+    h_zmf_generate_test.go:90: generate: 422 {"code":"E_WORKFLOW_HASH_MISMATCH","error":"工作流 SHA-256 不匹配：实际 eaa4f9e290cd75b264ca14c84d5fc188f12189b13d5b16a981a9762326390815，要求 92a233d9b91b6b5a4f22b53b9644d2658b7bccdf276e8506e567ec8d118009d3"}
+--- FAIL: TestZMFWorkflowImportValidatesBeforeWriting (0.15s)
+    h_zmf_test.go:252: default workflow was not released correctly: {Ready:false Path:C:\Users\HELLOT~1\AppData\Local\Temp\TestZMFWorkflowImportValidatesBeforeWriting890000686\001\workflows\default-mj45-v2.api.json Directory:C:\Users\HELLOT~1\AppData\Local\Temp\TestZMFWorkflowImportValidatesBeforeWriting890000686\001\workflows Filename:default-mj45-v2.api.json ExpectedSHA256:92a233d9b91b6b5a4f22b53b9644d2658b7bccdf276e8506e567ec8d118009d3 SHA256: ErrorCode:E_WORKFLOW_HASH_MISMATCH Error:工作流 SHA-256 不匹配：实际 eaa4f9e290cd75b264ca14c84d5fc188f12189b13d5b16a981a9762326390815，要求 92a233d9b91b6b5a4f22b53b9644d2658b7bccdf276e8506e567ec8d118009d3}
+--- FAIL: TestV2SeriesH3AndNightRunIntegration (0.14s)
+    v2_integration_test.go:217: create mock clip failed: 422 {"code":"h3_primary_required","error":"H3 只接受人工主选图片"}
+FAIL
+FAIL	github.com/hbh27867/zmf-creation-center/client/internal/server	30.449s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/settings	0.570s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/site	1.816s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/skills	1.315s
+--- FAIL: TestV2MigrationPreservesLegacyRowsAndAddsDefaults (0.17s)
+    v2_test.go:88: zmf_spec has 26 columns, expected 25
+--- FAIL: TestV2SignatureLimitIsPerSlot (0.26s)
+    v2_test.go:218: failed update changed slot: {ZMFSpec:{TaskID: RunID: ThemeID: RecipeID: CatalogMode: ModelProfileHash: SourceDataHash: CompilerVersion: SemanticSignature: Prompt: NegativePrompt: Data:[] AutoPass:false Verdict: RejectReason: CreatedAt: UpdatedAt:} SeriesID:<nil> SlotID:<nil> Orientation: RefImagePath: Scope: BatchID: PairID: SourceAssetID: Imported:false}, sql: expected 26 destination arguments in Scan, not 25
+--- FAIL: TestV2NullVerdictAndForeignKeys (0.14s)
+    v2_test.go:232: null verdict was rewritten: {ZMFSpec:{TaskID: RunID: ThemeID: RecipeID: CatalogMode: ModelProfileHash: SourceDataHash: CompilerVersion: SemanticSignature: Prompt: NegativePrompt: Data:[] AutoPass:false Verdict: RejectReason: CreatedAt: UpdatedAt:} SeriesID:<nil> SlotID:<nil> Orientation: RefImagePath: Scope: BatchID: PairID: SourceAssetID: Imported:false}, sql: expected 26 destination arguments in Scan, not 25
+--- FAIL: TestAcceptanceImportIsAtomicIdempotentAndImmutable (0.19s)
+    v2_test.go:295: rejected source row was annotated or assembled: {ZMFSpec:{TaskID: RunID: ThemeID: RecipeID: CatalogMode: ModelProfileHash: SourceDataHash: CompilerVersion: SemanticSignature: Prompt: NegativePrompt: Data:[] AutoPass:false Verdict: RejectReason: CreatedAt: UpdatedAt:} SeriesID:<nil> SlotID:<nil> Orientation: RefImagePath: Scope: BatchID: PairID: SourceAssetID: Imported:false}, sql: expected 26 destination arguments in Scan, not 25
+FAIL
+FAIL	github.com/hbh27867/zmf-creation-center/client/internal/store	9.191s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/telemetry	1.360s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/updater	1.164s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/ziputil	0.460s
+--- FAIL: TestSlotAndReasonAssetsMatchContracts (0.00s)
+    assets_test.go:150: reason map has 16 entries
+FAIL
+FAIL	github.com/hbh27867/zmf-creation-center/client/internal/zmf/catalog	5.800s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/comfy	1.059s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/compile	0.458s
+--- FAIL: TestDefaultEmbedsVerifiedWorkflow (0.00s)
+    profile_test.go:61: workflow sha256=eaa4f9e290cd75b264ca14c84d5fc188f12189b13d5b16a981a9762326390815 want 92a233d9b91b6b5a4f22b53b9644d2658b7bccdf276e8506e567ec8d118009d3
+FAIL
+FAIL	github.com/hbh27867/zmf-creation-center/client/internal/zmf/profile	0.553s
+?   	github.com/hbh27867/zmf-creation-center/client/internal/zmf/resolve	[no test files]
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/spec	0.461s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/workflow	0.747s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmfseries	0.711s
+?   	github.com/hbh27867/zmf-creation-center/client/tools/signsums	[no test files]
+?   	github.com/hbh27867/zmf-creation-center/client/web	[no test files]
+FAIL

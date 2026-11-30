@@ -1,0 +1,351 @@
+# ZMF_CATALOG_GAP — 阶段 0 只读盘点
+
+日期：2026-12-01。对象：`C:\tmp_zmf\zmf_clean_review_20261129\handraw-skill\gallery\zmf-data.js` 与本仓 `zmf-main`（HEAD `50b088a`）。本文件只记录事实，不改代码。
+
+## 0.1 源文件
+
+| 项 | 值 |
+|---|---|
+| 路径 | `handraw-skill/gallery/zmf-data.js` |
+| SHA-256 | `04b90f96c0f2a8396fcfef4f0df2b3ce65de49afc236b0c9a20a1a678f2212a7` |
+| 字节数 | 1,707,747 |
+| VERSION | `ZMF-R4-candidate` |
+
+## 0.2 各段条数与首条字段
+
+| 段 | 条数 | 首条字段（键排序） |
+|---|---|---|
+| STYLES | 63 | `_source_keys, candidate_id, candidate_origin, candidate_status, curation_notes, generation_name, img, number, reference, source_usage, sources, traits, traits_raw` |
+| COLORS | 170 | `id, name_en, name_zh, prompt_zh, quote_zh, sources` |
+| LAYOUTS | 123 | `full_prompt, id, img, keywords, mechanism, name, sources` |
+| SCENES | 175 | `_source_keys, batch, candidate_id, candidate_name, candidate_name_en, candidate_origin, candidate_status, comp, id, img, motion, note, pal, pose, prompt, prompt_en, prompt_moss, ref, reference, series, source_usage, sources, special, title, variants, who, zmf_name` |
+| RECIPES | 259 | `_source_keys, auto, binding_complete, candidate_id, candidate_origin, color, color_id, color_ids, height, id, img, layout, layout_id, layout_ids, layout_refs, scene_id, scene_variant_id, series, source, source_package_id, source_recipe_id, source_shot_id, source_usage, sources, status, style, style_id, style_ids, themes, title, width` |
+| LAMP | 170 个键 | payload 是字符串数组（首条无对象键） |
+| COMPGUIDE | 123 个键 | payload 是字符串（首条无对象键） |
+
+## 0.3 RECIPES
+
+全部 259 个 ID（升序）：
+
+```
+P01-SC-C001
+P01-SC-C002
+P01-SC-C003
+P01-SC-C004
+P01-SC-C005
+P01-SC-C006
+P01-SC-C007
+P01-SC-C008
+P01-SC-C009
+P01-SC-C010
+P01-SC-C011
+P01-SC-C012
+P01-SC-C013
+P01-SC-C013-SV-S26
+P01-SC-C014
+P01-SC-C015
+P01-SC-C016
+P01-SC-C017
+P01-SC-C018
+V626-SCN-001
+V626-SCN-002
+V626-SCN-003
+V626-SCN-004
+V626-SCN-005
+V626-SCN-006
+V626-SCN-007
+V626-SCN-008
+V626-SCN-009
+V626-SCN-010
+X25-BV1f4yXz6EN9-SC-C001
+X25-BV1f4yXz6EN9-SC-C002
+X25-BV1f4yXz6EN9-SC-C003
+X25-BV1f4yXz6EN9-SC-C004
+X25-BV1f4yXz6EN9-SC-C005
+X25-BV1f4yXz6EN9-SC-C006
+X25-BV1f4yXz6EN9-SC-C007
+X25-BV1f4yXz6EN9-SC-C008
+X25-BV1f4yXz6EN9-SC-C009
+X25-BV1f4yXz6EN9-SC-C010
+X25-BV1f4yXz6EN9-SC-C011
+X25-BV1f4yXz6EN9-SC-C012
+X25-BV1f4yXz6EN9-SC-C013
+X25-BV1f4yXz6EN9-SC-C014
+X25-BV1f4yXz6EN9-SC-C015
+X25-BV1f4yXz6EN9-SC-C016
+X25-BV1f4yXz6EN9-SC-C017
+X25-BV1f4yXz6EN9-SC-C018
+X25-BV1f4yXz6EN9-SC-C019
+X25-BV1f4yXz6EN9-SC-C020
+X25-BV1fFyQzgEdo-SC-C001
+X25-BV1fFyQzgEdo-SC-C002
+X25-BV1fFyQzgEdo-SC-C003
+X25-BV1fFyQzgEdo-SC-C004
+X25-BV1fFyQzgEdo-SC-C005
+X25-BV1fFyQzgEdo-SC-C006
+X25-BV1gGyfzLEAT-SC-C001
+X25-BV1gGyfzLEAT-SC-C002
+X25-BV1gGyfzLEAT-SC-C003
+X25-BV1gGyfzLEAT-SC-C004
+X25-BV1gGyfzLEAT-SC-C005
+X25-BV1gGyfzLEAT-SC-C006
+X25-BV1gGyfzLEAT-SC-C007
+X25-BV1gGyfzLEAT-SC-C008
+X25-BV1gGyfzLEAT-SC-C009
+X25-BV1gGyfzLEAT-SC-C010
+X25-BV1gGyfzLEAT-SC-C011
+X25-BV1tysS6XESB-SC-C001
+X25-BV1tysS6XESB-SC-C002
+X25-BV1tysS6XESB-SC-C003
+X25-BV1tysS6XESB-SC-C004
+X25-BV1tysS6XESB-SC-C005
+X25-BV1tysS6XESB-SC-C006
+X25-BV1tysS6XESB-SC-C007
+X25-BV1tysS6XESB-SC-C008
+X25-BV1tysS6XESB-SC-C009
+X25-BV1tysS6XESB-SC-C010
+X25-BV1tysS6XESB-SC-C011
+X25-BV1tysS6XESB-SC-C012
+X25-BV1tysS6XESB-SC-C013
+X25-BV1xKy8zdEiY-SC-C001
+X25-BV1xKy8zdEiY-SC-C001-EXTERNAL-BR-S01
+X25-BV1xKy8zdEiY-SC-C001-EXTERNAL-BR-S01-2
+X25-BV1xKy8zdEiY-SC-C001-EXTERNAL-BR-S01-3
+X25-BV1xKy8zdEiY-SC-C001-EXTERNAL-BR-S01-4
+X25-BV1xKy8zdEiY-SC-C002
+X25-BV1xKy8zdEiY-SC-C002-EXTERNAL-BR-S02
+X25-BV1xKy8zdEiY-SC-C002-EXTERNAL-BR-S02-2
+X25-BV1xKy8zdEiY-SC-C002-EXTERNAL-BR-S02-3
+X25-BV1xKy8zdEiY-SC-C002-EXTERNAL-BR-S02-4
+X25-BV1xKy8zdEiY-SC-C002-EXTERNAL-BR-S05
+X25-BV1xKy8zdEiY-SC-C002-EXTERNAL-BR-S09
+X25-BV1xKy8zdEiY-SC-C003
+X25-BV1xKy8zdEiY-SC-C003-EXTERNAL-BR-S03
+X25-BV1xKy8zdEiY-SC-C003-EXTERNAL-BR-S03-2
+X25-BV1xKy8zdEiY-SC-C003-EXTERNAL-BR-S03-3
+X25-BV1xKy8zdEiY-SC-C003-EXTERNAL-BR-S06
+X25-BV1xKy8zdEiY-SC-C003-EXTERNAL-BR-S07
+X25-BV1xKy8zdEiY-SC-C003-EXTERNAL-BR-S07-2
+X25-BV1xKy8zdEiY-SC-C004
+X25-BV1xKy8zdEiY-SC-C004-EXTERNAL-BR-S04
+X25-BV1xKy8zdEiY-SC-C004-EXTERNAL-BR-S04-2
+X25-BV1xKy8zdEiY-SC-C004-EXTERNAL-BR-S04-3
+X25-BV1xKy8zdEiY-SC-C004-EXTERNAL-BR-S07
+X25-BV1xKy8zdEiY-SC-C004-EXTERNAL-BR-S09
+X25-BV1xKy8zdEiY-SC-C005
+X25-BV1xKy8zdEiY-SC-C005-EXTERNAL-BR-S05
+X25-BV1xKy8zdEiY-SC-C005-EXTERNAL-BR-S06
+X25-BV1xKy8zdEiY-SC-C005-EXTERNAL-BR-S07
+X25-BV1xKy8zdEiY-SC-C005-EXTERNAL-BR-S09
+X25-BV1xKy8zdEiY-SC-C005-EXTERNAL-BR-S11
+X25-BV1xKy8zdEiY-SC-C005-EXTERNAL-BR-S11-2
+X25-BV1xKy8zdEiY-SC-C005-EXTERNAL-BR-S12
+X25-BV1xKy8zdEiY-SC-C006
+X25-BV1xKy8zdEiY-SC-C006-EXTERNAL-BR-S06
+X25-BV1xKy8zdEiY-SC-C006-EXTERNAL-BR-S08
+X25-BV1xKy8zdEiY-SC-C006-EXTERNAL-BR-S08-2
+X25-BV1xKy8zdEiY-SC-C006-EXTERNAL-BR-S12
+X25-BV1xKy8zdEiY-SC-C006-EXTERNAL-BR-S20
+X25-BV1xKy8zdEiY-SC-C007
+X25-BV1xKy8zdEiY-SC-C007-EXTERNAL-BR-S07
+X25-BV1xKy8zdEiY-SC-C007-EXTERNAL-BR-S10
+X25-BV1xKy8zdEiY-SC-C007-EXTERNAL-BR-S13
+X25-BV1xKy8zdEiY-SC-C007-EXTERNAL-BR-S15
+X25-BV1xKy8zdEiY-SC-C008
+X25-BV1xKy8zdEiY-SC-C008-EXTERNAL-BR-S08
+X25-BV1xKy8zdEiY-SC-C008-EXTERNAL-BR-S14
+X25-BV1xKy8zdEiY-SC-C008-EXTERNAL-BR-S14-2
+X25-BV1xKy8zdEiY-SC-C008-EXTERNAL-BR-S24
+X25-BV1xKy8zdEiY-SC-C009
+X25-BV1xKy8zdEiY-SC-C009-EXTERNAL-BR-S09
+X25-BV1xKy8zdEiY-SC-C009-EXTERNAL-BR-S15
+X25-BV1xKy8zdEiY-SC-C009-EXTERNAL-BR-S19
+X25-BV1xKy8zdEiY-SC-C010
+X25-BV1xKy8zdEiY-SC-C010-EXTERNAL-BR-S10
+X25-BV1xKy8zdEiY-SC-C010-EXTERNAL-BR-S16
+X25-BV1xKy8zdEiY-SC-C010-EXTERNAL-BR-S20
+X25-BV1xKy8zdEiY-SC-C011
+X25-BV1xKy8zdEiY-SC-C011-EXTERNAL-BR-S12
+X25-BV1xKy8zdEiY-SC-C011-EXTERNAL-BR-S19
+X25-BV1xKy8zdEiY-SC-C011-EXTERNAL-BR-S21
+X25-BV1xKy8zdEiY-SC-C012
+X25-BV1xKy8zdEiY-SC-C012-EXTERNAL-BR-S20
+X25-BV1xKy8zdEiY-SC-C012-EXTERNAL-BR-S22
+X25-BV1xKy8zdEiY-SC-C013
+X25-BV1xKy8zdEiY-SC-C013-EXTERNAL-BR-S21
+X25-BV1xKy8zdEiY-SC-C013-EXTERNAL-BR-S23
+X25-BV1xKy8zdEiY-SC-C013-EXTERNAL-BR-S27
+X25-BV1xKy8zdEiY-SC-C014
+X25-BV1xKy8zdEiY-SC-C014-EXTERNAL-BR-S26
+X25-BV1xKy8zdEiY-SC-C015
+X25-BV1xKy8zdEiY-SC-C015-EXTERNAL-BR-S22
+X25-BV1xKy8zdEiY-SC-C015-EXTERNAL-BR-S27
+ZM26-RCP-CURRENT-BV1PoYv6oEhP-s0013
+ZM26-RCP-CURRENT-BV1PoYv6oEhP-s0015
+ZM26-RCP-CURRENT-BV1PoYv6oEhP-s0016
+ZM26-RCP-CURRENT-BV1PoYv6oEhP-s0018
+ZM26-RCP-CURRENT-BV1Xgs26EEZj-s0001
+ZM26-RCP-CURRENT-BV1Xgs26EEZj-s0007
+ZM26-RCP-CURRENT-BV1Xgs26EEZj-s0008
+ZM26-RCP-CURRENT-BV1Xgs26EEZj-s0009
+ZM26-RCP-CURRENT-BV1aHyHzCEZT-s0001
+ZM26-RCP-CURRENT-BV1kGsw6uE8M-s0001
+ZM26-RCP-CURRENT-BV1qJHV6pEVG-s0001
+ZM26-RCP-EXTERNAL-BR-S31
+ZM26-SCN-SC-001
+ZM26-SCN-SC-001-CURRENT-BV1qJHV6pEVG-s0004
+ZM26-SCN-SC-001-CURRENT-BV1qJHV6pEVG-s0005
+ZM26-SCN-SC-001-CURRENT-BV1qJHV6pEVG-s0007
+ZM26-SCN-SC-001-CURRENT-BV1qJHV6pEVG-s0008
+ZM26-SCN-SC-002
+ZM26-SCN-SC-002-CURRENT-BV1kGsw6uE8M-s0004
+ZM26-SCN-SC-003
+ZM26-SCN-SC-003-CURRENT-BV1kGsw6uE8M-s0006
+ZM26-SCN-SC-004
+ZM26-SCN-SC-004-CURRENT-BV1s6h26nETw-s0004
+ZM26-SCN-SC-005
+ZM26-SCN-SC-005-CURRENT-BV1s6h26nETw-s0015
+ZM26-SCN-SC-006
+ZM26-SCN-SC-007
+ZM26-SCN-SC-008
+ZM26-SCN-SC-009
+ZM26-SCN-SC-010
+ZM26-SCN-SC-011
+ZM26-SCN-SC-012
+ZM26-SCN-SC-013
+ZM26-SCN-SC-014
+ZM26-SCN-SC-015
+ZM26-SCN-SC-016
+ZM26-SCN-SC-018
+ZM26-SCN-SC-019
+ZM26-SCN-SC-020
+ZM26-SCN-SC-021
+ZM26-SCN-SC-022
+ZM26-SCN-SC-023
+ZM26-SCN-SC-024
+ZM26-SCN-SC-025
+ZM26-SCN-SC-026
+ZM26-SCN-SC-027
+ZM26-SCN-SC-028
+ZM26-SCN-SC-030
+ZM26-SCN-SC-031
+ZM26-SCN-SC-032
+ZM26-SCN-SC-033
+ZM26-SCN-SC-034
+ZM26-SCN-SC-035
+ZM26-SCN-SC-036
+ZM26-SCN-SC-037
+ZM26-SCN-SC-038
+ZM26-SCN-SC-039
+ZM26-SCN-SC-040
+ZM26-SCN-SC-041
+ZM26-SCN-SC-042
+ZM26-SCN-SC-043
+ZM26-SCN-SC-044
+ZM26-SCN-SC-045
+ZM26-SCN-SC-046
+ZR2-C01
+ZR2-C02
+ZR2-C03
+ZR2-C04
+ZR2-C05
+ZR2-C06
+ZR2-J01
+ZR2-J01-CURRENT-BV1PoYv6oEhP-s0007
+ZR2-J02
+ZR2-J03
+ZR2-J03-PREVIOUS-V626-RCP-021
+ZR2-J04
+ZR2-J05
+ZR2-J06
+ZR2-L01
+ZR2-L01-PREVIOUS-V626-RCP-001
+ZR2-Y01
+ZR2-Y02
+ZR2-Y03
+ZR2-Y04
+ZR3-A01
+ZR3-A02
+ZR3-A03
+ZR3-A04
+ZR3-A05
+ZR3-A06
+ZR3-A07
+ZR3-A08
+ZR3-A09
+ZR3-A10
+ZR3-A10-CURRENT-BV1PoYv6oEhP-s0012
+ZR4-010
+ZR4-010-PREVIOUS-V626-RCP-002
+ZR4-021
+ZR4-049
+ZR4-054
+ZR4-063
+ZR4-087
+ZR4-123
+ZR4-135
+ZR4-141
+ZR4-145
+ZR5-156
+```
+
+四字段取值分布（按家族归并；源里 `style/color/layout` 有 58 条为空，统计以 `style_id/color_id/layout_id` 为准、空值回退短字段）：
+
+| 字段 | 分布 |
+|---|---|
+| style_id | ZM-* 75、X25-* 78、P01-ST-* 19、V626-* 7、空 58、其它 22 |
+| color_id | CR2-* 23、CR3-* 14、CR4-* 10、X25-* 78、P01-CC-* 19、V626-* 13、空 58、其它 44 |
+| layout_id | LR2-* 27、LR3-* 14、LR4-* 11、LR5-* 1、X25-* 41、P01-LC-* 19、V626-* 10、空 58、其它 78 |
+| scene_id | 空 49；其余 210 条指向 P01-SC-* / V626-SCN-* / X25-*-SC-* 场景或配方 ID |
+
+越界清单（只报数，全部明细见下表逻辑）：
+
+| 检查 | 条数 | 说明 |
+|---|---|---|
+| color 不在 C-37…C-42 | **259 / 259** | legacy 配方用的是 CR2/CR3/CR4/X25 家族，早于 C-37…C-42 灯锁体系 |
+| layout 不在 ZL-001…ZL-010 | **222 / 259** | 另有 37 条为 ZL-*（ZL-001…ZL-010 之内） |
+| style 不以 ZM- 开头 | **184 / 259** | 75 条 ZM-*，其余是 X25/P01/V626 家族 |
+
+58 条四字段全空的是 `X25-BV1xKy8zdEiY-SC-C001-EXTERNAL-BR-*` 外部派生行，属于源数据本身，不是导入丢失。
+
+## 0.4 SCENES
+
+| 指标 | 值 |
+|---|---|
+| series 分布 | 东方神话 12、九霄神游 18、壁纸级图片 4、妖都浮生 11、尘世长卷 22、市井奇想 3、灵动仙姿 2、真人武侠秀场 18、见字如晤 11、诗里·人间 6、诸界乱游 13、V626 上一期候选 11、ZM26 人工终审候选 44 |
+| 顶层有 prompt_moss | 83 条 |
+| variants 内有 prompt_moss | 98 条（变体计数，不是场景计数） |
+| 空 prompt_moss | 92 条顶层为空；不从 RECIPES 反推、不补 |
+
+## 0.5 v2 现状
+
+- 五库画册数据：`internal/resources` 的 `Load(dir)` 读 `references/{styles,colors,layouts,tones}.json`（`refDir` 路径解析），HTTP 由 `internal/server/h_resources.go` 暴露；内置快照来自 `internal/resources/builtin`（embed）。
+- 已存在的迁移（本仓正式库）：
+
+| 表 | 行数 | 来源 |
+|---|---|---|
+| `zmf_catalog_legacy` | 1083 | sha256 `04b90f96…f2212a7` |
+| `zmf_catalog_v3` | 65 | transform v3-2（另有 v3-1 仅在验收临时库出现过，正式库未导） |
+| `zmf_catalog_map` | 1083 | 同源 |
+| `zmf_spec` | 100 | 既有任务未动 |
+
+- 读取 `references/*.json` 的代码路径：`internal/resources/resources.go`（Load/refDir/readJSON）、`internal/resources/builtin.go`（embed + EnsureBuiltin）、`internal/server/h_resources.go`；迁移/目录接口在 `internal/server/h_zmf_catalog.go`、`internal/server/h_zmf_control.go`、`internal/store/catalog_v3.go`。
+
+## 0.6 zmf_spec / zmf_evidence 非空率
+
+| 表 | 总数 | style_id | color_id | layout_id | scene_id | recipe_id |
+|---|---|---|---|---|---|---|
+| `zmf_spec`（json_extract data.spec） | 100 | 100 | 100 | 100 | **0** | 100 |
+| `zmf_evidence` | 190 行 | 该表没有这四个 ID 列（按 image_id/task_id 关联） | | | | |
+
+`scene_id` 为 0/100 是既有事实：Spec 里存的是场景族/支持环境，没有单列 scene_id。
+
+## 0.7 硬停检查
+
+| 条件 | 结果 |
+|---|---|
+| zmf-data.js 解析失败 | 否（1083 行全部解析入库） |
+| RECIPES 条数为 0 | 否（259） |
+| 已有迁移与源条数不可解释的不一致 | 否（63+170+123+175+259+170+123 = 1083，逐轨一致） |
+
+阶段 0 通过，不触发 HALT 的这三项。

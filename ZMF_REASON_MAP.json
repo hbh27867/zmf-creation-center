@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "tracks": ["texture", "light_color", "subject", "composition", "empirical"],
+  "rates": {
+    "compilerRate": "rejected with responsibility=compiler / all rejected; null is excluded",
+    "trackRate": "per-track accepted / (accepted + rejected); null is excluded",
+    "fixSpecThreshold": 0.5,
+    "minimumRejectedForFixSpec": 8
+  },
+  "reasons": [
+    {"reason": "重复", "responsibility": "compiler", "track": "empirical", "counts_as_compiler": true},
+    {"reason": "无效风景", "responsibility": "compiler", "track": "composition", "counts_as_compiler": true},
+    {"reason": "背景抢主体", "responsibility": "compiler", "track": "composition", "counts_as_compiler": true},
+    {"reason": "主体太小", "responsibility": "compiler", "track": "subject", "counts_as_compiler": true},
+    {"reason": "主体错误", "responsibility": "compiler", "track": "subject", "counts_as_compiler": true},
+    {"reason": "动作错误", "responsibility": "compiler", "track": "subject", "counts_as_compiler": true},
+    {"reason": "构图普通", "responsibility": "compiler", "track": "composition", "counts_as_compiler": true},
+    {"reason": "色彩失败", "responsibility": "compiler", "track": "light_color", "counts_as_compiler": true},
+    {"reason": "国风不足", "responsibility": "compiler", "track": "composition", "counts_as_compiler": true},
+    {"reason": "风格漂移", "responsibility": "track", "track": "texture", "counts_as_compiler": false},
+    {"reason": "人物异常", "responsibility": "track", "track": "subject", "counts_as_compiler": false},
+    {"reason": "材质廉价", "responsibility": "track", "track": "texture", "counts_as_compiler": false},
+    {"reason": "缺视觉钩子", "responsibility": "compiler", "track": "composition", "counts_as_compiler": true},
+    {"reason": "留白不合格", "responsibility": "compiler", "track": "composition", "counts_as_compiler": true},
+    {"reason": "分辨率或画质不足", "responsibility": "track", "track": "empirical", "counts_as_compiler": false},
+    {"reason": "平台安全风险", "responsibility": "compiler", "track": "负向约束", "counts_as_compiler": true}
+  ]
+}

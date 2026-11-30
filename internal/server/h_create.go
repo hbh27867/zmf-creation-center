@@ -1,0 +1,1838 @@
+package server
+
+import (
+	"archive/zip"
+	"bytes"
+	"encoding/base64"
+	"encoding/csv"
+	"encoding/json"
+	"encoding/xml"
+	"fmt"
+	"html"
+	"io"
+	"net/http"
+	"net/url"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"time"
+
+	"github.com/hbh27867/zmf-creation-center/client/internal/harnesses"
+	"github.com/hbh27867/zmf-creation-center/client/internal/jobs"
+	"github.com/hbh27867/zmf-creation-center/client/internal/prompt"
+	"github.com/hbh27867/zmf-creation-center/client/internal/providers"
+	"github.com/hbh27867/zmf-creation-center/client/internal/settings"
+	"github.com/hbh27867/zmf-creation-center/client/internal/store"
+)
+
+func (s *Server) buildPrompt(w http.ResponseWriter, r *http.Request) (any, error) {
+	p, err := s.pack()
+	if err != nil {
+		return nil, err
+	}
+	var body struct {
+		prompt.Input
+		GalleryRefs []GalleryRef `json:"galleryRefs,omitempty"`
+	}
+	if err := decode(r, &body); err != nil {
+		return nil, err
+	}
+	in := body.Input
+	if len(body.GalleryRefs) > 0 {
+		gctx := s.resolveGalleryRefs(r.Context(), body.GalleryRefs)
+		if in.Style == "" && gctx.Style != "" {
+			in.Style = gctx.Style
+		}
+		if in.Layout == "" && gctx.Layout != "" {
+			in.Layout = gctx.Layout
+		}
+		if in.Color == "" && gctx.Color != "" {
+			in.Color = gctx.Color
+		}
+		if in.Tone == "" && gctx.Tone != "" {
+			in.Tone = gctx.Tone
+		}
+		if len(gctx.PromptCues) > 0 {
+			cues := strings.Join(gctx.PromptCues, "\n")
+			if strings.TrimSpace(in.Extra) != "" {
+				in.Extra = strings.TrimSpace(in.Extra) + "\n" + cues
+			} else {
+				in.Extra = cues
+			}
+		}
+	}
+	// The user's own published resources resolve to their local copy (#170).
+	in.Style = s.resolveOwnCode(r.Context(), "style", in.Style)
+	in.Style2 = s.resolveOwnCode(r.Context(), "style", in.Style2)
+	in.Layout = s.resolveOwnCode(r.Context(), "layout", in.Layout)
+	localIn := in
+	preview := map[string]string{}
+	siteModelOnly := false
+	if prot, meta := s.inspectProtectedResource(r.Context(), "style", localIn.Style); prot {
+		siteModelOnly = true
+		preview["styleImage"] = meta.Image
+		preview["styleName"] = firstStr(meta.Name, meta.Code)
+		localIn.Style = ""
+	}
+	if prot, meta := s.inspectProtectedResource(r.Context(), "style", localIn.Style2); prot {
+		siteModelOnly = true
+		preview["style2Image"] = meta.Image
+		preview["style2Name"] = firstStr(meta.Name, meta.Code)
+		localIn.Style2 = ""
+	}
+	if prot, meta := s.inspectProtectedResource(r.Context(), "layout", localIn.Layout); prot {
+		siteModelOnly = true
+		preview["layoutImage"] = meta.Image
+		preview["layoutName"] = firstStr(meta.Name, meta.Code)
+		localIn.Layout = ""
+	}
+	var res prompt.Result
+	if localIn.Style != "" || localIn.Layout != "" || localIn.Color != "" {
+		res, err = prompt.Build(p, s.Rules(), localIn)
+		if err != nil {
+			return nil, bad(err.Error())
+		}
+	} else {
+		res = prompt.Result{Primary: strings.TrimSpace(localIn.Theme), Zh: strings.TrimSpace(localIn.Theme)}
+	}
+	// Attach preview asset paths for zero-cost local preview.
+	if res.StyleID != "" {
+		if st, ok := p.Style(res.StyleID); ok {
+			preview["styleImage"] = st.Image
+			preview["styleName"] = firstStr(st.NameZh, st.GenerationName)
+		}
+	}
+	if localIn.Style2 != "" {
+		if st2, ok := p.Style(localIn.Style2); ok {
+			preview["style2Image"] = st2.Image
+			preview["style2Name"] = firstStr(st2.NameZh, st2.GenerationName)
+		}
+	}
+	if res.LayoutID != "" {
+		if l, ok := p.Layout(res.LayoutID); ok {
+			preview["layoutImage"] = l.Image
+			preview["layoutName"] = l.Name
+		}
+	}
+	if res.ColorID != "" {
+		firstCol := strings.TrimSpace(strings.Split(res.ColorID, "+")[0])
+		if c, ok := p.Color(firstCol); ok {
+			preview["colorImage"] = c.Image
+			preview["colorName"] = c.NameZh
+		}
+	}
+	if localIn.Tone != "" {
+		if t, ok := p.Tone(localIn.Tone); ok {
+			preview["toneImage"] = t.Image
+			preview["toneName"] = t.NameZh
+		}
+	}
+	out := map[string]any{"result": res, "preview": preview}
+	if siteModelOnly {
+		out["siteModelOnly"] = true
+		out["siteModelOnlyNotice"] = "已选社区受保护画风/图型，提示词已加密隐藏，仅支持使用网站模型云端生图。"
+	}
+	return out, nil
+}
+
+func (s *Server) expandTheme(w http.ResponseWriter, r *http.Request) (any, error) {
+	var body struct {
+		Theme    string `json:"theme"`
+		Style    string `json:"style"`
+		Mode     string `json:"mode"`
+		ModelRef string `json:"modelRef"`
+	}
+	if err := decode(r, &body); err != nil {
+		return nil, err
+	}
+	if strings.TrimSpace(body.Theme) == "" {
+		return nil, bad("请输入要扩写的主题")
+	}
+	route, err := resolveAIRouteForScene("text", "studioPlan", body.ModelRef)
+	if err != nil {
+		return nil, err
+	}
+	expandWithHarness := func() (string, error) {
+		sys := "你是手绘插画画面构思助手。将用户简短主题扩写成丰富、具体、有画面感的中文场景描述（不超过 120 字），只补充主体动作、环境氛围、视角细节，不要指定画风或色彩术语。"
+		res, err := s.callHarnessText(r.Context(), route, []providers.ChatMessage{
+			{Role: "system", Content: sys},
+			{Role: "user", Content: body.Theme},
+		}, false)
+		if err != nil {
+			return "", err
+		}
+		if strings.TrimSpace(res.Text) == "" {
+			return "", bad("本地 Harness 返回内容为空")
+		}
+		return strings.TrimSpace(res.Text), nil
+	}
+	expandWithProvider := func(tp settings.Provider, model string) (string, error) {
+		sys := "你是手绘插画画面构思助手。将用户简短主题扩写成丰富、具体、有画面感的中文场景描述（不超过 120 字），只补充主体动作、环境氛围、视角细节，不要指定画风或色彩术语。"
+		reply, err := providers.Chat(r.Context(), tp, model, []providers.ChatMessage{
+			{Role: "system", Content: sys},
+			{Role: "user", Content: body.Theme},
+		}, false)
+		if err != nil {
+			return "", err
+		}
+		if strings.TrimSpace(reply) == "" {
+			return "", bad("文字模型返回内容为空")
+		}
+		return strings.TrimSpace(reply), nil
+	}
+	switch route.Mode {
+	case "harness":
+		txt, err := expandWithHarness()
+		if err != nil {
+			return nil, err
+		}
+		return map[string]any{"theme": txt, "source": "harness", "harness": route.Harness.ID}, nil
+	case "provider":
+		txt, err := expandWithProvider(route.Provider, route.Model)
+		if err != nil {
+			return nil, err
+		}
+		return map[string]any{"theme": txt, "source": "provider"}, nil
+	default:
+		if tp, model, ok := findTextProviderFor("text"); ok {
+			if txt, err := expandWithProvider(tp, model); err == nil {
+				return map[string]any{"theme": txt, "source": "provider"}, nil
+			}
+		}
+		// Deterministic fallback enrichment when no text model is available.
+		return map[string]any{
+			"theme":  strings.TrimSpace(body.Theme) + "，前景主体鲜明生动，中景有生活气息的小细节，背景柔和透气形成层次感",
+			"source": "local",
+		}, nil
+	}
+}
+
+func (s *Server) models(w http.ResponseWriter, r *http.Request) (any, error) {
+	st := settings.Get()
+	var imgProvs []settings.Provider
+	var txtProvs []settings.Provider
+	for _, p := range st.Providers {
+		if !p.Enabled {
+			continue
+		}
+		imgs := p.ImageModels()
+		txts := p.TextModels()
+		if len(imgs) > 0 {
+			cp := p
+			cp.Models = imgs
+			imgProvs = append(imgProvs, cp)
+		}
+		if len(txts) > 0 {
+			cp := p
+			cp.Models = txts
+			txtProvs = append(txtProvs, cp)
+		}
+		if len(imgs) == 0 && len(txts) == 0 {
+			if isTextOrVisionPurpose(p.Purpose) {
+				txtProvs = append(txtProvs, p)
+			} else if p.Purpose == "image" {
+				imgProvs = append(imgProvs, p)
+			}
+		}
+	}
+	if imgProvs == nil {
+		imgProvs = []settings.Provider{}
+	}
+	if txtProvs == nil {
+		txtProvs = []settings.Provider{}
+	}
+	return map[string]any{
+		"site":               []map[string]any{},
+		"siteAI":             []map[string]any{},
+		"providers":          imgProvs,
+		"textProviders":      txtProvs,
+		"harnesses":          harnesses.Discover(st.Harnesses),
+		"sceneModels":        st.SceneModels,
+		"defaultModel":       st.DefaultModel,
+		"defaultTextModel":   st.DefaultTextModel,
+		"defaultVisionModel": st.DefaultVisionModel,
+		"costLimitCents":     st.CostLimitCents,
+		"loggedIn":           false,
+	}, nil
+}
+
+func (s *Server) quote(w http.ResponseWriter, r *http.Request) (any, error) {
+	var body struct {
+		ModelRef   string `json:"modelRef"`
+		Resolution string `json:"resolution"`
+		Quality    string `json:"quality"`
+		Count      int    `json:"count"`
+	}
+	if err := decode(r, &body); err != nil {
+		return nil, err
+	}
+	if body.Count <= 0 {
+		body.Count = 1
+	}
+	if strings.HasPrefix(body.ModelRef, "site:") {
+		return nil, remoteFeatureDisabled()
+	}
+	pid, mid, _ := strings.Cut(body.ModelRef, ":")
+	price := 0
+	if p, ok := findProvider(pid); ok {
+		for _, m := range p.Models {
+			if m.ID == mid {
+				price = m.PriceCents
+			}
+		}
+	}
+	total := price * body.Count
+	return map[string]any{
+		"source":     "provider",
+		"totalCents": total,
+		"siteCharge": 0,
+		"freeCount":  0,
+		"overLimit":  false,
+	}, nil
+}
+
+type generateItemRef struct {
+	Path      string `json:"path,omitempty"`
+	LocalPath string `json:"localPath,omitempty"`
+	Label     string `json:"label,omitempty"`
+	Role      string `json:"role,omitempty"`
+	Note      string `json:"note,omitempty"`
+	Source    string `json:"source,omitempty"`
+	GalleryID string `json:"galleryId,omitempty"`
+	ItemID    string `json:"itemId,omitempty"`
+	Variant   string `json:"variant,omitempty"`
+	AssetID   string `json:"assetId,omitempty"`
+}
+
+type generateItem struct {
+	Theme          string            `json:"theme"`
+	Style          string            `json:"style"`
+	Style2         string            `json:"style2"`
+	Layout         string            `json:"layout"`
+	Color          string            `json:"color"`
+	Tone           string            `json:"tone"`
+	Mood           string            `json:"mood"`
+	Ratio          string            `json:"ratio"`
+	Text           string            `json:"text"`
+	Mode           string            `json:"mode"`
+	Redraw         bool              `json:"redraw"`
+	Extra          string            `json:"extra"`
+	Prompt         string            `json:"prompt"`
+	ReferenceImage string            `json:"referenceImage,omitempty"`
+	Refs           []string          `json:"refs,omitempty"`
+	RefSpecs       []generateItemRef `json:"refSpecs,omitempty"`
+}
+
+func defaultRefRoleDirective(role string) string {
+	switch strings.TrimSpace(role) {
+	case "角色长相":
+		return "必须严格参考该图中的人物/角色五官、发型、神态与标志性外观特征作为画面主角，不得替换为其他无关角色"
+	case "构图姿势":
+		return "必须严格参考该图的画面构图、主体动作姿势与镜头机位角度"
+	case "画风质感":
+		return "必须严格参考该图的整体绘画风格、笔触线条、材质肌理与色彩氛围进行重绘"
+	case "服装道具":
+		return "必须严格参考该图中的服装款式、配色与关键道具细节并应用到画面主体"
+	case "场景氛围":
+		return "必须严格参考该图的背景环境、空间光影与整体氛围基调"
+	case "垫图重绘":
+		return "必须基于该图的整体构图与核心主体进行二次创作与风格化重绘"
+	default:
+		return ""
+	}
+}
+
+func resolveItemRefsAndDirective(baseRefs []string, baseMeta []RunRefMeta, it generateItem, guidePath string) (refs []string, directive string, metas []RunRefMeta) {
+	seen := map[string]bool{}
+	specByPath := map[string]generateItemRef{}
+	for _, m := range baseMeta {
+		p := normalizeLocalRef(m.LocalPath)
+		if p == "" {
+			continue
+		}
+		key := strings.ToLower(filepath.Clean(p))
+		if _, exists := specByPath[key]; !exists {
+			specByPath[key] = generateItemRef{
+				Path:      p,
+				Label:     m.Label,
+				Role:      m.Role,
+				Note:      m.Note,
+				Source:    m.Source,
+				GalleryID: m.GalleryID,
+				ItemID:    m.ItemID,
+				Variant:   m.Variant,
+				AssetID:   m.AssetID,
+			}
+		}
+	}
+
+	addRef := func(rawPath string, sp *generateItemRef) {
+		if len(refs) >= 6 {
+			return
+		}
+		resolved := normalizeLocalRef(rawPath)
+		if resolved == "" {
+			return
+		}
+		key := strings.ToLower(filepath.Clean(resolved))
+		if sp != nil {
+			prev := specByPath[key]
+			merged := prev
+			merged.Path = resolved
+			if sp.Label != "" {
+				merged.Label = sp.Label
+			}
+			if sp.Role != "" {
+				merged.Role = sp.Role
+			}
+			if sp.Note != "" {
+				merged.Note = sp.Note
+			}
+			if sp.Source != "" {
+				merged.Source = sp.Source
+			}
+			if sp.GalleryID != "" {
+				merged.GalleryID = sp.GalleryID
+			}
+			if sp.ItemID != "" {
+				merged.ItemID = sp.ItemID
+			}
+			if sp.Variant != "" {
+				merged.Variant = sp.Variant
+			}
+			if sp.AssetID != "" {
+				merged.AssetID = sp.AssetID
+			}
+			specByPath[key] = merged
+		}
+		if seen[key] {
+			return
+		}
+		seen[key] = true
+		refs = append(refs, resolved)
+	}
+
+	for _, r := range baseRefs {
+		addRef(r, nil)
+	}
+	for idx := range it.RefSpecs {
+		sp := it.RefSpecs[idx]
+		p := firstStr(sp.Path, sp.LocalPath)
+		addRef(p, &sp)
+	}
+	for _, r := range it.Refs {
+		addRef(r, nil)
+	}
+	if guidePath != "" {
+		addRef(guidePath, nil)
+	}
+
+	hasAnyRoleOrNote := false
+	for _, p := range refs {
+		sp := specByPath[strings.ToLower(filepath.Clean(p))]
+		if strings.TrimSpace(sp.Role) != "" || strings.TrimSpace(sp.Note) != "" {
+			hasAnyRoleOrNote = true
+		}
+		metas = append(metas, RunRefMeta{
+			Source:    sp.Source,
+			GalleryID: sp.GalleryID,
+			ItemID:    sp.ItemID,
+			Variant:   sp.Variant,
+			AssetID:   sp.AssetID,
+			Label:     sp.Label,
+			Role:      sp.Role,
+			Note:      sp.Note,
+			LocalPath: p,
+		})
+	}
+	if !hasAnyRoleOrNote || len(refs) == 0 {
+		return refs, "", metas
+	}
+	lines := make([]string, 0, len(refs)+2)
+	lines = append(lines, "【参考图使用说明（必须严格遵循所附参考图，优先级高于默认泛化想象）】")
+	for idx, p := range refs {
+		sp := specByPath[strings.ToLower(filepath.Clean(p))]
+		role := strings.TrimSpace(sp.Role)
+		note := strings.TrimSpace(sp.Note)
+		roleRule := defaultRefRoleDirective(role)
+		switch {
+		case role != "" && note != "":
+			lines = append(lines, fmt.Sprintf("- 参考图 %d（%s）：%s", idx+1, role, note))
+		case role != "" && roleRule != "":
+			lines = append(lines, fmt.Sprintf("- 参考图 %d（%s）：%s", idx+1, role, roleRule))
+		case role != "":
+			lines = append(lines, fmt.Sprintf("- 参考图 %d（%s）：请重点参考该图对应特征", idx+1, role))
+		case note != "":
+			lines = append(lines, fmt.Sprintf("- 参考图 %d：%s", idx+1, note))
+		default:
+			lines = append(lines, fmt.Sprintf("- 参考图 %d（综合参考）", idx+1))
+		}
+	}
+	return refs, strings.Join(lines, "\n"), metas
+}
+
+func (s *Server) generate(w http.ResponseWriter, r *http.Request) (any, error) {
+	var body struct {
+		Mode                  string           `json:"mode"` // quick | single | series | article | canvas | edit | compare
+		Title                 string           `json:"title"`
+		OriginalRequest       string           `json:"originalRequest"`
+		ModelRef              string           `json:"modelRef"` // site:<id> | <providerId>:<modelId>
+		Resolution            string           `json:"resolution"`
+		Quality               string           `json:"quality"`
+		Count                 int              `json:"count"` // variants for single
+		Confirmed             bool             `json:"confirmed"`
+		GroupID               string           `json:"groupId"`
+		ParentID              string           `json:"parentId"`
+		ForkOf                string           `json:"forkOf"`
+		Recipe                json.RawMessage  `json:"recipe"`
+		DirectPrompt          bool             `json:"directPrompt"`
+		PromptCustomized      bool             `json:"promptCustomized"`
+		CustomPrompt          string           `json:"customPrompt"`
+		Annotations           []map[string]any `json:"annotations"`
+		MaskDataURL           string           `json:"maskDataUrl"`
+		AnnotatedGuideDataURL string           `json:"annotatedGuideDataUrl"`
+		Refs                  []string         `json:"refs"`
+		RefMeta               []RunRefMeta     `json:"refMeta"`
+		GalleryRefs           []GalleryRef     `json:"galleryRefs"`
+		Items                 []generateItem   `json:"items"`
+		Input                 prompt.Input     `json:"input"`
+	}
+	if err := decode(r, &body); err != nil {
+		return nil, err
+	}
+	if body.Mode == "" {
+		body.Mode = "single"
+	}
+	if body.ModelRef == "" {
+		body.ModelRef = settings.Get().DefaultModel
+	}
+	if body.ModelRef == "" {
+		return nil, bad("请先选择生图模型")
+	}
+	if strings.HasPrefix(body.ModelRef, "site:") {
+		return nil, bad("ZMF 独立客户端已停用网站生图模型")
+	}
+	if !body.DirectPrompt {
+		return nil, bad("旧结构化提示词生成已停用；请使用完整 directPrompt 或 /api/zmf/tasks")
+	}
+	p, err := s.pack()
+	if err != nil {
+		return nil, err
+	}
+	if len(body.Items) == 0 {
+		cnt := body.Count
+		if cnt <= 0 {
+			cnt = 1
+		}
+		if cnt > 4 && body.Mode == "single" {
+			cnt = 4
+		}
+		for i := 0; i < cnt; i++ {
+			body.Items = append(body.Items, generateItem{
+				Theme: body.Input.Theme, Style: body.Input.Style, Style2: body.Input.Style2,
+				Layout: body.Input.Layout, Color: body.Input.Color, Tone: body.Input.Tone,
+				Mood: body.Input.Mood, Ratio: body.Input.Ratio, Text: body.Input.Text,
+				Mode: body.Input.Mode, Redraw: body.Input.Redraw, Extra: body.Input.Extra,
+			})
+		}
+	}
+
+	// Resolve extensible gallery references (e.g. hairstyles, poses) into prompt cues and reference images (#48).
+	var galCtx resolvedGalleryContext
+	if len(body.GalleryRefs) > 0 {
+		galCtx = s.resolveGalleryRefs(r.Context(), body.GalleryRefs)
+		if len(galCtx.RefImages) > 0 {
+			body.Refs = append(body.Refs, galCtx.RefImages...)
+		}
+		if body.DirectPrompt {
+			// In direct-prompt mode keep the user's prompt untouched, only attach reference images.
+			galCtx.PromptCues = nil
+		}
+	}
+
+	// Build prompts & per-item reference lists/directives for each item (#155).
+	_, rawModel, _ := strings.Cut(body.ModelRef, ":")
+	var built []prompt.Result
+	var itemPrompts []string
+	var itemRatios []string
+	var itemThemes []string
+	var itemRefsList [][]string
+	var itemRefDirectives []string
+	var collectedItemRefMetas []RunRefMeta
+	for _, it := range body.Items {
+		iRefs, iRefDir, iMetas := resolveItemRefsAndDirective(body.Refs, body.RefMeta, it, "")
+		if body.DirectPrompt && strings.TrimSpace(it.ReferenceImage) != "" && len(iRefs) < 6 {
+			if resolved := jobs.ResolveRef(it.ReferenceImage); resolved != "" {
+				iRefs = append(iRefs, resolved)
+			}
+		}
+		itemRefsList = append(itemRefsList, iRefs)
+		itemRefDirectives = append(itemRefDirectives, iRefDir)
+		collectedItemRefMetas = append(collectedItemRefMetas, iMetas...)
+
+		if body.DirectPrompt {
+			rawPrompt := firstStr(strings.TrimSpace(it.Prompt), strings.TrimSpace(body.CustomPrompt), strings.TrimSpace(it.Theme), strings.TrimSpace(body.Input.Theme))
+			if rawPrompt == "" {
+				return nil, bad("请输入要直出的完整提示词")
+			}
+			if iRefDir != "" {
+				rawPrompt += "\n\n" + iRefDir
+			}
+			pr := prompt.Result{Primary: rawPrompt, Zh: rawPrompt}
+			built = append(built, pr)
+			itemPrompts = append(itemPrompts, rawPrompt)
+			itemRatios = append(itemRatios, firstStr(it.Ratio, body.Input.Ratio, "3:4"))
+			itemThemes = append(itemThemes, firstStr(strings.TrimSpace(it.Theme), rawPrompt))
+			continue
+		}
+		in := prompt.Input{
+			Style: firstStr(it.Style, galCtx.Style), Style2: it.Style2,
+			Layout: firstStr(it.Layout, galCtx.Layout), Color: firstStr(it.Color, galCtx.Color),
+			Tone: firstStr(it.Tone, galCtx.Tone), Mood: it.Mood, Theme: it.Theme, Ratio: it.Ratio,
+			Text: it.Text, Model: rawModel, Mode: it.Mode, Redraw: it.Redraw, Extra: it.Extra,
+		}
+		// The user's own published resources resolve to their local copy (#170).
+		in.Style = s.resolveOwnCode(r.Context(), "style", in.Style)
+		in.Style2 = s.resolveOwnCode(r.Context(), "style", in.Style2)
+		in.Layout = s.resolveOwnCode(r.Context(), "layout", in.Layout)
+		for _, chk := range []struct {
+			kind string
+			id   string
+		}{
+			{"style", in.Style},
+			{"style", in.Style2},
+			{"layout", in.Layout},
+		} {
+			if chk.id == "" {
+				continue
+			}
+			if prot, meta := s.inspectProtectedResource(r.Context(), chk.kind, chk.id); prot {
+				return nil, &apiError{
+					Status: http.StatusForbidden,
+					Code:   "website_feature_disabled",
+					Msg:    fmt.Sprintf("社区受保护资源 %s《%s》已停用，请改用本地资源", meta.Code, meta.Name),
+				}
+			}
+		}
+		var pr prompt.Result
+		if it.Prompt != "" {
+			pr.Primary, pr.Zh = it.Prompt, it.Prompt
+		} else if body.PromptCustomized && strings.TrimSpace(body.CustomPrompt) != "" {
+			pr.Primary, pr.Zh = body.CustomPrompt, body.CustomPrompt
+		} else if in.Style != "" || in.Layout != "" || in.Color != "" {
+			res, err := prompt.Build(p, s.Rules(), in)
+			if err != nil {
+				return nil, bad(err.Error())
+			}
+			pr = res
+		} else {
+			pr.Primary, pr.Zh = it.Theme, it.Theme
+		}
+		finalPrompt := prompt.ForGeneration(pr, s.Rules())
+		if !body.PromptCustomized && strings.TrimSpace(it.Prompt) == "" && body.Mode != "edit" {
+			finalPrompt = appendChineseTypographyDirective(finalPrompt, it.Mode, firstStr(it.Layout, galCtx.Layout), it.Theme, it.Text)
+		}
+		if len(galCtx.PromptCues) > 0 {
+			finalPrompt += "\n" + strings.Join(galCtx.PromptCues, "\n")
+		}
+		if iRefDir != "" {
+			finalPrompt += "\n\n" + iRefDir
+		}
+		globalEditExtra := strings.TrimSpace(firstStr(it.Extra, body.Input.Extra))
+		if len(body.Annotations) > 0 {
+			if body.Mode == "edit" {
+				if editPrompt := buildAnnotateEditPrompt(body.Annotations, strings.TrimSpace(body.AnnotatedGuideDataURL) != ""); editPrompt != "" {
+					if globalEditExtra != "" {
+						editPrompt += "\n- 整体补充要求：" + globalEditExtra
+					}
+					finalPrompt = editPrompt
+					pr.Primary, pr.Zh = editPrompt, editPrompt
+				}
+			} else {
+				var notes []string
+				for _, a := range body.Annotations {
+					txt, _ := a["text"].(string)
+					if txt != "" {
+						notes = append(notes, txt)
+					}
+				}
+				if len(notes) > 0 {
+					finalPrompt += "\n局部修改要求：" + strings.Join(notes, "；")
+				}
+			}
+		} else if body.Mode == "edit" && globalEditExtra != "" {
+			editPrompt := "请严格基于所附参考图 1 进行编辑修改：\n" +
+				"- 保留原图主体构图、画风笔触、材质肌理与未要求改动的元素。\n" +
+				"- 按以下要求调整画面：" + globalEditExtra + "\n" +
+				"- 新增或修改的内容必须自然融入原图的画风、透视与光影中。"
+			finalPrompt = editPrompt
+			pr.Primary, pr.Zh = editPrompt, editPrompt
+		}
+		built = append(built, pr)
+		itemPrompts = append(itemPrompts, finalPrompt)
+		itemRatios = append(itemRatios, firstStr(it.Ratio, "3:4"))
+		itemThemes = append(itemThemes, firstStr(it.Theme, body.Input.Theme))
+	}
+
+	effResolution := firstStr(body.Resolution, "1k")
+	effQuality := firstStr(body.Quality, "standard")
+
+	runID := jobs.NewID("run")
+	dir := jobs.RunDir(runID)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return nil, err
+	}
+	maskPath := ""
+	if body.MaskDataURL != "" {
+		if mBytes, err := decodeDataURL(body.MaskDataURL); err == nil {
+			maskPath = filepath.Join(dir, "mask.png")
+			_ = os.WriteFile(maskPath, mBytes, 0o644)
+		}
+	}
+	guidePath := ""
+	if body.AnnotatedGuideDataURL != "" {
+		if gBytes, err := decodeDataURL(body.AnnotatedGuideDataURL); err == nil {
+			guidePath = filepath.Join(dir, "annotated_guide"+sniffImageExt(gBytes))
+			_ = os.WriteFile(guidePath, gBytes, 0o644)
+		}
+	}
+	firstRes := built[0]
+	var persistedRecipe json.RawMessage
+	var runMeta json.RawMessage
+	defaultRunTitle := "ZMF 创作"
+	mergedExplicitMeta := append([]RunRefMeta{}, body.RefMeta...)
+	mergedExplicitMeta = append(mergedExplicitMeta, collectedItemRefMetas...)
+	mergedRawPaths := append([]string{}, body.Refs...)
+	for _, rList := range itemRefsList {
+		mergedRawPaths = append(mergedRawPaths, rList...)
+	}
+	refMetaList := s.buildRunRefMeta(mergedExplicitMeta, body.GalleryRefs, mergedRawPaths)
+	if body.DirectPrompt {
+		persistedRecipe = json.RawMessage("{}")
+		metaObj := map[string]any{
+			"directPrompt": true,
+			"ratio":        itemRatios[0],
+			"resolution":   effResolution,
+			"quality":      effQuality,
+		}
+		if len(refMetaList) > 0 {
+			metaObj["refs"] = refMetaList
+		}
+		runMeta, _ = json.Marshal(metaObj)
+		defaultRunTitle = "直出创作"
+	} else {
+		var parentRecipe json.RawMessage
+		if body.ParentID != "" {
+			if parentRun, pErr := s.DB.GetRun(body.ParentID); pErr == nil {
+				parentRecipe = parentRun.Recipe
+			}
+		}
+		firstIt := body.Items[0]
+		persistedRecipe = mergePersistedRecipe(
+			body.Recipe,
+			parentRecipe,
+			prompt.Input{
+				Style:  firstStr(firstIt.Style, firstRes.StyleID, galCtx.Style),
+				Style2: firstIt.Style2,
+				Layout: firstStr(firstIt.Layout, firstRes.LayoutID, galCtx.Layout),
+				Color:  firstStr(firstIt.Color, firstRes.ColorID, galCtx.Color),
+				Tone:   firstStr(firstIt.Tone, galCtx.Tone),
+				Mood:   firstIt.Mood,
+				Ratio:  firstIt.Ratio,
+				Mode:   firstIt.Mode,
+				Text:   firstIt.Text,
+				Redraw: firstIt.Redraw,
+				Extra:  firstIt.Extra,
+			},
+			body.Resolution,
+			body.Quality,
+		)
+		if len(refMetaList) > 0 {
+			runMeta, _ = json.Marshal(map[string]any{"refs": refMetaList})
+		}
+	}
+	run := &store.Run{
+		ID:              runID,
+		Mode:            body.Mode,
+		Title:           resolveRunTitle(body.Title, body.Items, itemThemes, defaultRunTitle),
+		OriginalRequest: firstStr(strings.TrimSpace(body.OriginalRequest), itemThemes[0], body.Input.Theme),
+		PromptZh:        firstStr(firstRes.Zh, itemPrompts[0]),
+		PromptEn:        firstRes.En,
+		Recipe:          persistedRecipe,
+		Model:           body.ModelRef,
+		ModelLabel:      rawModel,
+		Source:          "provider",
+		Status:          "queued",
+		Dir:             dir,
+		ParentID:        body.ParentID,
+		GroupID:         body.GroupID,
+		Meta:            runMeta,
+	}
+
+	imgs := make([]store.Image, 0, len(body.Items))
+	canRef := providerSupportsRef(body.ModelRef)
+	for i := range body.Items {
+		refs := append([]string{}, itemRefsList[i]...)
+		if guidePath != "" && len(refs) < 6 {
+			refs = append(refs, guidePath)
+		}
+		if !body.DirectPrompt && canRef && built[i].UseReference && built[i].ReferenceImage != "" && len(refs) < 6 {
+			if resolved := jobs.ResolveRef(built[i].ReferenceImage); resolved != "" {
+				refs = append(refs, resolved)
+			}
+		}
+		spec := jobs.Spec{
+			ModelRef:   body.ModelRef,
+			Prompt:     itemPrompts[i],
+			Ratio:      itemRatios[i],
+			Resolution: effResolution,
+			Quality:    effQuality,
+			Refs:       refs,
+			Mask:       maskPath,
+			RequestID:  jobs.NewID("req"),
+		}
+		meta, _ := json.Marshal(spec)
+		imgs = append(imgs, store.Image{
+			ID:     jobs.NewID("img"),
+			Idx:    i,
+			Status: "queued",
+			Theme:  itemThemes[i],
+			Prompt: itemPrompts[i],
+			Meta:   meta,
+		})
+	}
+	if err := s.DB.InsertRun(run, imgs); err != nil {
+		return nil, err
+	}
+	_ = jobs.WriteRunJSON(s.DB, runID)
+	for _, im := range imgs {
+		s.Jobs.Enqueue(im.ID)
+	}
+	run.Images = imgs
+	return map[string]any{"run": run, "images": imgs}, nil
+}
+
+func (s *Server) seriesPlan(w http.ResponseWriter, r *http.Request) (any, error) {
+	var body struct {
+		Topic             string `json:"topic"`
+		CSV               string `json:"csv"`
+		Count             int    `json:"count"`
+		LayoutMode        string `json:"layoutMode"`
+		FixedLayout       string `json:"fixedLayout"`
+		LayoutRequirement string `json:"layoutRequirement"`
+		StyleID           string `json:"styleId"`
+		ModelRef          string `json:"modelRef"`
+	}
+	if err := decode(r, &body); err != nil {
+		return nil, err
+	}
+	if strings.TrimSpace(body.CSV) != "" {
+		rd := csv.NewReader(strings.NewReader(body.CSV))
+		records, err := rd.ReadAll()
+		if err != nil {
+			return nil, bad("CSV 解析失败：" + err.Error())
+		}
+		var cards []map[string]string
+		var hdr []string
+		for i, row := range records {
+			if len(row) == 0 {
+				continue
+			}
+			if i == 0 && (strings.Contains(strings.ToLower(row[0]), "theme") || strings.Contains(row[0], "主题") || strings.Contains(row[0], "标题")) {
+				hdr = row
+				continue
+			}
+			item := map[string]string{"theme": strings.TrimSpace(row[0])}
+			for c := 1; c < len(row); c++ {
+				key := fmt.Sprintf("col%d", c)
+				if c < len(hdr) {
+					k := strings.ToLower(strings.TrimSpace(hdr[c]))
+					if strings.Contains(k, "layout") || strings.Contains(k, "图型") {
+						key = "layout"
+					} else if strings.Contains(k, "text") || strings.Contains(k, "文案") {
+						key = "text"
+					} else if strings.Contains(k, "title") || strings.Contains(k, "标题") {
+						key = "title"
+					}
+				}
+				item[key] = strings.TrimSpace(row[c])
+			}
+			if item["theme"] != "" {
+				cards = append(cards, item)
+			}
+		}
+		return map[string]any{"cards": cards, "source": "csv"}, nil
+	}
+	if strings.TrimSpace(body.Topic) == "" {
+		return nil, bad("请先填写整套母题")
+	}
+	if body.Count <= 0 || body.Count > 20 {
+		body.Count = 3
+	}
+	if body.LayoutMode != "fixed" {
+		body.LayoutMode = "ai"
+	}
+	route, err := resolveAIRouteForScene("text", "studioPlan", body.ModelRef)
+	if err != nil {
+		return nil, err
+	}
+	applyFixed := func(cards []map[string]string) {
+		if body.LayoutMode == "fixed" {
+			for _, c := range cards {
+				c["layout"] = body.FixedLayout
+			}
+		}
+	}
+	planWithHarness := func() (map[string]any, error) {
+		promptTxt := fmt.Sprintf("将主题「%s」拆分为 %d 张连贯系列插画分镜。图型策略 %s，固定图型 %s，图型要求 %s。返回 JSON 数组：[{\"title\":\"\",\"theme\":\"\",\"text\":\"\",\"layout\":\"\"}]", body.Topic, body.Count, body.LayoutMode, body.FixedLayout, body.LayoutRequirement)
+		res, err := s.callHarnessText(r.Context(), route, []providers.ChatMessage{{Role: "user", Content: promptTxt}}, false)
+		if err != nil {
+			return nil, err
+		}
+		cards := seriesCards(json.RawMessage(extractJSON(res.Text)))
+		if len(cards) == 0 {
+			return nil, bad("本地 Harness 返回的分镜格式无法解析")
+		}
+		applyFixed(cards)
+		return map[string]any{"cards": cards, "source": "harness", "harness": route.Harness.ID}, nil
+	}
+	planWithProvider := func(tp settings.Provider, model string) (map[string]any, error) {
+		promptTxt := fmt.Sprintf("将主题「%s」拆分为 %d 张连贯系列插画分镜。图型策略 %s，固定图型 %s，图型要求 %s。返回 JSON 数组：[{\"title\":\"\",\"theme\":\"\",\"text\":\"\",\"layout\":\"\"}]", body.Topic, body.Count, body.LayoutMode, body.FixedLayout, body.LayoutRequirement)
+		reply, err := providers.Chat(r.Context(), tp, model, []providers.ChatMessage{{Role: "user", Content: promptTxt}}, false)
+		if err != nil {
+			return nil, err
+		}
+		cards := seriesCards(json.RawMessage(extractJSON(reply)))
+		if len(cards) == 0 {
+			return nil, bad("自定义文本模型返回的分镜格式无法解析")
+		}
+		applyFixed(cards)
+		return map[string]any{"cards": cards, "source": "provider"}, nil
+	}
+	switch route.Mode {
+	case "harness":
+		return planWithHarness()
+	case "provider":
+		return planWithProvider(route.Provider, route.Model)
+	default:
+		if tp, model, ok := findTextProviderFor("text"); ok {
+			if res, err := planWithProvider(tp, model); err == nil {
+				return res, nil
+			}
+		}
+	}
+	cards := make([]map[string]string, 0, body.Count)
+	for i := 0; i < body.Count; i++ {
+		cards = append(cards, map[string]string{
+			"title": fmt.Sprintf("第 %d 张", i+1),
+			"theme": fmt.Sprintf("%s · 核心场景 %d", strings.TrimSpace(body.Topic), i+1),
+			"layout": func() string {
+				if body.LayoutMode == "fixed" {
+					return body.FixedLayout
+				}
+				return ""
+			}(),
+		})
+	}
+	return map[string]any{"cards": cards, "source": "local"}, nil
+}
+
+func buildArticlePlanMessages(title, content string, includeCover bool) []providers.ChatMessage {
+	sys := strings.TrimSpace(`你是资深的公众号与专栏插画视觉总监。请通读用户提供的 Markdown 文章，为其规划最能提升阅读氛围与传播力的配图方案。
+
+核心要求：
+1. 若需要封面（includeCover=true），第 1 个槽位必须是 role="cover"（anchor 留空 ""），提炼整篇文章最具情绪张力或视觉隐喻的封面画面。
+2. 正文插图（role="inline"）根据文章篇幅规划 2~5 张，均匀分布在关键情绪转折点、核心观点或故事节点之后。
+3. 每个 inline 槽位的 anchor 必须是文章原文中真实存在的连续文字片段（10~35 字，不要编造或改写），以便精准定位插入位置。
+4. 每个槽位的 theme 必须是具体的中文视觉画面描述（35~90 字：包含画面主体、动作神态、场景道具、光影氛围与构图隐喻），严禁机械照抄原文段落或 Markdown 标记符号。
+5. title 为简洁的 4~12 字配图小标题；recommendedStyles 推荐 2~3 个合适的画风编号（如 "FA-013", "FB-001", "FE-001"）。
+6. 严格只输出一个合法 JSON 对象，不要包含额外解释或代码块围栏，格式如下：
+{"recommendedStyles":["FA-013"],"slots":[{"role":"cover|inline","anchor":"正文原文片段或空","title":"配图小标题","theme":"具体视觉画面描述","layout":""}]}`)
+	trimmedContent := content
+	if runes := []rune(trimmedContent); len(runes) > 9000 {
+		trimmedContent = string(runes[:9000]) + "\n……（正文已截断）"
+	}
+	user := fmt.Sprintf("请分析下面文章，规划配图位（包含封面：%t）。\n文章标题：%s\n\n文章正文：\n%s", includeCover, firstStr(strings.TrimSpace(title), "（未命名）"), trimmedContent)
+	return []providers.ChatMessage{
+		{Role: "system", Content: sys},
+		{Role: "user", Content: user},
+	}
+}
+
+func (s *Server) articlePlan(w http.ResponseWriter, r *http.Request) (any, error) {
+	var body struct {
+		Title        string `json:"title"`
+		Content      string `json:"content"`
+		Count        int    `json:"count"`
+		StyleID      string `json:"styleId"`
+		CoverRatio   string `json:"coverRatio"`
+		InlineRatio  string `json:"inlineRatio"`
+		IncludeCover *bool  `json:"includeCover"`
+		ModelRef     string `json:"modelRef"`
+	}
+	if err := decode(r, &body); err != nil {
+		return nil, err
+	}
+	if strings.TrimSpace(body.Content) == "" {
+		return nil, bad("请先输入或导入文章正文")
+	}
+	body.CoverRatio = firstStr(body.CoverRatio, "2.35:1")
+	body.InlineRatio = firstStr(body.InlineRatio, "4:3")
+	includeCover := body.IncludeCover == nil || *body.IncludeCover
+	route, err := resolveAIRouteForScene("text", "articlePlan", body.ModelRef)
+	if err != nil {
+		return nil, err
+	}
+	planMsgs := buildArticlePlanMessages(body.Title, body.Content, includeCover)
+	planWithHarness := func() (map[string]any, error) {
+		res, err := s.callHarnessText(r.Context(), route, planMsgs, true)
+		if err != nil {
+			return nil, err
+		}
+		slots, styles := articleSlots(json.RawMessage(extractJSON(res.Text)), body.Content, body.CoverRatio, body.InlineRatio, includeCover)
+		if len(slots) == 0 {
+			return nil, bad("本地 Harness 返回的配图规划无法解析")
+		}
+		return map[string]any{
+			"slots":             slots,
+			"recommendedStyles": styles,
+			"source":            "harness",
+			"harness":           route.Harness.ID,
+			"model":             firstStr(res.Model, route.Harness.Name),
+		}, nil
+	}
+
+	planWithProvider := func(tp settings.Provider, model string) (map[string]any, error) {
+		reply, err := providers.Chat(r.Context(), tp, model, planMsgs, true)
+		if err != nil {
+			// Some OpenAI-compatible relays reject response_format=json_object; retry once without JSONMode.
+			if retryReply, retryErr := providers.Chat(r.Context(), tp, model, planMsgs, false); retryErr == nil {
+				reply, err = retryReply, nil
+			}
+		}
+		if err != nil {
+			return nil, err
+		}
+		slots, styles := articleSlots(json.RawMessage(extractJSON(reply)), body.Content, body.CoverRatio, body.InlineRatio, includeCover)
+		if len(slots) == 0 {
+			return nil, bad("自定义文本模型返回的配图规划无法解析")
+		}
+		return map[string]any{
+			"slots":             slots,
+			"recommendedStyles": styles,
+			"source":            "provider",
+			"model":             model,
+			"provider":          tp.ID,
+		}, nil
+	}
+
+	var fallbackReason string
+	switch route.Mode {
+	case "harness":
+		return planWithHarness()
+	case "provider":
+		return planWithProvider(route.Provider, route.Model)
+	default:
+		var errs []string
+		if tp, model, ok := findTextProviderFor("text"); ok {
+			if res, err := planWithProvider(tp, model); err == nil {
+				return res, nil
+			} else {
+				errs = append(errs, "自定义模型："+err.Error())
+			}
+		}
+		if len(errs) > 0 {
+			fallbackReason = strings.Join(errs, "；")
+		} else {
+			fallbackReason = "未配置自定义文本模型或本地 AI Harness"
+		}
+	}
+	// Heuristic local fallback: split headings/paragraphs into cover + inline illustration slots.
+	paras := splitParagraphs(body.Content)
+	slots := []map[string]any{}
+	if includeCover {
+		slots = append(slots, map[string]any{
+			"id": "slot_cover", "role": "cover", "anchor": "", "title": "文章封面",
+			"theme": firstStr(stripMarkdownLead(body.Title), firstNRunes(stripMarkdownLead(body.Content), 40)), "ratio": body.CoverRatio,
+		})
+	}
+	step := 1
+	if len(paras) > 5 {
+		step = len(paras) / 4
+	}
+	for i := 0; i < len(paras) && len(slots) < 6; i += step {
+		slots = append(slots, map[string]any{
+			"id": fmt.Sprintf("slot_%d", len(slots)), "role": "inline",
+			"anchor": firstNRunes(paras[i], 28), "title": fmt.Sprintf("正文配图 %d", len(slots)),
+			"theme": firstNRunes(stripMarkdownLead(paras[i]), 80), "ratio": body.InlineRatio,
+		})
+	}
+	return map[string]any{
+		"source":            "local",
+		"fallbackReason":    fallbackReason,
+		"recommendedStyles": []string{"FA-013", "FB-001", "FE-001"},
+		"slots":             slots,
+	}, nil
+}
+
+func (s *Server) articleImport(w http.ResponseWriter, r *http.Request) (any, error) {
+	ct := r.Header.Get("Content-Type")
+	if strings.HasPrefix(ct, "multipart/form-data") {
+		if err := r.ParseMultipartForm(30 << 20); err != nil {
+			return nil, bad(err.Error())
+		}
+		f, hdr, err := r.FormFile("file")
+		if err != nil {
+			return nil, bad("缺少上传文件")
+		}
+		defer f.Close()
+		b, err := io.ReadAll(io.LimitReader(f, 30<<20))
+		if err != nil {
+			return nil, err
+		}
+		ext := strings.ToLower(filepath.Ext(hdr.Filename))
+		title := strings.TrimSuffix(hdr.Filename, filepath.Ext(hdr.Filename))
+		if ext == ".docx" {
+			text, err := extractDocxText(b)
+			if err != nil {
+				return nil, bad("DOCX 解析失败：" + err.Error())
+			}
+			return map[string]any{"title": title, "content": text}, nil
+		}
+		return map[string]any{"title": title, "content": string(b)}, nil
+	}
+	var body struct {
+		URL     string `json:"url"`
+		Content string `json:"content"`
+	}
+	if err := decode(r, &body); err != nil {
+		return nil, err
+	}
+	if body.URL != "" {
+		if !strings.HasPrefix(body.URL, "https://") && !strings.HasPrefix(body.URL, "http://") {
+			return nil, bad("文章链接必须以 http:// 或 https:// 开头")
+		}
+		req, err := http.NewRequestWithContext(r.Context(), http.MethodGet, body.URL, nil)
+		if err != nil {
+			return nil, err
+		}
+		req.Header.Set("User-Agent", "Mozilla/5.0 ZMFClient")
+		resp, err := newSafeExtractHTTPClient(20 * time.Second).Do(req)
+		if err != nil {
+			return nil, err
+		}
+		defer resp.Body.Close()
+		if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+			return nil, bad("文章链接返回状态：" + resp.Status)
+		}
+		raw, err := io.ReadAll(io.LimitReader(resp.Body, (4<<20)+1))
+		if err != nil {
+			return nil, err
+		}
+		if len(raw) > 4<<20 {
+			return nil, bad("文章内容超过 4 MiB 限制")
+		}
+		title, text := stripHTMLArticle(string(raw))
+		return map[string]any{"title": title, "content": text}, nil
+	}
+	return map[string]any{"content": body.Content}, nil
+}
+
+func (s *Server) articleExport(w http.ResponseWriter, r *http.Request) (any, error) {
+	var body struct {
+		Title   string `json:"title"`
+		Content string `json:"content"`
+		Format  string `json:"format"` // markdown_zip | wechat_html | images_zip
+		Slots   []struct {
+			Role      string `json:"role"`
+			Anchor    string `json:"anchor"`
+			Title     string `json:"title"`
+			ImagePath string `json:"imagePath"`
+		} `json:"slots"`
+	}
+	if err := decode(r, &body); err != nil {
+		return nil, err
+	}
+	outDir := filepath.Join(settings.Get().WorksDir, "articles")
+	_ = os.MkdirAll(outDir, 0o755)
+	safeTitle := sanitizeName(firstStr(body.Title, "article"))
+
+	if body.Format == "wechat_html" {
+		var sb strings.Builder
+		sb.WriteString(`<section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.8;color:#222;font-size:16px;">`)
+		if body.Title != "" {
+			sb.WriteString(`<h1 style="font-size:22px;font-weight:700;margin:0 0 18px;">` + html.EscapeString(body.Title) + `</h1>`)
+		}
+		for _, sl := range body.Slots {
+			if sl.Role == "cover" && sl.ImagePath != "" {
+				if b, err := os.ReadFile(sl.ImagePath); err == nil {
+					sb.WriteString(imageTagHTML(b, sl.Title))
+				}
+			}
+		}
+		for _, para := range splitParagraphs(body.Content) {
+			if strings.HasPrefix(para, "#") {
+				sb.WriteString(`<h2 style="font-size:18px;font-weight:700;margin:22px 0 10px;">` + html.EscapeString(strings.TrimLeft(para, "# ")) + `</h2>`)
+			} else {
+				sb.WriteString(`<p style="margin:0 0 14px;">` + html.EscapeString(para) + `</p>`)
+			}
+			for _, sl := range body.Slots {
+				if sl.Role != "cover" && sl.Anchor != "" && strings.Contains(para, sl.Anchor) && sl.ImagePath != "" {
+					if b, err := os.ReadFile(sl.ImagePath); err == nil {
+						sb.WriteString(imageTagHTML(b, sl.Title))
+					}
+				}
+			}
+		}
+		sb.WriteString(`</section>`)
+		htmlOut := sb.String()
+		htmlPath := filepath.Join(outDir, safeTitle+".wechat.html")
+		_ = os.WriteFile(htmlPath, []byte(htmlOut), 0o644)
+		return map[string]any{"ok": true, "html": htmlOut, "path": htmlPath}, nil
+	}
+
+	var md strings.Builder
+	if body.Title != "" {
+		md.WriteString("# " + body.Title + "\n\n")
+	}
+	var buf bytes.Buffer
+	zw := zip.NewWriter(&buf)
+	imgIdx := 0
+	addSlotImg := func(path, alt string) string {
+		if path == "" {
+			return ""
+		}
+		b, err := os.ReadFile(path)
+		if err != nil {
+			return ""
+		}
+		imgIdx++
+		rel := fmt.Sprintf("images/%02d%s", imgIdx, sniffImageExt(b))
+		f, _ := zw.Create(rel)
+		_, _ = f.Write(b)
+		return fmt.Sprintf("![%s](%s)\n\n", alt, rel)
+	}
+	for _, sl := range body.Slots {
+		if sl.Role == "cover" {
+			md.WriteString(addSlotImg(sl.ImagePath, firstStr(sl.Title, "封面")))
+		}
+	}
+	for _, para := range splitParagraphs(body.Content) {
+		md.WriteString(para + "\n\n")
+		for _, sl := range body.Slots {
+			if sl.Role != "cover" && sl.Anchor != "" && strings.Contains(para, sl.Anchor) {
+				md.WriteString(addSlotImg(sl.ImagePath, sl.Title))
+			}
+		}
+	}
+	if body.Format != "images_zip" {
+		f, _ := zw.Create(safeTitle + ".md")
+		_, _ = f.Write([]byte(md.String()))
+	}
+	zw.Close()
+	zipPath := filepath.Join(outDir, safeTitle+".zip")
+	if err := os.WriteFile(zipPath, buf.Bytes(), 0o644); err != nil {
+		return nil, err
+	}
+	return map[string]any{"ok": true, "path": zipPath, "markdown": md.String()}, nil
+}
+
+func (s *Server) canvasAssistant(w http.ResponseWriter, r *http.Request) (any, error) {
+	var body struct {
+		Prompt   string `json:"prompt"`
+		ModelRef string `json:"modelRef"`
+	}
+	if err := decode(r, &body); err != nil {
+		return nil, err
+	}
+	if strings.TrimSpace(body.Prompt) == "" {
+		return nil, bad("请描述你想搭建的画布流程")
+	}
+	route, err := resolveAIRouteForScene("text", "canvas", body.ModelRef)
+	if err != nil {
+		return nil, err
+	}
+	canvasPromptSchema := `根据用户需求「%s」生成 ZMF 节点画布 v2 工作流 JSON（严格只输出 JSON）：
+{
+  "title": "简短画布主题名（6-18字，不要写未命名画布）",
+  "nodes": [
+    {"id":"params","type":"parameters","mode":"cartesian","x":36,"y":36,"fieldOrder":["prompt","style1","layout","ratio","mode"],"fields":{"prompt":["封面：主题亮点","1. 核心要点一","2. 核心要点二"],"style1":["FA-001"],"layout":["SC-008"],"ratio":["3:4"],"mode":["graphic-text"]}},
+    {"id":"output","type":"output","mode":"cartesian","repeat":1,"resolution":"1k","x":500,"y":36},
+    {"id":"copy1","type":"copy","title":"小红书文案","platform":"xiaohongshu","tone":"干货种草","requirement":"","x":500,"y":380},
+    {"id":"post1","type":"post","title":"小红书笔记","platform":"xiaohongshu","x":920,"y":200}
+  ],
+  "edges": [
+    {"id":"e1","from":"params","to":"output"},
+    {"id":"e2","from":"params","to":"copy1"},
+    {"id":"e3","from":"output","to":"post1"},
+    {"id":"e4","from":"copy1","to":"post1"}
+  ]
+}
+节点类型支持：
+- parameters(多参数卡，fields 支持 prompt|text|style1|layout|ratio|colors|tones|moods|mode|refs)
+- reference(参考图节点，仅当用户提到参考图/角色一致性/换装/垫图时添加)
+- parameter(单项参数)
+- combine(参数组合)
+- output(批量出图)
+- copy(社媒文案生成节点，platform 支持 xiaohongshu|wechat|douyin|moments；当用户提到小红书、发笔记、配图和文案一起出、写标题/正文/标签时，务必添加 copy 节点并将上游参数同时连向 output 和 copy！)
+- post(笔记汇聚节点，不调用模型；有 copy 节点时添加，把 output 与 copy 都连向 post，组成可预览、导出的图文笔记)`
+	buildWithHarness := func() (map[string]any, error) {
+		ask := fmt.Sprintf(canvasPromptSchema, body.Prompt)
+		res, err := s.callHarnessText(r.Context(), route, []providers.ChatMessage{{Role: "user", Content: ask}}, true)
+		if err != nil {
+			return nil, err
+		}
+		var g map[string]any
+		if json.Unmarshal([]byte(extractJSON(res.Text)), &g) != nil {
+			return nil, bad("本地 Harness 返回的画布 JSON 无法解析")
+		}
+		g["source"] = "harness"
+		g["harness"] = route.Harness.ID
+		return g, nil
+	}
+	buildWithProvider := func(tp settings.Provider, model string) (map[string]any, error) {
+		ask := fmt.Sprintf(canvasPromptSchema, body.Prompt)
+		reply, err := providers.Chat(r.Context(), tp, model, []providers.ChatMessage{{Role: "user", Content: ask}}, true)
+		if err != nil {
+			return nil, err
+		}
+		var g map[string]any
+		if json.Unmarshal([]byte(extractJSON(reply)), &g) != nil {
+			return nil, bad("自定义文本模型返回的画布 JSON 无法解析")
+		}
+		g["source"] = "provider"
+		return g, nil
+	}
+	switch route.Mode {
+	case "harness":
+		return buildWithHarness()
+	case "provider":
+		return buildWithProvider(route.Provider, route.Model)
+	default:
+		if tp, model, ok := findTextProviderFor("text"); ok {
+			if res, err := buildWithProvider(tp, model); err == nil {
+				return res, nil
+			}
+		}
+	}
+	tpl := builtinTemplates()[0]
+	lowPrompt := strings.ToLower(body.Prompt)
+	wantsCopy := strings.Contains(body.Prompt, "小红书") || strings.Contains(body.Prompt, "文案") || strings.Contains(body.Prompt, "种草") || strings.Contains(body.Prompt, "笔记") || strings.Contains(lowPrompt, "xhs")
+	if wantsCopy {
+		return map[string]any{
+			"source": "local",
+			"title":  extractCleanTitle(body.Prompt, 20),
+			"nodes": []any{
+				map[string]any{
+					"id": "params", "type": "parameters", "mode": "cartesian", "x": 36, "y": 36,
+					"fieldOrder": []string{"prompt", "style1", "layout", "ratio", "mode"},
+					"fields": map[string]any{
+						"prompt": []string{
+							"封面：" + body.Prompt + "（视觉冲击主图）",
+							"痛点场景：" + body.Prompt + "常见问题拆解",
+							"核心干货 1：" + body.Prompt + "关键步骤演示",
+							"核心干货 2：" + body.Prompt + "实用技巧对比",
+							"收尾总结：" + body.Prompt + "一图速记清单",
+						},
+						"style1": []string{"FA-001"},
+						"layout": []string{"SC-008"},
+						"ratio":  []string{"3:4"},
+						"mode":   []string{"graphic-text"},
+					},
+				},
+				map[string]any{"id": "output", "type": "output", "mode": "cartesian", "repeat": 1, "resolution": "1k", "x": 500, "y": 36},
+				map[string]any{"id": "copy1", "type": "copy", "title": "小红书文案", "platform": "xiaohongshu", "tone": "干货种草", "x": 500, "y": 330},
+				map[string]any{"id": "post1", "type": "post", "title": "小红书笔记", "platform": "xiaohongshu", "x": 920, "y": 180},
+			},
+			"edges": []any{
+				map[string]any{"id": "e1", "from": "params", "to": "output"},
+				map[string]any{"id": "e2", "from": "params", "to": "copy1"},
+				map[string]any{"id": "e3", "from": "output", "to": "post1"},
+				map[string]any{"id": "e4", "from": "copy1", "to": "post1"},
+			},
+		}, nil
+	}
+	return map[string]any{
+		"source": "local",
+		"title":  extractCleanTitle(body.Prompt, 20),
+		"nodes": []any{
+			map[string]any{"id": "n1", "type": "themes", "x": 80, "y": 140, "data": map[string]any{"label": "主题拆解", "items": []string{body.Prompt + " · 场景 1", body.Prompt + " · 场景 2", body.Prompt + " · 场景 3"}}},
+			map[string]any{"id": "n2", "type": "styles", "x": 80, "y": 320, "data": map[string]any{"label": "手绘画风", "items": []string{"FA-013", "FB-001"}}},
+			map[string]any{"id": "n3", "type": "generate", "x": 420, "y": 210, "data": map[string]any{"label": "组合生成 6 张", "count": 1}},
+		},
+		"edges": tpl.Edges[:2],
+	}, nil
+}
+
+type canvasCopyRefSpec struct {
+	Label string `json:"label"`
+	Role  string `json:"role"`
+	Note  string `json:"note"`
+}
+
+type canvasCopySlideItem struct {
+	Theme    string              `json:"theme"`
+	Text     string              `json:"text"`
+	Style    string              `json:"style"`
+	Layout   string              `json:"layout"`
+	Ratio    string              `json:"ratio"`
+	RefSpecs []canvasCopyRefSpec `json:"refSpecs"`
+}
+
+type canvasCopyRequest struct {
+	Platform    string                `json:"platform"`
+	Tone        string                `json:"tone"`
+	Title       string                `json:"title"`
+	Requirement string                `json:"requirement"`
+	ModelRef    string                `json:"modelRef"`
+	SkillIDs    []string              `json:"skillIds"`
+	Items       []canvasCopySlideItem `json:"items"`
+}
+
+func normalizeCanvasCopyPlatform(raw string) string {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "wechat", "gzh", "公众号":
+		return "wechat"
+	case "douyin", "dy", "抖音":
+		return "douyin"
+	case "moments", "pyq", "朋友圈":
+		return "moments"
+	default:
+		return "xiaohongshu"
+	}
+}
+
+func canvasCopyPlatformPrompt(platform string) (name string, rule string) {
+	switch platform {
+	case "wechat":
+		return "微信公众号", "你是资深微信公众号图文专栏主笔。输出 3~4 个兼顾点击率与克制感的公众号标题；正文 400~800 字，逻辑清晰、分小节呼应每张配图，有观点和可执行建议，结尾自然引导点赞/在看/留言；提供 3~6 个关键词标签。"
+	case "douyin":
+		return "抖音图文/短视频", "你是高完播抖音图文与口播编导。输出 3~4 个前 3 秒强钩子标题；正文 150~300 字，按滑屏/翻页节奏逐页给出短句解说与口播词，结尾留评论互动问题；提供 4~6 个高热话题标签。"
+	case "moments":
+		return "微信朋友圈", "你是擅长写自然真诚微信朋友圈的内容创作者。输出 2~3 个简短主句；正文 80~180 字，像真人朋友随手分享，去掉营销腔和套话；提供 2~4 个简短话题标签。"
+	default:
+		return "小红书", "你是擅长打造高收藏、高互动图文笔记的小红书爆款内容主笔。输出 4 个备选吸睛标题（每条控制在 20 字以内，善用数字、反常识、痛点或场景，适度使用 emoji）；正文 250~500 字，首行强钩子，短句分段并自然呼应每张配图顺序，结尾留真实互动提问；提供 5~8 个高搜索量话题标签。"
+	}
+}
+
+func (s *Server) canvasCopy(w http.ResponseWriter, r *http.Request) (any, error) {
+	var req canvasCopyRequest
+	if err := decode(r, &req); err != nil {
+		return nil, err
+	}
+	platform := normalizeCanvasCopyPlatform(req.Platform)
+	platName, platRule := canvasCopyPlatformPrompt(platform)
+	tone := strings.TrimSpace(req.Tone)
+	if tone == "" {
+		tone = "干货种草"
+	}
+	requirement := strings.TrimSpace(req.Requirement)
+
+	var slides []canvasCopySlideItem
+	for _, it := range req.Items {
+		if strings.TrimSpace(it.Theme) == "" && strings.TrimSpace(it.Text) == "" && len(it.RefSpecs) == 0 {
+			continue
+		}
+		slides = append(slides, it)
+		if len(slides) >= 24 {
+			break
+		}
+	}
+	if len(slides) == 0 && strings.TrimSpace(req.Title) == "" && requirement == "" {
+		return nil, bad("请先连接上游参数节点，或填写至少一条主题/文案要求")
+	}
+
+	allSkills, _ := s.skillsManager().List()
+	activeSkills, _, cleanedReq := resolveActiveSkills(allSkills, req.SkillIDs, requirement)
+	usedSkills := make([]map[string]string, 0, len(activeSkills))
+	activeIDs := make([]string, 0, len(activeSkills))
+	for _, sk := range activeSkills {
+		usedSkills = append(usedSkills, map[string]string{"id": sk.ID, "name": sk.Name})
+		activeIDs = append(activeIDs, sk.ID)
+	}
+
+	sysPrompt := strings.TrimSpace(platRule + `
+
+写作硬约束：
+1. 必须紧扣用户提供的分镜主题、画面文字与参考元素，不要凭空编造与配图无关的内容。
+2. 去 AI 套话（禁用「总而言之」「综上所述」「值得一提」「赋能」「一站式」「解锁」等空泛表达），像真实创作者在说话。
+3. 严格只输出一个 JSON 对象，不要包含 Markdown 代码块或任何额外解释，格式如下：
+{
+  "titles": ["备选标题1", "备选标题2", "备选标题3", "备选标题4"],
+  "content": "完整正文内容（可使用换行分段与适量 emoji）",
+  "tags": ["话题标签1", "话题标签2", "话题标签3"]
+}
+其中 tags 只需返回纯标签词（不要重复带 # 号）。`)
+
+	var userMsg strings.Builder
+	userMsg.WriteString("【目标平台】" + platName + "\n")
+	userMsg.WriteString("【文案风格】" + tone + "\n")
+	if t := strings.TrimSpace(req.Title); t != "" {
+		userMsg.WriteString("【画布/专栏主题】" + t + "\n")
+	}
+	if cleanedReq != "" {
+		userMsg.WriteString("【补充要求】" + cleanedReq + "\n")
+	}
+	if len(slides) > 0 {
+		userMsg.WriteString(fmt.Sprintf("\n【配图分镜清单（共 %d 张，请让文案与配图呼应）】\n", len(slides)))
+		for i, sl := range slides {
+			line := fmt.Sprintf("%d. 主题：%s", i+1, firstNRunes(strings.TrimSpace(sl.Theme), 160))
+			if txt := strings.TrimSpace(sl.Text); txt != "" {
+				line += "｜画面文字：" + firstNRunes(txt, 80)
+			}
+			if len(sl.RefSpecs) > 0 {
+				var rParts []string
+				for _, rs := range sl.RefSpecs {
+					part := strings.TrimSpace(strings.TrimSpace(rs.Role) + " " + strings.TrimSpace(rs.Note))
+					if part == "" {
+						part = strings.TrimSpace(rs.Label)
+					}
+					if part != "" {
+						rParts = append(rParts, firstNRunes(part, 40))
+					}
+				}
+				if len(rParts) > 0 {
+					line += "｜参考元素：" + strings.Join(rParts, "；")
+				}
+			}
+			userMsg.WriteString(line + "\n")
+		}
+	}
+
+	chatRes, err := s.executeHostChatWithJSONFallback(r.Context(), hostChatRequest{
+		ModelRef:   strings.TrimSpace(req.ModelRef),
+		Scene:      "canvas",
+		Capability: "text",
+		System:     sysPrompt,
+		SkillIDs:   activeIDs,
+		Messages:   []providers.ChatMessage{{Role: "user", Content: userMsg.String()}},
+		JSONMode:   true,
+	})
+	if err != nil {
+		return nil, err
+	}
+	rawReply := strings.TrimSpace(asString(chatRes["text"]))
+	if rawReply == "" {
+		return nil, bad("AI 返回的文案为空，请重试或切换文本模型")
+	}
+
+	var parsed struct {
+		Titles  []string `json:"titles"`
+		Title   string   `json:"title"`
+		Content string   `json:"content"`
+		Body    string   `json:"body"`
+		Tags    []string `json:"tags"`
+	}
+	cand := stripJSONCandidate(rawReply)
+	if err := json.Unmarshal([]byte(cand), &parsed); err != nil {
+		// Graceful plain-text fallback when model ignores JSON formatting
+		lines := strings.Split(strings.ReplaceAll(rawReply, "\r\n", "\n"), "\n")
+		first := ""
+		var rest []string
+		for _, ln := range lines {
+			tr := strings.TrimSpace(ln)
+			if first == "" && tr != "" {
+				first = strings.TrimLeft(tr, "# ")
+				continue
+			}
+			rest = append(rest, ln)
+		}
+		if first != "" {
+			parsed.Titles = []string{firstNRunes(first, 40)}
+		}
+		parsed.Content = strings.TrimSpace(strings.Join(rest, "\n"))
+		if parsed.Content == "" {
+			parsed.Content = rawReply
+		}
+	}
+
+	var cleanTitles []string
+	seenTitle := map[string]bool{}
+	for _, t := range append(parsed.Titles, parsed.Title) {
+		tr := strings.TrimSpace(t)
+		if tr == "" || seenTitle[tr] {
+			continue
+		}
+		seenTitle[tr] = true
+		cleanTitles = append(cleanTitles, tr)
+		if len(cleanTitles) >= 6 {
+			break
+		}
+	}
+	content := strings.TrimSpace(firstStr(parsed.Content, parsed.Body))
+	if content == "" {
+		content = rawReply
+	}
+	if len(cleanTitles) == 0 {
+		cleanTitles = []string{firstNRunes(firstStr(strings.TrimSpace(req.Title), "新图文笔记"), 24)}
+	}
+	var rawTags []string
+	for _, tg := range parsed.Tags {
+		tr := strings.TrimSpace(strings.TrimLeft(strings.TrimSpace(tg), "#＃"))
+		if tr != "" {
+			rawTags = append(rawTags, tr)
+		}
+	}
+	cleanTags := dedupeShortTags(rawTags)
+
+	return attachChatMeta(map[string]any{
+		"ok":         true,
+		"platform":   platform,
+		"titles":     cleanTitles,
+		"content":    content,
+		"tags":       cleanTags,
+		"usedSkills": usedSkills,
+	}, chatRes), nil
+}
+
+// ---------- helpers ----------
+
+func extractDocxText(raw []byte) (string, error) {
+	zr, err := zip.NewReader(bytes.NewReader(raw), int64(len(raw)))
+	if err != nil {
+		return "", err
+	}
+	for _, f := range zr.File {
+		if f.Name != "word/document.xml" {
+			continue
+		}
+		rc, err := f.Open()
+		if err != nil {
+			return "", err
+		}
+		b, _ := io.ReadAll(io.LimitReader(rc, 20<<20))
+		rc.Close()
+		dec := xml.NewDecoder(bytes.NewReader(b))
+		var out strings.Builder
+		for {
+			tok, err := dec.Token()
+			if err != nil {
+				break
+			}
+			switch t := tok.(type) {
+			case xml.CharData:
+				out.Write(t)
+			case xml.EndElement:
+				if t.Name.Local == "p" {
+					out.WriteString("\n\n")
+				}
+			}
+		}
+		return strings.TrimSpace(out.String()), nil
+	}
+	return "", fmt.Errorf("未在压缩包中找到 word/document.xml")
+}
+
+var (
+	reScript = regexp.MustCompile(`(?is)<(script|style)[^>]*>.*?</(script|style)>`)
+	reTitle  = regexp.MustCompile(`(?is)<title[^>]*>(.*?)</title>`)
+	reTags   = regexp.MustCompile(`<[^>]+>`)
+)
+
+func stripHTMLArticle(s string) (string, string) {
+	title := ""
+	if m := reTitle.FindStringSubmatch(s); len(m) > 1 {
+		title = strings.TrimSpace(html.UnescapeString(reTags.ReplaceAllString(m[1], "")))
+	}
+	s = reScript.ReplaceAllString(s, "\n")
+	s = strings.NewReplacer("</p>", "\n\n", "<br>", "\n", "<br/>", "\n", "</h1>", "\n\n", "</h2>", "\n\n", "</h3>", "\n\n").Replace(s)
+	txt := html.UnescapeString(reTags.ReplaceAllString(s, ""))
+	lines := splitParagraphs(txt)
+	return title, strings.Join(lines, "\n\n")
+}
+
+func splitParagraphs(s string) []string {
+	s = strings.ReplaceAll(s, "\r\n", "\n")
+	var out []string
+	for _, p := range strings.Split(s, "\n") {
+		p = strings.TrimSpace(p)
+		if p != "" {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+func normalizeLocalRef(ref string) string {
+	ref = strings.TrimSpace(ref)
+	if ref == "" {
+		return ""
+	}
+	if strings.HasPrefix(ref, "/files/local") {
+		if u, err := url.Parse(ref); err == nil {
+			if p := u.Query().Get("p"); p != "" {
+				return p
+			}
+		}
+	}
+	if strings.HasPrefix(ref, "/files/pack/") {
+		ref = strings.TrimPrefix(ref, "/files/pack/")
+	}
+	return jobs.ResolveRef(ref)
+}
+
+func providerSupportsRef(modelRef string) bool {
+	pid, mid, ok := strings.Cut(modelRef, ":")
+	if !ok {
+		return false
+	}
+	if p, found := findProvider(pid); found {
+		for _, m := range p.Models {
+			if m.ID == mid {
+				return m.CanRefImage
+			}
+		}
+	}
+	return false
+}
+
+func firstNRunes(s string, n int) string {
+	r := []rune(strings.TrimSpace(s))
+	if len(r) <= n {
+		return string(r)
+	}
+	return string(r[:n])
+}
+
+func sanitizeName(s string) string {
+	return strings.NewReplacer("/", "-", "\\", "-", ":", "-", "*", "-", "?", "-", "\"", "", "<", "", ">", "", "|", "-").Replace(strings.TrimSpace(s))
+}
+
+func imageTagHTML(b []byte, alt string) string {
+	mime := "image/png"
+	switch sniffImageExt(b) {
+	case ".jpg":
+		mime = "image/jpeg"
+	case ".webp":
+		mime = "image/webp"
+	}
+	return fmt.Sprintf(`<p style="margin:18px 0;text-align:center;"><img src="data:%s;base64,%s" alt="%s" style="max-width:100%%;border-radius:8px;" /></p>`,
+		mime, base64.StdEncoding.EncodeToString(b), html.EscapeString(alt))
+}
+
+func splitParamList(raw string) []string {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return nil
+	}
+	parts := strings.FieldsFunc(raw, func(r rune) bool {
+		return r == ',' || r == '+' || r == '、' || r == '/' || r == ';' || r == '；'
+	})
+	out := make([]string, 0, len(parts))
+	for _, p := range parts {
+		if t := strings.TrimSpace(p); t != "" {
+			out = append(out, t)
+		}
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
+}
+
+// appendChineseTypographyDirective locks on-image typography to Simplified Chinese
+// for Chinese graphic-text/poster requests so English style names do not nudge
+// image models into inventing English headings (#63).
+func appendChineseTypographyDirective(finalPrompt, mode, layout, theme, displayCopy string) string {
+	m := strings.ToLower(strings.TrimSpace(mode))
+	isGraphicText := m == "graphic-text" || m == "poster" || (strings.TrimSpace(layout) != "" && m != "pure-image" && m != "pure")
+	if !isGraphicText || strings.TrimSpace(finalPrompt) == "" {
+		return finalPrompt
+	}
+	if strings.Contains(finalPrompt, "画面文字语言：") || strings.Contains(finalPrompt, "简体中文") {
+		return finalPrompt
+	}
+	copyTrim := strings.TrimSpace(displayCopy)
+	if copyTrim != "" {
+		if prompt.DetectLanguage(copyTrim) != "zh" {
+			return finalPrompt
+		}
+		return finalPrompt + "\n画面文字语言：请严格呈现以上中文文案，画面中所有可见文字均须使用简体中文，不得擅自改成或添加英文标题。"
+	}
+	if prompt.DetectLanguage(strings.TrimSpace(theme)) != "zh" {
+		return finalPrompt
+	}
+	return finalPrompt + "\n画面文字语言：画面中所有标题与可见文字均须使用简体中文，不得擅自使用英文。"
+}
+
+func annotatePositionLabel(x, y float64) string {
+	h := "中部"
+	switch {
+	case x < 0.33:
+		h = "左侧"
+	case x > 0.67:
+		h = "右侧"
+	}
+	v := "中部"
+	switch {
+	case y < 0.33:
+		v = "上方"
+	case y > 0.67:
+		v = "下方"
+	}
+	if h == "中部" && v == "中部" {
+		return "画面中央"
+	}
+	if h == "中部" {
+		return "画面中" + v
+	}
+	if v == "中部" {
+		return "画面" + h + "中部"
+	}
+	return "画面" + strings.TrimSuffix(h, "侧") + v
+}
+
+// buildAnnotateEditPrompt turns pin annotations (with x/y coordinates and optional
+// numbered visual guide reference image) into a clear image-editing instruction (#67).
+func buildAnnotateEditPrompt(annotations []map[string]any, hasGuide bool) string {
+	var lines []string
+	idx := 0
+	for _, a := range annotations {
+		txt, _ := a["text"].(string)
+		txt = strings.TrimSpace(txt)
+		if txt == "" {
+			continue
+		}
+		idx++
+		x, xOk := a["x"].(float64)
+		y, yOk := a["y"].(float64)
+		if xOk && yOk {
+			if x < 0 {
+				x = 0
+			} else if x > 1 {
+				x = 1
+			}
+			if y < 0 {
+				y = 0
+			} else if y > 1 {
+				y = 1
+			}
+			pos := annotatePositionLabel(x, y)
+			lines = append(lines, fmt.Sprintf("%d. 【标记 %d · %s（约 x=%.0f%%, y=%.0f%%）】：%s", idx, idx, pos, x*100, y*100, txt))
+		} else {
+			lines = append(lines, fmt.Sprintf("%d. 【标记 %d】：%s", idx, idx, txt))
+		}
+	}
+	if len(lines) == 0 {
+		return ""
+	}
+	var sb strings.Builder
+	sb.WriteString("请严格基于所附参考图进行局部精准编辑修改：\n")
+	if hasGuide {
+		sb.WriteString("- 参考图 1 是需要修改的干净原图；参考图 2 是带醒目红色编号圆点（1、2、3…）的位置指引图，红色编号圆点仅用于指示修改坐标。\n")
+	} else {
+		sb.WriteString("- 参考图 1 是需要修改的原图。\n")
+	}
+	sb.WriteString("- 必须严格保留原图的整体构图、画风笔触、材质肌理、配色氛围、原有文字与所有未标注区域完全不变。\n")
+	sb.WriteString("- 仅在以下标注位置执行对应修改：\n")
+	for _, ln := range lines {
+		sb.WriteString("  " + ln + "\n")
+	}
+	if hasGuide {
+		sb.WriteString("- 重要：最终生成的图片中严禁保留或出现任何红色圆点、白圈或数字编号标记；新增或修改的内容必须自然融入原图的画风、透视与光影中。")
+	} else {
+		sb.WriteString("- 新增或修改的内容必须自然融入原图的画风、透视与光影中。")
+	}
+	return sb.String()
+}

@@ -1,0 +1,14 @@
+{
+  "hub_sha256": "5573bd325ea3d17f691ff7636deda4a65309c4fa538c1231724fd42b9db428a9",
+  "raw_source_data_hash": "8b90d1a4355a11c1debdbbf0b63eb393205b13c06c92a5c8e0d3976ddb0f87a9",
+  "source_data_hash": "80f3f2b00141f27cb62a96b19b3ebeb9af057d24bd238a25356680a618faa454",
+  "pool_revision": "71277f4c20414dde",
+  "model_profile_hash": "cc9ac1ff8e261664d1aa0abc0c8628a84a92da34c52931b1f26652b3c8cd130a",
+  "counts": {
+    "STYLES": 55,
+    "COLORS": 132,
+    "LAYOUTS": 101,
+    "SCENES": 170,
+    "RECIPES": 252
+  }
+}

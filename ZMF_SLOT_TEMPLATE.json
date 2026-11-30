@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "duration_seconds": 60,
+  "source": "ZMF创作中心v2世界观系列与视频引流交付包.md §2.2",
+  "slots": [
+    {"slot_no": 1, "start_seconds": 0, "end_seconds": 4, "role": "开场钩子", "camera_move": "缓推", "motion_elements": ["发丝", "衣袂", "眼神"], "constraints": {"subject_height_min": 0.30, "face_direction": "front_to_3q", "top_safe_area": 0.33, "contrast": "highest"}},
+    {"slot_no": 2, "start_seconds": 4, "end_seconds": 8, "role": "世界观定场", "camera_move": "横移或缓拉", "motion_elements": ["云", "海浪", "光斑"], "constraints": {}},
+    {"slot_no": 3, "start_seconds": 8, "end_seconds": 12, "role": "主镜 A", "camera_move": "缓推", "motion_elements": ["衣袂", "兵器", "粒子"], "constraints": {}},
+    {"slot_no": 4, "start_seconds": 12, "end_seconds": 16, "role": "细节镜", "camera_move": "微推或静止", "motion_elements": ["光泽", "烟尘"], "constraints": {}},
+    {"slot_no": 5, "start_seconds": 16, "end_seconds": 20, "role": "主镜 B", "camera_move": "跟随", "motion_elements": ["衣袂", "发丝"], "constraints": {}},
+    {"slot_no": 6, "start_seconds": 20, "end_seconds": 24, "role": "过渡", "camera_move": "横移", "motion_elements": ["云", "水", "花瓣"], "constraints": {}},
+    {"slot_no": 7, "start_seconds": 24, "end_seconds": 28, "role": "主镜 C", "camera_move": "环绕或甩", "motion_elements": ["全身"], "constraints": {}},
+    {"slot_no": 8, "start_seconds": 28, "end_seconds": 32, "role": "节奏钩子", "camera_move": "急推", "motion_elements": ["爆发元素（剑光/浪头）"], "constraints": {"impact": true}},
+    {"slot_no": 9, "start_seconds": 32, "end_seconds": 36, "role": "主镜 D", "camera_move": "缓推", "motion_elements": ["环境元素"], "constraints": {}},
+    {"slot_no": 10, "start_seconds": 36, "end_seconds": 40, "role": "细节镜", "camera_move": "静止微动", "motion_elements": ["光", "烟"], "constraints": {}},
+    {"slot_no": 11, "start_seconds": 40, "end_seconds": 44, "role": "主镜 E", "camera_move": "缓拉", "motion_elements": ["云海"], "constraints": {}},
+    {"slot_no": 12, "start_seconds": 44, "end_seconds": 48, "role": "过渡", "camera_move": "横移", "motion_elements": ["水", "光"], "constraints": {}},
+    {"slot_no": 13, "start_seconds": 48, "end_seconds": 52, "role": "主镜 F", "camera_move": "缓推", "motion_elements": ["衣袂", "光"], "constraints": {}},
+    {"slot_no": 14, "start_seconds": 52, "end_seconds": 56, "role": "收尾镜", "camera_move": "缓拉", "motion_elements": ["发丝", "云"], "constraints": {}},
+    {"slot_no": 15, "start_seconds": 56, "end_seconds": 60, "role": "落版", "camera_move": "静止微动", "motion_elements": ["光斑"], "constraints": {"subject_height_max": 0.25, "bottom_safe_area": 0.33, "mood": "calm"}}
+  ]
+}

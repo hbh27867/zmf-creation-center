@@ -1,0 +1,129 @@
+/* ZMF V2.1 · 工作台体验：图鉴画册 / 三栏新建壁纸 / 成品库 / 命令面板。
+   只覆盖 v2-workbench.css 负责的页面，颜色沿用 v2.css 的 --v2-* 变量与 app.css 的通用变量。 */
+
+/* ---------- 图鉴画册（H1 / H3 / H4） ---------- */
+.v2-atlas-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.v2-atlas-toolbar-note { flex: 1 1 200px; }
+.v2-atlas-layout { display: grid; grid-template-columns: minmax(160px, 200px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.v2-atlas-nav { position: sticky; top: 14px; display: flex; flex-direction: column; gap: 4px; max-height: calc(100vh - 28px); overflow: auto; padding: 10px; border: 1px solid var(--v2-line); border-radius: 10px; background: rgba(255,255,255,.28); }
+.v2-atlas-nav .group-btn { text-align: left; }
+.v2-atlas-groups { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 4px 10px; padding-left: 8px; border-left: 1px solid var(--v2-line); }
+.v2-atlas-group-title { padding: 4px 2px; font-size: 10px; letter-spacing: .12em; }
+.v2-atlas-group { padding: 5px 9px; border: 0; border-radius: 6px; background: transparent; color: var(--v2-ink); text-align: left; font: inherit; font-size: 12px; cursor: pointer; }
+.v2-atlas-group:hover { background: var(--v2-celadon); }
+.v2-atlas-group.active { background: rgba(168,75,59,.12); color: var(--v2-red); font-weight: 600; }
+.v2-atlas-nav-rule { margin: 8px 0; border: 0; border-top: 1px solid var(--v2-line); }
+.v2-atlas-content { min-width: 0; }
+.v2-atlas-content .input { min-width: 240px; flex: 1 1 260px; }
+
+.v2-atlas-masonry { columns: 5 220px; column-gap: 14px; }
+.v2-atlas-card { position: relative; display: flex; flex-direction: column; gap: 8px; break-inside: avoid; margin: 0 0 14px; padding: 10px; }
+.v2-atlas-figure { position: relative; overflow: hidden; border-radius: 8px; background: var(--surface-2, #efeae0); }
+.v2-atlas-figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.v2-atlas-meta { display: grid; gap: 3px; min-width: 0; }
+.v2-atlas-code { font-size: 11px; }
+.v2-atlas-name { font-size: 14px; }
+.v2-atlas-traits { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
+.v2-atlas-stats { display: flex; flex-wrap: wrap; gap: 5px; }
+.v2-atlas-stats:empty { display: none; }
+.v2-atlas-nostats { font-size: 11px; }
+.v2-atlas-hover { display: none; gap: 6px; flex-wrap: wrap; padding-top: 4px; border-top: 1px dashed var(--v2-line); }
+.v2-atlas-card:hover .v2-atlas-hover, .v2-atlas-card:focus-within .v2-atlas-hover { display: flex; }
+.v2-atlas-card:focus-visible { outline: 2px solid var(--v2-red); outline-offset: 2px; }
+
+.v2-atlas-similar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.v2-atlas-similar { display: grid; gap: 6px; padding: 8px; }
+.v2-atlas-similar img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.v2-atlas-similar p { margin: 0; font-size: 12px; }
+
+.v2-dice-actions, .v2-dice-locks { align-items: center; }
+.v2-dice-locks { margin-top: 4px; }
+
+/* ---------- 三栏新建壁纸（H11 / H12 / H13） ---------- */
+.v2-workbench { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(300px, 1.4fr) minmax(190px, .8fr); gap: 16px; align-items: start; }
+.v2-workbench > * { min-width: 0; position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow: auto; }
+.v2-workbench .field .input, .v2-workbench .field .textarea { width: 100%; min-width: 0; }
+.v2-workbench-bottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px 18px; }
+.v2-workbench-actions { justify-content: flex-end; }
+.v2-token-host { display: grid; gap: 8px; min-width: 0; flex: 1 1 320px; }
+.v2-token { display: grid; gap: 6px; }
+.v2-token-bar { display: flex; height: 14px; overflow: hidden; border-radius: 5px; background: var(--surface-2, #efeae0); }
+.v2-token-seg { display: block; }
+.v2-token-seg + .v2-token-seg { box-shadow: inset 1px 0 0 rgba(255,255,255,.55); }
+.v2-token-seg.is-subject { background: var(--v2-red, #a84b3b); }
+.v2-token-seg.is-composition { background: #45695d; }
+.v2-token-seg.is-light { background: var(--v2-yellow, #ead28b); }
+.v2-token-seg.is-style { background: #6e8a7c; }
+.v2-token-seg.is-environment { background: #a9b4a3; }
+.v2-token-seg.is-scene, .v2-token-seg.is-color, .v2-token-seg.is-constraints { background: #8f9c91; }
+.v2-token-legend { gap: 6px; }
+.v2-token-legend .badge { font-size: 11px; }
+
+.v2-prompt-panel { display: grid; gap: 8px; }
+.v2-prompt-panel summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.v2-prompt-panel summary::marker { color: var(--v2-muted, #78817a); }
+.v2-prompt { margin: 0; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; overflow: auto; font-size: 12px; line-height: 1.65; user-select: text; border: 1px solid var(--v2-line); border-radius: 8px; background: var(--surface-2, #efeae0); color: var(--v2-ink, #283b38); }
+.v2-prompt:focus { outline: 2px solid var(--v2-celadon, #e5ece4); }
+.v2-segment { align-items: baseline; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--v2-line); }
+.v2-segment strong { min-width: 92px; font-size: 12px; }
+.v2-segment-text { flex-basis: 100%; white-space: pre-wrap; font-size: 12px; }
+.v2-task-card { display: grid; gap: 6px; padding: 12px; }
+.v2-result-figure { margin: 0; }
+.v2-result-figure .v2-art { aspect-ratio: 16 / 10; border-radius: 8px; }
+.v2-history-card { display: grid; gap: 6px; padding: 8px; }
+.v2-history-card .v2-art { aspect-ratio: 4 / 3; border-radius: 6px; }
+.v2-history-card[data-verdict="selected"] { border-color: #688579; box-shadow: 0 0 0 2px rgba(104,133,121,.14); }
+.v2-draft-list { display: grid; gap: 4px; }
+.v2-draft-list:empty { display: none; }
+.v2-draft-row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 5px 7px; border-radius: 6px; background: rgba(255,255,255,.35); font-size: 12px; }
+
+/* ---------- 成品库（H14 / H20 / H24） ---------- */
+.v2-library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; padding: 0; border-radius: 10px; }
+.v2-library-card { display: grid; gap: 7px; padding: 8px; min-width: 0; }
+.v2-library-figure { margin: 0; overflow: hidden; border-radius: 7px; background: #e4e5da; }
+.v2-library-figure .v2-art { aspect-ratio: 4 / 3; }
+.v2-library-badges { gap: 5px; }
+.v2-library-badges .badge { font-size: 11px; }
+.v2-library-spec summary { cursor: pointer; font-size: 12px; }
+.v2-library-spec pre { max-height: 180px; overflow: auto; white-space: pre-wrap; font-size: 11px; }
+.v2-library-actions { gap: 6px; }
+.v2-library-path { margin: 0; font-size: 10px; overflow-wrap: anywhere; }
+.v2-export-row { margin-top: 6px; }
+.v2-library-grid.is-timeline { grid-template-columns: 1fr; }
+.v2-library-grid.is-timeline .v2-library-grid-inner { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.v2-timeline-day h3 { margin: 0 0 8px; font-size: 13px; color: var(--v2-muted); font-weight: 600; }
+.v2-timeline-day + .v2-timeline-day { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--v2-line); }
+.v2-library-grid.v2-darkroom .v2-library-card { background: #232927; border-color: #46504a; color: #e8e3d7; }
+.v2-library-grid.v2-darkroom .v2-library-figure { background: #101412; }
+.v2-library-grid.v2-darkroom .v2-timeline-day h3 { color: #b7a780; }
+.v2-library-grid.v2-darkroom .v2-timeline-day + .v2-timeline-day { border-color: #46504a; }
+.v2-library-grid.v2-darkroom .v2-empty { background: #1c2220; border-color: #46504a; color: #a9aca4; }
+.v2-library-grid.v2-darkroom .badge-ok { color: #9fd1ad; }
+
+/* ---------- 命令面板（H18） ---------- */
+.v2-palette-list { display: grid; gap: 6px; max-height: 360px; overflow: auto; margin-top: 10px; }
+.v2-palette-row { justify-content: flex-start; gap: 10px; text-align: left; }
+.v2-palette-row[aria-selected="true"] { border-color: var(--v2-red, #a84b3b); background: rgba(168,75,59,.08); }
+
+/* ---------- 配方卡（H6） ---------- */
+.rcp-world-thumb figcaption { letter-spacing: .02em; }
+
+@media (max-width: 1180px) {
+  .v2-workbench { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .v2-workbench > aside:last-child { grid-column: 1 / -1; position: static; max-height: none; }
+  .v2-workbench > aside:last-child .v2-stack { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
+@media (max-width: 900px) {
+  .v2-atlas-layout { grid-template-columns: 1fr; }
+  .v2-atlas-nav { position: static; max-height: none; }
+  .v2-workbench { grid-template-columns: 1fr; }
+  .v2-workbench > * { position: static; max-height: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-atlas-card:hover { box-shadow: var(--shadow, 0 6px 24px rgba(34,27,20,.08)); }
+  .v2-library-figure .v2-art, .v2-atlas-figure img { transition: transform .35s ease; }
+  .v2-library-card:hover .v2-library-figure .v2-art, .v2-atlas-card:hover .v2-atlas-figure img { transform: scale(1.025); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-page .v2-atlas-card, .v2-page .v2-library-card, .v2-page .v2-palette-row { transition: none; }
+}

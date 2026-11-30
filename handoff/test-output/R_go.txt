@@ -1,0 +1,51 @@
+vet_exit=0
+?   	github.com/hbh27867/zmf-creation-center/client/cmd/zmf	[no test files]
+?   	github.com/hbh27867/zmf-creation-center/client/cmd/zmf-ab-dryrun	[no test files]
+?   	github.com/hbh27867/zmf-creation-center/client/cmd/zmf-catalog-import	[no test files]
+?   	github.com/hbh27867/zmf-creation-center/client/cmd/zmf-catalog-transform	[no test files]
+ok  	github.com/hbh27867/zmf-creation-center/client/extensions	0.877s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/appdir	0.941s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/desktop	0.730s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/dshbridge	1.596s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/galleries	1.258s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/h3	1.516s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/harnesses	1.038s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/importbatch	1.588s
+?   	github.com/hbh27867/zmf-creation-center/client/internal/importbatch/cmd/zmf-import	[no test files]
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/jobs	4.949s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/localpath	0.454s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/netutil	1.255s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/nightrun	1.856s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/obsidian	1.759s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/plugins	2.861s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/profile	0.555s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/prompt	0.469s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/providers	1.466s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/resources	1.608s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/secrets	0.528s
+--- FAIL: TestV2SeriesH3AndNightRunIntegration (0.07s)
+    v2_integration_test.go:217: create mock clip failed: 422 {"code":"h3_primary_required","error":"H3 只接受人工主选图片"}
+FAIL
+FAIL	github.com/hbh27867/zmf-creation-center/client/internal/server	29.044s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/settings	0.630s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/site	2.363s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/skills	1.451s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/store	11.009s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/telemetry	1.057s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/updater	1.625s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/ziputil	0.516s
+--- FAIL: TestSlotAndReasonAssetsMatchContracts (0.00s)
+    assets_test.go:150: reason map has 16 entries
+FAIL
+FAIL	github.com/hbh27867/zmf-creation-center/client/internal/zmf/catalog	6.958s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/comfy	1.087s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/compile	0.503s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/profile	0.481s
+?   	github.com/hbh27867/zmf-creation-center/client/internal/zmf/resolve	[no test files]
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/spec	0.490s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/workflow	0.813s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmfseries	0.715s
+?   	github.com/hbh27867/zmf-creation-center/client/tools/signsums	[no test files]
+?   	github.com/hbh27867/zmf-creation-center/client/web	[no test files]
+FAIL
+test_exit=1

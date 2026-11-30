@@ -1,0 +1,688 @@
+{
+  "oracle_sha256": "4f801e00e4b8e02ac50f04a55bfcaa6ae38c13f9d1b4931a697414505329d5a8",
+  "config_sha256": "1ed0f569fee16c2afb6fa970042f165e17e8e104b8f9e77cabce52afe19055fa",
+  "hub": {
+    "STYLES": [
+      {
+        "number": "ST-TEST",
+        "traits": "工笔线条；平面色块；创作备注：不使用"
+      }
+    ],
+    "COLORS": [
+      {
+        "id": "C-TEST",
+        "name_zh": "测试青金"
+      }
+    ],
+    "LAYOUTS": [
+      {
+        "id": "L-TEST",
+        "mechanism": "主体居左，右侧留白，远景沿中轴收敛"
+      }
+    ],
+    "SCENES": [
+      {
+        "id": "R-TEST"
+      }
+    ],
+    "LAMP": {
+      "C-TEST": [
+        "左侧暖光",
+        "冷色环境漫射",
+        "暗部占三成"
+      ]
+    },
+    "COMPGUIDE": {
+      "L-TEST": "主体居左，右侧留白"
+    },
+    "RECIPES": [
+      {
+        "id": "R-TEST",
+        "series": "测试主题",
+        "style": "ST-TEST",
+        "color": "C-TEST",
+        "layout": "L-TEST",
+        "title": "青衣女子",
+        "source": "BV1TEST00001/s00",
+        "sources": [
+          "BV1TEST00001/s00"
+        ],
+        "auto": true
+      }
+    ],
+    "POOL_REVISION": "abcdef0123456789",
+    "EXTRA": {
+      "text": "<tag>& ",
+      "floats": [
+        1.0,
+        1e+20,
+        1e-05
+      ]
+    }
+  },
+  "profile": {
+    "model": "MOSS",
+    "steps": 4,
+    "cfg": 1.0
+  },
+  "compile_cases": [
+    {
+      "name": "natural_default",
+      "input": {
+        "theme_id": "测试主题",
+        "hero_subject": "青衣女子",
+        "hero_appearance": "月白襦裙，手持白玉盏",
+        "hero_action": "倚栏望月",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "白玉盏沿边缘泛起一圈金色微光",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ]
+      },
+      "output_mode": null,
+      "error": {
+        "message": "预算冲突：最短候选 119 字，主体 27.7%，环境 0.0%；要求主体≥40%、环境≤20%、总长≤420",
+        "code": "budget_conflict",
+        "field": "hero_appearance",
+        "source_ids": [
+          "BV1TEST00001/s00"
+        ]
+      }
+    },
+    {
+      "name": "natural_nfkc",
+      "input": {
+        "theme_id": "测试主题",
+        "hero_subject": "　青衣　女子　",
+        "hero_appearance": "月白襦裙，　手持白玉盏",
+        "hero_action": "倚栏望月",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "白玉盏沿边缘泛起一圈金色微光",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ]
+      },
+      "output_mode": null,
+      "error": {
+        "message": "预算冲突：最短候选 119 字，主体 27.7%，环境 0.0%；要求主体≥40%、环境≤20%、总长≤420",
+        "code": "budget_conflict",
+        "field": "hero_appearance",
+        "source_ids": [
+          "BV1TEST00001/s00"
+        ]
+      }
+    },
+    {
+      "name": "natural_conditions",
+      "input": {
+        "theme_id": "测试主题",
+        "hero_subject": "青衣女子",
+        "hero_appearance": "月白襦裙，手持白玉盏",
+        "hero_action": "倚栏望月",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "白玉盏沿边缘泛起一圈金色微光",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [
+          "远处宫灯",
+          "薄雾"
+        ],
+        "conditional_avoid": [
+          "人物轮廓保持完整",
+          "衣纹层次清晰"
+        ],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ]
+      },
+      "output_mode": null,
+      "error": {
+        "message": "预算冲突：最短候选 135 字，主体 24.4%，环境 0.0%；要求主体≥40%、环境≤20%、总长≤420",
+        "code": "budget_conflict",
+        "field": "hero_appearance",
+        "source_ids": [
+          "BV1TEST00001/s00"
+        ]
+      }
+    },
+    {
+      "name": "bbox_group",
+      "input": {
+        "theme_id": "测试主题",
+        "hero_subject": "双人",
+        "hero_appearance": "月白襦裙，手持白玉盏",
+        "hero_action": "倚栏望月",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 55,
+        "focal_position": "right_bottom",
+        "visual_hook": "白玉盏沿边缘泛起一圈金色微光",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [
+          "远处宫灯",
+          "薄雾"
+        ],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ],
+        "output_mode": "bbox"
+      },
+      "output_mode": "bbox",
+      "error": {
+        "message": "bbox JSON 超过总长预算",
+        "code": "budget_conflict",
+        "field": "output_mode",
+        "source_ids": [
+          "BV1TEST00001/s00"
+        ]
+      }
+    },
+    {
+      "name": "negative_semantics",
+      "input": {
+        "theme_id": "测试主题",
+        "hero_subject": "青衣女子",
+        "hero_appearance": "月白襦裙，手持白玉盏",
+        "hero_action": "不要走动",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "白玉盏沿边缘泛起一圈金色微光",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ]
+      },
+      "output_mode": null,
+      "error": {
+        "message": "hero_action 含否定语义，请改写为正向肯定句",
+        "code": "invalid_spec",
+        "field": null,
+        "source_ids": []
+      }
+    },
+    {
+      "name": "missing_field",
+      "input": {
+        "theme_id": "测试主题",
+        "hero_subject": "青衣女子",
+        "hero_action": "倚栏望月",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "白玉盏沿边缘泛起一圈金色微光",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ]
+      },
+      "output_mode": null,
+      "error": {
+        "message": "WallpaperSpec 缺字段：hero_appearance",
+        "code": "missing_fields",
+        "field": "hero_appearance",
+        "source_ids": []
+      }
+    },
+    {
+      "name": "bad_pool",
+      "input": {
+        "theme_id": "测试主题",
+        "hero_subject": "青衣女子",
+        "hero_appearance": "月白襦裙，手持白玉盏",
+        "hero_action": "倚栏望月",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "白玉盏沿边缘泛起一圈金色微光",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "wrong",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ]
+      },
+      "output_mode": null,
+      "error": {
+        "message": "pool_revision 与当前配置不一致",
+        "code": "invalid_spec",
+        "field": "pool_revision",
+        "source_ids": []
+      }
+    },
+    {
+      "name": "budget_conflict",
+      "input": {
+        "theme_id": "测试主题",
+        "hero_subject": "山",
+        "hero_appearance": "山",
+        "hero_action": "静立",
+        "hero_relation": "山与山",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "山",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [
+          "远山",
+          "远山",
+          "远山"
+        ],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ]
+      },
+      "output_mode": null,
+      "error": {
+        "message": "supporting_environment 不能重复",
+        "code": "invalid_spec",
+        "field": "supporting_environment",
+        "source_ids": []
+      }
+    }
+  ],
+  "request_cases": [
+    {
+      "name": "request_spec",
+      "input": {
+        "spec": {
+          "theme_id": "测试主题",
+          "hero_subject": "青衣女子",
+          "hero_appearance": "月白襦裙，手持白玉盏",
+          "hero_action": "倚栏望月",
+          "hero_relation": "主体与月色形成稳定重心",
+          "focal_scale": 62.5,
+          "focal_position": "left",
+          "visual_hook": "白玉盏沿边缘泛起一圈金色微光",
+          "layout_id": "L-TEST",
+          "color_id": "C-TEST",
+          "lamp": null,
+          "style_id": "ST-TEST",
+          "quiet_zone": "right",
+          "supporting_environment": [],
+          "conditional_avoid": [],
+          "recipe_id": "R-TEST",
+          "pool_revision": "abcdef0123456789",
+          "compiler_version": "ZMF-WPS-2.0.1",
+          "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+          "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+          "source_asset_ids": [
+            "BV1TEST00001/s00"
+          ]
+        }
+      },
+      "error": {
+        "message": "预算冲突：最短候选 119 字，主体 27.7%，环境 0.0%；要求主体≥40%、环境≤20%、总长≤420",
+        "code": "budget_conflict",
+        "field": "hero_appearance",
+        "source_ids": [
+          "BV1TEST00001/s00"
+        ]
+      }
+    },
+    {
+      "name": "request_legacy_rejected",
+      "input": {
+        "prompt": "旧提示词",
+        "legacy_prompt": true
+      },
+      "error": {
+        "message": "legacy_prompt 旁路已关闭；旧文本必须先迁移为 WallpaperSpec",
+        "code": "migration_review_required",
+        "field": "legacy_prompt",
+        "source_ids": []
+      }
+    },
+    {
+      "name": "request_migration_required",
+      "input": {
+        "prompt": "旧提示词",
+        "recipe": "R-TEST"
+      },
+      "error": {
+        "message": "旧文本缺少结构化字段，标记 migration_review_required：hero_subject, hero_action, hero_relation, visual_hook",
+        "code": "migration_review_required",
+        "field": "hero_subject",
+        "source_ids": [
+          "BV1TEST00001/s00"
+        ]
+      }
+    },
+    {
+      "name": "request_recipe",
+      "input": {
+        "prompt": "月下凭栏的佳人",
+        "recipe": "R-TEST",
+        "hero_subject": "青衣女子",
+        "hero_action": "倚栏望月",
+        "hero_relation": "主体与月色形成稳定重心",
+        "visual_hook": "白玉盏微光"
+      },
+      "error": {
+        "message": "预算冲突：最短候选 105 字，主体 28.6%，环境 0.0%；要求主体≥40%、环境≤20%、总长≤420",
+        "code": "budget_conflict",
+        "field": "hero_appearance",
+        "source_ids": [
+          "BV1TEST00001/s00"
+        ]
+      }
+    }
+  ],
+  "dedup": {
+    "input": [
+      {
+        "theme_id": "测试主题",
+        "hero_subject": "青衣女子",
+        "hero_appearance": "月白襦裙，手持白玉盏",
+        "hero_action": "静立",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "相同钩子",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ],
+        "id": "row-0"
+      },
+      {
+        "theme_id": "测试主题",
+        "hero_subject": "青衣女子",
+        "hero_appearance": "月白襦裙，手持白玉盏",
+        "hero_action": "静立",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "相同钩子",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ],
+        "id": "row-1"
+      },
+      {
+        "theme_id": "测试主题",
+        "hero_subject": "青衣女子",
+        "hero_appearance": "月白襦裙，手持白玉盏",
+        "hero_action": "静立",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "钩子2",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ],
+        "id": "row-2"
+      },
+      {
+        "theme_id": "测试主题",
+        "hero_subject": "青衣女子",
+        "hero_appearance": "月白襦裙，手持白玉盏",
+        "hero_action": "静立",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "钩子3",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00001/s00"
+        ],
+        "id": "row-3"
+      },
+      {
+        "theme_id": "测试主题",
+        "hero_subject": "青衣女子",
+        "hero_appearance": "月白襦裙，手持白玉盏",
+        "hero_action": "凭栏",
+        "hero_relation": "主体与月色形成稳定重心",
+        "focal_scale": 62.5,
+        "focal_position": "left",
+        "visual_hook": "钩子4",
+        "layout_id": "L-TEST",
+        "color_id": "C-TEST",
+        "lamp": null,
+        "style_id": "ST-TEST",
+        "quiet_zone": "right",
+        "supporting_environment": [],
+        "conditional_avoid": [],
+        "recipe_id": "R-TEST",
+        "pool_revision": "abcdef0123456789",
+        "compiler_version": "ZMF-WPS-2.0.1",
+        "model_profile_hash": "c96d5d41bb3806913e0ab766b6e445477081edfebd1a0f3f165c0316ca80ca9f",
+        "source_data_hash": "7bc4f6dac265c284303bcc9f705e48830763f3702b507a30ca6112c4a60bbe88",
+        "source_asset_ids": [
+          "BV1TEST00002/s00"
+        ],
+        "id": "row-4"
+      }
+    ],
+    "expected": {
+      "accepted": 0,
+      "rejected": [
+        {
+          "index": 0,
+          "id": "row-0",
+          "reasons": [
+            "同主体动作关系超过 3 次",
+            "同主题超过 2 条",
+            "语义签名重复"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "row-1",
+          "reasons": [
+            "分支变化不足 2 项",
+            "同主体动作关系超过 3 次",
+            "同主题超过 2 条",
+            "语义签名重复"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "row-2",
+          "reasons": [
+            "分支变化不足 2 项",
+            "同主体动作关系超过 3 次",
+            "同主题超过 2 条"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "row-3",
+          "reasons": [
+            "分支变化不足 2 项",
+            "同主体动作关系超过 3 次",
+            "同主题超过 2 条"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "row-4",
+          "reasons": [
+            "同主题超过 2 条"
+          ]
+        }
+      ],
+      "theme_counts": {
+        "测试主题": 5
+      },
+      "source_counts": {
+        "BV1TEST00001/s00": 4,
+        "BV1TEST00002/s00": 1
+      },
+      "action_counts": {
+        "[\"青衣女子\",\"静立\",\"主体与月色形成稳定重心\"]": 4,
+        "[\"青衣女子\",\"凭栏\",\"主体与月色形成稳定重心\"]": 1
+      }
+    }
+  },
+  "canonical": {
+    "input": {
+      "text": "<tag>& ",
+      "floats": [
+        1.0,
+        1e+20,
+        1e-05
+      ]
+    },
+    "expected": "{\"floats\":[1.0,1e+20,1e-05],\"text\":\"<tag>& \"}"
+  },
+  "active_catalog": {
+    "denied": [
+      "BV1TEST00001/s00"
+    ],
+    "revision_canonical": "[{\"COLORS\": [{\"id\": \"C-TEST\", \"name_zh\": \"\\u6d4b\\u8bd5\\u9752\\u91d1\"}], \"COMPGUIDE\": {\"L-TEST\": \"\\u4e3b\\u4f53\\u5c45\\u5de6\\uff0c\\u53f3\\u4fa7\\u7559\\u767d\"}, \"EXTRA\": {\"floats\": [1.0, 1e+20, 1e-05], \"text\": \"<tag>&\\u2028\"}, \"LAMP\": {\"C-TEST\": [\"\\u5de6\\u4fa7\\u6696\\u5149\", \"\\u51b7\\u8272\\u73af\\u5883\\u6f2b\\u5c04\", \"\\u6697\\u90e8\\u5360\\u4e09\\u6210\"]}, \"LAYOUTS\": [{\"id\": \"L-TEST\", \"mechanism\": \"\\u4e3b\\u4f53\\u5c45\\u5de6\\uff0c\\u53f3\\u4fa7\\u7559\\u767d\\uff0c\\u8fdc\\u666f\\u6cbf\\u4e2d\\u8f74\\u6536\\u655b\"}], \"POOL_REVISION\": \"abcdef0123456789\", \"RECIPES\": [{\"auto\": true, \"color\": \"C-TEST\", \"id\": \"R-TEST\", \"layout\": \"L-TEST\", \"series\": \"\\u6d4b\\u8bd5\\u4e3b\\u9898\", \"source\": \"BV1TEST00001/s00\", \"sources\": [\"BV1TEST00001/s00\"], \"style\": \"ST-TEST\", \"title\": \"\\u9752\\u8863\\u5973\\u5b50\"}], \"SCENES\": [{\"id\": \"R-TEST\"}], \"STYLES\": [{\"number\": \"ST-TEST\", \"traits\": \"\\u5de5\\u7b14\\u7ebf\\u6761\\uff1b\\u5e73\\u9762\\u8272\\u5757\\uff1b\\u521b\\u4f5c\\u5907\\u6ce8\\uff1a\\u4e0d\\u4f7f\\u7528\"}]}, [\"BV1TEST00001/s00\"]]",
+    "expected": {
+      "STYLES": [],
+      "COLORS": [],
+      "LAYOUTS": [],
+      "SCENES": [],
+      "LAMP": {},
+      "COMPGUIDE": {},
+      "RECIPES": [],
+      "POOL_REVISION": "481d651509cdcd9e",
+      "EXTRA": {
+        "text": "<tag>& ",
+        "floats": [
+          1.0,
+          1e+20,
+          1e-05
+        ]
+      },
+      "EXCLUDED_COUNT": 1
+    }
+  }
+}

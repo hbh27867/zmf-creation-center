@@ -1,0 +1,17 @@
+{
+  "positive": { "node": "76", "field": "value" },
+  "negative": { "node": "26", "field": "text" },
+  "seeds": [
+    { "node": "16", "field": "seed", "pass": "moss_base" },
+    { "node": "276", "field": "noise_seed", "pass": "krea2_refine" }
+  ],
+  "filenamePrefix": [
+    { "node": "437", "field": "filename_prefix", "optional": true },
+    { "node": "407", "field": "filename_prefix", "optional": true }
+  ],
+  "outputs": [
+    { "node": "437", "pass": "moss_base" },
+    { "node": "407", "pass": "krea2_refine" }
+  ],
+  "nativePixels": 1050624
+}
