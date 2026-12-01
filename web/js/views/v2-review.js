@@ -1,5 +1,6 @@
 import { api, el, localImg } from "../api.js";
-import { art, empty, errorPanel, field, pageShell, runButton, section } from "./v2-ui.js";
+import { art, empty, errorPanel, field, pageShell, section } from "./v2-ui.js";
+import { t } from "../zmf-labels.js";
 import { openAbSummaryModal } from "./v2-ab-summary.js";
 
 export const REVIEW_ANNOTATION_REASONS = [
@@ -28,7 +29,7 @@ export function imagePoint(event, rect) {
 export function annotationAvailability({ source, run, broken } = {}) {
   if (!source) return { canAnnotate: false, code: "no_image", reason: "暂无本地大图，无法批注。" };
   if (broken) return { canAnnotate: false, code: "image_missing", reason: "本地图片已缺失或不可读，禁止批注。" };
-  if (!run) return { canAnnotate: false, code: "no_mapping", reason: "该候选没有可验证的 evidence 映射，禁止写入批注。" };
+  if (!run) return { canAnnotate: false, code: "no_mapping", reason: "该候选没有可验证的依据映射，禁止写入批注。" };
   return { canAnnotate: true, code: "", reason: "" };
 }
 
@@ -48,7 +49,7 @@ export function timelineGroups(runs) {
 const PAGE_SIZE = 24;
 export const REVIEW_COHORTS = [["main", "主线"], ["probe", "小样"], ["portrait", "竖版"]];
 export const REVIEW_CONSISTENCY = [
-  ["style", "画法"], ["dominant_color", "主导色"], ["light_direction", "主光方向"],
+  ["style", "画风"], ["dominant_color", "光色"], ["light_direction", "主光方向"],
   ["costume_color", "服饰色系"], ["era_artifacts", "时代器物"],
 ];
 export const REVIEW_MOTION = [
@@ -56,6 +57,7 @@ export const REVIEW_MOTION = [
   ["pose_motion", "姿态运动"], ["edge_safety", "边缘安全"],
 ];
 const VERDICTS = { "1": "selected", "2": "backup", "3": "rejected", "4": "null" };
+const VERDICT_LABEL = { selected: "入选", backup: "备选", rejected: "淘汰", null: "暂不归类" };
 
 export function safeText(value, fallback = "—") {
   if (value === null || value === undefined) return fallback;
@@ -73,13 +75,11 @@ function imageOf(item) {
   const source = safeText(c.file || c.image_url || c.image, "");
   return source || (c.image_id ? localImg(c.image_id) : "");
 }
-function referenceImageOf(item) {
-  return safeText(item?.reference_image, "") || (item?.reference_image_id ? localImg(item.reference_image_id) : "");
-}
 function slotLabel(item) {
-  return `${String(item?.slot?.slot_no ?? "").padStart(2, "0")} · ${safeText(item?.slot?.role, "未命名槽位")}`;
+  return `${String(item?.slot?.slot_no ?? "").padStart(2, "0")} · ${safeText(item?.slot?.role, "未命名题目")}`;
 }
 function trim(value) { return safeText(value, "").trim(); }
+function verdictLabel(verdict) { return VERDICT_LABEL[verdict] || t(verdict) || "待审"; }
 
 // Pre-label responses already strip derivation identifiers on the server
 // (blindZMFSpec). The blind review screen additionally refuses to print any
@@ -95,7 +95,7 @@ export function blindText(value) {
 
 export function blindQueueLabel(item, index = 0) {
   const slotNo = String(item?.slot?.slot_no ?? "").padStart(2, "0");
-  return `盲审候选 ${index + 1} · 槽位 ${slotNo || "—"} · ${blindText(item?.slot?.role) || "未命名槽位"}`;
+  return `候选 ${index + 1} · 第 ${slotNo || "—"} 格 · ${blindText(item?.slot?.role) || "未命名题目"}`;
 }
 
 // The only pre-save metadata surface on this page. Unrevealed items render a
@@ -105,7 +105,7 @@ export function reviewDetailModel(item, { revealed = false } = {}) {
   if (!item) return { lines: [], constraints: "", prompt: "" };
   if (!revealed) {
     return {
-      lines: [{ text: "盲审中：队列只用预标注响应渲染。保存人工判定后按 Tab 揭晓系列、槽位与编译后提示词（只读）。", muted: true }],
+      lines: [{ text: "盲审中：队列只用预标注响应渲染。保存人工判定后按 Tab 揭晓系列、格号与提示词（只读）。", muted: true }],
       constraints: "",
       prompt: "",
     };
@@ -113,16 +113,16 @@ export function reviewDetailModel(item, { revealed = false } = {}) {
   const prompt = safeText(item.slot?.compiled_prompt || item.candidate?.compiled_prompt, "");
   const constraints = item.slot?.constraints != null && item.slot.constraints !== "" ? safeJSON(item.slot.constraints) : "";
   return {
-    lines: [{ text: `系列：${safeText(item.series_name)}` }, { text: `槽位：${slotLabel(item)}` }],
+    lines: [{ text: `系列：${safeText(item.series_name)}` }, { text: `第 ${slotLabel(item)} 格` }],
     constraints,
-    prompt: prompt ? safeJSON(prompt) : "队列响应未包含编译后提示词；此处留空，不伪造提示词。",
+    prompt: prompt ? safeJSON(prompt) : "队列响应未包含提示词；此处留空，不伪造提示词。",
   };
 }
 
 export function buildReviewPayload(item, form = {}) {
   const candidateID = trim(item?.candidate?.id);
   const slotID = trim(item?.slot?.id || item?.candidate?.slot_id);
-  if (!candidateID || !slotID) throw new Error("候选或槽位数据不完整");
+  if (!candidateID || !slotID) throw new Error("候选或格号数据不完整");
   const base = { candidate_id: candidateID, slot_id: slotID };
   if (form.undo === true) return { ...base, triage_pass: item.candidate.triage_pass === true, undo: true };
   if (form.triage === true) return { ...base, triage_pass: true };
@@ -136,7 +136,7 @@ export function buildReviewPayload(item, form = {}) {
   }
   if (verdict === "null") {
     payload.null_note = trim(form.null_note);
-    if (!payload.null_note) throw new Error("判为 null 必须填写 null_note");
+    if (!payload.null_note) throw new Error("暂不归类必须填写备注");
   }
   if (["selected", "backup"].includes(verdict)) {
     for (const group of ["consistency", "motion"]) {
@@ -145,8 +145,8 @@ export function buildReviewPayload(item, form = {}) {
       payload[group] = definitions.map(([key, label]) => {
         const status = source[key]?.status;
         const reason = trim(source[key]?.reason);
-        if (!["pass", "fail"].includes(status)) throw new Error(`${label}必须选择 pass 或 fail`);
-        if (status === "fail" && !reason) throw new Error(`${label}失败时必须填写原因`);
+        if (!["pass", "fail"].includes(status)) throw new Error(`${label}必须勾选通过或不通过`);
+        if (status === "fail" && !reason) throw new Error(`${label}不通过时必须填写原因`);
         return { key, status, reason };
       });
     }
@@ -197,7 +197,7 @@ export function createReviewController(options = {}) {
 
   function blankDraft() {
     return {
-      reject_reasons: [""], unattributed: false, null_note: "",
+      reject_reasons: [], unattributed: false, null_note: "",
       consistency: Object.fromEntries(REVIEW_CONSISTENCY.map(([key]) => [key, { status: "", reason: "" }])),
       motion: Object.fromEntries(REVIEW_MOTION.map(([key]) => [key, { status: "", reason: "" }])),
     };
@@ -237,7 +237,7 @@ export function createReviewController(options = {}) {
     const result = await request("POST", `/api/zmf/series/${encodeURIComponent(item.series_id)}/review`, payload);
     revealed.add(item.candidate.id);
     warning = [...(Array.isArray(result?.warnings) ? result.warnings : []), ...(result?.auto_degraded ? [result.auto_degraded.reason] : [])].map((entry) => typeof entry === "string" ? entry : safeJSON(entry)).filter(Boolean).join("\n");
-    notice = payload.undo ? "已撤销上一次晨审" : payload.verdict ? `已保存：${payload.verdict}` : "快筛已通过";
+    notice = payload.undo ? "已撤销上一次审图" : payload.verdict ? `已保存：${verdictLabel(payload.verdict)}` : "初筛已通过";
     await load(mode);
     draft = blankDraft();
     draftKey = "1";
@@ -245,7 +245,7 @@ export function createReviewController(options = {}) {
   }
   async function loadSample() {
     batchId = trim(batchId);
-    if (!batchId) throw new Error("请输入 batch_id");
+    if (!batchId) throw new Error("请输入批次编号");
     sample = sanitizeSampleResponse(await request("GET", `/api/zmf/review/sample?${new URLSearchParams({ batch_id: batchId })}`));
     return sample;
   }
@@ -257,7 +257,7 @@ export function createReviewController(options = {}) {
     return report;
   }
   async function exportBatch() {
-    if (!batchId) throw new Error("请输入 batch_id");
+    if (!batchId) throw new Error("请输入批次编号");
     const result = await request("POST", "/api/zmf/review/export", { batch_id: batchId });
     notice = result?.path ? `台账已导出：${result.path}` : "台账已导出";
     return result;
@@ -287,14 +287,35 @@ export function createReviewController(options = {}) {
   };
 }
 
+function reasonChips(selected, onToggle) {
+  return el("div", { class: "v2-check-grid" }, ...REVIEW_ANNOTATION_REASONS.map((reason) => {
+    const on = selected.includes(reason);
+    return el("button", {
+      type: "button",
+      class: "pill-btn" + (on ? " pill-accent" : ""),
+      "aria-pressed": String(on),
+      onClick: () => onToggle(reason),
+    }, reason);
+  }));
+}
+
 export async function renderReview(container, ctx, params = {}) {
   let darkroom = reviewDarkroomDefault(typeof sessionStorage === "undefined" ? null : sessionStorage);
-  const root = pageShell(container, "晨审台", "主线 / 小样 / 竖版队列。先快筛，再人工四态终审；批注只落 evidence，不送模型。", [
+  const root = pageShell(container, "审图", "看昨晚的图，标入选、备选、淘汰", [
     el("button", { type: "button", class: "btn", onClick: () => openAbSummaryModal() }, "对照小结 →"),
-    el("button", { type: "button", class: "btn", onClick: () => ctx.go("compare", { seriesId: params.seriesId }) }, "同 Spec 换风格 →"),
-    el("button", { type: "button", class: "btn", onClick: () => ctx.go("nodes", { seriesId: params.seriesId }) }, "节点编排 →"),
-    el("button", { type: "button", class: "btn", onClick: () => ctx.go("assemble", { seriesId: params.seriesId }) }, "去系列组装 →"),
-  ]);
+    el("button", { type: "button", class: "btn", onClick: () => ctx.go("compare", { seriesId: params.seriesId }) }, "同题换画风 →"),
+    el("button", { type: "button", class: "btn", onClick: () => ctx.go("nodes", { seriesId: params.seriesId }) }, "批量编排 →"),
+    el("button", { type: "button", class: "btn", onClick: () => ctx.go("assemble", { seriesId: params.seriesId }) }, "去排 15 格 →"),
+  ], {
+    howto: [
+      "初筛：粗看，像的就按空格，不用想理由。",
+      "细审：同一格的图排一起，挑最好的按 1，备用按 2，其余按 3 并点一个原因。",
+      "按了 1 或 2 会弹两道检查，照实勾。",
+      "保存前你看不到它是旧配方还是新素材，这是故意的，保存后按 Tab 看。",
+      "审完点右上「去看明晚跑什么」。",
+    ],
+    helpKey: "review",
+  });
   root.classList.toggle("v2-darkroom", darkroom);
   const roomToggle = el("button", { type: "button", class: "btn", "aria-pressed": String(darkroom), onClick: () => {
     darkroom = !darkroom;
@@ -304,7 +325,7 @@ export async function renderReview(container, ctx, params = {}) {
     try { sessionStorage?.setItem(DARKROOM_STORAGE_KEY, darkroom ? "darkroom" : "paper"); } catch { /* storage is optional */ }
   } }, darkroom ? "暗房 · 切到宣纸" : "宣纸 · 切到暗房");
   root.querySelector(".v2-page-head > .row")?.prepend(roomToggle);
-  const host = el("div", { class: "v2-stack" }, el("div", { class: "v2-loading" }, "正在读取晨审队列…"));
+  const host = el("div", { class: "v2-stack" }, el("div", { class: "v2-loading" }, "正在读取待审队列…"));
   root.appendChild(host);
   let cohort = REVIEW_COHORTS.some(([key]) => key === params.cohort) ? params.cohort : "main";
   let controller;
@@ -325,7 +346,7 @@ export async function renderReview(container, ctx, params = {}) {
       await Promise.all([controller.load(), controller.loadAuxiliary()]);
       await loadTimeline();
       if (controller.selected()) void ensureAnnotations(controller.selected()).catch(() => {});
-    } catch (cause) { error = cause?.message || "晨审队列读取失败"; }
+    } catch (cause) { error = cause?.message || "待审队列读取失败"; }
     if (root.isConnected) paint();
   }
   function showError(cause) {
@@ -388,7 +409,7 @@ export async function renderReview(container, ctx, params = {}) {
     // Keep run so the next save on the same candidate stays enabled.
     annotationCache.set(item.candidate.id, { previous: result.annotations_json, annotations: result.annotations, loaded: true, run: entry.run });
     annotationDraft = reviewAnnotationDraft();
-    controller.notify("批注已保存到 evidence（未调用模型）");
+    controller.notify("批注已保存到依据记录（未调用模型）");
     paint();
   }
   function annotationPanel(item) {
@@ -397,12 +418,12 @@ export async function renderReview(container, ctx, params = {}) {
     const broken = brokenImages.has(item.candidate.id);
     const availability = annotationAvailability({ source, run: entry?.run, broken });
     const update = (patch) => { annotationDraft = { ...annotationDraft, ...patch }; paint(); };
-    const reasonOptions = REVIEW_ANNOTATION_REASONS.map((reason) => el("option", { value: reason, selected: annotationDraft.reason === reason }, reason));
-    const hero = source ? art(source, "晨审批注大图") : null;
+    const reasonChipsPanel = reasonChips([annotationDraft.reason], (reason) => update({ reason }));
+    const hero = source ? art(source, "审图批注大图") : null;
     hero?.addEventListener("error", () => { brokenImages.add(item.candidate.id); annotationDraft = reviewAnnotationDraft(annotationDraft.reason, annotationDraft.note); paint(); });
     return el("section", { class: "card v2-review-details" },
       el("h3", null, "图上批注"),
-      el("p", { class: "muted" }, "点击大图放置批注点；原因与自由备注仅存入 zmf_evidence.annotations JSON，不送任何模型。"),
+      el("p", { class: "muted" }, "点击大图放置批注点；原因与自由备注只存入本地依据记录，不送任何模型。"),
       !source ? empty(availability.reason) : broken ? el("div", { class: "v2-broken-card", role: "alert", "data-zmf-broken": "image" },
         el("strong", null, "本地图片文件已缺失或损坏"),
         el("span", { class: "muted" }, "ZMF 不做云端重拉。请从备份或回收站恢复该文件后重试；恢复前禁止在该图上批注。"),
@@ -416,16 +437,16 @@ export async function renderReview(container, ctx, params = {}) {
         ...(entry?.annotations || []).map((annotation, index) => el("span", { key: annotation.id, class: "v2-annotation-dot", title: `${annotation.reason} ${annotation.note || ""}`, style: { left: `${annotation.x * 100}%`, top: `${annotation.y * 100}%` }, "aria-label": `批注 ${index + 1}：${annotation.reason}` }, index + 1))
       ),
       el("div", { class: "v2-annotation-tools" },
-        el("label", { class: "field" }, el("span", null, "16 类原因"), el("select", { class: "select", value: annotationDraft.reason, onChange: (event) => update({ reason: event.target.value }) }, reasonOptions)),
+        el("label", { class: "field" }, el("span", null, "16 类批注原因"), reasonChipsPanel),
         el("label", { class: "field" }, el("span", null, "自由备注（不送模型）"), el("input", { class: "input", maxlength: "500", value: annotationDraft.note, placeholder: "例如：左手轮廓破损", onInput: (event) => update({ note: event.target.value }) }))
       ),
-      el("div", { class: "row" }, el("span", { class: "muted" }, annotationDraft.x === null ? "尚未选择位置" : `位置 ${(annotationDraft.x * 100).toFixed(1)}%, ${(annotationDraft.y * 100).toFixed(1)}%`), el("button", { type: "button", class: "btn btn-primary", disabled: !availability.canAnnotate, onClick: () => run(() => saveAnnotations(item), "批注已保存") }, "保存批注点")),
+      el("div", { class: "row" }, el("span", { class: "muted" }, annotationDraft.x === null ? "尚未选择位置" : `位置 ${(annotationDraft.x * 100).toFixed(1)}%, ${(annotationDraft.y * 100).toFixed(1)}%`), el("button", { type: "button", class: "btn", disabled: !availability.canAnnotate, onClick: () => run(() => saveAnnotations(item), "批注已保存") }, "保存批注点")),
       el("div", { class: "v2-annotation-list" }, ...(entry?.annotations || []).map((annotation, index) => el("span", { key: annotation.id, class: "v2-annotation-chip" }, `${index + 1}. ${annotation.reason}${annotation.note ? ` · ${annotation.note}` : ""}`))),
       !source || broken ? null : entry?.loaded ? null : el("p", { class: "muted" }, availability.canAnnotate ? "正在读取已存批注…" : availability.reason)
     );
   }
   function timelinePanel(item) {
-    if (!item) return empty("选择候选后查看同槽位版本时间线。");
+    if (!item) return empty("选择候选后查看同格版本时间线。");
     const groups = timelineGroups(timeline.filter((run) => run.slot_id === item.slot.id || !run.slot_id));
     const runKey = (run) => `${run.task_id}:${run.pass}`;
     const cards = groups.flatMap((group) => group.items).map((run) => el("button", { type: "button", key: runKey(run), class: "v2-timeline-card" + (pickedRuns.includes(runKey(run)) ? " is-picked" : ""), "aria-pressed": String(pickedRuns.includes(runKey(run))), onClick: () => {
@@ -434,7 +455,7 @@ export async function renderReview(container, ctx, params = {}) {
       paint();
     } }, run.image ? art(run.image, "重跑版本") : el("div", { class: "v2-image-missing" }, "暂无图片"), el("strong", null, run.created_at || "时间未知"), el("span", { class: "muted" }, `${blindText(run.scope)} · ${blindText(run.pass)}`), el("span", { class: "muted mono" }, blindText(run.task_id))));
     const picked = timeline.filter((run) => pickedRuns.includes(runKey(run)));
-    return el("section", { class: "card v2-review-details" }, el("h3", null, "同 slot · 同 Spec 版本时间线"), el("p", { class: "muted" }, "按重跑时间排列；点击最多 4 个版本并排对照，不改变任何判定。"),
+    return el("section", { class: "card v2-review-details" }, el("h3", null, "同格 · 同题版本时间线"), el("p", { class: "muted" }, "按重跑时间排列；点击最多 4 个版本并排对照，不改变任何判定。"),
       el("div", { class: "v2-timeline-grid" }, ...cards),
       picked.length ? el("div", { class: "v2-timeline-grid", style: { marginTop: "12px" } }, ...picked.map((run) => el("figure", { class: "v2-timeline-card" }, run.image ? art(run.image, "并排版本") : null, el("figcaption", null, el("strong", null, run.created_at), el("span", { class: "muted" }, `${blindText(run.task_id)} · ${blindText(run.spec_hash.slice(0, 12))}`))))) : null
     );
@@ -446,66 +467,66 @@ export async function renderReview(container, ctx, params = {}) {
     if (item) await loadTimeline();
     if (root.isConnected) paint();
   }
-  function quickCard(item) {
+  function quickCard(item, index) {
     const active = controller.state.selectedId === item.candidate?.id;
     return el("article", { class: "v2-candidate-card" + (active ? " is-active" : "") },
-      el("button", { type: "button", class: "v2-candidate-art", onClick: () => run(() => selectItem(item.candidate.id)), "aria-label": "选择候选图" },
-        imageOf(item) ? art(imageOf(item), "待快筛候选") : el("span", { class: "v2-image-missing" }, "暂无本地图片"),
-        el("span", { class: "v2-card-index" }, "快筛")
-      ),
-      el("div", { class: "v2-triage-actions" },
-        el("button", { type: "button", class: "btn btn-primary btn-sm", onClick: () => run(() => controller.save({ triage: true }), "快筛已通过") }, "Space · 通过快筛"),
-        el("button", { type: "button", class: "btn btn-sm", onClick: () => run(() => controller.save({ undo: true }), "已撤销") }, "撤销")
+      el("button", { type: "button", class: "v2-candidate-art", onClick: () => run(() => controller.save({ triage: true }), "初筛已通过"), "aria-label": "留下这张" },
+        imageOf(item) ? art(imageOf(item), "待初筛候选") : el("span", { class: "v2-image-missing" }, "暂无本地图片"),
+        el("span", { class: "v2-card-index" }, String(index + 1).padStart(2, "0"))
       )
     );
   }
-  function comparison() {
-    const item = controller.selected();
-    if (!item) return empty("没有已快筛通过的候选。");
-    const peers = controller.state.queue.items.filter((entry) => entry.slot?.id === item.slot?.id);
-    return el("div", null,
-      el("div", { class: "row v2-compare-reference" }, el("strong", null, "已选主图参考"), referenceImageOf(item) ? art(referenceImageOf(item), "已选主图参考") : el("span", { class: "muted" }, "该槽位暂无主图参考")),
-      el("div", { class: "v2-compare-grid" }, ...peers.map((peer, index) => el("article", { class: "v2-compare-card" + (peer.candidate.id === item.candidate.id ? " is-active" : "") },
-        el("header", null, el("strong", null, `候选 ${index + 1}`), el("button", { type: "button", class: "btn btn-sm", onClick: () => run(() => selectItem(peer.candidate.id)) }, "选择")),
-        imageOf(peer) ? art(imageOf(peer), `候选 ${safeText(peer.candidate.id)}`) : el("div", { class: "v2-image-missing" }, "暂无本地图片")
-      )))
+  function reasonGroup(definitions, group) {
+    const state = controller.state;
+    return el("fieldset", null, el("legend", null, group === "consistency" ? "一致性 5 项" : "可动性 5 项"),
+      ...definitions.map(([key, label]) => {
+        const value = state.draft[group][key];
+        const pass = value.status === "pass";
+        return el("div", { class: "v2-check-row" },
+          el("label", { class: "field" }, el("span", null, label),
+            el("label", { class: "v2-check" }, el("input", {
+              type: "checkbox", checked: pass,
+              "aria-label": label,
+              onChange: (event) => updateDraft({ [group]: { ...state.draft[group], [key]: { ...value, status: event.target.checked ? "pass" : "fail" } } }),
+            }), "通过")
+          ),
+          el("input", { class: "input", value: value.reason, placeholder: "不通过的原因（必填）", "aria-label": `${label}不通过原因`, onInput: (event) => updateDraft({ [group]: { ...state.draft[group], [key]: { ...value, reason: event.target.value } } }) })
+        );
+      })
     );
+  }
+  function updateDraft(patch) { controller.setDraft(patch); paint(); }
+  function toggleReason(reason) {
+    const current = controller.state.draft.reject_reasons || [];
+    const next = current.includes(reason) ? current.filter((entry) => entry !== reason) : [...current, reason];
+    updateDraft({ reject_reasons: next });
   }
   function verdictPanel(item) {
     const state = controller.state;
     const verdict = VERDICTS[state.draftKey];
-    const update = (patch) => { controller.setDraft(patch); paint(); };
-    const reasonGroup = (definitions, group) => el("fieldset", null, el("legend", null, group === "consistency" ? "一致性 5 项" : "可动性 5 项"),
-      ...definitions.map(([key, label]) => {
-        const value = state.draft[group][key];
-        return el("div", { class: "v2-check-row" },
-          el("label", { class: "field" }, el("span", null, label),
-            el("select", { class: "select select-sm", value: value.status, "aria-label": label, onChange: (event) => update({ [group]: { ...state.draft[group], [key]: { ...value, status: event.target.value } } }) },
-              el("option", { value: "pass" }, "pass · 通过"), el("option", { value: "fail" }, "fail · 失败"))),
-          el("input", { class: "input", value: value.reason, placeholder: "失败原因（fail 必填）", "aria-label": `${label}失败原因`, onInput: (event) => update({ [group]: { ...state.draft[group], [key]: { ...value, reason: event.target.value } } }) })
-        );
-      })
-    );
-    const actions = el("div", { class: "v2-verdict-actions", role: "group", "aria-label": "四态终审" },
-      ...Object.entries({ "1": "1 主选", "2": "2 备选", "3": "3 淘汰", "4": "4 null" }).map(([key, label]) => el("button", { type: "button", class: "pill-btn " + (state.draftKey === key ? "pill-accent" : ""), onClick: () => { controller.choose(key); paint(); } }, label)),
-      el("button", { type: "button", class: "btn btn-sm", onClick: () => run(() => controller.save({ undo: true }), "已撤销") }, "0 · 撤销")
+    const actions = el("div", { class: "v2-verdict-actions", role: "group", "aria-label": "判定按钮" },
+      ...Object.entries({ "1": "1 入选", "2": "2 备选", "3": "3 淘汰", "4": "4 暂不归类" }).map(([key, label]) => el("button", { type: "button", class: "pill-btn " + (state.draftKey === key ? "pill-accent" : ""), onClick: () => { controller.choose(key); paint(); } }, label)),
+      el("button", { type: "button", class: "btn btn-sm", onClick: () => run(() => controller.save({ undo: true }), "已撤销") }, "0 撤销")
     );
     return el("div", { class: "v2-review-inspector" },
       el("div", { class: "v2-inspector-head" }, imageOf(item) ? art(imageOf(item), "候选大图") : el("div", { class: "v2-image-missing" }, "暂无本地图片"),
-        el("div", null, el("strong", null, "当前候选"), el("span", { class: "muted" }, `当前判定：${safeText(item.candidate.verdict, "待审")}`), actions)),
-      verdict === "rejected" ? el("label", { class: "field" }, el("span", null, "淘汰原因（可多条，每行一条）"), el("textarea", { class: "input", rows: "3", value: state.draft.reject_reasons.join("\n"), onInput: (event) => update({ reject_reasons: event.target.value.split("\n") }) })) : null,
-      verdict === "rejected" ? el("label", { class: "v2-check" }, el("input", { type: "checkbox", checked: state.draft.unattributed, onChange: (event) => update({ unattributed: event.target.checked }) }), "显式标记：暂不归因（unattributed）") : null,
-      verdict === "null" ? el("label", { class: "field" }, el("span", null, "null_note（必填）"), el("textarea", { class: "input", rows: "3", value: state.draft.null_note, onInput: (event) => update({ null_note: event.target.value }) })) : null,
+        el("div", null, el("strong", null, "当前候选"), el("span", { class: "muted" }, `当前判定：${verdictLabel(safeText(item.candidate.verdict, ""))}`), actions)),
+      verdict === "rejected" ? el("div", { class: "col" },
+        el("span", { class: "field" }, el("span", null, "淘汰原因（可多选）")),
+        reasonChips(state.draft.reject_reasons || [], toggleReason),
+        el("label", { class: "v2-check" }, el("input", { type: "checkbox", checked: state.draft.unattributed, onChange: (event) => updateDraft({ unattributed: event.target.checked }) }), "暂不归因（不填原因）")
+      ) : null,
+      verdict === "null" ? el("label", { class: "field" }, el("span", null, "备注（必填）"), el("textarea", { class: "input", rows: "3", value: state.draft.null_note, onInput: (event) => updateDraft({ null_note: event.target.value }) })) : null,
       ["selected", "backup"].includes(verdict) ? el("div", { class: "v2-ten-grid" }, reasonGroup(REVIEW_CONSISTENCY, "consistency"), reasonGroup(REVIEW_MOTION, "motion")) : null,
-      el("button", { type: "button", class: "btn btn-primary", onClick: () => run(() => controller.save({ key: state.draftKey, ...state.draft }), "人工判定已保存") }, `保存 ${verdict}`),
-      el("p", { class: "muted" }, "Space 通过快筛；1/2/3/4 选择四态；0 撤销。Tab 才展开系列、槽位、recipe 与已编译 prompt。")
+      el("button", { type: "button", class: "btn btn-primary", dataset: { primary: "1" }, onClick: () => run(() => controller.save({ key: state.draftKey, ...state.draft }), "人工判定已保存") }, "保存"),
+      el("p", { class: "muted" }, "空格留下；1/2/3/4 选定判定；0 撤销。按 Tab 才展开系列、格号与提示词（只读）。")
     );
   }
   function details(item) {
     if (!controller.state.detailsOpen || !item) return null;
     const model = reviewDetailModel(item, { revealed: controller.isRevealed(item.candidate.id) });
     return el("section", { class: "card v2-review-details" },
-      el("h3", null, "终审元数据"),
+      el("h3", null, "详情"),
       ...model.lines.map((line) => el("p", { class: line.muted ? "muted" : "" }, line.text)),
       model.constraints ? el("pre", null, model.constraints) : null,
       // Read-only by construction: a <pre>, never an input. The compiled prompt
@@ -518,11 +539,12 @@ export async function renderReview(container, ctx, params = {}) {
     if (!summary) return null;
     const verdicts = summary.verdicts || {};
     const ratios = summary.ratios || {};
+    const rows = [["selected", "入选"], ["backup", "备选"], ["rejected", "淘汰"], ["null", "暂不归类"], ["pending", "待审"]];
     return el("div", { class: "v2-review-summary" },
-      ...["selected", "backup", "rejected", "null", "pending"].map((key) => el("span", { key }, `${key} ${Number(verdicts[key]) || 0} · ${((Number(ratios[key]) || 0) * 100).toFixed(1)}%`)),
+      ...rows.map(([key, label]) => el("span", null, `${label} ${Number(verdicts[key]) || 0} · ${((Number(ratios[key]) || 0) * 100).toFixed(1)}%`)),
       el("span", null, `未归因 ${Number(summary.unattributed) || 0}`), el("span", null, `动态风险 ${Number(summary.motion_risk) || 0}`),
       el("span", null, `系列不匹配 ${Number(summary.series_mismatch) || 0}`),
-      el("span", null, `缺主选 ${(summary.missing_selected || []).map((no) => String(no).padStart(2, "0")).join(" / ") || "无"}`),
+      el("span", null, `缺主图 ${(summary.missing_selected || []).map((no) => String(no).padStart(2, "0")).join(" / ") || "无"}`),
       el("button", { type: "button", class: "btn btn-sm", onClick: () => openAbSummaryModal() }, "对照小结 →")
     );
   }
@@ -537,7 +559,7 @@ export async function renderReview(container, ctx, params = {}) {
     const report = sample.report || {};
     const rate = Number(report.overturn_rate);
     const warning = report.warning || (Number.isFinite(rate) ? (rate > 0.2 ? "red" : rate >= 0.1 ? "yellow" : "") : "");
-    const input = el("input", { class: "input", value: batchId, placeholder: "输入 batch_id", "aria-label": "抽样 batch_id", onInput: (event) => { controller.setBatchId(event.target.value); } });
+    const input = el("input", { class: "input", value: batchId, placeholder: "输入批次编号", "aria-label": "批次编号", onInput: (event) => { controller.setBatchId(event.target.value); } });
     const cards = sample.samples.map((entry) => el("article", { class: "v2-sample-card" },
       entry.image ? art(entry.image, "盲审抽样图") : el("div", { class: "v2-image-missing" }, "暂无本地图片"),
       el("label", { class: "field" },
@@ -545,22 +567,22 @@ export async function renderReview(container, ctx, params = {}) {
         el("select", { class: "select", "aria-label": "独立复核", onChange: (event) => { sampleResults.set(entry.candidate_id, event.target.value); } },
           el("option", { value: "" }, "请选择"),
           el("option", { value: "rejected" }, "仍淘汰"),
-          el("option", { value: "selected" }, "应主选"),
+          el("option", { value: "selected" }, "应入选"),
           el("option", { value: "backup" }, "应备选")
         )
       )
     ));
     const status = sample.samples.length ? el("span", { class: "v2-alert " + (warning === "red" ? "is-error" : warning === "yellow" ? "is-warn" : ""), role: "status" },
-      `overturn_rate ${Number.isFinite(rate) ? (rate * 100).toFixed(1) : "—"}% · ${Number(report.overturned) || 0}/${Number(report.sample_count) || sample.samples.length} · ${warning === "red" ? "红色警示：淘汰批次需优先复核" : warning === "yellow" ? "黄色警示：淘汰质量需关注" : "正常范围"}`
+      `复核率 ${Number.isFinite(rate) ? (rate * 100).toFixed(1) : "—"}% · ${Number(report.overturned) || 0}/${Number(report.sample_count) || sample.samples.length} · ${warning === "red" ? "红色警示：淘汰批次需优先复核" : warning === "yellow" ? "黄色警示：淘汰质量需关注" : "正常范围"}`
     ) : null;
     return section("淘汰盲审抽样", "只显示抽样图，不显示原判定",
       el("div", { class: "row v2-sample-tools" },
-        field("batch_id", input),
+        field("批次编号", input),
         el("button", { type: "button", class: "btn", onClick: () => run(() => controller.loadSample(), "抽样已载入") }, "载入抽样"),
         el("button", { type: "button", class: "btn", onClick: () => run(() => controller.exportBatch(), "导出完成") }, "导出批次台账")
       ),
       el("div", { class: "v2-sample-grid" }, ...cards),
-      sample.samples.length ? el("button", { type: "button", class: "btn btn-primary", onClick: () => run(() => controller.saveSample([...sampleResults].map(([candidate_id, verdict]) => ({ candidate_id, verdict }))), "抽样结果已保存") }, "保存盲审结果") : empty("输入批次后载入抽样图。"),
+      sample.samples.length ? el("button", { type: "button", class: "btn", onClick: () => run(() => controller.saveSample([...sampleResults].map(([candidate_id, verdict]) => ({ candidate_id, verdict }))), "抽样结果已保存") }, "保存盲审结果") : empty("输入批次后载入抽样图。"),
       status
     );
   }
@@ -574,28 +596,65 @@ export async function renderReview(container, ctx, params = {}) {
     if (error) { host.replaceChildren(errorPanel(new Error(error), () => boot())); return; }
     const { items, pages, page } = controller.pageItems();
     const item = controller.selected();
+    const mode = controller.state.mode;
     const tabs = el("div", { class: "tabs v2-tabs", role: "tablist" },
-      el("button", { type: "button", role: "tab", class: "tab " + (controller.state.mode === "triage" ? "active" : ""), onClick: () => run(() => controller.setMode("triage")) }, "候选快筛"),
-      el("button", { type: "button", role: "tab", class: "tab " + (controller.state.mode === "review" ? "active" : ""), onClick: () => run(() => controller.setMode("review")) }, "四态终审")
+      el("button", { type: "button", role: "tab", class: "v2-step-tab " + (mode === "triage" ? "is-active" : ""), dataset: { stepTab: "triage" }, onClick: () => run(() => controller.setMode("triage")) }, "① 初筛"),
+      el("button", { type: "button", role: "tab", class: "v2-step-tab " + (mode === "review" ? "is-active" : ""), dataset: { stepTab: "review" }, onClick: () => run(() => controller.setMode("review")) }, "② 细审")
     );
     const cohorts = el("div", { class: "v2-filter-row", role: "group", "aria-label": "队列" }, ...REVIEW_COHORTS.map(([key, label]) => el("button", { type: "button", class: "pill-btn " + (cohort === key ? "pill-accent" : ""), onClick: () => boot(key) }, `${label}队列`)));
     const pager = el("div", { class: "row v2-pager" },
       el("button", { type: "button", class: "btn btn-sm", disabled: page === 0, onClick: () => { controller.setPage(page - 1); paint(); } }, "上一页"),
       el("span", null, `${page + 1} / ${pages} · 每页 24 图 · ${items.length} 图`),
       el("button", { type: "button", class: "btn btn-sm", disabled: page + 1 >= pages, onClick: () => { controller.setPage(page + 1); paint(); } }, "下一页"));
-    const grid = el("div", { class: "v2-review-candidates" }, ...items.map((entry) => controller.state.mode === "triage" ? quickCard(entry) : el("article", { class: "v2-candidate-card" + (entry.candidate.id === item?.candidate.id ? " is-active" : "") },
+    const total = (controller.state.queue.triage || []).length + (controller.state.queue.items || []).length;
+    const kept = (controller.state.queue.items || []).length;
+    const progressBar = el("div", { class: "v2-progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(total ? Math.round(kept / total * 100) : 0) },
+      el("span", { style: { width: `${total ? Math.round(kept / total * 100) : 0}%` } }),
+      el("b", null, `已看 ${kept} / ${total}，留下 ${kept}`)
+    );
+    const reviewCard = (entry) => el("article", { class: "v2-candidate-card" + (entry.candidate.id === item?.candidate.id ? " is-active" : "") },
       el("button", { type: "button", class: "v2-candidate-art", onClick: () => run(() => selectItem(entry.candidate.id)) }, imageOf(entry) ? art(imageOf(entry), "候选图") : el("span", { class: "v2-image-missing" }, "暂无本地图片")),
-      el("button", { type: "button", class: "btn btn-sm", onClick: () => run(() => selectItem(entry.candidate.id)) }, `选择候选 ${items.indexOf(entry) + 1}`)
-    )));
-    const body = items.length ? grid : empty(controller.state.mode === "triage" ? "该队列没有待快筛候选。" : "该队列没有已快筛通过候选。");
+      el("button", { type: "button", class: "btn btn-sm", onClick: () => run(() => selectItem(entry.candidate.id)) }, "选择")
+    );
+    let grid;
+    if (mode === "triage") {
+      grid = el("div", { class: "v2-review-candidates" }, ...items.map(quickCard));
+    } else {
+      // 细审：按格分组，同格候选并排。
+      const bySlot = new Map();
+      for (const entry of items) {
+        const key = entry.slot?.id || "none";
+        if (!bySlot.has(key)) bySlot.set(key, []);
+        bySlot.get(key).push(entry);
+      }
+      grid = el("div", { class: "v2-stack" }, ...[...bySlot.values()].map((list) => el("div", null,
+        el("strong", { class: "muted" }, slotLabel(list[0])),
+        el("div", { class: "v2-compare-grid" }, ...list.map(reviewCard))
+      )));
+    }
+    const body = items.length ? grid : empty(mode === "triage" ? "该队列没有待初筛候选。" : "该队列没有已初筛通过候选。");
+
+    // 「你现在该做」一行：按步骤与数量动态生成。
+    const headDiv = root.querySelector(".v2-page-head > div");
+    if (headDiv) {
+      let doing = headDiv.querySelector(".v2-doing");
+      const doingText = mode === "triage" ? `第 1 步：初筛，${total} 张剩 ${kept} 张` : `第 2 步：细审，已留下 ${kept} 张`;
+      if (!doing) {
+        doing = el("p", { class: "v2-doing" }, doingText);
+        headDiv.appendChild(doing);
+      } else {
+        doing.textContent = doingText;
+      }
+    }
+
     host.replaceChildren(...[
-      el("div", { class: "row v2-toolbar" }, cohorts, tabs, el("button", { type: "button", class: "btn", onClick: () => { controller.toggleDetails(); paint(); } }, "Tab · 元数据")),
+      el("div", { class: "row v2-toolbar" }, cohorts, tabs, el("button", { type: "button", class: "btn", onClick: () => { controller.toggleDetails(); paint(); } }, "Tab · 详情")),
       queueSummary(),
       controller.state.notice ? el("div", { class: "v2-alert is-ok", role: "status" }, safeText(controller.state.notice)) : null,
-      controller.state.warning ? el("div", { class: "v2-alert is-warn", role: "alert" }, `服务端未满足约束 / warnings：\n${safeText(controller.state.warning)}`) : null,
-      controller.state.mode === "triage" ? el("div", { class: "v2-review-work" }, body, pager) : el("div", { class: "v2-review-work" }, el("div", null, pager, body), item ? verdictPanel(item) : empty("请选择候选。")),
-      controller.state.mode === "review" && item ? annotationPanel(item) : null,
-      controller.state.mode === "review" ? timelinePanel(item) : null,
+      controller.state.warning ? el("div", { class: "v2-alert is-warn", role: "alert" }, `服务端未满足约束 / 提醒：\n${safeText(controller.state.warning)}`) : null,
+      mode === "triage" ? el("div", { class: "v2-review-work" }, body, progressBar, pager) : el("div", { class: "v2-review-work" }, el("div", null, pager, body), item ? verdictPanel(item) : empty("请选择候选。")),
+      mode === "review" && item ? annotationPanel(item) : null,
+      mode === "review" ? timelinePanel(item) : null,
       details(item), controller.state.detailsOpen ? rerunPanel() : null, samplePanel()
     ].filter(Boolean));
   }
