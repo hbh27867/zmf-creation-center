@@ -94,7 +94,7 @@ func TestV3_3TracksAndTemplate(t *testing.T) {
 	if len(layouts) != 10 {
 		t.Fatalf("layout=%d want 10", len(layouts))
 	}
-	template, err := db.V3Card("series_template", "ST-SG-01")
+	template, err := db.V3Card("series_template", "ST-SG-01", catalog.V3TransformVersion3)
 	if err != nil {
 		t.Fatal(err)
 	}

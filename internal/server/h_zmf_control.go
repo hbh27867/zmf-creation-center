@@ -100,7 +100,7 @@ func (s *Server) zmfStyleReview(w http.ResponseWriter, r *http.Request) (any, er
 		after, _ := payload["traits"].(string)
 		before, _ := payload["traits_before_clean"].(string)
 		sources, _ := payload["sources"].([]any)
-		logs, err := s.DB.V3StatusLogs(card.CardID, 5)
+		logs, err := s.DB.V3StatusLogs("style", card.CardID, 5)
 		if err != nil {
 			return nil, err
 		}

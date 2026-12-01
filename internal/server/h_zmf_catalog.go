@@ -3,10 +3,46 @@ package server
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
+	"unicode/utf8"
 
 	"github.com/hbh27867/zmf-creation-center/client/internal/resources"
 	"github.com/hbh27867/zmf-creation-center/client/internal/store"
 )
+
+// zmfCatalogActiveVersion pins the transform version every catalog read path
+// resolves. The reason is mandatory and the version must already exist, so a
+// typo cannot silently empty the catalog.
+func (s *Server) zmfCatalogActiveVersion(w http.ResponseWriter, r *http.Request) (any, error) {
+	var body struct {
+		Version string `json:"version"`
+		Reason  string `json:"reason"`
+	}
+	if err := decode(r, &body); err != nil {
+		return nil, err
+	}
+	version := strings.TrimSpace(body.Version)
+	if version == "" {
+		return nil, &apiError{Status: http.StatusUnprocessableEntity, Code: "active_version_required",
+			Msg: "必须指定要激活的 transform version"}
+	}
+	if utf8.RuneCountInString(strings.TrimSpace(body.Reason)) < 4 {
+		return nil, &apiError{Status: http.StatusUnprocessableEntity, Code: "status_reason_required",
+			Msg: "状态变更必须填写至少 4 个字的 reason"}
+	}
+	cards, err := s.DB.ListV3CardsVersion("", version)
+	if err != nil {
+		return nil, err
+	}
+	if len(cards) == 0 {
+		return nil, &apiError{Status: http.StatusUnprocessableEntity, Code: "active_version_not_found",
+			Msg: "数据库中没有该 transform version 的卡片：" + version}
+	}
+	if err := s.DB.SetCatalogActiveVersion(version, body.Reason); err != nil {
+		return nil, bad(err.Error())
+	}
+	return map[string]any{"ok": true, "active_version": version}, nil
+}
 
 // zmfCatalogCards lists one v3 track read-only (latest transform version).
 func (s *Server) zmfCatalogCards(w http.ResponseWriter, r *http.Request) (any, error) {

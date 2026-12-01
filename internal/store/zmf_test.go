@@ -19,7 +19,7 @@ func TestZMFEvidenceAndGroupVerdict(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	if err := db.PutZMFSpec(ZMFSpec{TaskID: "task", RunID: "run", ThemeID: "theme", AutoPass: true}); err != nil {
+	if err := db.PutZMFSpec(ZMFSpec{TaskID: "task", RunID: "run", ThemeID: "theme", CatalogMode: "legacy_recipe", AutoPass: true}); err != nil {
 		t.Fatal(err)
 	}
 	for _, e := range []ZMFEvidence{{TaskID: "task", ImageID: "m1", Pass: "moss_base"}, {TaskID: "task", ImageID: "m2", Pass: "krea2_refine"}} {
@@ -81,7 +81,7 @@ func TestZMFSpecNormalizesVerdictAndRejectsDuplicateSignature(t *testing.T) {
 	if err := db.InsertRun(newRun("run2"), nil); err != nil {
 		t.Fatal(err)
 	}
-	spec := ZMFSpec{TaskID: "task1", RunID: "run1", SemanticSignature: "signature", Verdict: "alternate"}
+	spec := ZMFSpec{TaskID: "task1", RunID: "run1", SemanticSignature: "signature", CatalogMode: "legacy_recipe", Verdict: "alternate"}
 	if err := db.PutZMFSpec(spec); err != nil {
 		t.Fatal(err)
 	}

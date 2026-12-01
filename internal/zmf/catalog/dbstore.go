@@ -57,7 +57,8 @@ type Store interface {
 	ListLegacyCatalogBySource(track, sourceSHA256 string) ([]LegacyCatalogRow, error)
 	ReplaceV3Catalog(cards []V3Card, maps []CatalogMapRow) error
 	ListV3Cards(track string) ([]V3Card, error)
-	V3Card(track, cardID string) (V3Card, error)
+	V3Card(track, cardID, version string) (V3Card, error)
+	CatalogActiveVersion() (string, error)
 	ListCatalogMap() ([]CatalogMapRow, error)
 	PutLedgerTemplateHash(recordID, hash, segment string) error
 }

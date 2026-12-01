@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"log"
 	"os"
 	"path/filepath"
 	"sort"
@@ -25,6 +26,10 @@ const (
 // ErrCatalogNotProduction marks a card that must never feed production
 // prompts: retired cards and retired/reference-only libraries.
 var ErrCatalogNotProduction = errors.New("E_CATALOG_NOT_PRODUCTION")
+
+// ErrCatalogNoActiveVersion means no transform version has been activated yet.
+// Readers must fail instead of guessing the newest version.
+var ErrCatalogNoActiveVersion = errors.New("E_CATALOG_NO_ACTIVE_VERSION")
 
 type AttributionStat struct {
 	Selected int
@@ -339,6 +344,9 @@ func TransformV3(db Store, transformVersion string, attribution Attribution) (Tr
 	}
 	if strings.TrimSpace(transformVersion) == "" {
 		return stats, fmt.Errorf("transform_version is empty")
+	}
+	if transformVersion == V3TransformVersion3 {
+		log.Printf("catalog: transform_version=v3-3 使用 v3-1 清洗规则（建筑专名移入 curation_notes；production 需 traits 非空且 sources>=2）")
 	}
 	sourceHash, err := db.LatestLegacySourceHash()
 	if err != nil {
@@ -787,7 +795,14 @@ func ResolveV3(db Store, seriesID string, slotNo int) (*V3Resolution, error) {
 	if seriesID == "" {
 		return nil, fmt.Errorf("series_id is empty")
 	}
-	templateCard, err := db.V3Card("series_template", seriesID)
+	version, err := db.CatalogActiveVersion()
+	if err != nil {
+		return nil, err
+	}
+	if strings.TrimSpace(version) == "" {
+		return nil, ErrCatalogNoActiveVersion
+	}
+	templateCard, err := db.V3Card("series_template", seriesID, version)
 	if err != nil {
 		return nil, fmt.Errorf("%w: series template %s", ErrCatalogNotProduction, seriesID)
 	}
@@ -815,7 +830,7 @@ func ResolveV3(db Store, seriesID string, slotNo int) (*V3Resolution, error) {
 		if id == "" {
 			return nil, fmt.Errorf("%w: empty %s id", ErrCatalogNotProduction, track)
 		}
-		card, err := db.V3Card(track, id)
+		card, err := db.V3Card(track, id, version)
 		if err != nil {
 			return nil, fmt.Errorf("%w: %s %s not found", ErrCatalogNotProduction, track, id)
 		}

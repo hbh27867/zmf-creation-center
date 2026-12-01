@@ -210,6 +210,9 @@ func transformV3Fixture(t *testing.T) (*store.DB, catalog.TransformStats) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if err := db.SetCatalogActiveVersion(catalog.V3TransformVersion, "测试激活"); err != nil {
+		t.Fatal(err)
+	}
 	return db, stats
 }
 

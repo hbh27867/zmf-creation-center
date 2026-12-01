@@ -182,6 +182,7 @@ CREATE TABLE IF NOT EXISTS zmf_ledger_template_hash (
 CREATE TABLE IF NOT EXISTS zmf_catalog_status_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   card_id TEXT NOT NULL,
+  track TEXT NOT NULL DEFAULT '',
   from_status TEXT NOT NULL,
   to_status TEXT NOT NULL,
   reason TEXT NOT NULL,
@@ -198,8 +199,15 @@ func sqliteFileDSN(path string) string {
 	return "file:" + esc + "?_pragma=busy_timeout(5000)"
 }
 
+// sqliteOpenDSN appends the per-connection pragmas Open must carry. foreign_keys
+// and journal_mode are connection-local; a PRAGMA in the schema only covers the
+// init connection, so both ride the DSN to hold on every pooled connection.
+func sqliteOpenDSN(path string) string {
+	return sqliteFileDSN(path) + "&_pragma=foreign_keys(1)&_pragma=journal_mode(WAL)"
+}
+
 func Open(path string) (*DB, error) {
-	dsn := sqliteFileDSN(path)
+	dsn := sqliteOpenDSN(path)
 	d, err := sql.Open("sqlite", dsn)
 	if err != nil {
 		return nil, err
@@ -213,6 +221,7 @@ func Open(path string) (*DB, error) {
 	for _, ddl := range []string{
 		`ALTER TABLE runs ADD COLUMN published_inspiration_id TEXT NOT NULL DEFAULT ''`,
 		`ALTER TABLE runs ADD COLUMN published_inspiration_url TEXT NOT NULL DEFAULT ''`,
+		`ALTER TABLE zmf_catalog_status_log ADD COLUMN track TEXT NOT NULL DEFAULT ''`,
 	} {
 		_, _ = d.Exec(ddl)
 	}

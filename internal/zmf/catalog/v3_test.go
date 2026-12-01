@@ -118,7 +118,7 @@ func TestV3TenLayoutsDefault15ExcludesZL007(t *testing.T) {
 	if len(cards) != 10 {
 		t.Fatalf("layout cards=%d want=10", len(cards))
 	}
-	template, err := db.V3Card("series_template", "ST-SG-01")
+	template, err := db.V3Card("series_template", "ST-SG-01", catalog.V3TransformVersion)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -209,7 +209,7 @@ func TestV3_2StylesNeverReachProduction(t *testing.T) {
 			t.Fatalf("v3-2 style %s with non-empty traits status=%q want review_pending", card.CardID, card.Status)
 		}
 	}
-	template, err := db.V3Card("series_template", "ST-SG-01")
+	template, err := db.V3Card("series_template", "ST-SG-01", catalog.V3TransformVersion2)
 	if err != nil {
 		t.Fatal(err)
 	}

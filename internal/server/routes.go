@@ -110,6 +110,7 @@ func (s *Server) routes() {
 	m.HandleFunc("GET /api/zmf/attribution/segments", s.h(s.zmfAttribution))
 	m.HandleFunc("GET /api/zmf/styles/review", s.h(s.zmfStyleReview))
 	m.HandleFunc("POST /api/zmf/styles/{id}/status", s.h(s.zmfStyleStatus))
+	m.HandleFunc("POST /api/zmf/catalog/active-version", s.h(s.zmfCatalogActiveVersion))
 	m.HandleFunc("GET /api/zmf/catalog/{track}", s.h(s.zmfCatalogCards))
 	m.HandleFunc("GET /api/zmf/reference/{kind}", s.h(s.zmfReferenceList))
 	m.HandleFunc("GET /api/zmf/stills/{book}/{file}", s.zmfStills)

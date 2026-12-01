@@ -110,12 +110,15 @@ func TestStyleStatusRequiresReasonAndWritesSingleLog(t *testing.T) {
 	}, nil); err != nil {
 		t.Fatal(err)
 	}
+	if err := srv.DB.SetCatalogActiveVersion("v3-2", "测试激活"); err != nil {
+		t.Fatal(err)
+	}
 	rr := doReq(t, srv.Handler(), srv.Token, http.MethodPost, "/api/zmf/styles/ZM-LOG/status",
 		map[string]any{"status": "production", "confirmed": true})
 	if rr.Code != http.StatusUnprocessableEntity {
 		t.Fatalf("missing reason status=%d want=422 body=%s", rr.Code, rr.Body.String())
 	}
-	logs, err := srv.DB.V3StatusLogs("ZM-LOG", 5)
+	logs, err := srv.DB.V3StatusLogs("style", "ZM-LOG", 5)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -127,7 +130,7 @@ func TestStyleStatusRequiresReasonAndWritesSingleLog(t *testing.T) {
 	if rr.Code != http.StatusOK {
 		t.Fatalf("status=%d body=%s", rr.Code, rr.Body.String())
 	}
-	logs, err = srv.DB.V3StatusLogs("ZM-LOG", 5)
+	logs, err = srv.DB.V3StatusLogs("style", "ZM-LOG", 5)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -146,6 +149,9 @@ func TestStyleReviewListsAttributedFirstAndRequiresConfirmation(t *testing.T) {
 		{CardID: "ZM-B", Track: "style", Status: "probe", Origin: "derived", TransformVersion: "t", UpdatedAt: "now",
 			PayloadJSON: `{"id":"ZM-B","generation_name":"B","traits":"","traits_before_clean":"建筑骨架","style_avoid":[],"curation_notes":["建筑骨架"],"sources":["s1"]}`},
 	}, nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := srv.DB.SetCatalogActiveVersion("t", "测试激活"); err != nil {
 		t.Fatal(err)
 	}
 	rr := doReq(t, srv.Handler(), srv.Token, http.MethodGet, "/api/zmf/styles/review", nil)
@@ -184,7 +190,7 @@ func TestStyleReviewListsAttributedFirstAndRequiresConfirmation(t *testing.T) {
 	if rr.Code != http.StatusOK {
 		t.Fatalf("confirmed status change status=%d body=%s", rr.Code, rr.Body.String())
 	}
-	card, err := srv.DB.V3Card("style", "ZM-A")
+	card, err := srv.DB.V3Card("style", "ZM-A", "t")
 	if err != nil || card.Status != "production" {
 		t.Fatalf("card status=%+v err=%v", card, err)
 	}

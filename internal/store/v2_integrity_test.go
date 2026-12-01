@@ -101,7 +101,7 @@ func seedVerifiedTask(t *testing.T, db *DB, taskID, imageID string) (path, sha s
 	if err := db.InsertRun(&Run{ID: runID, Mode: "zmf"}, []Image{{ID: imageID, Idx: 0, Status: "done", Path: path, SHA256: sha}}); err != nil {
 		t.Fatal(err)
 	}
-	if err := db.PutZMFSpec(ZMFSpec{TaskID: taskID, RunID: runID, ThemeID: "theme", RecipeID: "R-1",
+	if err := db.PutZMFSpec(ZMFSpec{TaskID: taskID, RunID: runID, ThemeID: "theme", RecipeID: "R-1", CatalogMode: "legacy_recipe",
 		ModelProfileHash: strings.Repeat("a", 64), Data: json.RawMessage(`{"spec":{"style_id":"ZM-R2-L","color_id":"C-40","layout_id":"ZL-004","recipe_id":"R-1","pool_revision":"p1"}}`)}); err != nil {
 		t.Fatal(err)
 	}

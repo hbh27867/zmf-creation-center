@@ -210,29 +210,88 @@ func (d *DB) listV3Cards(track, transformVersion string) ([]V3Card, error) {
 	return out, rows.Err()
 }
 
-// ListV3CardsLatest returns the newest transform version present for a track,
-// so v3-1/v3-2/v3-3 can coexist without duplicate rows in read paths.
+// ListV3CardsLatest returns the cards of the transform version currently
+// activated for reads. With no active version it returns an empty list instead
+// of guessing the newest stored version.
 func (d *DB) ListV3CardsLatest(track string) ([]V3Card, error) {
-	var version string
-	err := d.sql.QueryRow(`SELECT transform_version FROM zmf_catalog_v3
-WHERE track = ? ORDER BY transform_version DESC LIMIT 1`, track).Scan(&version)
-	if errors.Is(err, sql.ErrNoRows) {
-		return []V3Card{}, nil
-	}
+	version, err := d.CatalogActiveVersion()
 	if err != nil {
 		return nil, err
+	}
+	if version == "" {
+		return []V3Card{}, nil
 	}
 	return d.ListV3CardsVersion(track, version)
 }
 
-func (d *DB) V3Card(track, cardID string) (V3Card, error) {
+const catalogActiveVersionKey = "zmf_catalog_active_version"
+
+// CatalogActiveVersion reports the transform version the catalog serves.
+// An empty string means nothing has been activated; readers must not guess.
+func (d *DB) CatalogActiveVersion() (string, error) {
+	var version string
+	if err := d.GetKV(catalogActiveVersionKey, &version); err != nil {
+		if errors.Is(err, ErrNotFound) {
+			return "", nil
+		}
+		return "", err
+	}
+	return strings.TrimSpace(version), nil
+}
+
+// SetCatalogActiveVersion pins which transform version every read path
+// resolves, and records one audit row. Catalog rows themselves are untouched.
+func (d *DB) SetCatalogActiveVersion(version, reason string) error {
+	version = strings.TrimSpace(version)
+	reason = strings.TrimSpace(reason)
+	if version == "" {
+		return fmt.Errorf("active version 不能为空")
+	}
+	if utf8.RuneCountInString(reason) < 4 {
+		return fmt.Errorf("active version change requires a reason of at least 4 characters")
+	}
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	tx, err := d.sql.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	previous := ""
+	var raw string
+	if err := tx.QueryRow(`SELECT value FROM kv WHERE key=?`, catalogActiveVersionKey).Scan(&raw); err == nil {
+		_ = json.Unmarshal([]byte(raw), &previous)
+	} else if !errors.Is(err, sql.ErrNoRows) {
+		return err
+	}
+	encoded, err := json.Marshal(version)
+	if err != nil {
+		return err
+	}
+	if _, err := tx.Exec(`INSERT INTO kv(key, value) VALUES(?,?)
+ON CONFLICT(key) DO UPDATE SET value=excluded.value`, catalogActiveVersionKey, string(encoded)); err != nil {
+		return err
+	}
+	if _, err := tx.Exec(`INSERT INTO zmf_catalog_status_log
+(card_id, track, from_status, to_status, reason, actor, created_at) VALUES (?,?,?,?,?,?,?)`,
+		"active_version", "", previous, version, reason, "human", Now()); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+func (d *DB) V3Card(track, cardID, version string) (V3Card, error) {
 	if !ValidV3CatalogTrack(track) {
 		return V3Card{}, fmt.Errorf("invalid v3 catalog track %q", track)
+	}
+	version = strings.TrimSpace(version)
+	if version == "" {
+		return V3Card{}, fmt.Errorf("transform_version is empty")
 	}
 	var card V3Card
 	var rate sql.NullFloat64
 	err := d.sql.QueryRow(`SELECT card_id, track, payload_json, status, origin, transform_version, selected_n, total_n, motion_pass_rate, workflow_hash_segment, updated_at
-FROM zmf_catalog_v3 WHERE track = ? AND card_id = ? ORDER BY updated_at DESC, rowid DESC LIMIT 1`, track, cardID).
+FROM zmf_catalog_v3 WHERE track = ? AND card_id = ? AND transform_version = ?`, track, cardID, version).
 		Scan(&card.CardID, &card.Track, &card.PayloadJSON, &card.Status, &card.Origin,
 			&card.TransformVersion, &card.SelectedN, &card.TotalN, &rate, &card.WorkflowHashSegment, &card.UpdatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -333,10 +392,22 @@ func (d *DB) SetV3CardStatus(track, cardID, status, reason string) (V3Card, erro
 		return V3Card{}, err
 	}
 	defer tx.Rollback()
-	var fromStatus, version string
-	if err := tx.QueryRow(`SELECT status, transform_version FROM zmf_catalog_v3
-WHERE track=? AND card_id=? ORDER BY updated_at DESC, rowid DESC LIMIT 1`,
-		track, cardID).Scan(&fromStatus, &version); err != nil {
+	var raw string
+	if err := tx.QueryRow(`SELECT value FROM kv WHERE key=?`, catalogActiveVersionKey).Scan(&raw); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return V3Card{}, ErrNotFound
+		}
+		return V3Card{}, err
+	}
+	var version string
+	_ = json.Unmarshal([]byte(raw), &version)
+	version = strings.TrimSpace(version)
+	if version == "" {
+		return V3Card{}, ErrNotFound
+	}
+	var fromStatus string
+	if err := tx.QueryRow(`SELECT status FROM zmf_catalog_v3
+WHERE track=? AND card_id=? AND transform_version=?`, track, cardID, version).Scan(&fromStatus); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return V3Card{}, ErrNotFound
 		}
@@ -348,14 +419,14 @@ WHERE track=? AND card_id=? ORDER BY updated_at DESC, rowid DESC LIMIT 1`,
 		return V3Card{}, err
 	}
 	if _, err := tx.Exec(`INSERT INTO zmf_catalog_status_log
-(card_id, from_status, to_status, reason, actor, created_at) VALUES (?,?,?,?,?,?)`,
-		cardID, fromStatus, status, reason, "human", now); err != nil {
+(card_id, track, from_status, to_status, reason, actor, created_at) VALUES (?,?,?,?,?,?,?)`,
+		cardID, track, fromStatus, status, reason, "human", now); err != nil {
 		return V3Card{}, err
 	}
 	if err := tx.Commit(); err != nil {
 		return V3Card{}, err
 	}
-	return d.V3Card(track, cardID)
+	return d.V3Card(track, cardID, version)
 }
 
 // PutLedgerTemplateHash records the template hash (or pre_template_hash) for a
@@ -396,6 +467,7 @@ func (d *DB) LedgerTemplateHashCounts() (computed, preTemplate int, err error) {
 
 type StatusLog struct {
 	CardID     string `json:"cardId"`
+	Track      string `json:"track"`
 	FromStatus string `json:"fromStatus"`
 	ToStatus   string `json:"toStatus"`
 	Reason     string `json:"reason"`
@@ -403,13 +475,14 @@ type StatusLog struct {
 	CreatedAt  string `json:"createdAt"`
 }
 
-// V3StatusLogs returns the most recent status changes for a card.
-func (d *DB) V3StatusLogs(cardID string, limit int) ([]StatusLog, error) {
+// V3StatusLogs returns the most recent status changes for one card in one
+// track; the same card id may appear in several tracks.
+func (d *DB) V3StatusLogs(track, cardID string, limit int) ([]StatusLog, error) {
 	if limit <= 0 {
 		limit = 5
 	}
-	rows, err := d.sql.Query(`SELECT card_id, from_status, to_status, reason, actor, created_at
-FROM zmf_catalog_status_log WHERE card_id=? ORDER BY id DESC LIMIT ?`, cardID, limit)
+	rows, err := d.sql.Query(`SELECT card_id, track, from_status, to_status, reason, actor, created_at
+FROM zmf_catalog_status_log WHERE card_id=? AND track=? ORDER BY id DESC LIMIT ?`, cardID, track, limit)
 	if err != nil {
 		return nil, err
 	}
@@ -417,7 +490,7 @@ FROM zmf_catalog_status_log WHERE card_id=? ORDER BY id DESC LIMIT ?`, cardID, l
 	out := []StatusLog{}
 	for rows.Next() {
 		var item StatusLog
-		if err := rows.Scan(&item.CardID, &item.FromStatus, &item.ToStatus, &item.Reason, &item.Actor, &item.CreatedAt); err != nil {
+		if err := rows.Scan(&item.CardID, &item.Track, &item.FromStatus, &item.ToStatus, &item.Reason, &item.Actor, &item.CreatedAt); err != nil {
 			return nil, err
 		}
 		out = append(out, item)

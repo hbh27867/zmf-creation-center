@@ -91,8 +91,9 @@ func (d *DB) PutZMFSpec(spec ZMFSpec) error {
 	if len(spec.Data) == 0 {
 		spec.Data = json.RawMessage(`{}`)
 	}
+	spec.CatalogMode = strings.TrimSpace(spec.CatalogMode)
 	if spec.CatalogMode == "" {
-		spec.CatalogMode = "legacy_recipe"
+		return fmt.Errorf("catalog_mode 不能为空")
 	}
 	verdict, err := NormalizeZMFVerdict(spec.Verdict)
 	if err != nil {
@@ -106,7 +107,12 @@ func (d *DB) PutZMFSpec(spec ZMFSpec) error {
 	spec.UpdatedAt = now
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	_, err = d.sql.Exec(`INSERT INTO zmf_spec
+	tx, err := d.sql.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if _, err := tx.Exec(`INSERT INTO zmf_spec
 (task_id, run_id, theme_id, recipe_id, model_profile_hash, source_data_hash, compiler_version,
  semantic_signature, prompt, negative_prompt, data, auto_pass, verdict, reject_reason, created_at, updated_at)
 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
@@ -119,13 +125,14 @@ ON CONFLICT(task_id) DO UPDATE SET run_id=excluded.run_id, theme_id=excluded.the
 		spec.TaskID, spec.RunID, spec.ThemeID, spec.RecipeID, spec.ModelProfileHash,
 		spec.SourceDataHash, spec.CompilerVersion, spec.SemanticSignature, spec.Prompt,
 		spec.NegativePrompt, string(spec.Data), boolInt(spec.AutoPass), spec.Verdict,
-		spec.RejectReason, spec.CreatedAt, spec.UpdatedAt)
-	if err != nil {
+		spec.RejectReason, spec.CreatedAt, spec.UpdatedAt); err != nil {
 		return err
 	}
-	_, err = d.sql.Exec(`INSERT INTO zmf_spec_catalog(task_id, mode) VALUES(?,?)
-ON CONFLICT(task_id) DO UPDATE SET mode=excluded.mode`, spec.TaskID, spec.CatalogMode)
-	return err
+	if _, err := tx.Exec(`INSERT INTO zmf_spec_catalog(task_id, mode) VALUES(?,?)
+ON CONFLICT(task_id) DO UPDATE SET mode=excluded.mode`, spec.TaskID, spec.CatalogMode); err != nil {
+		return err
+	}
+	return tx.Commit()
 }
 
 func scanZMFSpec(row interface{ Scan(...any) error }) (ZMFSpec, error) {
@@ -142,7 +149,7 @@ func scanZMFSpec(row interface{ Scan(...any) error }) (ZMFSpec, error) {
 
 const zmfSpecCols = `task_id, run_id, theme_id, recipe_id,
 COALESCE((SELECT c.mode FROM zmf_spec_catalog c WHERE c.task_id = zmf_spec.task_id),
-         json_extract(zmf_spec.data, '$.spec.catalog_mode'), 'legacy_recipe'),
+         json_extract(zmf_spec.data, '$.spec.catalog_mode'), 'unknown'),
 model_profile_hash, source_data_hash,
 compiler_version, semantic_signature, prompt, negative_prompt, data, auto_pass, verdict,
 reject_reason, created_at, updated_at`
@@ -178,7 +185,12 @@ func (d *DB) PutZMFEvidence(e ZMFEvidence) error {
 	}
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	if _, err := d.sql.Exec(`INSERT INTO zmf_evidence
+	tx, err := d.sql.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if _, err := tx.Exec(`INSERT INTO zmf_evidence
 (task_id, image_id, pass, sha256, width, height, prompt_id, backend, path, thumb)
 VALUES (?,?,?,?,?,?,?,?,?,?)
 ON CONFLICT(task_id, pass) DO UPDATE SET image_id=excluded.image_id, sha256=excluded.sha256,
@@ -187,10 +199,12 @@ ON CONFLICT(task_id, pass) DO UPDATE SET image_id=excluded.image_id, sha256=excl
 		e.TaskID, e.ImageID, e.Pass, e.SHA256, e.Width, e.Height, e.PromptID, e.Backend, e.Path, e.Thumb); err != nil {
 		return err
 	}
-	_, err := d.sql.Exec(`INSERT INTO zmf_evidence_template(task_id, pass, template_sha256) VALUES(?,?,?)
+	if _, err := tx.Exec(`INSERT INTO zmf_evidence_template(task_id, pass, template_sha256) VALUES(?,?,?)
 ON CONFLICT(task_id, pass) DO UPDATE SET template_sha256=excluded.template_sha256`,
-		e.TaskID, e.Pass, e.WorkflowTemplateSHA256)
-	return err
+		e.TaskID, e.Pass, e.WorkflowTemplateSHA256); err != nil {
+		return err
+	}
+	return tx.Commit()
 }
 
 func (d *DB) ZMFEvidence(taskID string) ([]ZMFEvidence, error) {
@@ -320,9 +334,9 @@ func ZMFRejectReasons() []string {
 func (d *DB) ZMFVerdictsByCatalogModeAndTemplate() (map[string]map[string]int, error) {
 	rows, err := d.sql.Query(`SELECT
   COALESCE((SELECT c.mode FROM zmf_spec_catalog c WHERE c.task_id = s.task_id),
-           json_extract(s.data, '$.spec.catalog_mode'), 'legacy_recipe'),
+           json_extract(s.data, '$.spec.catalog_mode'), 'unknown'),
   COALESCE((SELECT t.template_sha256 FROM zmf_evidence_template t
-            WHERE t.task_id = s.task_id AND t.template_sha256 <> '' LIMIT 1), 'pre_template_hash'),
+            WHERE t.task_id = s.task_id AND t.template_sha256 <> '' ORDER BY t.pass LIMIT 1), 'pre_template_hash'),
   s.verdict, COUNT(*)
 FROM zmf_spec s GROUP BY 1, 2, 3`)
 	if err != nil {
@@ -354,9 +368,9 @@ FROM zmf_spec s GROUP BY 1, 2, 3`)
 func (d *DB) ZMFRejectReasonsByCatalogModeAndTemplate() (map[string]map[string]int, error) {
 	rows, err := d.sql.Query(`SELECT
   COALESCE((SELECT c.mode FROM zmf_spec_catalog c WHERE c.task_id = s.task_id),
-           json_extract(s.data, '$.spec.catalog_mode'), 'legacy_recipe'),
+           json_extract(s.data, '$.spec.catalog_mode'), 'unknown'),
   COALESCE((SELECT t.template_sha256 FROM zmf_evidence_template t
-            WHERE t.task_id = s.task_id AND t.template_sha256 <> '' LIMIT 1), 'pre_template_hash'),
+            WHERE t.task_id = s.task_id AND t.template_sha256 <> '' ORDER BY t.pass LIMIT 1), 'pre_template_hash'),
   s.reject_reason, COUNT(*)
 FROM zmf_spec s
 WHERE s.verdict='rejected' AND s.reject_reason <> '' GROUP BY 1, 2, 3`)
