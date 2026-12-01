@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createControlPlanController, groupControlDrafts, writableDrafts } from "./v2-nightrun.js";
+import { createControlPlanController, groupControlDrafts, historySummaryCells, writableDrafts } from "./v2-nightrun.js";
 
 function draftsFixture() {
   const drafts = [];
@@ -68,4 +68,27 @@ test("生成成功后草稿带 adopted=false，写入不发起任何计划请求
   assert.equal(calls.length, 1);
   assert.equal(calls.some((call) => /nightrun\/plans/.test(call.path)), false);
   assert.equal(calls.some((call) => /\/start|\/freeze/.test(call.path)), false);
+});
+
+test("历史行汇总：正常五列有值，未审完显示「审了 N / M」，原因只取前 3 个", () => {
+  const plan = { items: [{ candidate_count: 10 }, { candidate_count: 10 }] };
+  const summary = { generated: 20, reviewed: 20, selected: 5, backup: 2, rejected: 8, top_reject_reasons: [
+    { reason: "主体太小", count: 3 }, { reason: "构图普通", count: 2 }, { reason: "光线平淡", count: 1 }, { reason: "表情僵硬", count: 1 },
+  ] };
+  const cells = historySummaryCells(plan, summary);
+  assert.equal(cells.reviewed, "20");
+  assert.equal(cells.selected, "5");
+  assert.equal(cells.backup, "2");
+  assert.equal(cells.rejected, "8");
+  assert.equal(cells.reasons, "主体太小 ×3、构图普通 ×2、光线平淡 ×1");
+
+  const partial = historySummaryCells(plan, { generated: 20, reviewed: 7, selected: 2, backup: 1, rejected: 0, top_reject_reasons: [] });
+  assert.equal(partial.reviewed, "审了 7 / 20");
+  assert.equal(partial.reasons, "—");
+});
+
+test("历史行汇总：summary 失败五列回落「—」，不影响其他行", () => {
+  const plan = { items: [{ candidate_count: 10 }] };
+  const cells = historySummaryCells(plan, null);
+  assert.deepEqual(cells, { reviewed: "—", selected: "—", backup: "—", rejected: "—", reasons: "—" });
 });

@@ -29,6 +29,23 @@ export function writableDrafts(drafts) {
   return normalizeControlDrafts(drafts).filter((draft) => draft.adopted === false);
 }
 
+// 历史行汇总五列：summary 缺失/失败一律回落「—」；未审完只显示「审了 N / M」。
+export function historySummaryCells(plan, summary) {
+  const outputs = (plan?.items || []).reduce((n, item) => n + Number((item.candidate_count ?? item.quota) || 0), 0);
+  if (!summary) return { reviewed: "—", selected: "—", backup: "—", rejected: "—", reasons: "—" };
+  const generated = summary.generated != null ? Number(summary.generated) : outputs;
+  const reviewed = Number(summary.reviewed ?? 0);
+  const reasons = Array.isArray(summary.top_reject_reasons) ? summary.top_reject_reasons.slice(0, 3) : [];
+  const dash = (value) => value == null ? "—" : String(value);
+  return {
+    reviewed: reviewed < generated ? `审了 ${reviewed} / ${generated}` : String(reviewed),
+    selected: dash(summary.selected),
+    backup: dash(summary.backup),
+    rejected: dash(summary.rejected),
+    reasons: reasons.length ? reasons.map((item) => `${t(item.reason)} ×${Number(item.count ?? 0)}`).join("、") : "—",
+  };
+}
+
 export function createControlPlanController(options = {}) {
   const request = options.request;
   const hashFile = options.hashFile;
@@ -208,10 +225,16 @@ export async function renderNightrun(container, ctx, params = {}) {
   void bootControl().catch(() => {});
 
   async function loadHistory() {
+    let plans = [];
     try {
       const result = await v2Api.request("GET", "/api/zmf/nightrun/plans");
-      historyPlans = result.plans || [];
-    } catch { historyPlans = []; }
+      plans = result.plans || [];
+    } catch { plans = []; }
+    historyPlans = await Promise.all(plans.map(async (plan) => {
+      let summary = null;
+      try { summary = await v2Api.planSummary(plan.id); } catch { summary = null; }
+      return { plan, summary };
+    }));
   }
 
   async function loadPlan(id, silent = false) {
@@ -319,7 +342,9 @@ export async function renderNightrun(container, ctx, params = {}) {
     paintEvents(result.events || []);
   }
 
-  function historyRow(plan) {
+  function historyRow(entry) {
+    const plan = entry.plan;
+    const summary = entry.summary;
     const outputs = (plan.items || []).reduce((n, item) => n + Number((item.candidate_count ?? item.quota) || 0), 0);
     const hashes = (plan.items || []).map((item) => item.spec_hash).filter(Boolean);
     const tasks = (plan.items || []).map((item) => item.task_id).filter(Boolean);
@@ -327,15 +352,17 @@ export async function renderNightrun(container, ctx, params = {}) {
       ["工作流哈希", hashes[0] || "—"],
       ["素材版本", tasks[0] || "—"],
     ]);
+    const cells = historySummaryCells(plan, summary);
     const row = el("tr", { dataset: { plan: plan.id } },
       el("td", null, formatTime(plan.started_at || plan.created_at)),
       el("td", null, String(outputs)),
-      el("td", null, "—"),
-      el("td", null, "—"),
-      el("td", null, "—"),
-      el("td", null, "—")
+      el("td", null, cells.reviewed),
+      el("td", null, cells.selected),
+      el("td", null, cells.backup),
+      el("td", null, cells.rejected),
+      el("td", null, cells.reasons)
     );
-    const detailRow = el("tr", { class: "v2-history-detail" }, el("td", { colspan: "6" }, detail));
+    const detailRow = el("tr", { class: "v2-history-detail" }, el("td", { colspan: "7" }, detail));
     detailRow.style.display = "none";
     row.addEventListener("click", () => {
       detailRow.style.display = detailRow.style.display === "none" ? "" : "none";
@@ -346,7 +373,7 @@ export async function renderNightrun(container, ctx, params = {}) {
   function paintHistory() {
     if (!historyPlans.length) return empty("还没有夜跑记录。");
     return el("div", { class: "v2-table-wrap" }, el("table", { class: "v2-table" },
-      el("thead", null, el("tr", null, ...["日期", "跑了几张", "审了几张", "入选", "备选", "主要淘汰原因"].map((h) => el("th", null, h)))),
+      el("thead", null, el("tr", null, ...["日期", "跑了几张", "审了几张", "入选", "备选", "淘汰", "主要淘汰原因"].map((h) => el("th", null, h)))),
       el("tbody", null, ...historyPlans.flatMap(historyRow))
     ));
   }
