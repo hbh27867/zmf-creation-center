@@ -179,7 +179,22 @@ func (c *Controller) RequestStop(ctx context.Context) error {
 	if identity, ok := c.readIdentity(); ok {
 		request.Target = &identity
 	}
-	return atomicWriteFile(c.stopPath(), request)
+	if err := atomicWriteFile(c.stopPath(), request); err != nil {
+		return err
+	}
+	// Close the restart race: between the read above and this write, Record may
+	// have replaced controller.json with a fresh RunToken. Re-read and, if the
+	// token moved (or a run appeared where none was recorded), rewrite the stop
+	// request against the current identity so a stale target cannot shadow the
+	// new run. Chosen over a directory-level file lock: it needs no OS-specific
+	// locking syscall and is directly unit-testable.
+	if current, ok := c.readIdentity(); ok {
+		if request.Target == nil || request.Target.RunToken != current.RunToken {
+			rewrite := stopRequest{RequestedAt: time.Now().UTC(), Target: &current}
+			return atomicWriteFile(c.stopPath(), rewrite)
+		}
+	}
+	return nil
 }
 
 func (c *Controller) readStop() (stopRequest, bool) {

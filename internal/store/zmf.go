@@ -245,8 +245,12 @@ func (d *DB) SetZMFVerdict(taskID, verdict, reason string) (ZMFSpec, error) {
 	if err != nil {
 		return ZMFSpec{}, err
 	}
-	if verdict == "rejected" && strings.TrimSpace(reason) == "" {
+	reason = strings.TrimSpace(reason)
+	if verdict == "rejected" && reason == "" {
 		return ZMFSpec{}, fmt.Errorf("淘汰必须填写原因")
+	}
+	if reason != "" && !isValidRejectReason(reason) {
+		return ZMFSpec{}, fmt.Errorf("淘汰原因 %q 不在允许的枚举内", reason)
 	}
 	if verdict != "rejected" {
 		reason = ""
@@ -326,6 +330,17 @@ func (d *DB) SetZMFVerdict(taskID, verdict, reason string) (ZMFSpec, error) {
 
 func ZMFRejectReasons() []string {
 	return []string{"重复", "无效风景", "背景抢主体", "主体太小", "主体错误", "动作错误", "构图普通", "色彩失败", "国风不足", "风格漂移", "人物异常", "材质廉价", "缺视觉钩子", "留白不合格", "分辨率或画质不足"}
+}
+
+// isValidRejectReason checks membership against ZMFRejectReasons; the allowed
+// set itself is owned by that function and is not extended here.
+func isValidRejectReason(reason string) bool {
+	for _, allowed := range ZMFRejectReasons() {
+		if allowed == reason {
+			return true
+		}
+	}
+	return false
 }
 
 // ZMFVerdictsByCatalogModeAndTemplate returns verdict counts keyed by

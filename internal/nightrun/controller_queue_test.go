@@ -178,6 +178,34 @@ func TestControllerRecordClearsPreviousStopRequest(t *testing.T) {
 	}
 }
 
+func TestRequestStopTargetsCurrentRunToken(t *testing.T) {
+	controller := NewController(ControllerConfig{Dir: t.TempDir()})
+	identity := ProcessIdentity{PID: 7, CreatedAt: time.Unix(100, 0)}
+	if err := controller.Record(context.Background(), identity); err != nil {
+		t.Fatal(err)
+	}
+	// Simulate a stop file left over from the previous run token.
+	stale := stopRequest{RequestedAt: time.Now().UTC(), Target: &ProcessIdentity{PID: 7, CreatedAt: time.Unix(100, 0), RunToken: "stale-token"}}
+	if err := atomicWriteFile(controller.stopPath(), stale); err != nil {
+		t.Fatal(err)
+	}
+	// A fresh run records a new token; RequestStop must retarget to the current
+	// identity instead of trusting the stale target.
+	if err := controller.Record(context.Background(), identity); err != nil {
+		t.Fatal(err)
+	}
+	if err := controller.RequestStop(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if !controller.StopRequested() {
+		t.Fatal("stop request does not target the current run")
+	}
+	stop, ok := controller.readStop()
+	if !ok || stop.Target == nil || stop.Target.RunToken == "stale-token" {
+		t.Fatalf("stop=%+v", stop)
+	}
+}
+
 func TestControllerExitedStillReportsQueue(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = w.Write([]byte(`{"queue_running":[],"queue_pending":[{}]}`))
