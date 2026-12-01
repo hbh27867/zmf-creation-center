@@ -183,7 +183,6 @@ export async function renderLegacyTab(host, request = zmfGet) {
     ...groups.map((group) => el("div", { class: "v2-stack", dataset: { legacyTrack: group.track } },
       el("div", { class: "row" },
         el("strong", null, TRACK_LABELS[group.track] || group.label),
-        el("span", { class: "badge mono" }, group.track),
         el("span", { class: "badge" }, `${group.items.length} 张`),
         group.error ? el("span", { class: "badge badge-warn" }, group.error) : null
       ),
@@ -281,7 +280,6 @@ export async function renderV3Tab(host, request = zmfGet, ctx = null, root = nul
     const children = [
       el("div", { class: "row" },
         el("strong", null, TRACK_LABELS[group.track] || group.label),
-        el("span", { class: "badge mono" }, group.track),
         el("span", { class: "badge" }, `${group.items.length} 张`)),
     ];
     if (group.items.length) {
