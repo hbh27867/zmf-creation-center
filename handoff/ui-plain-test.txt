@@ -1,0 +1,920 @@
+=== node --test web/js/*.test.js web/js/views/*.test.js （段3 合流后最终） ===
+TAP version 13
+# Subtest: canonical request strips prompt bypass fields without mutating input
+ok 1 - canonical request strips prompt bypass fields without mutating input
+  ---
+  duration_ms: 2.0456
+  type: 'test'
+  ...
+# Subtest: empty or malformed generation input is rejected before transport
+ok 2 - empty or malformed generation input is rejected before transport
+  ---
+  duration_ms: 0.6219
+  type: 'test'
+  ...
+# Subtest: batch generation has no fixed item ceiling
+ok 3 - batch generation has no fixed item ceiling
+  ---
+  duration_ms: 0.3173
+  type: 'test'
+  ...
+# Subtest: plugin prompt input becomes a theme without retaining a bypass
+ok 4 - plugin prompt input becomes a theme without retaining a bypass
+  ---
+  duration_ms: 0.411
+  type: 'test'
+  ...
+# Subtest: 422 errors prefer structured validation messages and expose field and source ids
+ok 5 - 422 errors prefer structured validation messages and expose field and source ids
+  ---
+  duration_ms: 0.2461
+  type: 'test'
+  ...
+# Subtest: generation uses only the canonical route and returns its run payload
+ok 6 - generation uses only the canonical route and returns its run payload
+  ---
+  duration_ms: 0.8752
+  type: 'test'
+  ...
+# Subtest: minimal canonical response is resolved through the existing run detail API
+ok 7 - minimal canonical response is resolved through the existing run detail API
+  ---
+  duration_ms: 0.4992
+  type: 'test'
+  ...
+# Subtest: accepted task remains tracked if the immediate detail read fails
+ok 8 - accepted task remains tracked if the immediate detail read fails
+  ---
+  duration_ms: 0.3229
+  type: 'test'
+  ...
+# Subtest: plugin and chat adapters keep generation behind the unified contract
+ok 9 - plugin and chat adapters keep generation behind the unified contract
+  ---
+  duration_ms: 14.7615
+  type: 'test'
+  ...
+# Subtest: palette reports structured generation failures without opening works
+ok 10 - palette reports structured generation failures without opening works
+  ---
+  duration_ms: 1.7579
+  type: 'test'
+  ...
+# Subtest: quick window blocks concurrent submit and preserves Tab focus navigation
+ok 11 - quick window blocks concurrent submit and preserves Tab focus navigation
+  ---
+  duration_ms: 1.7797
+  type: 'test'
+  ...
+# Subtest: palette serializes command execution and catches asynchronous failures
+ok 12 - palette serializes command execution and catches asynchronous failures
+  ---
+  duration_ms: 2.8631
+  type: 'test'
+  ...
+# Subtest: canvas guards each output node for the full submission lifetime
+ok 13 - canvas guards each output node for the full submission lifetime
+  ---
+  duration_ms: 1.903
+  type: 'test'
+  ...
+# Subtest: direct-mode UI copy describes unified compilation instead of a model bypass
+ok 14 - direct-mode UI copy describes unified compilation instead of a model bypass
+  ---
+  duration_ms: 1.431
+  type: 'test'
+  ...
+# Subtest: series route stays registered instead of redirecting to single creation
+ok 15 - series route stays registered instead of redirecting to single creation
+  ---
+  duration_ms: 3.5809
+  type: 'test'
+  ...
+# Subtest: all six browser generation entries avoid the legacy route and local prompt compiler
+ok 16 - all six browser generation entries avoid the legacy route and local prompt compiler
+  ---
+  duration_ms: 19.9343
+  type: 'test'
+  ...
+# Subtest: group plans accept the 360 budget/total boundary and send quota_unit group
+ok 17 - group plans accept the 360 budget/total boundary and send quota_unit group
+  ---
+  duration_ms: 16.5476
+  type: 'test'
+  ...
+# Subtest: automatic group plans preserve each original slot quota for backend expansion
+ok 18 - automatic group plans preserve each original slot quota for backend expansion
+  ---
+  duration_ms: 4.7762
+  type: 'test'
+  ...
+# Subtest: historical image plans retain the 406 limit and old candidate semantics
+ok 19 - historical image plans retain the 406 limit and old candidate semantics
+  ---
+  duration_ms: 1.3419
+  type: 'test'
+  ...
+# Subtest: two dual-stage mock groups show four stage images but only two candidates
+ok 20 - two dual-stage mock groups show four stage images but only two candidates
+  ---
+  duration_ms: 55.7922
+  type: 'test'
+  ...
+# Subtest: real series create sends all Go locks, defaults required fields, and returns UI aliases
+ok 21 - real series create sends all Go locks, defaults required fields, and returns UI aliases
+  ---
+  duration_ms: 8.1174
+  type: 'test'
+  ...
+# Subtest: real list uses backend summaries and empty data stays empty
+ok 22 - real list uses backend summaries and empty data stays empty
+  ---
+  duration_ms: 0.6314
+  type: 'test'
+  ...
+# Subtest: real detail maps slots/candidates and never fabricates candidate images
+ok 23 - real detail maps slots/candidates and never fabricates candidate images
+  ---
+  duration_ms: 2.5302
+  type: 'test'
+  ...
+# Subtest: real candidate registration posts only a source image and leaves review undecided
+ok 24 - real candidate registration posts only a source image and leaves review undecided
+  ---
+  duration_ms: 0.9323
+  type: 'test'
+  ...
+# Subtest: real slot PATCH translates supported fields and rejects unsupported UI fields
+ok 25 - real slot PATCH translates supported fields and rejects unsupported UI fields
+  ---
+  duration_ms: 1.4246
+  type: 'test'
+  ...
+# Subtest: real review maps five UI keys to Go arrays and triage to bool plus verdict
+ok 26 - real review maps five UI keys to Go arrays and triage to bool plus verdict
+  ---
+  duration_ms: 2.602
+  type: 'test'
+  ...
+# Subtest: real review rejects unknown dimensions and fail without reason before transport
+ok 27 - real review rejects unknown dimensions and fail without reason before transport
+  ---
+  duration_ms: 0.4617
+  type: 'test'
+  ...
+# Subtest: real review cannot silently ignore clearing a bound primary
+ok 28 - real review cannot silently ignore clearing a bound primary
+  ---
+  duration_ms: 0.5137
+  type: 'test'
+  ...
+# Subtest: real review surfaces backend automatic selected-to-backup degradation
+ok 29 - real review surfaces backend automatic selected-to-backup degradation
+  ---
+  duration_ms: 1.4769
+  type: 'test'
+  ...
+# Subtest: real assemble implements reorder with swaps and primary select, but cannot invent backup binding
+ok 30 - real assemble implements reorder with swaps and primary select, but cannot invent backup binding
+  ---
+  duration_ms: 4.5389
+  type: 'test'
+  ...
+# Subtest: real portrait sends real source specs and reports planned specs, not generated images
+ok 31 - real portrait sends real source specs and reports planned specs, not generated images
+  ---
+  duration_ms: 1.0325
+  type: 'test'
+  ...
+# Subtest: real quota and today preserve backend-owned empty aggregates
+ok 32 - real quota and today preserve backend-owned empty aggregates
+  ---
+  duration_ms: 0.9558
+  type: 'test'
+  ...
+# Subtest: real publish list uses Go records; unsupported UI form and backend-shaped create are distinct
+ok 33 - real publish list uses Go records; unsupported UI form and backend-shaped create are distinct
+  ---
+  duration_ms: 1.86
+  type: 'test'
+  ...
+# Subtest: real nightrun auto-builds 15 single-theme items with real seeds, quotas, specs, and SHA-256
+ok 34 - real nightrun auto-builds 15 single-theme items with real seeds, quotas, specs, and SHA-256
+  ---
+  duration_ms: 24.3303
+  type: 'test'
+  ...
+# Subtest: real nightrun rejects zero quota instead of inventing a fifteenth item
+ok 35 - real nightrun rejects zero quota instead of inventing a fifteenth item
+  ---
+  duration_ms: 0.7089
+  type: 'test'
+  ...
+# Subtest: real nightrun validates explicit GenerateRequest, seed, quota, and spec hash before transport
+ok 36 - real nightrun validates explicit GenerateRequest, seed, quota, and spec hash before transport
+  ---
+  duration_ms: 4.2461
+  type: 'test'
+  ...
+# Subtest: real nightrun accepts bracketed IPv6 loopback but rejects remote ComfyUI
+ok 37 - real nightrun accepts bracketed IPv6 loopback but rejects remote ComfyUI
+  ---
+  duration_ms: 1.3565
+  type: 'test'
+  ...
+# Subtest: real nightrun freeze/start/get/events/reconcile/retry use exact Go routes and bodies
+ok 38 - real nightrun freeze/start/get/events/reconcile/retry use exact Go routes and bodies
+  ---
+  duration_ms: 11.7486
+  type: 'test'
+  ...
+# Subtest: real H3 create refuses missing image URL and free prompt, then sends only prompt_fields
+ok 39 - real H3 create refuses missing image URL and free prompt, then sends only prompt_fields
+  ---
+  duration_ms: 2.4946
+  type: 'test'
+  ...
+# Subtest: real H3 retry requires image URL; get/refresh and verdict preserve Go vocabulary
+ok 40 - real H3 retry requires image URL; get/refresh and verdict preserve Go vocabulary
+  ---
+  duration_ms: 1.2444
+  type: 'test'
+  ...
+# Subtest: real cut-sheet aligns only Go pass clips to slots and preserves actual duration
+ok 41 - real cut-sheet aligns only Go pass clips to slots and preserves actual duration
+  ---
+  duration_ms: 0.8264
+  type: 'test'
+  ...
+# Subtest: createV2Api real branch uses the adapter and does not seed mock storage
+ok 42 - createV2Api real branch uses the adapter and does not seed mock storage
+  ---
+  duration_ms: 0.4425
+  type: 'test'
+  ...
+# Subtest: shared real API sends no request body for GET
+ok 43 - shared real API sends no request body for GET
+  ---
+  duration_ms: 0.2407
+  type: 'test'
+  ...
+# Subtest: boot mode switch updates the shared v2 API singleton
+ok 44 - boot mode switch updates the shared v2 API singleton
+  ---
+  duration_ms: 0.203
+  type: 'test'
+  ...
+# Subtest: unsupported real v2 routes fail explicitly with 501, never mock fallback
+ok 45 - unsupported real v2 routes fail explicitly with 501, never mock fallback
+  ---
+  duration_ms: 0.4288
+  type: 'test'
+  ...
+# Subtest: mock compile returns a five-segment audit and never a free prompt
+ok 46 - mock compile returns a five-segment audit and never a free prompt
+  ---
+  duration_ms: 16.5684
+  type: 'test'
+  ...
+# Subtest: mock tasks require generate=true and a non-negative seed, and return a queued task
+ok 47 - mock tasks require generate=true and a non-negative seed, and return a queued task
+  ---
+  duration_ms: 8.4052
+  type: 'test'
+  ...
+# Subtest: mock attribution is an empty segment list, not a missing route
+ok 48 - mock attribution is an empty segment list, not a missing route
+  ---
+  duration_ms: 6.426
+  type: 'test'
+  ...
+# Subtest: mock/real 开关集中且 real 请求直达现有客户端
+ok 49 - mock/real 开关集中且 real 请求直达现有客户端
+  ---
+  duration_ms: 32.8947
+  type: 'test'
+  ...
+# Subtest: 创建世界观恰好生成 1–15 槽位，参考图进入每个 Spec 并可持久化
+ok 50 - 创建世界观恰好生成 1–15 槽位，参考图进入每个 Spec 并可持久化
+  ---
+  duration_ms: 52.2395
+  type: 'test'
+  ...
+# Subtest: 锁字段拒绝槽位覆盖，未锁字段可编辑
+ok 51 - 锁字段拒绝槽位覆盖，未锁字段可编辑
+  ---
+  duration_ms: 24.205
+  type: 'test'
+  ...
+# Subtest: 晨审拒绝非法四态与不完整九维
+ok 52 - 晨审拒绝非法四态与不完整九维
+  ---
+  duration_ms: 20.399
+  type: 'test'
+  ...
+# Subtest: 人工主选在可动性失败时自动降级为 backup
+ok 53 - 人工主选在可动性失败时自动降级为 backup
+  ---
+  duration_ms: 28.2491
+  type: 'test'
+  ...
+# Subtest: 人工主选在系列一致性失败时自动降级
+ok 54 - 人工主选在系列一致性失败时自动降级
+  ---
+  duration_ms: 23.1928
+  type: 'test'
+  ...
+# Subtest: 九项全过且快筛通过时才接受人工主选
+ok 55 - 九项全过且快筛通过时才接受人工主选
+  ---
+  duration_ms: 23.8149
+  type: 'test'
+  ...
+# Subtest: 配额正确给出 S1、S2、S4、S5、S6
+ok 56 - 配额正确给出 S1、S2、S4、S5、S6
+  ---
+  duration_ms: 119.0743
+  type: 'test'
+  ...
+# Subtest: 组装换序保持 15 格，主备选不可相同
+ok 57 - 组装换序保持 15 格，主备选不可相同
+  ---
+  duration_ms: 29.5968
+  type: 'test'
+  ...
+# Subtest: 批量竖版输出 720×1280 与上 15% / 下 20% 安全区
+ok 58 - 批量竖版输出 720×1280 与上 15% / 下 20% 安全区
+  ---
+  duration_ms: 22.0128
+  type: 'test'
+  ...
+# Subtest: 夜跑必须先冻结，重复冻结 409，重复启动幂等
+ok 59 - 夜跑必须先冻结，重复冻结 409，重复启动幂等
+  ---
+  duration_ms: 15.3198
+  type: 'test'
+  ...
+# Subtest: 夜跑预算边界与 70/30 分配
+ok 60 - 夜跑预算边界与 70/30 分配
+  ---
+  duration_ms: 11.79
+  type: 'test'
+  ...
+# Subtest: unknown 禁止重试，对账只回写候选且不自动 selected
+ok 61 - unknown 禁止重试，对账只回写候选且不自动 selected
+  ---
+  duration_ms: 24.8944
+  type: 'test'
+  ...
+# Subtest: confirmed failed 才允许显式重试并保留 attempt
+ok 62 - confirmed failed 才允许显式重试并保留 attempt
+  ---
+  duration_ms: 15.0591
+  type: 'test'
+  ...
+# Subtest: H3 仅支持 768P/2K、禁自由 prompt、unknown 只查询
+ok 63 - H3 仅支持 768P/2K、禁自由 prompt、unknown 只查询
+  ---
+  duration_ms: 17.7319
+  type: 'test'
+  ...
+# Subtest: cut_sheet 恰好 15 镜头、60 秒且仅关联已验收片段
+ok 64 - cut_sheet 恰好 15 镜头、60 秒且仅关联已验收片段
+  ---
+  duration_ms: 10.4232
+  type: 'test'
+  ...
+# Subtest: 四平台手动登记与 series 汇总一致
+ok 65 - 四平台手动登记与 series 汇总一致
+  ---
+  duration_ms: 20.1362
+  type: 'test'
+  ...
+# Subtest: 找相似返回确定的前三名，并最多 12 项
+ok 66 - 找相似返回确定的前三名，并最多 12 项
+  ---
+  duration_ms: 13.2679
+  type: 'test'
+  ...
+# Subtest: 命令面板 C-40 直达色卡，输入生成无匹配
+ok 67 - 命令面板 C-40 直达色卡，输入生成无匹配
+  ---
+  duration_ms: 1.2965
+  type: 'test'
+  ...
+# Subtest: 平台导出文件名、slot 顺序与 ZIP 条目一致
+ok 68 - 平台导出文件名、slot 顺序与 ZIP 条目一致
+  ---
+  duration_ms: 2.0948
+  type: 'test'
+  ...
+# Subtest: traits 女将被拒，标红所需违规词可定位
+ok 69 - traits 女将被拒，标红所需违规词可定位
+  ---
+  duration_ms: 3.1236
+  type: 'test'
+  ...
+# Subtest: H16 违规词检查不误伤画风词汇与英文视觉语言
+ok 70 - H16 违规词检查不误伤画风词汇与英文视觉语言
+  ---
+  duration_ms: 0.8047
+  type: 'test'
+  ...
+# Subtest: 自建编号、批量槽位与六段 Token 审计
+ok 71 - 自建编号、批量槽位与六段 Token 审计
+  ---
+  duration_ms: 1.6723
+  type: 'test'
+  ...
+# Subtest: 世界观骰子锁定任一项后保持不变且只产草稿
+ok 72 - 世界观骰子锁定任一项后保持不变且只产草稿
+  ---
+  duration_ms: 1.3698
+  type: 'test'
+  ...
+# Subtest: 锁入当前世界观只允许画风与主题色，且不发送 locks
+ok 73 - 锁入当前世界观只允许画风与主题色，且不发送 locks
+  ---
+  duration_ms: 0.2339
+  type: 'test'
+  ...
+# Subtest: 成品库只从 details 收 selected/backup，卡片指标不编造
+ok 74 - 成品库只从 details 收 selected/backup，卡片指标不编造
+  ---
+  duration_ms: 1.2356
+  type: 'test'
+  ...
+# Subtest: 成品库本地搜索与时间线分组
+ok 75 - 成品库本地搜索与时间线分组
+  ---
+  duration_ms: 1.5869
+  type: 'test'
+  ...
+# Subtest: 试跑出图只提交编译后的 Spec 到统一生成入口
+ok 76 - 试跑出图只提交编译后的 Spec 到统一生成入口
+  ---
+  duration_ms: 0.5998
+  type: 'test'
+  ...
+# Subtest: b：12 个改造页渲染后 .btn-primary 数量 ≤ 1
+ok 77 - b：12 个改造页渲染后 .btn-primary 数量 ≤ 1
+  ---
+  duration_ms: 17.6397
+  type: 'test'
+  ...
+# Subtest: c：12 个改造页渲染文本不含英文状态词与技术禁词
+ok 78 - c：12 个改造页渲染文本不含英文状态词与技术禁词
+  ---
+  duration_ms: 4.702
+  type: 'test'
+  ...
+# Subtest: d：审图页保存前 DOM 文本不外露盲审 token
+ok 79 - d：审图页保存前 DOM 文本不外露盲审 token
+  ---
+  duration_ms: 1.006
+  type: 'test'
+  ...
+# Subtest: 结构：12 页页壳根节点带 data-plain-view，怎么用面板在位
+ok 80 - 结构：12 页页壳根节点带 data-plain-view，怎么用面板在位
+  ---
+  duration_ms: 4.5717
+  type: 'test'
+  ...
+# Subtest: quota：页头白话、采纳按钮与总数在位，主按钮不超过 1 个，无禁词
+ok 81 - quota：页头白话、采纳按钮与总数在位，主按钮不超过 1 个，无禁词
+  ---
+  duration_ms: 41.3629
+  type: 'test'
+  ...
+# Subtest: nightrun：三块纵排、未知说明、旧配方组/新素材组与 data-arm 在位，高级面板折叠
+ok 82 - nightrun：三块纵排、未知说明、旧配方组/新素材组与 data-arm 在位，高级面板折叠
+  ---
+  duration_ms: 63.4111
+  type: 'test'
+  ...
+# Subtest: review：两个步骤标签与 data-step-tab 在位，四态中文，盲审 token 不外露
+ok 83 - review：两个步骤标签与 data-step-tab 在位，四态中文，盲审 token 不外露
+  ---
+  duration_ms: 4.0111
+  type: 'test'
+  ...
+# Subtest: 源码扫描：三页显示文案不含禁词字面量
+ok 84 - 源码扫描：三页显示文案不含禁词字面量
+  ---
+  duration_ms: 1.5874
+  type: 'test'
+  ...
+# Subtest: nightrun：四个高级折叠在位；失败项可重试、状态不明只查询；主按钮 ≤1
+ok 85 - nightrun：四个高级折叠在位；失败项可重试、状态不明只查询；主按钮 ≤1
+  ---
+  duration_ms: 95.7048
+  type: 'test'
+  ...
+# Subtest: 成品/高级 五页主按钮不超过 1 个
+ok 86 - 成品/高级 五页主按钮不超过 1 个
+  ---
+  duration_ms: 28.8003
+  type: 'test'
+  ...
+# Subtest: 成品/高级 五页无英文状态词与技术禁词
+ok 87 - 成品/高级 五页无英文状态词与技术禁词
+  ---
+  duration_ms: 3.2705
+  type: 'test'
+  ...
+# Subtest: 成品/高级 页头 data-plain-view 与视图一致
+ok 88 - 成品/高级 页头 data-plain-view 与视图一致
+  ---
+  duration_ms: 4.8629
+  type: 'test'
+  ...
+# Subtest: 排 15 格关键白话文案在位
+ok 89 - 排 15 格关键白话文案在位
+  ---
+  duration_ms: 0.825
+  type: 'test'
+  ...
+# Subtest: 成品库关键白话文案在位
+ok 90 - 成品库关键白话文案在位
+  ---
+  duration_ms: 1.4234
+  type: 'test'
+  ...
+# Subtest: 发布登记关键白话文案在位
+ok 91 - 发布登记关键白话文案在位
+  ---
+  duration_ms: 0.5216
+  type: 'test'
+  ...
+# Subtest: 同题换画风关键白话文案在位
+ok 92 - 同题换画风关键白话文案在位
+  ---
+  duration_ms: 0.4444
+  type: 'test'
+  ...
+# Subtest: 批量编排关键白话文案在位
+ok 93 - 批量编排关键白话文案在位
+  ---
+  duration_ms: 0.6719
+  type: 'test'
+  ...
+# Subtest: 素材库 · 精选素材：卡片正面只留图 / 名字 / 入选跑过 / 状态，悬停按钮为「用到当前系列」「详情」
+ok 94 - 素材库 · 精选素材：卡片正面只留图 / 名字 / 入选跑过 / 状态，悬停按钮为「用到当前系列」「详情」
+  ---
+  duration_ms: 4.0442
+  type: 'test'
+  ...
+# Subtest: 素材库 · 复核面板：理由占位「为什么可用（至少 4 字）」，按钮为「标为可用」「标为试验」
+ok 95 - 素材库 · 复核面板：理由占位「为什么可用（至少 4 字）」，按钮为「标为可用」「标为试验」
+  ---
+  duration_ms: 0.5727
+  type: 'test'
+  ...
+# Subtest: 素材库 · 只看不用：整页 0 个 button，参考徽标仍是「参考，不可用于生产」
+ok 96 - 素材库 · 只看不用：整页 0 个 button，参考徽标仍是「参考，不可用于生产」
+  ---
+  duration_ms: 0.951
+  type: 'test'
+  ...
+# Subtest: 素材库 · 全部旧素材：编号 / 来源版本折进「详情」折叠区
+ok 97 - 素材库 · 全部旧素材：编号 / 来源版本折进「详情」折叠区
+  ---
+  duration_ms: 1.2766
+  type: 'test'
+  ...
+# Subtest: 词典：准备组用到的状态词均回退为中文
+ok 98 - 词典：准备组用到的状态词均回退为中文
+  ---
+  duration_ms: 0.2883
+  type: 'test'
+  ...
+# Subtest: 系列设定：创建表单下拉取值仍闭合（画风 / 光色 / 场景）
+ok 99 - 系列设定：创建表单下拉取值仍闭合（画风 / 光色 / 场景）
+  ---
+  duration_ms: 0.9615
+  type: 'test'
+  ...
+# Subtest: A/B 分段保留各自分母并给出 selected/backup/rejected/null/total 与已填槽位
+ok 100 - A/B 分段保留各自分母并给出 selected/backup/rejected/null/total 与已填槽位
+  ---
+  duration_ms: 15.5911
+  type: 'test'
+  ...
+# Subtest: 两臂 workflow_template_sha256 不一致时对应元素带标红 class
+ok 101 - 两臂 workflow_template_sha256 不一致时对应元素带标红 class
+  ---
+  duration_ms: 0.5387
+  type: 'test'
+  ...
+# Subtest: 哈希一致时不加标红 class
+ok 102 - 哈希一致时不加标红 class
+  ---
+  duration_ms: 0.3833
+  type: 'test'
+  ...
+# Subtest: 参考库标签页渲染后 DOM 中 button 元素数为 0，且只发只读 GET
+ok 103 - 参考库标签页渲染后 DOM 中 button 元素数为 0，且只发只读 GET
+  ---
+  duration_ms: 3.2118
+  type: 'test'
+  ...
+# Subtest: legacy 七轨分组渲染 card_id / track / source_version
+ok 104 - legacy 七轨分组渲染 card_id / track / source_version
+  ---
+  duration_ms: 1.6895
+  type: 'test'
+  ...
+# Subtest: v3 六轨：风格轨读 review，其余五轨读 catalog 只读接口；加载零写请求
+ok 105 - v3 六轨：风格轨读 review，其余五轨读 catalog 只读接口；加载零写请求
+  ---
+  duration_ms: 3.3813
+  type: 'test'
+  ...
+# Subtest: 同 Spec 对比只接受 2–4 个去重 style_id
+ok 106 - 同 Spec 对比只接受 2–4 个去重 style_id
+  ---
+  duration_ms: 2.1203
+  type: 'test'
+  ...
+# Subtest: 对比仅 POST 编译接口，并验证 probe/mock 不调用 provider
+ok 107 - 对比仅 POST 编译接口，并验证 probe/mock 不调用 provider
+  ---
+  duration_ms: 0.5774
+  type: 'test'
+  ...
+# Subtest: 非 mock、production 或调用 provider 的对比结果被拒绝
+ok 108 - 非 mock、production 或调用 provider 的对比结果被拒绝
+  ---
+  duration_ms: 0.602
+  type: 'test'
+  ...
+# Subtest: 并排摘要以第一个风格为基准，只读展示字数差与占比
+ok 109 - 并排摘要以第一个风格为基准，只读展示字数差与占比
+  ---
+  duration_ms: 0.4221
+  type: 'test'
+  ...
+# Subtest: 对照草稿按槽位分组，A 3 条 / B 3 条
+ok 110 - 对照草稿按槽位分组，A 3 条 / B 3 条
+  ---
+  duration_ms: 1.3225
+  type: 'test'
+  ...
+# Subtest: 写入夜跑计划只登记 adopted=false 的草稿
+ok 111 - 写入夜跑计划只登记 adopted=false 的草稿
+  ---
+  duration_ms: 0.3023
+  type: 'test'
+  ...
+# Subtest: control_recipe_ids 为空点生成时原样显示后端 422 文案
+ok 112 - control_recipe_ids 为空点生成时原样显示后端 422 文案
+  ---
+  duration_ms: 1.4971
+  type: 'test'
+  ...
+# Subtest: 生成成功后草稿带 adopted=false，写入不发起任何计划请求
+ok 113 - 生成成功后草稿带 adopted=false，写入不发起任何计划请求
+  ---
+  duration_ms: 0.83
+  type: 'test'
+  ...
+# Subtest: 节点图拒绝任意层级 text/prompt 字段（含驼峰）
+ok 114 - 节点图拒绝任意层级 text/prompt 字段（含驼峰）
+  ---
+  duration_ms: 3.5981
+  type: 'test'
+  ...
+# Subtest: 节点图校验白名单、参数、flow 与方向
+ok 115 - 节点图校验白名单、参数、flow 与方向
+  ---
+  duration_ms: 0.6517
+  type: 'test'
+  ...
+# Subtest: 重复连线、超长 ID、非法配额与列表被拒
+ok 116 - 重复连线、超长 ID、非法配额与列表被拒
+  ---
+  duration_ms: 0.6008
+  type: 'test'
+  ...
+# Subtest: 连线说明直接读服务端预览，未预览时标注待预览
+ok 117 - 连线说明直接读服务端预览，未预览时标注待预览
+  ---
+  duration_ms: 0.2399
+  type: 'test'
+  ...
+# Subtest: 晨审台默认暗房，仅明确宣纸偏好时关闭
+ok 118 - 晨审台默认暗房，仅明确宣纸偏好时关闭
+  ---
+  duration_ms: 1.321
+  type: 'test'
+  ...
+# Subtest: 批注使用 16 类原因，自由备注保持元数据草稿
+ok 119 - 批注使用 16 类原因，自由备注保持元数据草稿
+  ---
+  duration_ms: 0.9454
+  type: 'test'
+  ...
+# Subtest: 大图点选坐标归一化并钳制到 0–1
+ok 120 - 大图点选坐标归一化并钳制到 0–1
+  ---
+  duration_ms: 0.3495
+  type: 'test'
+  ...
+# Subtest: 批注可用性：无图、图片丢失、无 evidence 映射都禁止写入（本地恢复卡不触发云端重拉）
+ok 121 - 批注可用性：无图、图片丢失、无 evidence 映射都禁止写入（本地恢复卡不触发云端重拉）
+  ---
+  duration_ms: 0.2502
+  type: 'test'
+  ...
+# Subtest: 同 Spec 时间线按重跑时间排列，不同 Spec 分组
+ok 122 - 同 Spec 时间线按重跑时间排列，不同 Spec 分组
+  ---
+  duration_ms: 12.8713
+  type: 'test'
+  ...
+# Subtest: 保存前盲审渲染文本不含 catalog_mode / legacy_recipe / ZR2- / ST-SG-
+ok 123 - 保存前盲审渲染文本不含 catalog_mode / legacy_recipe / ZR2- / ST-SG-
+  ---
+  duration_ms: 0.4966
+  type: 'test'
+  ...
+# Subtest: 保存成功后按 Tab 才揭晓元数据与只读编译提示词
+ok 124 - 保存成功后按 Tab 才揭晓元数据与只读编译提示词
+  ---
+  duration_ms: 0.3476
+  type: 'test'
+  ...
+# Subtest: 淘汰不选原因且未勾暂不归因时，不发出任何保存请求
+ok 125 - 淘汰不选原因且未勾暂不归因时，不发出任何保存请求
+  ---
+  duration_ms: 1.3503
+  type: 'test'
+  ...
+# Subtest: v3 风格轨下挂复核视图，只取前 5 条 logs
+ok 126 - v3 风格轨下挂复核视图，只取前 5 条 logs
+  ---
+  duration_ms: 4.604
+  type: 'test'
+  ...
+# Subtest: 复核页：不填 reason 点按钮不发写请求；填满 4 字后请求体含 reason 且 confirmed===true
+ok 127 - 复核页：不填 reason 点按钮不发写请求；填满 4 字后请求体含 reason 且 confirmed===true
+  ---
+  duration_ms: 0.9064
+  type: 'test'
+  ...
+# Subtest: 复核错误（422）原样回显服务端文案，按钮恢复可点
+ok 128 - 复核错误（422）原样回显服务端文案，按钮恢复可点
+  ---
+  duration_ms: 0.5004
+  type: 'test'
+  ...
+# Subtest: reason 校验与状态请求体形状写死
+ok 129 - reason 校验与状态请求体形状写死
+  ---
+  duration_ms: 0.9319
+  type: 'test'
+  ...
+# Subtest: 世界观 style 下拉只列 v3 production/review_pending，且无 FA- / CR- 前缀
+ok 130 - 世界观 style 下拉只列 v3 production/review_pending，且无 FA- / CR- 前缀
+  ---
+  duration_ms: 2.0983
+  type: 'test'
+  ...
+# Subtest: 世界观 lamp 下拉恰为 C-37~C-42
+ok 131 - 世界观 lamp 下拉恰为 C-37~C-42
+  ---
+  duration_ms: 0.2443
+  type: 'test'
+  ...
+# Subtest: 世界观 scene_family 下拉只列 v3 场景族，且不吃非 scene_family 轨
+ok 132 - 世界观 scene_family 下拉只列 v3 场景族，且不吃非 scene_family 轨
+  ---
+  duration_ms: 0.4616
+  type: 'test'
+  ...
+# Subtest: 创建表单下拉取自 worldCreateOptions：styles / lamps / sceneFamilies 三者闭合
+ok 133 - 创建表单下拉取自 worldCreateOptions：styles / lamps / sceneFamilies 三者闭合
+  ---
+  duration_ms: 0.4885
+  type: 'test'
+  ...
+# Subtest: 模板 ST-SG-01 一键填充 style_id / lamp_id / scene_family_ids
+ok 134 - 模板 ST-SG-01 一键填充 style_id / lamp_id / scene_family_ids
+  ---
+  duration_ms: 0.5155
+  type: 'test'
+  ...
+# [zmf-labels] 词典缺少术语：some_unknown_status
+# [zmf-labels] 词典缺少术语：null
+# Subtest: 第四节词典逐条在册，中文与方案一致
+ok 135 - 第四节词典逐条在册，中文与方案一致
+  ---
+  duration_ms: 1.2467
+  type: 'test'
+  ...
+# Subtest: 流程状态词在册，中文与方案一致
+ok 136 - 流程状态词在册，中文与方案一致
+  ---
+  duration_ms: 0.2443
+  type: 'test'
+  ...
+# Subtest: 段3 整合补键在册，中文与口径一致
+ok 137 - 段3 整合补键在册，中文与口径一致
+  ---
+  duration_ms: 0.1223
+  type: 'test'
+  ...
+# Subtest: S1–S6 中文决定与方案完全一致
+ok 138 - S1–S6 中文决定与方案完全一致
+  ---
+  duration_ms: 0.0927
+  type: 'test'
+  ...
+# Subtest: t() 命中返回中文；未知键回退原键本身，不抛错、不返回 undefined
+ok 139 - t() 命中返回中文；未知键回退原键本身，不抛错、不返回 undefined
+  ---
+  duration_ms: 0.616
+  type: 'test'
+  ...
+# Subtest: hint() 返回说明，无说明返回空串
+ok 140 - hint() 返回说明，无说明返回空串
+  ---
+  duration_ms: 0.103
+  type: 'test'
+  ...
+# Subtest: info() 产出 ⓘ 且 title 带悬停说明
+ok 141 - info() 产出 ⓘ 且 title 带悬停说明
+  ---
+  duration_ms: 0.3571
+  type: 'test'
+  ...
+# Subtest: statusLabel 经词典输出纯中文，与 t() 一致
+ok 142 - statusLabel 经词典输出纯中文，与 t() 一致
+  ---
+  duration_ms: 0.1426
+  type: 'test'
+  ...
+1..142
+# tests 142
+# suites 0
+# pass 142
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 693.1016
+
+=== go test -count=1 ./... （段3 合流后最终） ===
+?   	github.com/hbh27867/zmf-creation-center/client/cmd/zmf	[no test files]
+?   	github.com/hbh27867/zmf-creation-center/client/cmd/zmf-ab-dryrun	[no test files]
+?   	github.com/hbh27867/zmf-creation-center/client/cmd/zmf-catalog-import	[no test files]
+?   	github.com/hbh27867/zmf-creation-center/client/cmd/zmf-catalog-transform	[no test files]
+ok  	github.com/hbh27867/zmf-creation-center/client/extensions	0.719s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/appdir	0.884s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/desktop	0.351s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/dshbridge	1.676s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/galleries	1.711s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/h3	1.766s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/harnesses	1.211s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/importbatch	2.053s
+?   	github.com/hbh27867/zmf-creation-center/client/internal/importbatch/cmd/zmf-import	[no test files]
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/jobs	4.750s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/localpath	0.578s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/netutil	1.295s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/nightrun	2.508s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/obsidian	1.804s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/plugins	3.854s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/profile	0.825s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/prompt	0.793s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/providers	1.250s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/resources	2.014s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/secrets	0.728s
+--- FAIL: TestV2SeriesH3AndNightRunIntegration (0.21s)
+    v2_integration_test.go:217: create mock clip failed: 422 {"code":"h3_primary_required","error":"H3 只接受人工主选图片"}
+FAIL
+FAIL	github.com/hbh27867/zmf-creation-center/client/internal/server	34.171s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/settings	0.744s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/site	2.365s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/skills	1.987s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/store	10.882s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/telemetry	1.302s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/updater	1.775s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/ziputil	0.515s
+--- FAIL: TestSlotAndReasonAssetsMatchContracts (0.00s)
+    assets_test.go:150: reason map has 16 entries
+2026/12/01 14:58:31 catalog: transform_version=v3-3 使用 v3-1 清洗规则（建筑专名移入 curation_notes；production 需 traits 非空且 sources>=2）
+2026/12/01 14:58:31 catalog: transform_version=v3-3 使用 v3-1 清洗规则（建筑专名移入 curation_notes；production 需 traits 非空且 sources>=2）
+2026/12/01 14:58:31 catalog: transform_version=v3-3 使用 v3-1 清洗规则（建筑专名移入 curation_notes；production 需 traits 非空且 sources>=2）
+2026/12/01 14:58:32 catalog: transform_version=v3-3 使用 v3-1 清洗规则（建筑专名移入 curation_notes；production 需 traits 非空且 sources>=2）
+FAIL
+FAIL	github.com/hbh27867/zmf-creation-center/client/internal/zmf/catalog	8.071s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/comfy	1.140s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/compile	0.504s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/profile	0.683s
+?   	github.com/hbh27867/zmf-creation-center/client/internal/zmf/resolve	[no test files]
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/spec	0.470s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmf/workflow	0.687s
+ok  	github.com/hbh27867/zmf-creation-center/client/internal/zmfseries	0.678s
+?   	github.com/hbh27867/zmf-creation-center/client/tools/signsums	[no test files]
+?   	github.com/hbh27867/zmf-creation-center/client/web	[no test files]
+FAIL
