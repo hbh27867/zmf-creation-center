@@ -133,6 +133,10 @@ export async function renderNightrun(container, ctx, params = {}) {
   const stage = el("div");
   let queueTasks = new Map();
   let historyPlans = [];
+  let latestAggregates = null;
+  const monitorHost = el("div", { class: "v2-stack" }, el("span", { class: "muted" }, "尚未读取运行详情。"));
+  const summaryHost = el("div", { class: "v2-stack" });
+  const eventHost = el("div", { class: "v2-event-list" });
   const control = createControlPlanController({ request: controlRequest, hashFile: sha256OfFile });
   const controlHost = el("div", { class: "v2-stack" });
   let controlSeries = [];
@@ -216,6 +220,7 @@ export async function renderNightrun(container, ctx, params = {}) {
       if (!root.isConnected) return null;
       savePlanId(id);
       planInput.value = id;
+      latestAggregates = result.aggregates || null;
       try {
         const queue = await v2Api.request("GET", "/api/zmf/queue");
         queueTasks = new Map((queue.tasks || []).map((task) => [task.id, task]));
@@ -237,6 +242,81 @@ export async function renderNightrun(container, ctx, params = {}) {
     const id = result.plan?.id || result.item?.plan_id || planInput.value.trim();
     if (id) await loadPlan(id, true);
     return { status: result.plan?.status || result.item?.status || "succeeded", ...result };
+  }
+
+  async function loadMonitor() {
+    try {
+      const status = await v2Api.request("GET", "/api/zmf/nightrun/controller");
+      const queue = status.comfyui || {};
+      monitorHost.replaceChildren(
+        el("div", { class: "row" },
+          statusBadge(status.status),
+          el("span", { class: "mono" }, `进程编号 ${status.pid || "—"}`),
+          el("span", { class: "muted" }, status.exited ? "进程已退出（创建时间参与身份校验）" : `进程创建 ${formatTime(status.process_created_at)}`),
+          status.stop_requested ? el("span", { class: "badge badge-warn" }, "已请求停止") : null
+        ),
+        el("div", { class: "v2-count-grid" },
+          el("span", null, el("b", null, String(queue.running ?? "—")), "绘图运行中"),
+          el("span", null, el("b", null, String(queue.pending ?? "—")), "排队中"),
+          el("span", null, el("b", null, queue.reachable ? "可达" : "不可达"), "绘图服务")
+        ),
+        el("div", null,
+          el("strong", null, `全局锁 ${(status.locks || []).length} 把`),
+          ...(status.locks || []).map((lock) => el("div", { class: "mono" }, `${lock.scope} · ${lock.owner}`))
+        ),
+        el("pre", { class: "v2-log-tail", "aria-label": "日志尾，最多 6000 字节", style: { fontFamily: "monospace", fontSize: "11px", whiteSpace: "pre-wrap", wordBreak: "break-all", margin: "0" } }, status.log_tail || "暂无日志尾"),
+        el("span", { class: "muted" }, `日志尾 ${status.log_tail_bytes || 0} / 6000 字节`)
+      );
+    } catch (error) {
+      monitorHost.replaceChildren(el("div", { class: "v2-alert is-warn" }, `运行详情不可用：${error?.message || error}`));
+    }
+  }
+
+  function paintSummary(plan) {
+    const aggregates = new Map();
+    const fallback = [];
+    for (const item of plan.items || []) {
+      const key = `${item.series_id}\u0000${item.slot_id}`;
+      let row = aggregates.get(key);
+      if (!row) {
+        row = { series_id: item.series_id, slot_id: item.slot_id, planned_outputs: 0, ledger_rows: 0, done_outputs: 0, accepted_outputs: 0, submitting_rows: 0, selected: 0 };
+        aggregates.set(key, row);
+        fallback.push(row);
+      }
+      row.planned_outputs += Number(item.quota || 0) * (plan.quota_unit === "group" ? 2 : 1);
+      row.ledger_rows += Number(item.candidate_count || 0);
+      if (item.status === "succeeded") {
+        row.done_outputs += Number(item.quota || 0) * (plan.quota_unit === "group" ? 2 : 1);
+        row.accepted_outputs += Number(item.candidate_count == null ? item.quota || 0 : item.candidate_count);
+      }
+      if (item.status === "submitting") row.submitting_rows++;
+    }
+    const rows = latestAggregates || fallback;
+    summaryHost.replaceChildren(el("div", { class: "v2-table-wrap" }, el("table", { class: "v2-table" },
+      el("thead", null, el("tr", null, ...["系列 × 格号", "计划输出", "台账行", "已落盘", "已验收", "提交中", "已入选"].map((h) => el("th", null, h)))),
+      el("tbody", null, ...rows.map((row) => el("tr", null,
+        el("td", { class: "mono" }, `${row.series_id} × ${row.slot_id}`),
+        ...["planned_outputs", "ledger_rows", "done_outputs", "accepted_outputs", "submitting_rows", "selected"].map((key) => el("td", null, String(row[key] || 0)))
+      )))
+    )));
+  }
+
+  function paintEvents(events) {
+    eventHost.replaceChildren(...(events.length ? events : [empty("暂无事件。")]).map((event) => el("article", { class: "v2-event" },
+      el("div", { class: "row" }, statusBadge(event.status), el("time", { class: "muted mono" }, formatTime(event.ts))),
+      el("strong", null, `${event.stage} · ${event.slot_id || event.item_id || event.plan_id}`),
+      el("span", null, event.message || "—"),
+      el("div", { class: "row" },
+        el("span", { class: "badge mono" }, event.task_id || "无编号"),
+        el("span", { class: "badge mono" }, event.spec_hash || "无方案编号"),
+        event.error_code ? el("span", { class: "badge badge-err" }, event.error_code) : null
+      )
+    )));
+  }
+
+  async function refreshEvents(plan) {
+    const result = await v2Api.request("GET", `/api/zmf/nightrun/plans/${encodeURIComponent(plan.id)}/events`);
+    paintEvents(result.events || []);
   }
 
   function historyRow(plan) {
@@ -272,11 +352,14 @@ export async function renderNightrun(container, ctx, params = {}) {
   }
 
   function paint(plan) {
+    paintSummary(plan);
     const counts = planCounts(plan);
     const groupPlan = plan.quota_unit === "group";
     const unit = groupPlan ? "组" : "张";
+    const hardLimit = groupPlan ? V2_GROUP_HARD_LIMIT : 406;
     const totalQuota = plan.items.reduce((sum, item) => sum + Number(item.quota || 0), 0);
     const unknown = plan.items.filter((i) => i.status === "unknown");
+    const failed = plan.items.filter((i) => i.status === "failed");
     const running = plan.status === "running";
     const heartbeatAge = plan.last_heartbeat_at ? Math.max(0, Math.round((Date.now() - new Date(plan.last_heartbeat_at).getTime()) / 1000)) : null;
 
@@ -296,6 +379,22 @@ export async function renderNightrun(container, ctx, params = {}) {
         el("td", null, `${String(item.quota)} ${unit}`),
         el("td", null, statusBadge(item.status))
       )))
+    ));
+
+    const checks = [
+      ["计划已冻结", plan.frozen],
+      ["题目方案已编译", plan.items.every((i) => i.spec_hash)],
+      ["绘图服务健康", plan.comfyui_healthy],
+      ["磁盘剩余 ≥ 5 GB", Number(plan.disk_free_bytes) >= 5 * 1024 ** 3],
+      [`预算 ≤ ${hardLimit} ${unit}`, Number(plan.budget) <= hardLimit],
+      [`总配额 ≤ ${hardLimit} ${unit}`, totalQuota <= hardLimit],
+      ["总配额 ≤ 预算", totalQuota <= Number(plan.budget)],
+      ["无状态不明阻塞", unknown.length === 0],
+      ["不调用付费片段", true],
+      ["不自动发布", true],
+    ];
+    const checkList = el("div", { class: "v2-preflight" }, ...checks.map(([label, ok]) =>
+      el("span", { class: ok ? "is-ok" : "is-block" }, `${ok ? "✓" : "!"} ${label} · ${ok ? "通过" : "未通过"}`)
     ));
 
     const tonight = section("今晚", plan.name || "今晚计划",
@@ -322,6 +421,13 @@ export async function renderNightrun(container, ctx, params = {}) {
             return { status: "stop_requested" };
           }, { small: true, busyText: "写入停止请求…", successText: "已请求停止" }) : null
         )
+      ),
+      el("details", { class: "v2-review-details" }, el("summary", null, "开跑前检查"), checkList),
+      el("details", { class: "v2-review-details" }, el("summary", null, "运行详情（高级）"), monitorHost),
+      el("details", { class: "v2-review-details" },
+        el("summary", null, "运行记录（高级）"),
+        el("div", { class: "row" }, el("button", { type: "button", class: "btn", onClick: () => refreshEvents(plan) }, "刷新事件")),
+        eventHost
       )
     );
 
@@ -332,6 +438,16 @@ export async function renderNightrun(container, ctx, params = {}) {
         runButton("查询", () => action(`/api/zmf/nightrun/items/${encodeURIComponent(item.id)}/reconcile`), { small: true, busyText: "查询中…", successText: "查询完成", toast: "只回写候选，不写入选" })
       ))) : null;
 
+    const failedBlock = failed.length ? section("失败", `${failed.length} 条`,
+      ...failed.map((item) => el("div", { class: "row", style: { justifyContent: "space-between" } },
+        el("span", null, `第 ${String(item.slot_no).padStart(2, "0")} 格 · ${item.error_code || "无错误码"} · 已尝试 ${item.attempt || 0} 次`),
+        el("button", { type: "button", class: "btn", onClick: () => {
+          if (!window.confirm("重试会重新扣时间，确定要重试吗？")) return;
+          return action(`/api/zmf/nightrun/items/${encodeURIComponent(item.id)}/retry`);
+        } }, "重试")
+      ))) : null;
+
+    const summaryDetails = el("details", { class: "card v2-review-details" }, el("summary", null, "今晚小结"), summaryHost);
     const historyBlock = section("历史", "每晚一行，点一行看工作流哈希与素材版本", paintHistory());
 
     const advanced = el("details", { class: "card v2-review-details", dataset: { details: "1" } },
@@ -339,7 +455,15 @@ export async function renderNightrun(container, ctx, params = {}) {
       controlHost
     );
 
-    stage.replaceChildren(...[tonight, unknownBlock, historyBlock, advanced].filter(Boolean));
+    const devSelfCheck = el("details", { class: "card v2-review-details" },
+      el("summary", null, "开发自检（默认收起）"),
+      el("div", { class: "row" }, el("button", { type: "button", class: "btn", onClick: () => action(`/api/zmf/nightrun/plans/${encodeURIComponent(plan.id)}/freeze`) }, "重新冻结（验证 409）"))
+    );
+
+    stage.replaceChildren(...[tonight, unknownBlock, failedBlock, summaryDetails, historyBlock, advanced, devSelfCheck].filter(Boolean));
+
+    loadMonitor();
+    v2Api.request("GET", `/api/zmf/nightrun/plans/${encodeURIComponent(plan.id)}/events`).then((result) => paintEvents(result.events || [])).catch(() => {});
   }
 
   const initial = planInput.value.trim();

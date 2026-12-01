@@ -130,6 +130,12 @@ function collectDataset(root, key) {
   return out;
 }
 
+function buttonsOf(root) {
+  const out = [];
+  walk(root, (x) => { if (x.tagName === "BUTTON") out.push(x); });
+  return out;
+}
+
 // 显示层禁词；catalog_mode 等同时属于盲审 token 常量（BLIND_TOKENS），不在源码扫描范围内。
 const FORBIDDEN_DISPLAY = ["MOCK 合同模式", "REAL API", "FTS5", "krea2_refine", "moss_base"];
 const BLIND_TOKENS = ["catalog_mode", "recipe_id", "template_id", "legacy_recipe", "ZR2-", "ST-SG-"];
@@ -194,4 +200,32 @@ test("源码扫描：三页显示文案不含禁词字面量", () => {
     const source = fs.readFileSync(path.join(here, file), "utf8");
     for (const word of FORBIDDEN_DISPLAY) assert.ok(!source.includes(word), `${file} 源码不应出现禁词：${word}`);
   }
+});
+
+test("nightrun：四个高级折叠在位；失败项可重试、状态不明只查询；主按钮 ≤1", async () => {
+  const root = newRoot();
+  await renderNightrun(root, ctx, {});
+  const text = textOf(root);
+  for (const title of ["开跑前检查", "运行详情", "运行记录", "今晚小结"]) {
+    assert.ok(text.includes(title), `缺少折叠标题：${title}`);
+  }
+  const labels = buttonsOf(root).map((btn) => textOf(btn));
+  assert.ok(labels.includes("重试"), "失败项应有「重试」按钮");
+  assert.ok(labels.includes("查询"), "状态不明项应有「查询」按钮");
+
+  // 状态不明块内不得出现重试/重发入口（红线）。
+  let unknownSection = null;
+  walk(root, (x) => {
+    if (x.tagName === "DIV" && textOf(x).includes("状态不明") && textOf(x).includes("查询")) {
+      if (!unknownSection || textOf(x).length < textOf(unknownSection).length) unknownSection = x;
+    }
+  });
+  assert.ok(unknownSection, "应存在状态不明区块");
+  assert.ok(!textOf(unknownSection).includes("重试"), "状态不明块内不得有重试入口");
+
+  const source = fs.readFileSync(path.join(here, "v2-nightrun.js"), "utf8");
+  assert.ok(source.includes("重试会重新扣时间，确定要重试吗"), "重试二次确认文案需写清扣时间");
+  assert.ok(source.includes("/items/") && source.includes("/retry"), "重试接口路径应保留");
+  assert.ok(source.includes("/reconcile"), "对账（查询）接口路径应保留");
+  assert.ok(countPrimary(root) <= 1, `主按钮数量应为 0 或 1，实际 ${countPrimary(root)}`);
 });
