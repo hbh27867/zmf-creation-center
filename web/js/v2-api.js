@@ -159,6 +159,26 @@ function makeSeries(id, name, world, index) {
   return { series, slots };
 }
 
+// Mock 目录四轨示例卡：字段与 style 轨一致，编号沿用仓库 ZM-* 惯例。
+const MOCK_CATALOG_TRACKS = Object.freeze({
+  lamp: [["ZM-C-37", "晨昏柔光，局部暖灯"], ["ZM-C-38", "夜雨冷光，檐下暖黄"], ["ZM-C-39", "雾中天光，均匀漫射"]],
+  layout: [["ZM-U-L-001", "主体居中偏上，下留白"], ["ZM-U-L-002", "三分法，前景遮挡"], ["ZM-U-L-003", "对角线动线，远山压边"]],
+  scene_family: [["ZM-SF-01", "青瓦长街"], ["ZM-SF-02", "水岸舟楫"], ["ZM-SF-03", "庭院落叶"]],
+  subject: [["ZM-SBJ-01", "夜行旅人"], ["ZM-SBJ-02", "提灯少女"], ["ZM-SBJ-03", "白鹿入雾"]],
+});
+
+function mockCatalogTrack(track) {
+  const cards = MOCK_CATALOG_TRACKS[track] || [];
+  return {
+    items: cards.map(([card_id, generation_name], index) => ({
+      card_id, track, status: index === 1 ? "probe" : "production", origin: "derived",
+      generation_name, selected_n: index, total_n: 3 + index,
+      payload: { traits: generation_name }, catalog_map: [], transform_version: "v3-mock",
+    })),
+    track, total: cards.length,
+  };
+}
+
 function quotaFor(slot) {
   const candidates = slot.candidates || [];
   const selected = candidates.filter((c) => c.selected && c.role !== "rejected").length;
@@ -210,6 +230,8 @@ function seedState() {
     plans,
     clips,
     publishes,
+    catalogActive: { version: null, available: [{ version: "v3-a", cards: 4 }, { version: "v3-b", cards: 5 }, { version: "v3-test", cards: 6 }] },
+    quotaOverrides: {},
     events: [
       { ts: nowISO(), plan_id: "night-2", item_id: "item-night2-12", series_id: "series-2", slot_id: second.slots[11].id, stage: "submit", status: "unknown", attempt: 1, task_id: "task-h3-12", spec_hash: "sha256:frozen-12", error_code: "SUBMIT_TIMEOUT", message: "提交超时，等待人工对账", duration_ms: 30000 },
       { ts: nowISO(), plan_id: "night-2", item_id: "item-night2-11", series_id: "series-2", slot_id: second.slots[10].id, stage: "result", status: "failed", attempt: 1, task_id: "task-h3-11", spec_hash: "sha256:frozen-11", error_code: "E_RENDER", message: "远端渲染失败", duration_ms: 42000 },
@@ -556,6 +578,25 @@ export function createV2MockStore(options = {}) {
       result = { plan: clone(plan) };
     } else if (m === "GET" && route === "/api/zmf/nightrun/plans") {
       result = { plans: clone(state.plans) };
+    } else if (m === "GET" && /^\/api\/zmf\/nightrun\/plans\/[^/]+\/summary$/.test(route)) {
+      const plan = state.plans.find((entry) => entry.id === decodeURIComponent(route.split("/")[5]));
+      if (!plan) throw fail(404, "not_found", "计划不存在");
+      const generated = plan.items.reduce((n, item) => n + Number(item.candidate_count ?? item.quota ?? 0), 0);
+      result = {
+        generated, reviewed: 8, selected: 3, backup: 1, rejected: 2,
+        top_reject_reasons: [{ reason: "主体太小", count: 2 }, { reason: "构图普通", count: 1 }],
+      };
+    } else if (m === "PATCH" && /^\/api\/zmf\/quota\/[^/]+\/slots\/[^/]+$/.test(route)) {
+      const [, , , , seriesId, , slotNoRaw] = route.split("/");
+      const slotNo = Number(slotNoRaw);
+      if (!Number.isInteger(slotNo) || slotNo < 1 || slotNo > 15) throw fail(422, "invalid_slot_no", "槽位序号无效");
+      const need = Number(body.need);
+      if (!Number.isInteger(need) || need < 1) throw fail(422, "invalid_quota_need", "补图数量必须是至少 1 的整数");
+      if (Array.from(text(body.reason || "")).length < 4) throw fail(422, "status_reason_required", "改配额必须填写至少 4 个字的理由");
+      const plan = state.plans.find((entry) => entry.series_id === seriesId);
+      if (plan && plan.frozen) throw fail(409, "frozen", "计划已冻结，先去夜跑页取消冻结");
+      state.quotaOverrides[`${seriesId}:${slotNo}`] = need;
+      result = { series_id: seriesId, slot_no: slotNo, need, reason: text(body.reason) };
     } else if (m === "GET" && route === "/api/zmf/nightrun/controller") {
       result = mockControllerStatus();
     } else if (m === "POST" && route === "/api/zmf/nightrun/stop") {
@@ -581,8 +622,18 @@ export function createV2MockStore(options = {}) {
       result = { ...clone(task), status: "succeeded", output_path: sibling.output_path, output_paths: clone(sibling.output_paths) };
     } else if (m === "GET" && route.startsWith("/api/zmf/legacy/")) {
       result = { items: [], total: 0 };
-    } else if (m === "GET" && route.startsWith("/api/zmf/catalog/")) {
-      result = { items: [], track: route.split("/").pop(), total: 0 };
+    } else if (m === "GET" && route === "/api/zmf/catalog/active-version") {
+      result = { version: state.catalogActive.version, available: clone(state.catalogActive.available) };
+    } else if (m === "POST" && route === "/api/zmf/catalog/active-version") {
+      if (Array.from(text(body.reason || "")).length < 4) throw fail(422, "status_reason_required", "启用版本必须填写至少 4 个字的理由");
+      const activeVersion = text(body.version);
+      if (!state.catalogActive.available.some((entry) => entry.version === activeVersion)) throw fail(422, "active_version_not_found", "所选版本不在目录可用版本内");
+      state.catalogActive.version = activeVersion;
+      result = { ok: true, active_version: activeVersion };
+    } else if (m === "GET" && /^\/api\/zmf\/catalog\/[^/]+$/.test(route)) {
+      const track = decodeURIComponent(route.split("/")[4]);
+      if (!["subject", "style", "lamp", "layout", "scene_family", "series_template"].includes(track)) throw fail(404, "unknown_v3_track", "未知目录轨");
+      result = mockCatalogTrack(track);
     } else if (m === "GET" && route.startsWith("/api/zmf/reference/")) {
       result = { items: [], kind: route.split("/").pop(), not_for_production: true, total: 0 };
     } else if (m === "GET" && route === "/api/zmf/styles/review") {
@@ -1468,6 +1519,15 @@ export function createV2RealStore(options = {}) {
         const result = await call(m, path, m === "PATCH" ? publishInput(body) : body);
         return result?.publish ? { item: toPublishUI(result.publish), publish: result.publish } : result;
       }
+      match = route.match(/^\/api\/zmf\/nightrun\/plans\/([^/]+)\/summary$/);
+      if (m === "GET" && match) return call(m, path);
+      match = route.match(/^\/api\/zmf\/quota\/([^/]+)\/slots\/([^/]+)$/);
+      if (m === "PATCH" && match) {
+        try { return await call(m, path, body); }
+        catch (error) { if (error && error.status === 409) error.code = "frozen"; throw error; }
+      }
+      if (m === "GET" && route === "/api/zmf/catalog/active-version") return call(m, path);
+      if (m === "POST" && route === "/api/zmf/catalog/active-version") return call(m, path, body);
       // Ported catalog + style review + attribution segments + control plan.
       // These Go handlers exist on the local mux; forward them untouched.
       if (m === "GET" && route.startsWith("/api/zmf/legacy/")) return call(m, path);
@@ -1575,6 +1635,30 @@ export function createV2Api(options = {}) {
         return mockStore.request(method, path, body);
       }
       return realStore.request(method, path, body);
+    },
+    async catalogTrack(track) {
+      return this.request("GET", `/api/zmf/catalog/${encodeURIComponent(track)}`);
+    },
+    async planSummary(planId) {
+      return this.request("GET", `/api/zmf/nightrun/plans/${encodeURIComponent(planId)}/summary`);
+    },
+    async patchSlotQuota(seriesId, slotNo, { need, reason } = {}) {
+      try {
+        return await this.request("PATCH", `/api/zmf/quota/${encodeURIComponent(seriesId)}/slots/${encodeURIComponent(slotNo)}`, {
+          need: Number(need), reason: String(reason ?? "").trim(),
+        });
+      } catch (error) {
+        if (error && error.status === 409) error.code = "frozen";
+        throw error;
+      }
+    },
+    async catalogActiveVersion() {
+      return this.request("GET", "/api/zmf/catalog/active-version");
+    },
+    async setCatalogActiveVersion({ version, reason } = {}) {
+      return this.request("POST", "/api/zmf/catalog/active-version", {
+        version: String(version ?? ""), reason: String(reason ?? "").trim(),
+      });
     },
   };
 }

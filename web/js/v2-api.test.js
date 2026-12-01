@@ -286,6 +286,61 @@ test("cut_sheet 恰好 15 镜头、60 秒且仅关联已验收片段", async () 
   assert.equal(result.cut_sheet.shots[0].clip_id, "clip-1");
 });
 
+test("FIX2：真实适配器四组接口 URL / method / 请求体正确", async () => {
+  const { api, calls } = setup();
+  api.setMode("real");
+  await api.catalogTrack("lamp");
+  await api.planSummary("plan-xxx");
+  await api.patchSlotQuota("series-1", 3, { need: 2, reason: "补足首镜候选数量" });
+  await api.catalogActiveVersion();
+  await api.setCatalogActiveVersion({ version: "v3-test", reason: "夜间评审后启用当前清洗版本" });
+
+  const trackCall = calls.find((call) => call.path === "/api/zmf/catalog/lamp");
+  assert.equal(trackCall.method, "GET");
+  const summaryCall = calls.find((call) => call.path === "/api/zmf/nightrun/plans/plan-xxx/summary");
+  assert.equal(summaryCall.method, "GET");
+  const quotaCall = calls.find((call) => /^\/api\/zmf\/quota\//.test(call.path));
+  assert.equal(quotaCall.method, "PATCH");
+  assert.equal(quotaCall.path, "/api/zmf/quota/series-1/slots/3");
+  assert.deepEqual(quotaCall.body, { need: 2, reason: "补足首镜候选数量" });
+  const activeGet = calls.find((call) => call.method === "GET" && call.path === "/api/zmf/catalog/active-version");
+  assert.ok(activeGet, "active-version GET 已发出");
+  const activePost = calls.find((call) => call.method === "POST" && call.path === "/api/zmf/catalog/active-version");
+  assert.deepEqual(activePost.body, { version: "v3-test", reason: "夜间评审后启用当前清洗版本" });
+});
+
+test("FIX2：配额冻结 409 映射为 code=frozen", async () => {
+  const thrown = Object.assign(new Error("plan_frozen"), { status: 409, code: "plan_frozen" });
+  const store = createV2MockStore({ storage: new MemoryStorage() });
+  const api = createV2Api({ mockStore: store, client: async () => { throw thrown; } });
+  api.setMode("real");
+  await assert.rejects(api.patchSlotQuota("series-x", 1, { need: 2, reason: "补足首镜候选数量" }), (error) => {
+    assert.equal(error.status, 409);
+    assert.equal(error.code, "frozen");
+    return true;
+  });
+});
+
+test("FIX2：mock 计划汇总固定数字，冻结计划改配额抛 frozen，版本启用链路闭环", async () => {
+  const { api } = setup();
+  const summary = await api.planSummary("night-2");
+  assert.equal(summary.selected, 3);
+  assert.equal(summary.backup, 1);
+  assert.equal(summary.rejected, 2);
+  assert.deepEqual(summary.top_reject_reasons.map((entry) => entry.reason), ["主体太小", "构图普通"]);
+
+  await rejectsWith(api.patchSlotQuota("series-2", 1, { need: 2, reason: "补足首镜候选数量" }), 409, "frozen");
+
+  const active = await api.catalogActiveVersion();
+  assert.equal(active.version, null);
+  assert.equal(active.available.length, 3);
+  const posted = await api.setCatalogActiveVersion({ version: "v3-test", reason: "夜间评审后启用当前清洗版本" });
+  assert.equal(posted.active_version, "v3-test");
+  assert.equal((await api.catalogActiveVersion()).version, "v3-test");
+
+  await rejectsWith(api.catalogTrack("bogus-track"), 404, "unknown_v3_track");
+});
+
 test("四平台手动登记与 series 汇总一致", async () => {
   const { api } = setup();
   for (const platform of PLATFORMS) {
