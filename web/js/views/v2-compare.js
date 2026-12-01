@@ -49,7 +49,13 @@ function friendlyError(message) {
 export async function renderCompare(container, ctx, params = {}) {
   const root = pageShell(container, "同题换画风", "同一格内容换 2 到 4 种画风，只看提示词差别，不出图", [
     el("button", { type: "button", class: "btn", onClick: () => ctx.go("world", { seriesId: params.seriesId }) }, "去系列设定"),
-  ], { helpKey: "compare" });
+  ], {
+    howto: [
+      "这页不出图，只看换画风后提示词怎么变。",
+      "用来判断某个画风会不会把主体描述挤掉。",
+    ],
+    helpKey: "compare",
+  });
   const host = el("div", { class: "v2-stack" });
   root.appendChild(host);
   let series = [];
