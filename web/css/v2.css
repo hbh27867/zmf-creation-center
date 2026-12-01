@@ -374,3 +374,55 @@
 @media (prefers-reduced-motion: reduce) {
   .v2-page *, .v2-page *::before, .v2-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ── 白话重排：导航分组 / 角标 / 页壳组件（段1 末尾追加，不改既有选择器）── */
+
+/* 导航分组 */
+.nav-group { margin: 6px 0; }
+.nav-group-title { display: flex; align-items: center; gap: 6px; width: 100%; padding: 7px 10px; background: none; border: 0; color: var(--v2-muted); font: inherit; font-size: 12px; text-align: left; }
+.nav-group-title[aria-expanded] { cursor: pointer; }
+.nav-group-name { letter-spacing: .08em; }
+.nav-group-caret { font-size: 11px; }
+.nav-group-items { display: grid; gap: 2px; }
+.nav-group-items.is-collapsed { display: none; }
+
+/* 导航角标：仅 review / quota / nightrun */
+.nav-badge { margin-left: auto; min-width: 18px; padding: 1px 6px; border-radius: 9px; background: var(--v2-celadon); color: var(--v2-ink); font-size: 11px; text-align: center; }
+
+/* 页头「你现在该做」 */
+.v2-doing { margin: 6px 0 0; color: var(--v2-ink); font-size: 13px; }
+
+/* 演示数据页脚 */
+.v2-demo-banner { margin-top: 14px; color: var(--v2-muted); font-size: 12px; }
+
+/* 「这页怎么用」面板 */
+.v2-howto { margin: 0 0 16px; padding: 13px 15px; border: 1px solid var(--v2-line); border-radius: 10px; background: rgba(255,255,255,.3); }
+.v2-howto-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.v2-howto-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--v2-ink); line-height: 1.7; }
+.v2-howto.is-collapsed .v2-howto-list { display: none; }
+
+/* 状态四色 */
+.badge.is-good { background: rgba(45, 122, 77, .14); color: #2d7a4d; }
+.badge.is-wait { background: rgba(183, 110, 30, .16); color: #9a6418; }
+.badge.is-bad { background: rgba(184, 51, 42, .15); color: #a8332a; }
+.badge.is-unknown { background: rgba(90, 96, 92, .14); color: #5b615c; }
+
+/* 详情折叠 */
+.v2-details { margin: 10px 0; border: 1px solid var(--v2-line); border-radius: 8px; background: rgba(255,255,255,.28); }
+.v2-details summary { padding: 9px 12px; cursor: pointer; color: var(--v2-muted); font-size: 12px; }
+.v2-details-body { display: grid; gap: 6px; padding: 0 12px 10px; }
+.v2-details-row { display: grid; grid-template-columns: 110px 1fr; gap: 10px; font-size: 12px; }
+.v2-details-label { color: var(--v2-muted); }
+.v2-details-value { overflow-wrap: anywhere; }
+
+/* 大数字卡 */
+.v2-bigcard { display: grid; gap: 6px; padding: 18px; border: 1px solid var(--v2-line); border-radius: 10px; background: rgba(255,255,255,.38); color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.v2-bigcard strong { font-size: 30px; line-height: 1.1; }
+.v2-bigcard small { color: var(--v2-muted); line-height: 1.6; }
+
+/* 步骤标签（初筛 / 细审 等） */
+.v2-step-tab { padding: 6px 12px; border: 1px solid var(--v2-line); border-radius: 8px; background: #eeece2; color: var(--v2-muted); font-size: 13px; }
+.v2-step-tab.is-active { background: var(--v2-celadon); color: var(--v2-ink); }
+
+/* ⓘ 悬停说明 */
+.v2-info-tip { display: inline-block; margin-left: 3px; color: var(--v2-muted); cursor: help; }
