@@ -1,8 +1,8 @@
-import { el, toast } from "../api.js";
+import { el, localImg, toast } from "../api.js";
 import { api } from "../api.js";
 import { v2Api } from "../v2-api.js";
 import { t } from "../zmf-labels.js";
-import { art, downloadJSON, empty, errorPanel, field, modalForm, pageShell, readFilesAsDataUrls, runButton, section, seriesPicker } from "./v2-ui.js";
+import { downloadJSON, empty, errorPanel, field, modalForm, pageShell, readFilesAsDataUrls, runButton, section, seriesPicker } from "./v2-ui.js";
 import { buildRecipeThumbnail } from "./recipes.js";
 import { publishCommandContext } from "./palette.js";
 import { openWorldDice, readLocalColors } from "./v2-atlas.js";
@@ -10,6 +10,30 @@ import {
   WORLD_TEMPLATE_ST_SG_01, applyWorldTemplate, loadStyleReview, rememberSeries, worldLampOptions, worldSceneFamilyOptions,
   worldStyleOptions,
 } from "./v2-atlas-core.js";
+
+// 15 格角色标签，取自 ZMF_SLOT_TEMPLATE.json（与核心模板一致，按槽位号取）。
+const SLOT_ROLES = Object.freeze([
+  "开场钩子", "世界观定场", "主镜 A", "细节镜", "主镜 B", "过渡", "主镜 C", "节奏钩子",
+  "主镜 D", "细节镜", "主镜 E", "过渡", "主镜 F", "收尾镜", "落版",
+]);
+const KNOWN_ROLES = new Set(SLOT_ROLES);
+function slotRole(slot) {
+  return SLOT_ROLES[Number(slot?.slot_no ?? 1) - 1] || String(slot?.role || "");
+}
+function placeholderChar(name) {
+  const match = String(name || "").match(/[一-鿿]/);
+  return match ? match[0] : "?";
+}
+// 无图 / 图片加载失败：隐藏 img，用中文名首字占位块。
+function safeFigure(src, name, className = "") {
+  const fig = el("figure", null);
+  const fallback = () => fig.replaceChildren(el("div", { class: "v2-slot-placeholder", "aria-hidden": "true" }, placeholderChar(name)));
+  if (!src) { fallback(); return fig; }
+  const img = el("img", { class: "v2-art " + className, src: localImg(src), alt: name || "", loading: "lazy", decoding: "async" });
+  img.addEventListener("error", fallback);
+  fig.appendChild(img);
+  return fig;
+}
 
 const FIELD_DEFS = [
   ["style", "画风"], ["color", "光色"], ["light", "光色"], ["scene_family", "场景"], ["costume", "服饰规则"],
@@ -27,7 +51,7 @@ export async function renderWorld(container, ctx, params = {}) {
   publishCommandContext(ctx, "world", params);
   const root = pageShell(container, "系列设定", "定一个系列的画风、光色、场景和 15 格题目", [
     el("button", { type: "button", class: "btn", onclick: () => { void openWorldDice(ctx); } }, "随机抽一组"),
-    runButton("新建系列", () => openCreate(ctx), { primary: true, busyText: "准备表单…", successText: "表单已就绪", toast: "填写系列并创建 15 格题目", resetMs: 100 }),
+    el("button", { type: "button", class: "btn", onclick: () => { void openCreate(ctx); } }, "新建系列"),
   ], {
     howto: [
       "一个系列就是一套 15 张壁纸。",
@@ -125,36 +149,67 @@ export async function renderWorld(container, ctx, params = {}) {
         },
       }, "按模板一键填");
 
+      // 本页唯一主按钮：普通高度，放左栏设定区底部。
       const apply = runButton("保存固定设定", async () => {
         const updates = Object.fromEntries(FIELD_DEFS.filter(([key]) => !item.locks?.[key]).map(([key]) => [key, String(controls[key]?.value ?? "").trim()]));
         for (const slot of slots) await v2Api.request("PATCH", `/api/zmf/series/${encodeURIComponent(item.id)}/slots/${encodeURIComponent(slot.id)}`, updates);
         return { status: "succeeded" };
-      }, { small: true, successText: "15 格已同步", toast: "固定设定已同步到 15 格题目" });
+      }, { primary: true, successText: "15 格已同步", toast: "固定设定已同步到 15 格题目" });
 
       const referenceImages = slots[0]?.reference_images?.length ? slots[0].reference_images : (item.reference_images || []);
       const refs = el("div", { class: "v2-ref-grid" },
-        ...referenceImages.map((src, i) => el("figure", null, art(src, `系列参考图 ${i + 1}`), el("figcaption", { class: "muted" }, `参考 ${i + 1}`))),
+        ...referenceImages.map((src, i) => {
+          const figure = safeFigure(typeof src === "object" ? src?.file || src?.image || "" : src, item.name || `系列参考图 ${i + 1}`);
+          figure.appendChild(el("figcaption", { class: "muted" }, `参考 ${i + 1}`));
+          return figure;
+        }),
         !referenceImages.length ? empty("还没有参考图。") : null
       );
       const upload = runButton("上传参考图", () => openReference(item, ctx), { small: true, busyText: "读取图片…", successText: "图片已读取", toast: "选择图片后保存到系列" });
 
-      // 右栏：15 格题目。
+      // 右栏：15 格题目。每格：格号 + 角色标签（取自模板）+ 题目输入框；失焦自动保存。
       const slotGrid = el("div", { class: "v2-stack" });
       const ordered = [...slots].sort((a, b) => a.slot_no - b.slot_no);
       ordered.forEach((slot) => {
         const edge = slot.slot_no === 1 || slot.slot_no === 15;
         const candidates = slot.candidates || [];
-        const titleInput = el("input", { class: "input", value: slot.title || "", disabled: Boolean(item.locks?.title), "aria-label": `题目 ${slot.slot_no}` });
+        const role = slotRole(slot);
+        const rawTitle = String(slot.title || "").trim();
+        // 角色名不填进题目框：模板角色标签单独显示在左侧。
+        const title = KNOWN_ROLES.has(rawTitle) ? "" : rawTitle;
+        let savedTitle = title;
+        const locked = Boolean(item.locks?.title);
+        const titleInput = el("input", {
+          class: "input", value: title, disabled: locked,
+          placeholder: t("写这一格画什么，例：执幡仙官在巨阙前回望"),
+          "aria-label": `题目 ${slot.slot_no}`,
+        });
+        const saveState = el("span", { class: "v2-slot-save muted", dataset: { role: "slot-save" } });
+        titleInput.addEventListener("blur", async () => {
+          const next = titleInput.value.trim();
+          if (next === savedTitle) return;
+          saveState.textContent = "…";
+          try {
+            await v2Api.request("PATCH", `/api/zmf/series/${encodeURIComponent(item.id)}/slots/${encodeURIComponent(slot.id)}`, { title: next });
+            savedTitle = next;
+            saveState.textContent = "✓";
+            saveState.className = "v2-slot-save is-ok";
+          } catch (error) {
+            saveState.textContent = error?.message || "保存失败";
+            saveState.className = "v2-slot-save is-error";
+          }
+        });
         const primary = candidates.find((c) => c.selected);
         const backup = candidates.find((c) => c.role === "backup" || c.backup);
-        const statusNode = primary ? statusBadgeNode("selected") : backup ? statusBadgeNode("backup") : el("span", { class: "badge" }, `${candidates.length} 候选图`);
+        const statusNode = primary ? statusBadgeNode("selected") : backup ? statusBadgeNode("backup")
+          : el("span", { class: "badge" }, candidates.length ? `${candidates.length} ${t("张候选")}` : t("还没出图"));
         slotGrid.appendChild(el("article", { class: "v2-slot-card" + (edge ? " is-edge" : ""), dataset: { slotNo: String(slot.slot_no) } },
-          el("div", { class: "row" },
+          el("div", { class: "row v2-slot-row" },
             el("span", { class: "badge mono" }, String(slot.slot_no).padStart(2, "0")),
+            el("span", { class: "v2-slot-role" }, role),
             titleInput,
-            statusNode,
-            runButton("改题目", () => openSlotEditor(item, slot, ctx), { small: true, busyText: "展开…", successText: "编辑器已就绪", resetMs: 100 })
-          )));
+            saveState,
+            statusNode)));
       });
 
       const missing = ordered.filter((slot) => !String(slot.title || "").trim()).length;
@@ -216,7 +271,7 @@ function matchCatalogItem(list, code) {
 function styleThumb(code, catalog) {
   const item = matchCatalogItem(catalog.styles, code);
   const src = item?.image || item?.image_url || item?.thumb || "";
-  return src ? art(src, code, "v2-world-thumb") : el("span", { class: "badge mono" }, code || "待选");
+  return src ? safeFigure(src, code, "v2-world-thumb") : el("span", { class: "badge mono" }, code || "待选");
 }
 function colorThumb(code, catalog) {
   const item = matchCatalogItem(catalog.colors, code);
@@ -335,23 +390,6 @@ async function openCreate(ctx) {
     ctx.go("world", { seriesId: result.series.id });
     return { status: "succeeded" };
   }, { successText: "15 格题目已创建", toast: "系列与 15 格题目已创建" });
-}
-
-async function openSlotEditor(series, slot, ctx) {
-  const defs = [["title", "题目"], ["scene_family", "场景"], ["light", "光色"], ["camera", "运镜"], ["action", "动作"], ["composition", "构图"], ["costume", "服饰规则"], ["notes", "备注"]];
-  const inputs = Object.fromEntries(defs.map(([key, label]) => [key, el(key === "notes" || key === "action" ? "textarea" : "input", { class: key === "notes" || key === "action" ? "textarea" : "input", rows: "2", value: slot[key] || "", disabled: Boolean(series.locks?.[key]), "aria-label": label })]));
-  const files = el("input", { type: "file", accept: "image/*", multiple: true });
-  const realMode = v2Api.mode === "real";
-  await modalForm(`${String(slot.slot_no).padStart(2, "0")} · ${slot.title}`, [
-    el("div", { class: "v2-form-grid" }, ...defs.map(([key, label]) => field(label + (series.locks?.[key] ? " · 已固定" : ""), inputs[key]))),
-    realMode ? field("格参考图", el("span", { class: "muted" }, "沿用系列参考图"), "真实后端没有逐格覆盖契约；返回系列设定可更新系列参考图。") : field("格参考图（最多 5 张）", files, "上传后与格题目一起保存。"),
-  ], "保存题目", async () => {
-    const patch = Object.fromEntries(defs.filter(([key]) => !series.locks?.[key]).map(([key]) => [key, inputs[key].value]));
-    if (!realMode && files.files?.length) patch.reference_images = await readFilesAsDataUrls(files.files);
-    const result = await v2Api.request("PATCH", `/api/zmf/series/${encodeURIComponent(series.id)}/slots/${encodeURIComponent(slot.id)}`, patch);
-    ctx.go("world", { seriesId: series.id });
-    return { status: "succeeded", slot: result.slot };
-  }, { successText: "题目已保存", toast: "格题目已更新" });
 }
 
 async function openReference(series, ctx) {
