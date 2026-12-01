@@ -49,7 +49,7 @@ globalThis.document = {
 };
 globalThis.window = { addEventListener: () => {}, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) };
 
-const { renderLegacyTab, renderReferenceTab, renderV3Tab } = await import("./v2-atlas.js");
+const { buildVersionBanner, renderLegacyTab, renderReferenceTab, renderV3Tab } = await import("./v2-atlas.js");
 
 function walk(node, out = []) {
   if (!node) return out;
@@ -144,4 +144,47 @@ test("v3 六轨：风格轨读 review，其余五轨读 catalog 只读接口；�
   const text = textOf(host);
   assert.ok(!text.includes("后端暂无该轨只读接口"));
   assert.ok(text.includes("入选 3/10"));
+});
+
+test("版本未启用：横幅给出版本下拉、理由输入与启用按钮；已启用只显示灰色小字", () => {
+  const host = new StubNode("div");
+  host.appendChild(buildVersionBanner({ version: null, available: [{ version: "v3-3", cards: 65 }] }, {}));
+  const text = textOf(host);
+  assert.ok(text.includes("素材库还没有启用版本，启用后才能出图"));
+  assert.ok(text.includes("v3-3（65 张）"));
+  const buttons = findAll(host, (node) => node.tagName === "BUTTON");
+  assert.equal(buttons.length, 1);
+  assert.ok(textOf(buttons[0]).includes("启用这个版本"));
+  assert.ok(buttons[0].className.includes("btn-primary"));
+
+  const current = buildVersionBanner({ version: "v3-3", available: [{ version: "v3-3", cards: 65 }] }, {});
+  assert.ok(textOf(current).includes("当前启用：v3-3（65 张）"));
+  assert.equal(findAll(current, (node) => node.tagName === "BUTTON").length, 0);
+});
+
+test("光色/构图/场景/主体四轨各渲染出卡片；读取失败的轨只显示读不到空状态", async () => {
+  const host = new StubNode("div");
+  const cards = {
+    lamp: { card_id: "ZM-C-37", track: "lamp", status: "production", selected_n: 1, total_n: 3, generation_name: "晨昏柔光" },
+    layout: { card_id: "ZM-U-L-001", track: "layout", status: "probe", selected_n: 0, total_n: 2, generation_name: "主体居中" },
+    scene_family: { card_id: "ZM-SF-01", track: "scene_family", status: "production", selected_n: 2, total_n: 4, generation_name: "青瓦长街" },
+    subject: { card_id: "ZM-SBJ-01", track: "subject", status: "production", selected_n: 1, total_n: 3, generation_name: "夜行旅人" },
+  };
+  const request = async (method, path) => {
+    if (path === "/api/zmf/styles/review") return { items: [], total: 0 };
+    const track = path.split("/").pop();
+    if (path.startsWith("/api/zmf/catalog/")) {
+      if (cards[track]) return { items: [cards[track]], total: 1 };
+      throw new Error("该轨读取失败");
+    }
+    return { items: [] };
+  };
+  const groups = await renderV3Tab(host, request);
+  for (const track of ["lamp", "layout", "scene_family", "subject"]) {
+    const group = groups.find((entry) => entry.track === track);
+    assert.ok(group, `缺少 ${track} 分组`);
+    assert.equal(group.items.length, 1, `${track} 轨应有 1 张卡`);
+  }
+  const text = textOf(host);
+  assert.ok(text.includes("该类素材暂时读不到，稍后再试"));
 });

@@ -478,3 +478,14 @@
 
 /* 演示数据横幅：页脚小字，置页面最后 */
 .v2-demo-banner { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 12px; }
+
+/* ── FIX2 接线：素材库版本横幅 + 无图占位块（仅追加，不改既有规则）── */
+.v2-atlas-version { margin-bottom: 14px; }
+.v2-atlas-version-banner { padding: 10px 12px; border: 1px solid var(--v2-line); border-radius: 10px; background: rgba(213, 180, 106, .14); color: var(--v2-ink); font-size: 13px; }
+.v2-atlas-version-actions { flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.v2-atlas-version-current { font-size: 12px; }
+.v2-atlas-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 4 / 3; border-radius: 7px; background: #e5e3d7;
+  color: var(--v2-muted); font-size: 22px;
+}

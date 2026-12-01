@@ -4,8 +4,8 @@ import { t } from "../zmf-labels.js";
 import { detailsBox, empty, pageShell, statusBadge } from "./v2-ui.js";
 import {
   CATALOG_TABS, LEGACY_TRACKS, REFERENCE_BADGE, REVIEW_MIN_REASON, V3_TRACKS, ZM_LIGHT_LOCKS,
-  currentSeries, legacyGroups, loadStyleReview, lockPatch, payloadRows, readLocalColors, reasonValid,
-  referenceErrors, referenceItems, resourceCode, reviewCard, rollWorldDice, submitStyleStatus,
+  currentSeries, legacyGroups, loadStyleReview, lockPatch, payloadRows, readLocalColors,
+  referenceErrors, referenceItems, reasonValid, resourceCode, reviewCard, rollWorldDice, submitStyleStatus,
   toggleDiceLock, v3Groups, worldDiceDraft, writeLocalColors,
 } from "./v2-atlas-core.js";
 import { nextLocalNumber } from "./v2-atlas-core.js";
@@ -32,6 +32,39 @@ const TRACK_LABELS = Object.freeze({
 function imageOf(item) {
   const src = item?.image || item?.image_url || item?.thumb || "";
   return item?._mine ? localImg(src) : packImg(src);
+}
+
+// 桩环境没有 insertBefore 时退回 children 数组前置；真实 DOM 走标准接口。
+function prependNode(root, node) {
+  if (typeof root.insertBefore === "function") root.insertBefore(node, root.firstChild);
+  else root.children.unshift(node);
+}
+
+// 版本横幅：未启用时给版本下拉 + 理由 + 启用按钮（本页唯一主按钮）；已启用只显示灰色小字。
+export function buildVersionBanner(active, { onEnable } = {}) {
+  const host = el("div", { class: "v2-atlas-version", dataset: { role: "active-version" } });
+  const version = active?.version || null;
+  const available = Array.isArray(active?.available) ? active.available : [];
+  if (!version) {
+    const select = el("select", { class: "select", "aria-label": "选择要启用的版本" },
+      ...available.map((entry) => el("option", { value: entry.version }, `${entry.version}（${entry.cards} 张）`)));
+    const reason = el("input", { class: "input", placeholder: "启用理由（至少 4 个字）", "aria-label": "启用理由" });
+    const enable = el("button", { type: "button", class: "btn btn-primary", dataset: { role: "enable-version" } }, t("启用这个版本"));
+    enable.disabled = true;
+    reason.addEventListener("input", () => { enable.disabled = !reasonValid(reason.value); });
+    enable.addEventListener("click", () => {
+      if (!reasonValid(reason.value)) return;
+      onEnable?.(select.value, reason.value);
+    });
+    host.append(
+      el("div", { class: "v2-atlas-version-banner is-warn" }, t("素材库未启用版本")),
+      el("div", { class: "row v2-atlas-version-actions" }, select, reason, enable)
+    );
+  } else {
+    const entry = available.find((item) => item.version === version);
+    host.appendChild(el("div", { class: "muted v2-atlas-version-current" }, `${t("当前启用版本")}：${version}${entry ? `（${entry.cards} 张）` : ""}`));
+  }
+  return host;
 }
 export async function loadCatalog(kind) {
   if (!catalogCache.has(kind)) {
@@ -84,7 +117,25 @@ export async function renderV2Atlas(container, ctx, params = {}) {
     helpKey: "atlas",
   });
   const stage = el("div", { class: "v2-atlas-layout" });
+  const bannerHost = el("div", { dataset: { role: "active-version-host" } });
+  prependNode(root, bannerHost);
   root.appendChild(stage);
+
+  async function refreshVersionBanner() {
+    let active;
+    try { active = await v2Api.catalogActiveVersion(); } catch { return; }
+    bannerHost.replaceChildren(buildVersionBanner(active, {
+      onEnable: async (version, reason) => {
+        try {
+          await v2Api.setCatalogActiveVersion({ version, reason });
+          toast("版本已启用");
+          await refreshVersionBanner();
+        } catch (error) { toast(`启用失败：${error?.message || error}`); }
+      },
+    }));
+  }
+  void refreshVersionBanner();
+
   const nav = el("aside", { class: "atlas-groups v2-atlas-nav", "aria-label": "素材分类" });
   const content = el("section", { class: "v2-atlas-content", "aria-live": "polite" });
   stage.append(nav, content);
@@ -210,10 +261,16 @@ function statsLine(row) {
 
 function v3CardNode(row, ctx) {
   const lockable = Boolean(lockableKind(row.track));
+  const figure = el("div", { class: "v2-atlas-figure" });
+  const still = stillsUrl(row.still);
+  if (still) {
+    figure.appendChild(el("img", { class: "v2-art", src: still, alt: row.generation_name || row.card_id, loading: "lazy", decoding: "async" }));
+  } else {
+    figure.appendChild(el("div", { class: "v2-atlas-placeholder", "aria-hidden": "true" }, (row.generation_name || row.card_id || "?").trim().slice(0, 1)));
+  }
+  if (row.status) figure.appendChild(el("span", { class: "v2-primary-badge" }, statusBadge(row.status)));
   return el("article", { class: "card v2-atlas-card", dataset: { v3Card: row.card_id, track: row.track } },
-    el("div", { class: "v2-atlas-figure" },
-      stillsUrl(row.still) ? el("img", { class: "v2-art", src: stillsUrl(row.still), alt: row.generation_name || row.card_id, loading: "lazy", decoding: "async" }) : null,
-      row.status ? el("span", { class: "v2-primary-badge" }, statusBadge(row.status)) : null),
+    figure,
     el("div", { class: "v2-atlas-meta" },
       el("strong", { class: "v2-atlas-name" }, row.generation_name || row.card_id),
       statsLine(row)),
@@ -285,7 +342,8 @@ export async function renderV3Tab(host, request = zmfGet, ctx = null, root = nul
     if (group.items.length) {
       children.push(el("div", { class: "v2-atlas-masonry", dataset: { role: "v3-grid", track: group.track } }, ...group.items.map((row) => v3CardNode(row, ctx))));
     } else {
-      children.push(el("div", { class: "v2-empty" }, group.track === "style" ? "画风轨还没有素材" : "该类还没有素材"));
+      const failedTrack = otherErrors.some((entry) => entry.track === group.track);
+      children.push(el("div", { class: "v2-empty" }, failedTrack ? t("该类素材暂时读不到") : group.track === "style" ? "画风轨还没有素材" : "该类还没有素材"));
     }
     if (group.track === "style" && !reviewError) {
       const panel = el("div", { class: "v2-stack", dataset: { role: "style-review" } });
