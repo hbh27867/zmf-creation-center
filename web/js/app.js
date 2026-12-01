@@ -24,7 +24,7 @@ import { renderPlugins } from "./views/plugins.js";
 import { renderSettings } from "./views/settings.js";
 import { openLayoutEditorModal, openStyleEditorModal } from "./views/resource-editor.js";
 import { openPrivacyConsentDialog } from "./consent.js";
-import { setV2ApiMode } from "./v2-api.js";
+import { setV2ApiMode, v2Api } from "./v2-api.js";
 
 const VIEWS = {
   today: renderToday,
@@ -50,20 +50,31 @@ const VIEWS = {
   settings: renderSettings,
 };
 
-const CORE_NAV = [
-  { id: "today", ico: "今", label: "今日" },
-  { id: "world", ico: "界", label: "世界观工作台" },
-  { id: "review", ico: "审", label: "晨审台" },
-  { id: "compare", ico: "比", label: "风格对比" },
-  { id: "nodes", ico: "节", label: "节点规划" },
-  { id: "assemble", ico: "组", label: "系列组装台" },
-  { id: "motion", ico: "动", label: "动态化台" },
-  { id: "nightrun", ico: "夜", label: "夜跑台账" },
-  { id: "quota", ico: "配", label: "配额单" },
-  { id: "create", ico: "新", label: "新建壁纸" },
-  { id: "atlas", ico: "鉴", label: "图鉴" },
-  { id: "publish", ico: "发", label: "发布记录" },
-  { id: "canvas", ico: "由", label: "自由画布" },
+// 方案第二节：导航按一天的顺序分四组；前 3 组恒展开，「高级」默认折叠，
+// 展开态记在 localStorage["nav-advanced"]。series 仅保留路由，不进导航。
+const NAV_GROUPS = [
+  { id: "daily", name: "每天", items: [
+    { id: "today", ico: "今", label: "今天" },
+    { id: "review", ico: "审", label: "审图", badge: "review" },
+    { id: "quota", ico: "配", label: "明晚跑什么", badge: "quota" },
+    { id: "nightrun", ico: "夜", label: "夜跑", badge: "nightrun" },
+  ] },
+  { id: "prepare", name: "准备", items: [
+    { id: "world", ico: "界", label: "系列设定" },
+    { id: "create", ico: "新", label: "单张试跑" },
+    { id: "atlas", ico: "鉴", label: "素材库" },
+  ] },
+  { id: "done", name: "成品", items: [
+    { id: "assemble", ico: "组", label: "排 15 格" },
+    { id: "motion", ico: "动", label: "动态化台" },
+    { id: "works", ico: "品", label: "成品库" },
+    { id: "publish", ico: "发", label: "发布登记" },
+  ] },
+  { id: "advanced", name: "高级", collapsed: true, items: [
+    { id: "compare", ico: "比", label: "同题换画风" },
+    { id: "nodes", ico: "节", label: "批量编排" },
+    { id: "canvas", ico: "由", label: "自由画布" },
+  ] },
 ];
 
 // Legacy renderers stay registered for hash links and integration, but are hidden
@@ -285,33 +296,108 @@ async function start() {
     const enabledBuiltins = new Set((plugRes.builtin || []).filter((b) => b.enabled).map((b) => b.id));
     clear(navList);
 
-    const addBtn = (id, ico, label, dotCount = 0) => {
-      const isImg = typeof ico === "string" && (ico.startsWith("/") || ico.startsWith("http") || ico.startsWith("data:"));
+    const badgeRefs = {};
+
+    const addBtn = (item) => {
+      const isImg = typeof item.ico === "string" && (item.ico.startsWith("/") || item.ico.startsWith("http") || item.ico.startsWith("data:"));
       const icoNode = isImg
-        ? el("span", { class: "nav-ico" }, el("img", { src: ico, alt: "", class: "nav-ico-img" }))
-        : el("span", { class: "nav-ico" }, ico);
-      const btn = el("button", {
+        ? el("span", { class: "nav-ico" }, el("img", { src: item.ico, alt: "", class: "nav-ico-img" }))
+        : el("span", { class: "nav-ico" }, item.ico);
+      const badge = item.badge
+        ? el("span", { class: "nav-badge", "data-badge": item.badge, hidden: "hidden" })
+        : null;
+      if (item.badge) badgeRefs[item.badge] = badge;
+      return el("button", {
         type: "button",
-        class: "nav-item" + (currentView === id ? " active" : ""),
-        dataset: { view: id },
-        title: dotCount > 0 ? `${label}（${dotCount} 个插件可更新）` : label,
-        onClick: () => go(id),
+        class: "nav-item" + (currentView === item.id ? " active" : ""),
+        dataset: { view: item.id },
+        title: item.label,
+        onClick: () => go(item.id),
       },
         icoNode,
-        el("span", { class: "nav-label" }, label),
-        dotCount > 0 ? el("span", { class: "nav-update-dot", "aria-label": `${dotCount} 个插件可更新` }) : null
+        el("span", { class: "nav-label" }, item.label),
+        badge
       );
-      navList.appendChild(btn);
     };
 
-    for (const item of CORE_NAV) {
-      if (item.plugin && !enabledBuiltins.has(item.plugin)) continue;
-      addBtn(item.id, item.ico, item.label);
+    let advancedSaved = false;
+    try { advancedSaved = localStorage.getItem("nav-advanced") === "1"; } catch {}
+
+    for (const group of NAV_GROUPS) {
+      const groupWrap = el("div", { class: "nav-group", dataset: { group: group.id } });
+      const collapsible = Boolean(group.collapsed);
+      const expanded = collapsible ? advancedSaved : true;
+
+      const titleBtn = el("button", {
+        type: "button",
+        class: "nav-group-title",
+        "aria-expanded": String(expanded),
+      },
+        el("span", { class: "nav-group-name" }, group.name),
+        collapsible ? el("span", { class: "nav-group-caret", "aria-hidden": "true" }, expanded ? "▾" : "▸") : null
+      );
+      const listWrap = el("div", { class: "nav-group-items" });
+      if (collapsible) {
+        listWrap.classList.toggle("is-collapsed", !expanded);
+        titleBtn.addEventListener("click", () => {
+          const next = listWrap.classList.contains("is-collapsed");
+          listWrap.classList.toggle("is-collapsed", !next);
+          titleBtn.setAttribute("aria-expanded", String(next));
+          const caret = titleBtn.querySelector(".nav-group-caret");
+          if (caret) caret.textContent = next ? "▾" : "▸";
+          try { localStorage.setItem("nav-advanced", next ? "1" : "0"); } catch {}
+        });
+      }
+      for (const item of group.items) {
+        if (item.plugin && !enabledBuiltins.has(item.plugin)) continue;
+        listWrap.appendChild(addBtn(item));
+      }
+      groupWrap.append(titleBtn, listWrap);
+      navList.appendChild(groupWrap);
     }
 
     // Community plugin pages remain reachable through their existing hash routes.
     // They are deliberately hidden from the v2 primary navigation.
     updateActiveNav();
+    loadNavBadges(badgeRefs);
+  }
+
+  // 角标只给 review（待审张数）/ quota（待采纳格数）/ nightrun（状态不明数）。
+  // 数据走各页已有接口；任何一路取不到或异常都不显示角标，不报错、不阻塞导航。
+  function loadNavBadges(badgeRefs) {
+    const showBadge = (key, count) => {
+      const node = badgeRefs[key];
+      if (!node) return;
+      const n = Number(count) || 0;
+      if (n > 0) {
+        node.textContent = String(n);
+        node.removeAttribute("hidden");
+      } else {
+        node.textContent = "";
+        node.setAttribute("hidden", "hidden");
+      }
+    };
+
+    Promise.all(["main", "probe", "portrait"].map((cohort) =>
+      v2Api.request("GET", `/api/zmf/review/queue?cohort=${cohort}`).catch(() => null)
+    )).then((queues) => {
+      const total = queues.reduce(
+        (n, q) => n + ((q?.triage || []).length) + ((q?.items || []).length), 0
+      );
+      showBadge("review", total);
+    }).catch(() => {});
+
+    v2Api.request("GET", "/api/zmf/series").then((res) => {
+      const total = (res.items || []).reduce((n, s) => n + Number(s.review_pending || 0), 0);
+      showBadge("quota", total);
+    }).catch(() => {});
+
+    v2Api.request("GET", "/api/zmf/nightrun/plans").then((res) => {
+      const total = (res.plans || []).reduce(
+        (n, p) => n + (p.items || []).filter((i) => i.status === "unknown").length, 0
+      );
+      showBadge("nightrun", total);
+    }).catch(() => {});
   }
 
   function updateActiveNav() {
