@@ -176,9 +176,10 @@
 > 标注口径：`已实测` 给出具体命令 / 断言 / 截图路径；`未目视验证` 写明原因。DOM 级实测均由 `web/js/views/plain-all.test.js` 与段2 三个 `plain-*.test.js` 在 node 桩环境下执行。
 
 ### a. 左栏四组、组名可见、「高级」默认折叠
-**已实测（DOM + 截图）。**
-- 截图：`handoff/ui-plain-shots/today.png` 左栏可见「每天 / 准备 / 成品 / 高级」四组小标题，「高级」默认收起。
-- 源码：`web/js/app.js` `NAV_GROUPS`，`advanced` 项 `collapsed: true`，展开态记 `localStorage["nav-advanced"]`。
+**已实测（第 1 轮重截，证据 `handoff/ui-plain-shots/today.png`）。**
+- 截图：展开态左栏「每天 / 准备 / 成品 / 高级」四个组名小标题横排可见；导航项文字完整（今天 / 审图 / 明晚跑什么 / 夜跑 / 系列设定 / 单张试跑 / 素材库 / 排 15 格 / 动态化台 / 成品库 / 发布登记），无截断、无图标文字重叠；「高级」默认收起（▸）。
+- 收起态（只剩图标、隐藏组名与文字）已在独立临时 profile 无头截图核对，辅助截图在 harness 临时目录、未入库。
+- 源码：`web/js/app.js` `NAV_GROUPS`，`advanced` 项 `collapsed: true`，展开态记 `localStorage["nav-advanced"]`；`nav-expanded` / `nav-width` 既有语义未改。
 - DOM 断言：`plain-all.test.js` 结构测试遍历 12 页，断言根节点 `data-plain-view` 与视图一致。
 
 ### b. 每页页头三行齐全，「这页怎么用」首次展开、收起后记住
@@ -188,8 +189,8 @@
 - 未目视验证：收起后写入 `localStorage["zmf-howto-<helpKey>"]` 并在下次访问记住的行为，未在浏览器逐页点击验证（代码路径见 `v2-ui.js` `buildHowto`）。
 
 ### c. 右上角无 MOCK/REAL 徽标；演示模式页脚有「当前为演示数据」
-**已实测（DOM + 截图）。**
-- 截图：`today.png` 页头无 MOCK 合同模式 / REAL API 徽标；页脚有「当前为演示数据」（`data-demo-banner="1"`）。
+**已实测（第 1 轮重截，证据 `today.png`）。**
+- 截图：页头无 MOCK 合同模式 / REAL API 徽标；「当前为演示数据」（`data-demo-banner="1"`）位于正文之后、页面最底部，为页脚小字。
 - DOM 断言：`plain-all.test.js` c 项遍历 12 页，断言文本不含 `MOCK 合同模式`、`REAL API`、`FTS5`、`krea2_refine`、`moss_base`、`catalog_mode`。
 
 ### d. 审图页：初筛看不到编号，保存后按 Tab 看到「旧配方 / 新素材」
@@ -197,13 +198,14 @@
 - DOM 级已实测：`plain-all.test.js` d 项断言审图页保存前 DOM 不含 `ZR2-`、`ST-SG-`、`legacy_recipe`、`catalog_mode`、`recipe_id`、`template_id`；既有 `v2-review.test.js` 盲审断言在全量 node 测试中通过。
 
 ### e. 明晚跑什么：15 格有颜色，底部一个主按钮
-**部分已实测。**
-- 截图：`quota.png` 见 15 格卡片按决定着色（绿色「不用补」、红色「要补 1 张」、黄色「要补 3 张」等）。
-- 主按钮「采纳明晚计划」位于折叠线以下，未截入本屏；DOM 断言：`plain-all.test.js` b 项断言每页 `.btn-primary` 数量 ≤ 1。
+**已实测（第 1 轮重截，证据 `quota.png`）。**
+- 截图：格号与状态徽标两端对齐、不再重叠；题目、计数行（入选 / 备选 / 候选）、决定行（不用补 / 要补 N 张）各占一行；卡片为暗色表面，状态色只出现在徽标上（绿「这格够了」、红「跑偏了，画风光色要重定」、黄「候选不够或还没审，补 3 张」）。
+- 未目视验证：主按钮「采纳明晚计划」位于折叠线以下，未截入本屏；15 格完整着色受无后端数据限制，本屏仅前 9 格由 mock 渲染。
+- DOM 断言：`plain-all.test.js` b 项断言每页 `.btn-primary` 数量 ≤ 1。
 
 ### f. 素材库：默认「精选素材」，卡片正面只有图 / 名字 / 数字 / 状态；待确认点详情填理由标为可用
-**部分已实测。**
-- 截图：`atlas.png` 左侧页签「精选素材」默认选中；目录为空，卡片未渲染，正面字段无卡片可目视。
+**部分已实测（第 1 轮重截，证据 `atlas.png`）。**
+- 截图：左侧页签「精选素材」默认选中；目录为空，空状态显示诚实提示「该类还没有素材」「画风轨还没有素材」，页面不是空白一片；卡片正面字段因目录为空、无卡片可目视。
 - DOM 断言：`plain-prepare.test.js` 断言精选卡片正面文案与「用到当前系列 / 详情」按钮；复核理由占位「为什么可用（至少 4 字）」、「标为可用 / 标为试验」按钮在位；参考库整页 0 个 button。
 
 ### g. 动态化台、自由画布与改前完全一致
@@ -217,11 +219,45 @@
 
 目录：`C:\Users\hello Teng\Documents\Qoder\2026-11-04\264a3989\zmf-main\handoff\ui-plain-shots\`
 
-| 页面 | 文件 | 目视结论 |
+| 页面 | 文件 | 目视结论（第 1 轮重截） |
 |---|---|---|
-| 今天 | `today.png` | 四组导航、页头三行、howto 展开、演示页脚、三张大数字卡、唯一主按钮均可见。 |
-| 审图 | `review.png` | 页头 / howto / 演示页脚可见；队列主体 404 占位，卡片未渲染（见 d 项）。 |
-| 明晚跑什么 | `quota.png` | 15 格着色可见；主按钮在折叠线以下（见 e 项）。 |
-| 素材库 | `atlas.png` | 默认精选素材页签、howto、空状态可见；目录为空无卡片（见 f 项）。 |
+| 今天 | `today.png` | 四组导航横排、项名完整不截断、「高级」默认折叠；三张大数字卡暗色表面；howto 可读；演示页脚在正文之后页面底部；顶栏搜索文案为新口径。 |
+| 审图 | `review.png` | 页头 / howto / 演示页脚可见；队列主体 404 占位带「重试」（静态服务器无后端，预期，见 d 项）；空队列「回今天页」按钮代码在位，无数据未目视。 |
+| 明晚跑什么 | `quota.png` | 格号与徽标两端对齐；题目 / 计数 / 决定分行不重叠；暗色表面，状态色只在徽标；主按钮在折叠线以下（见 e 项）。 |
+| 素材库 | `atlas.png` | 默认精选素材页签、howto、空目录诚实提示可见；目录为空无卡片（见 f 项）。 |
 
-截图方式：本机 Edge 无头模式（`--headless=new --disable-gpu --virtual-time-budget=8000`），静态文件由临时目录内的 node 服务器提供，临时服务器与 profile 均不在仓库内、未提交。
+截图方式：本机 Edge 无头模式（`--headless=new --disable-gpu --virtual-time-budget=8000`），静态文件由仓库外临时目录内的 node 服务器提供，临时服务器与 profile 均不在仓库内、未提交；路由为 `index.html#today` / `#review` / `#quota` / `#atlas`（非 `#/today`）。
+
+---
+
+## 10. 视觉修复记录（2026-12-01，第 1 轮）
+
+基线：合流后 HEAD `cdcae3f`，JS 测试 142 pass / 0 fail；本轮改动前后复跑均为 **142 pass / 0 fail**，`internal/`、`internal/resources/` 零改动，未动 `v2-motion.js` / `canvas.js` / `palette.js`，未加依赖、未改接口路径 / 字段名 / 既有 localStorage 键名。
+
+### 10.1 五个缺陷的修法
+
+| # | 缺陷 | 修法 | 文件 / 位置 |
+|---|---|---|---|
+| 1 | 左栏被压到约 45px，组名竖排、导航文字截断并与图标重叠 | 仅在 `v2.css` 末尾追加规则：分组包裹层 `.nav-group` / `.nav-group-items` 宽度 100%、`min-width: 0`；收起态（`.sidebar:not(.expanded)`）隐藏 `.nav-group-title` / `.nav-label` / `.nav-badge`，`.nav-item` 纵向居中；展开态组名以小标题呈现。未改既有 `.nav-item` 选择器规则，`nav-expanded` / `nav-width` 语义不变；`app.js` 分组渲染未改。 | `web/css/v2.css` 443–454 行（「视觉修复回填」分段） |
+| 2 | 大数字卡 / 格卡用 `rgba(255,255,255,.3x)` 白底，深色页面发灰块、对比度差 | 追加规则把 `.v2-bigcard` / `.v2-decision-card` / `.v2-howto` / `.v2-details` 表面改为全局变量 `var(--surface)`、边框 `var(--line)`、前景 `var(--ink)`，次要文字 `var(--ink-muted)`；状态色只保留在徽标上，不整卡刷色。 | `web/css/v2.css` 456–468 行 |
+| 3 | quota 格卡「第 01 格」与状态字、「要补 N 张」与计数行重叠 | 重构 `slotCard` DOM 行结构：标题行 `.v2-decision-head`（格号 `.v2-decision-slot` + 徽标两端对齐）、题目 `.v2-decision-title muted`、计数行 `.v2-decision-counts`、决定行 `.v2-decision-need`；CSS 配套两端对齐、换行不重叠。接口 / 字段 / 判定逻辑未动。 | `web/js/views/v2-quota.js` 23–37 行；`web/css/v2.css` 470–477 行 |
+| 4 | 演示横幅夹在 howto 与正文之间，方案要求在页面底部 | `pageShell` 内先建横幅节点，再用 `MutationObserver`（`typeof MutationObserver !== "undefined"` 守卫，Node 测试环境跳过）监听 root childList；横幅一旦不是最后一个子节点就重新 `appendChild` 到末尾。CSS 做成页脚小字：上边框、muted 色、`margin-top: 18px`。 | `web/js/views/v2-ui.js` 35–45 行；`web/css/v2.css` 479–480 行 |
+| 5 | 顶栏可见的是旧 `<span>` 文案，新口径只改了 `cmd-input` placeholder | `index.html:34` 的 `<span>` 文案改为「搜索画风、系列、图片…」，按钮结构 / 交互未动。 | `web/index.html` 34 行 |
+
+### 10.2 顺手核对项
+
+- **howto 对比度**：追加规则把 `.v2-howto` / `.v2-howto-list` 文字色改为 `var(--ink)`，截图中深底正文可读。
+- **审图空状态**：`v2-review.js` 空队列 `empty(...)` 补下一步按钮「回今天页」（`onClick: () => ctx.go("today")`，635–639 行附近）；404 错误面板本就有「重试」。无后端数据，空状态按钮未在浏览器目视。
+- **素材库空目录**：截图确认显示「该类还没有素材」「画风轨还没有素材」诚实提示，不是空白一片。
+
+### 10.3 提交与标签
+
+- `ea402c0` `zmf-ui: visual polish`（`v2.css` / `v2-ui.js` / `index.html`）
+- `094b6b4` `zmf-ui: slot card layout and review empty action`（`v2-quota.js` / `v2-review.js`，页面结构调整单独成提交）
+- 旧 tag `zmf-ui-plain` 删除后重打在最终 HEAD，本地未 push。
+
+### 10.4 仍未解决 / 未目视验证
+
+- 素材库空状态的虚线占位盒仍偏浅灰（既有 `.v2-image-missing` / `.v2-portrait-empty` 等占位样式，不在本轮主卡修复范围，未改）。
+- 审图空队列「回今天页」按钮、素材库卡片正面字段：静态服务器无后端数据，未做浏览器目视，仅 DOM / 代码层覆盖。
+- 收起态（只剩图标）辅助截图在仓库外 harness 临时目录，未入库；展开态四图为入库证据。
