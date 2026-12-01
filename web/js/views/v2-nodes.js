@@ -1,10 +1,17 @@
 import { api, el } from "../api.js";
 import { v2Api } from "../v2-api.js";
-import { empty, errorPanel, field, pageShell, section } from "./v2-ui.js";
+import { detailsBox, empty, errorPanel, field, pageShell, section } from "./v2-ui.js";
 
 export const NODE_TYPES = [
-  ["recipe", "配方"], ["rotation", "主体轮换"], ["quota", "配额"], ["compile", "编译预览"], ["nightrun", "夜跑计划"],
+  ["recipe", "配方"], ["rotation", "主体轮换"], ["quota", "每格张数"], ["compile", "生成提示词"], ["nightrun", "写入夜跑计划"],
 ];
+const NODE_DESC = {
+  recipe: "定这一批用哪个系列的出图单配方。",
+  rotation: "轮换主体，决定每格画谁、做什么动作。",
+  quota: "每格生成几张，按主体轮换铺开。",
+  compile: "把出图单翻译成模型能读的提示词，只读不可改。",
+  nightrun: "写进明晚计划草稿，不会自动开跑。",
+};
 const NODE_ORDER = Object.fromEntries(NODE_TYPES.map(([key], index) => [key, index + 1]));
 const NODE_PARAMS = { recipe: ["recipe_id", "series_id"], rotation: ["subject_ids"], quota: ["quota"], compile: ["spec_ids"], nightrun: ["series_id", "draft_id"] };
 export const MAX_NODE_ID_LENGTH = 80;
@@ -86,9 +93,16 @@ function initialGraph(seriesID) {
 }
 
 export async function renderNodes(container, ctx, params = {}) {
-  const root = pageShell(container, "节点编排画布", "独立新页，不读写自由画布。仅配方、主体轮换、配额、编译预览、夜跑计划；写入只生成未冻结配额单草稿。", [
-    el("button", { type: "button", class: "btn", onClick: () => ctx.go("review", { seriesId: params.seriesId }) }, "返回晨审 →"),
-  ]);
+  const root = pageShell(container, "批量编排", "用流程图批量生成出图单，写入明晚计划草稿", [
+    el("button", { type: "button", class: "btn", onClick: () => ctx.go("review", { seriesId: params.seriesId }) }, "去审图"),
+  ], {
+    howto: [
+      "默认五步已连好，一般只改「主体轮换」里的主体和「每格张数」。",
+      "先点「预览数量」看会生成多少张、去重后多少。",
+      "点「写入草稿」只是写进明晚计划，不会开跑。",
+    ],
+    helpKey: "nodes",
+  });
   const host = el("div", { class: "v2-stack" });
   root.appendChild(host);
   let series = [];
@@ -100,11 +114,17 @@ export async function renderNodes(container, ctx, params = {}) {
   try {
     const list = await v2Api.request("GET", "/api/zmf/series");
     series = list.items || list.series || [];
-    if (!series.length) { host.replaceChildren(empty("请先创建世界观。")); return; }
+    if (!series.length) {
+      host.replaceChildren(empty("还没有系列。先去『系列设定』建一个", {
+        label: "去系列设定",
+        onClick: () => ctx.go("world"),
+      }));
+      return;
+    }
     const seriesID = params.seriesId || series[0].id;
     graph = initialGraph(seriesID);
-    const picker = el("select", { class: "select", "aria-label": "节点世界观" }, ...series.map((item) => el("option", { value: item.id, selected: item.id === seriesID }, item.name || item.id)));
-    const typePicker = el("select", { class: "select", "aria-label": "新增节点类型" }, ...NODE_TYPES.map(([key, label]) => el("option", { value: key }, label)));
+    const picker = el("select", { class: "select", "aria-label": "系列" }, ...series.map((item) => el("option", { value: item.id, selected: item.id === seriesID }, item.name || item.id)));
+    const typePicker = el("select", { class: "select", "aria-label": "新增步骤类型" }, ...NODE_TYPES.map(([key, label]) => el("option", { value: key }, label)));
     const fromPicker = el("select", { class: "select select-sm", "aria-label": "连线起点" });
     const toPicker = el("select", { class: "select select-sm", "aria-label": "连线终点" });
     const board = el("div", { class: "v2-node-board" });
@@ -147,24 +167,35 @@ export async function renderNodes(container, ctx, params = {}) {
       toPicker.replaceChildren(...graph.nodes.map((node) => el("option", { value: node.id }, node.id)));
       board.replaceChildren(...graph.nodes.map((node) => {
         const input = (key, label, value, type = "text") => field(label, el("input", { class: "input input-sm", type, value: String(value ?? ""), maxlength: MAX_NODE_ID_LENGTH, "aria-label": `${node.id}-${key}`, onInput: (event) => { node.params[key] = type === "number" ? Number(event.target.value) : event.target.value; } }));
-        const params = node.type === "recipe" ? [input("series_id", "系列 ID", picker.value)]
-          : node.type === "rotation" ? [field("主体 ID 数组（编号，逗号分隔）", el("input", { class: "input input-sm", "aria-label": `${node.id}-subject_ids`, value: (node.params.subject_ids || []).join(", "), onInput: (event) => { node.params.subject_ids = event.target.value.split(",").map((value) => value.trim()).filter(Boolean); } }))]
-          : node.type === "quota" ? [input("quota", "配额", node.params.quota, "number")]
-          : node.type === "compile" ? [el("span", { class: "muted" }, `Spec 引用：${(node.params.spec_ids || []).length} 条（预览时读取当前系列）`)]
-          : [input("series_id", "系列 ID", picker.value)];
-        return el("article", { class: "v2-node", dataset: { nodeType: node.type } }, el("header", null, el("strong", null, NODE_TYPES.find(([key]) => key === node.type)?.[1]), el("button", { type: "button", class: "btn btn-sm", onClick: () => { graph.nodes = graph.nodes.filter((entry) => entry.id !== node.id); graph.edges = graph.edges.filter((edge) => edge.from !== node.id && edge.to !== node.id); paint(); } }, "移除")), el("div", { class: "v2-node-fields" }, ...params));
+        const params = node.type === "recipe" ? [input("series_id", "系列", picker.value)]
+          : node.type === "rotation" ? [field("主体编号（逗号分隔）", el("input", { class: "input input-sm", "aria-label": `${node.id}-subject_ids`, value: (node.params.subject_ids || []).join(", "), onInput: (event) => { node.params.subject_ids = event.target.value.split(",").map((value) => value.trim()).filter(Boolean); } }))]
+          : node.type === "quota" ? [input("quota", "每格张数", node.params.quota, "number")]
+          : node.type === "compile" ? [el("span", { class: "muted" }, `出图单引用：${(node.params.spec_ids || []).length} 条（预览时读取当前系列）`)]
+          : [input("series_id", "系列", picker.value)];
+        const label = NODE_TYPES.find(([key]) => key === node.type)?.[1];
+        const desc = NODE_DESC[node.type] || "";
+        return el("article", { class: "v2-node", dataset: { nodeType: node.type } },
+          el("header", null,
+            el("div", null, el("strong", null, label), el("span", { class: "muted" }, desc)),
+            el("button", { type: "button", class: "btn btn-sm", onClick: () => { graph.nodes = graph.nodes.filter((entry) => entry.id !== node.id); graph.edges = graph.edges.filter((edge) => edge.from !== node.id && edge.to !== node.id); paint(); } }, "移除")),
+          el("div", { class: "v2-node-fields" }, ...params));
       }), ...graph.edges.map((edge, index) => el("div", { class: "v2-node-edge" }, el("span", null, describeEdge(edge, preview)), el("button", { type: "button", class: "btn btn-sm", onClick: () => { graph.edges.splice(index, 1); paint(); } }, "断开"))));
+      const previewButton = el("button", { type: "button", class: "btn btn-primary", disabled: busy, onClick: () => run(callPreview) }, busy ? "处理中…" : "预览数量");
+      previewButton.dataset.primary = "1";
       sidebar.replaceChildren(
-        section("添加节点与连线", "拒绝自由文本参数",
-          el("div", { class: "row" }, field("节点类型", typePicker), el("button", { type: "button", class: "btn btn-sm", onClick: () => { const type = typePicker.value; if (graph.nodes.length >= 30) return; const id = `${type}-${graph.nodes.filter((node) => node.type === type).length + 1}`; graph.nodes.push({ id, type, params: type === "quota" ? { quota: 1 } : type === "rotation" ? { subject_ids: [] } : type === "compile" ? { spec_ids: [] } : { series_id: picker.value }, x: 0, y: graph.nodes.length }); paint(); } }, "添加节点")),
+        section("添加步骤与连线", "参数只接受编号，不接受自由文本",
+          el("div", { class: "row" }, field("步骤类型", typePicker), el("button", { type: "button", class: "btn btn-sm", onClick: () => { const type = typePicker.value; if (graph.nodes.length >= 30) return; const id = `${type}-${graph.nodes.filter((node) => node.type === type).length + 1}`; graph.nodes.push({ id, type, params: type === "quota" ? { quota: 1 } : type === "rotation" ? { subject_ids: [] } : type === "compile" ? { spec_ids: [] } : { series_id: picker.value }, x: 0, y: graph.nodes.length }); paint(); } }, "添加步骤")),
           el("div", { class: "row" }, field("起点", fromPicker), field("终点", toPicker), el("button", { type: "button", class: "btn btn-sm", onClick: () => { const edge = { from: fromPicker.value, to: toPicker.value, type: "flow" }; graph.edges.push(edge); try { validateGraphJSON(graph); } catch (cause) { graph.edges.pop(); error = cause.message; paint(); } } }, "连接"))
         ),
-        section("执行前预览", "仅编译与计数，不出图", ...[["将生成 Spec 数", preview?.spec_count ?? "—"], ["去重后 Spec 数", preview?.unique_count ?? "—"], ["重复 Spec 数", preview?.duplicate_count ?? "—"], ["配额", preview?.quota ?? "—"], ["预计输出", preview?.output_count ?? "—"], ["去重输出", preview?.unique_outputs ?? "—"]].map(([label, value]) => el("div", { class: "v2-kv" }, el("span", null, label), el("strong", null, value))), ...(preview?.warnings || []).map((warning) => el("p", { class: "v2-alert is-warn" }, warning))),
-        el("button", { type: "button", class: "btn btn-primary", disabled: busy, onClick: () => run(callPreview) }, busy ? "处理中…" : "预览 Spec 与去重数"),
-        el("button", { type: "button", class: "btn", disabled: busy || !preview || Boolean(draft), onClick: () => run(writePlan) }, "写入未冻结配额单草稿"),
-        draft ? el("p", { class: "v2-alert is-ok" }, `草稿 ${draft.id} · planned · 未冻结 · 未启动`) : el("p", { class: "muted" }, "尚未写入草稿；预览与写入都不会启动夜跑。")
+        section("预览数量", "只统计数量，不出图", ...[["将生成出图单数", preview?.spec_count ?? "—"], ["去重后出图单数", preview?.unique_count ?? "—"], ["重复出图单数", preview?.duplicate_count ?? "—"], ["每格张数", preview?.quota ?? "—"], ["预计输出", preview?.output_count ?? "—"], ["去重输出", preview?.unique_outputs ?? "—"]].map(([label, value]) => el("div", { class: "v2-kv" }, el("span", null, label), el("strong", null, value))), ...(preview?.warnings || []).map((warning) => el("p", { class: "v2-alert is-warn" }, warning))),
+        previewButton,
+        el("button", { type: "button", class: "btn", disabled: busy || !preview || Boolean(draft), onClick: () => run(writePlan) }, "写入草稿（不开跑）"),
+        draft ? el("div", null,
+          el("p", { class: "v2-alert is-ok" }, "草稿已写入明晚计划，未冻结、未启动"),
+          detailsBox("详情", [["草稿编号", draft.id]]))
+          : el("p", { class: "muted" }, "尚未写入草稿；预览与写入都不会启动夜跑。")
       );
-      host.replaceChildren(el("div", { class: "row v2-toolbar" }, field("世界观", picker)), error ? errorPanel(new Error(error)) : null, el("div", { class: "v2-node-page" }, board, sidebar));
+      host.replaceChildren(el("div", { class: "row v2-toolbar" }, field("系列", picker)), error ? errorPanel(new Error(error)) : null, el("div", { class: "v2-node-page" }, board, sidebar));
     }
     async function run(task) { try { await task(); } catch (cause) { error = cause?.message || String(cause); paint(); } }
     picker.addEventListener("change", () => { const id = picker.value; graph = initialGraph(id); preview = null; draft = null; paint(); });
