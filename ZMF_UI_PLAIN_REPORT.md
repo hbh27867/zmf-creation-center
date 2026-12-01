@@ -204,8 +204,9 @@
 - DOM 断言：`plain-all.test.js` b 项断言每页 `.btn-primary` 数量 ≤ 1。
 
 ### f. 素材库：默认「精选素材」，卡片正面只有图 / 名字 / 数字 / 状态；待确认点详情填理由标为可用
-**部分已实测（第 1 轮重截，证据 `atlas.png`）。**
+**部分已实测（第 1 轮重截；第 2 轮复截 `atlas.png`）。**
 - 截图：左侧页签「精选素材」默认选中；目录为空，空状态显示诚实提示「该类还没有素材」「画风轨还没有素材」，页面不是空白一片；卡片正面字段因目录为空、无卡片可目视。
+- 英文轨名残留（原「主体 subject 0 张」「画风 style 0 张」中的 `subject` / `style` 徽标）已在第 2 轮清除：复截 `atlas.png` 中分区标题只剩中文轨名 + 「N 张」，不再有英文轨名。
 - DOM 断言：`plain-prepare.test.js` 断言精选卡片正面文案与「用到当前系列 / 详情」按钮；复核理由占位「为什么可用（至少 4 字）」、「标为可用 / 标为试验」按钮在位；参考库整页 0 个 button。
 
 ### g. 动态化台、自由画布与改前完全一致
@@ -261,3 +262,22 @@
 - 素材库空状态的虚线占位盒仍偏浅灰（既有 `.v2-image-missing` / `.v2-portrait-empty` 等占位样式，不在本轮主卡修复范围，未改）。
 - 审图空队列「回今天页」按钮、素材库卡片正面字段：静态服务器无后端数据，未做浏览器目视，仅 DOM / 代码层覆盖。
 - 收起态（只剩图标）辅助截图在仓库外 harness 临时目录，未入库；展开态四图为入库证据。
+
+### 10.5 英文残留清扫（2026-12-01，第 2 轮）
+
+基线：第 1 轮收尾后 HEAD `d361a5b`，JS 测试 142 pass / 0 fail；本轮改动后复跑仍为 **142 pass / 0 fail**，`internal/` 零改动，未动冻结文件。
+
+| # | 缺陷 | 修法 | 文件 / 位置 |
+|---|---|---|---|
+| 6 | 素材库分区标题挂原始轨名（`主体 subject 0 张` / `画风 style 0 张`） | 删除两处 `badge mono` 的 `group.track` 正面徽标；轨名仍留在外层节点的 `data-track` 类属性（`dataset.legacyTrack` / `dataset.v3Track`）供排查，不进正面。 | `web/js/views/v2-atlas.js` 185–187、282–285 行 |
+| 7 | 对照小结表头英文、文案夹英文词、技术哈希上正面 | 新增 `VERDICT_COLUMNS` 列定义：表头中文「入选 / 备选 / 淘汰 / 无结果 / 合计」，单元格加 `data-verdict="<原 key>"` 供测试；取数仍用 `row.verdicts[key]`，内部 key 不变。「已填槽位数 N（按 selected 计，backup 不算已填）」改为「已填格数 N（按入选计，备选不算已填）」；分段哈希从标题挪进 `detailsBox("详情", [["模板哈希", row.hash]])`；臂名映射为中文（旧配方 / 新素材、旧配方组 / 新素材组）；分区标题去掉 `legacy_recipe` / `v3` / `workflow_template_sha256` 英文，`attribution` 改为「归因接口」。 | `web/js/views/v2-ab-summary.js` 7–17、53–72、77–86 行 |
+
+**第 8 条全域扫描结论**（`badge mono`、判定英文词、`el(...)` 文本参数三类）：
+- 命中但**不算违规**：`task_id` / `spec_hash` / `card_id` / `clip_id` / 编号等技术编号，已在 `mono` 等宽小字或「详情」折叠内；`selected` / `backup` / `rejected` 等作为内部状态 key 参与取数，正面经 `statusBadge` / `verdictLabel` / `t(...)` 转中文；`v2-motion.js` 为冻结文件未扫改。
+- 服务端返回的淘汰原因文案（如「重复」「主体太小」）按服务端原文展示，未在前端翻译。
+
+**测试断言核对**：现有 `v2-ab-summary.test.js` 只断言模型层 `verdicts` / `filled` / 哈希集合，没有展示层英文表头断言，因此**无原展示断言需要改写**；模型层 key 断言（`selected` / `backup` / `rejected` / `null` / `total`）保持不变，未新增或删减业务断言。
+
+**未目视验证**：对照小结为模态入口，无头截图路由不可达，本轮为 DOM 级覆盖 + 未目视验证；`atlas.png` 已按同方案重截覆盖，确认分区标题无英文轨名。
+
+**提交**：`c646a75` `zmf-ui: english residue sweep`（`v2-ab-summary.js` / `v2-atlas.js` / `atlas.png` 证据图，单一提交，未混视觉提交）。
