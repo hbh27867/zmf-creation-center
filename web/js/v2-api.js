@@ -1,4 +1,5 @@
 import { api } from "./api.js";
+import { LABELS, t } from "./zmf-labels.js";
 
 export const V2_MODE_KEY = "zmf-v2-api-mode";
 export const V2_MOCK_KEY = "zmf-v2-mock-v1";
@@ -1580,7 +1581,8 @@ export function createV2Api(options = {}) {
 
 export const v2Api = createV2Api();
 export const isUnknownStatus = (value) => String(value || "").toLowerCase() === "unknown";
-export const statusLabel = (status) => ({
-  planned: "planned · 待编译", compiled: "compiled · 已编译", submitting: "submitting · 提交中", submitted: "submitted · 已提交", running: "running · 运行中", succeeded: "succeeded · 成功", failed: "failed · 失败", unknown: "unknown · 状态不明", frozen: "frozen · 已冻结", pending: "pending · 待审", accept: "accept · 通过", reject: "reject · 淘汰", hold: "hold · 加审", accepted: "accepted · 验收通过", rejected: "rejected · 验收拒绝", draft: "draft · 草稿", published: "published · 已登记",
-}[status] || `未知状态 · ${status || "missing"}`);
+export const statusLabel = (status) => {
+  const key = status == null ? "" : String(status);
+  return LABELS[key] ? t(key) : (key || "missing");
+};
 export const platformLabel = (platform) => ({ xiaohongshu: "小红书", douyin: "抖音", bilibili: "哔哩哔哩", weixin_channels: "微信视频号" }[platform] || platform);
