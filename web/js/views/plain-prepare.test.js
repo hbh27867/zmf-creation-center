@@ -83,14 +83,18 @@ test("素材库 · 精选素材：卡片正面只留图 / 名字 / 入选跑过 
     return { items: [] };
   };
   const groups = await atlas.renderV3Tab(host, request);
-  const text = textOf(host);
+  let text = textOf(host);
   assert.ok(groups.length >= 1);
-  // 有跑过数据：入选 3/10；无数据：还没跑过。
-  assert.ok(text.includes("入选 3/10"));
-  assert.ok(text.includes("还没跑过"));
+  // 有跑过数据：入选 3 / 跑过 10。
+  assert.ok(text.includes("入选 3 / 跑过 10"));
   const labels = buttonLabels(host);
   assert.ok(labels.includes("用到当前系列"));
   assert.ok(labels.includes("详情"));
+  // 切到主体类：该卡还没跑过。
+  const subjectBtn = findAll(host, (node) => node.dataset?.category === "subject")[0];
+  for (const handler of subjectBtn.listeners.click || []) handler();
+  text = textOf(host);
+  assert.ok(text.includes("还没跑过"));
   // 旧文案不得残留。
   assert.ok(!text.includes("锁入当前世界观"));
   assert.ok(!labels.includes("锁入当前世界观"));

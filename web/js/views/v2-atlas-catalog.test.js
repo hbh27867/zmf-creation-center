@@ -143,7 +143,7 @@ test("v3 六轨：风格轨读 review，其余五轨读 catalog 只读接口；�
   assert.equal(calls.filter((call) => call.method !== "GET").length, 0);
   const text = textOf(host);
   assert.ok(!text.includes("后端暂无该轨只读接口"));
-  assert.ok(text.includes("入选 3/10"));
+  assert.ok(text.includes("入选 3 / 跑过 10"));
 });
 
 test("版本未启用：横幅给出版本下拉、理由输入与启用按钮；已启用只显示灰色小字", () => {

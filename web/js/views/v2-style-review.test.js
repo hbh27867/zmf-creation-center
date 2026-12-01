@@ -47,7 +47,7 @@ globalThis.document = {
 };
 globalThis.window = { addEventListener: () => {}, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) };
 
-const { renderReviewPanel, renderV3Tab } = await import("./v2-atlas.js");
+const { renderReviewPanel } = await import("./v2-atlas.js");
 const { reasonValid, styleStatusRequest } = await import("./v2-atlas-core.js");
 
 function walk(node, out = []) {
@@ -74,13 +74,13 @@ const styleCard = {
   catalog_map: [{ legacy_card_id: "ZM-R2-J", action: "cleaned", reason: "去否定句" }],
 };
 
-test("v3 风格轨下挂复核视图，只取前 5 条 logs", async () => {
+test("v3 风格轨复核视图：面板挂在弹窗复核控件上，只取前 5 条 logs", async () => {
   const host = new StubNode("div");
   const request = async (method) => {
     assert.equal(method, "GET");
     return { items: [styleCard], total: 1, production: 0, probe: 1 };
   };
-  await renderV3Tab(host, request);
+  renderReviewPanel(host, [styleCard], { request });
   assert.equal(byRole(host, "style-review").length, 1);
   assert.equal(byRole(host, "review-reason").length, 1);
   assert.equal(byRole(host, "review-status-production").length, 1);

@@ -396,6 +396,51 @@ export function v3Row(item = {}, track = "") {
     raw: item,
   };
 }
+// 素材库五类侧栏：画风 / 光色 / 构图 / 场景 / 主体。
+// series_template 模板卡挂在「构图」类下（模板主要承载构图槽位布局）。
+export const ATLAS_CATEGORIES = Object.freeze([
+  ["style", "画风"], ["lamp", "光色"], ["layout", "构图"], ["scene_family", "场景"], ["subject", "主体"],
+]);
+export function atlasCategoryOf(track) {
+  if (track === "lamp" || track === "color") return "lamp";
+  if (track === "layout" || track === "compguide" || track === "series_template") return "layout";
+  if (track === "scene_family" || track === "scene") return "scene_family";
+  if (track === "subject") return "subject";
+  if (track === "style") return "style";
+  return "";
+}
+function pickText(...values) {
+  for (const value of values) {
+    const text = String(value ?? "").trim();
+    if (text) return text;
+  }
+  return "";
+}
+// 中文名按各轨字段优先级取；都没有返回空串，由视图回退「未命名」。
+// 优先级见 ZMF_UI_ATLAS2_REPORT.md「各轨 payload 实际键名」一节。
+export function atlasCardName(row = {}) {
+  const payload = row.payload && typeof row.payload === "object" && !Array.isArray(row.payload) ? row.payload : {};
+  const track = row.track || "";
+  if (track === "style") return pickText(payload.generation_name, payload.name, row.generation_name);
+  if (track === "lamp" || track === "color") return pickText(payload.name_zh, payload.name);
+  if (track === "layout" || track === "compguide") return pickText(payload.name, payload.generation_name);
+  if (track === "scene_family" || track === "scene") return pickText(payload.title, payload.zmf_name, payload.name);
+  if (track === "subject") return pickText(payload.name, payload.label, payload.generation_name);
+  return pickText(payload.name, payload.generation_name, row.generation_name);
+}
+// 光色色板：payload.hex 可为字符串或数组；多段时分段画。无合法 HEX 返回空数组。
+export function atlasHexList(row = {}) {
+  const payload = row.payload && typeof row.payload === "object" && !Array.isArray(row.payload) ? row.payload : {};
+  const raw = payload.hex ?? payload.colors ?? [];
+  const list = Array.isArray(raw) ? raw : [raw];
+  return list.map((hex) => String(hex ?? "").trim()).filter((hex) => /^#[0-9a-fA-F]{3,8}$/.test(hex));
+}
+// 排序：可用在前，其次待确认，再次试验，其余状态垫底。
+const ATLAS_STATUS_ORDER = Object.freeze({ production: 0, review_pending: 1, probe: 2 });
+export function atlasSortRows(rows = []) {
+  return [...rows].sort((a, b) => (ATLAS_STATUS_ORDER[a.status] ?? 99) - (ATLAS_STATUS_ORDER[b.status] ?? 99));
+}
+
 export function v3Groups(items = [], tracks = V3_TRACKS) {
   const rows = (Array.isArray(items) ? items : []).map((item) => v3Row(item)).filter((row) => row.card_id);
   return tracks.map(([track, label]) => ({ track, label, items: rows.filter((row) => row.track === track) }));

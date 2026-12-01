@@ -3,12 +3,11 @@ import { v2Api } from "../v2-api.js";
 import { t } from "../zmf-labels.js";
 import { detailsBox, empty, pageShell, statusBadge } from "./v2-ui.js";
 import {
-  CATALOG_TABS, LEGACY_TRACKS, REFERENCE_BADGE, REVIEW_MIN_REASON, V3_TRACKS, ZM_LIGHT_LOCKS,
-  currentSeries, legacyGroups, loadStyleReview, lockPatch, payloadRows, readLocalColors,
-  referenceErrors, referenceItems, reasonValid, resourceCode, reviewCard, rollWorldDice, submitStyleStatus,
-  toggleDiceLock, v3Groups, worldDiceDraft, writeLocalColors,
+  ATLAS_CATEGORIES, CATALOG_TABS, LEGACY_TRACKS, REFERENCE_BADGE, REVIEW_MIN_REASON, V3_TRACKS, ZM_LIGHT_LOCKS,
+  atlasCardName, atlasCategoryOf, atlasHexList, atlasSortRows, currentSeries, legacyGroups, loadStyleReview, lockPatch,
+  nextLocalNumber, payloadRows, readLocalColors, referenceErrors, referenceItems, reasonValid, resourceCode, reviewCard,
+  rollWorldDice, submitStyleStatus, toggleDiceLock, v3Groups, v3Row, worldDiceDraft, writeLocalColors,
 } from "./v2-atlas-core.js";
-import { nextLocalNumber } from "./v2-atlas-core.js";
 import { buildRecipeThumbnail } from "./recipes.js";
 import { openLayoutEditorModal, openStyleEditorModal } from "./resource-editor.js";
 import { publishCommandContext } from "./palette.js";
@@ -17,6 +16,9 @@ export { readLocalColors } from "./v2-atlas-core.js";
 
 const MINE_KINDS = new Set(["styles", "layouts", "assets"]);
 const catalogCache = new Map();
+// 五类侧栏宿主与重绘回调：由 renderV2Atlas 挂宿主，renderV3Tab 挂重绘。
+let railHost = null;
+let railRepaint = null;
 if (typeof window !== "undefined") {
   window.addEventListener("handraw:custom-resource-saved", () => catalogCache.clear());
 }
@@ -28,6 +30,10 @@ const TRACK_LABELS = Object.freeze({
   style: "画风", lamp: "光色", color: "光色", layout: "构图", compguide: "构图",
   scene_family: "场景", scene: "场景", subject: "主体", series_template: "系列模板", recipe: "配方",
 });
+// 状态筛选页签：全部 / 可用 / 试验 / 待确认。
+const FILTER_TABS = Object.freeze([
+  ["all", "全部"], ["production", "production"], ["probe", "probe"], ["review_pending", "review_pending"],
+]);
 
 function imageOf(item) {
   const src = item?.image || item?.image_url || item?.thumb || "";
@@ -40,9 +46,29 @@ function prependNode(root, node) {
   else root.children.unshift(node);
 }
 
-// 版本横幅：未启用时给版本下拉 + 理由 + 启用按钮（本页唯一主按钮）；已启用只显示灰色小字。
+function readUrlParam(name) {
+  try {
+    const search = new URLSearchParams(location.search || "");
+    if (search.get(name)) return search.get(name);
+    const hash = String(location.hash || "");
+    const qIndex = hash.indexOf("?");
+    if (qIndex >= 0) return new URLSearchParams(hash.slice(qIndex + 1)).get(name) || "";
+  } catch {}
+  return "";
+}
+function persistUrlParam(name, value) {
+  try {
+    const view = String(location.hash || "#atlas").split("?")[0] || "#atlas";
+    const params = new URLSearchParams();
+    if (value) params.set(name, value);
+    const query = params.toString();
+    history.replaceState(null, "", query ? `${view}?${query}` : view);
+  } catch {}
+}
+
+// 版本横幅：未启用时给版本下拉 + 理由 + 启用按钮；已启用只显示灰色小字。
 export function buildVersionBanner(active, { onEnable } = {}) {
-  const host = el("div", { class: "v2-atlas-version", dataset: { role: "active-version" } });
+  const host = el("div", { class: "v2-atlas-version", dataset: { role: "active-version-host" } });
   const version = active?.version || null;
   const available = Array.isArray(active?.available) ? active.available : [];
   if (!version) {
@@ -101,7 +127,11 @@ export function invalidateLockTarget() { lockTargetPromise = null; }
 
 export async function renderV2Atlas(container, ctx, params = {}) {
   publishCommandContext(ctx, "atlas", params);
-  const state = { catalogTab: CATALOG_TABS.some(([key]) => key === params.catalogTab) ? params.catalogTab : "v3" };
+  const state = {
+    catalogTab: CATALOG_TABS.some(([key]) => key === params.catalogTab) ? params.catalogTab : "v3",
+    cat: ATLAS_CATEGORIES.some(([key]) => key === params.cat) ? params.cat : readUrlParam("cat") || "style",
+    filter: "all",
+  };
   const root = pageShell(container, "素材库", "看图挑画风、光色、构图、场景", [
     el("button", { type: "button", class: "btn", onclick: () => { void openWorldDice(ctx); } }, "随机抽一组"),
     el("button", { type: "button", class: "btn", onclick: () => ctx.go("create") }, "去单张试跑"),
@@ -109,7 +139,7 @@ export async function renderV2Atlas(container, ctx, params = {}) {
   ], {
     howto: [
       "默认看「精选素材」，这些是能用的。",
-      "黄色「待确认」的画风要你看一眼，点「详情」，觉得整理后的描述还像这个画风就填一句理由点「标为可用」。",
+      "黄色「待确认」的画风要你看一眼，点卡片开详情，觉得整理后的描述还像这个画风就填一句理由点「标为可用」。",
       "挑中的素材点「用到当前系列」，会跳到系列设定。",
       "「全部旧素材」是原样搬来的旧库，只看。「只看不用」是参考，没有按钮。",
       "卡片上的「入选 / 跑过」是真实数据，没跑过就是空。",
@@ -150,11 +180,16 @@ export async function renderV2Atlas(container, ctx, params = {}) {
     nav.appendChild(button);
   }
   nav.appendChild(el("hr", { class: "v2-atlas-nav-rule" }));
-  nav.appendChild(el("span", { class: "muted v2-atlas-nav-note" }, "只看不改；数据来自本地台账与迁移快照"));
+
+  const catHost = el("div", { class: "v2-atlas-groups", dataset: { role: "atlas-categories" } });
+  railHost = catHost;
+  nav.appendChild(catHost);
 
   let seq = 0;
   async function activate(key) {
     state.catalogTab = key;
+    railRepaint = null;
+    if (railHost && key !== "v3") clear(railHost);
     const mine = ++seq;
     for (const [name, button] of railButtons) {
       button.classList.toggle("active", name === key);
@@ -165,7 +200,7 @@ export async function renderV2Atlas(container, ctx, params = {}) {
     const host = el("div", { class: "v2-stack", dataset: { role: "catalog-body" } });
     try {
       if (key === "legacy") await renderLegacyTab(host);
-      else if (key === "v3") await renderV3Tab(host, zmfGet, ctx, root);
+      else if (key === "v3") await renderV3Tab(host, zmfGet, ctx, root, { state, railHost: catHost });
       else await renderReferenceTab(host);
       if (mine !== seq || !root.isConnected) return;
       clear(content);
@@ -255,60 +290,158 @@ export async function renderLegacyTab(host, request = zmfGet) {
 }
 
 function statsLine(row) {
-  if (row.selected_n == null && row.total_n == null) return el("span", { class: "muted v2-atlas-nostats" }, "还没跑过");
-  return el("span", { class: "badge" }, `入选 ${row.selected_n ?? 0}/${row.total_n ?? 0}`);
+  if (row.selected_n == null && row.total_n == null) return el("span", { class: "muted v2-atlas-nostats" }, t("还没跑过"));
+  return el("span", { class: "badge" }, `${t("入选")} ${row.selected_n ?? 0} / ${t("跑过")} ${row.total_n ?? 0}`);
 }
 
-function v3CardNode(row, ctx) {
-  const lockable = Boolean(lockableKind(row.track));
+function placeholderChar(name) {
+  const match = String(name || "").match(/[一-鿿]/);
+  return match ? match[0] : "?";
+}
+
+// 无图占位：光色画 HEX 色板（多 HEX 分段）；其余类用中文名首字，不用编号首字母。
+function placeholderFigure(row, name) {
+  const hexes = atlasHexList(row);
+  if (hexes.length) {
+    return el("div", { class: "v2-atlas-placeholder v2-atlas-hex", "aria-hidden": "true" },
+      ...hexes.map((hex) => el("span", { class: "v2-atlas-hex-seg", style: { background: hex }, title: hex })));
+  }
+  return el("div", { class: "v2-atlas-placeholder", "aria-hidden": "true" }, placeholderChar(name));
+}
+
+function v3CardNode(row, ctx, actions) {
   const figure = el("div", { class: "v2-atlas-figure" });
   const still = stillsUrl(row.still);
+  const name = atlasCardName(row) || t("未命名");
   if (still) {
-    figure.appendChild(el("img", { class: "v2-art", src: still, alt: row.generation_name || row.card_id, loading: "lazy", decoding: "async" }));
+    figure.appendChild(el("img", { class: "v2-art", src: still, alt: name, loading: "lazy", decoding: "async" }));
   } else {
-    figure.appendChild(el("div", { class: "v2-atlas-placeholder", "aria-hidden": "true" }, (row.generation_name || row.card_id || "?").trim().slice(0, 1)));
+    figure.appendChild(placeholderFigure(row, name));
   }
   if (row.status) figure.appendChild(el("span", { class: "v2-primary-badge" }, statusBadge(row.status)));
-  return el("article", { class: "card v2-atlas-card", dataset: { v3Card: row.card_id, track: row.track } },
+  const node = el("article", { class: "card v2-atlas-card", dataset: { v3Card: row.card_id, track: row.track } },
     figure,
     el("div", { class: "v2-atlas-meta" },
-      el("strong", { class: "v2-atlas-name" }, row.generation_name || row.card_id),
-      statsLine(row)),
-    el("div", { class: "v2-atlas-hover", dataset: { role: "atlas-actions" } },
-      lockable ? el("button", { type: "button", class: "btn btn-sm", onclick: () => { void lockResource(row, ctx); } }, "用到当前系列") : null,
-      el("button", { type: "button", class: "btn btn-sm", dataset: { role: "v3-detail", card: row.card_id }, onclick: () => openV3Detail(row) }, "详情"))
+      el("strong", { class: "v2-atlas-name" }, name),
+      statsLine(row))
+  );
+  node.addEventListener("click", (event) => {
+    if (event.target.closest?.("button")) return;
+    actions.onOpen(row);
+  });
+  const hover = el("div", { class: "v2-atlas-hover", dataset: { role: "atlas-actions" } },
+    lockableKind(row.track)
+      ? el("button", { type: "button", class: "btn btn-sm", onclick: () => { void lockResource(row, ctx); } }, t("用到当前系列"))
+      : null,
+    el("button", { type: "button", class: "btn btn-sm", dataset: { role: "v3-detail", card: row.card_id }, onclick: () => actions.onOpen(row) }, "详情"));
+  node.appendChild(hover);
+  return node;
+}
+
+// --- 弹窗复核 ---------------------------------------------------------------
+
+function reviewLogLine(log) {
+  if (!log || typeof log !== "object") return String(log ?? "");
+  const from = log.from_status ?? log.fromStatus ?? "";
+  const to = log.to_status ?? log.toStatus ?? "";
+  const reason = log.reason ?? "";
+  const at = log.created_at ?? log.createdAt ?? "";
+  return [from && to ? `${t(from)} → ${t(to)}` : (t(to) || t(from)), reason, at].filter(Boolean).join(" · ") || JSON.stringify(log);
+}
+
+// 复核控件主体：理由输入 + 标为可用 / 标为试验 + 反馈行。供弹窗与兼容面板复用。
+function reviewControlsNode(card, request, onRefresh) {
+  const feedback = el("span", { class: "muted", dataset: { role: "review-feedback" }, "aria-live": "polite" });
+  const reason = el("input", {
+    class: "input", placeholder: `为什么可用（至少 ${REVIEW_MIN_REASON} 字）`,
+    "aria-label": `复核原因 ${card.id}`, dataset: { role: "review-reason", card: card.id },
+  });
+  const cleaned = String(card.traits_after || "").trim();
+  const thin = Array.from(cleaned).length > 0 && Array.from(cleaned).length < 12;
+  const buttons = ["production", "probe"].map((status) => {
+    const isProduction = status === "production";
+    // 整理后描述不足 12 字：「标为可用」降级普通按钮，仍可点。
+    const cls = `btn btn-sm${isProduction && !thin ? " btn-primary" : ""}`;
+    const button = el("button", {
+      type: "button", class: cls, dataset: { role: `review-status-${status}`, card: card.id },
+    }, isProduction ? "标为可用" : "标为试验");
+    button.disabled = true; // 未填满 4 个字前不可点，也不会发请求
+    button.addEventListener("click", async () => {
+      if (!reasonValid(reason.value)) return;
+      button.disabled = true;
+      try {
+        const result = await submitStyleStatus(request, card.id, status, reason.value);
+        if (!result.sent) return;
+        feedback.textContent = `${card.id} ${t(status)}`;
+        toast(`${card.id} 已${isProduction ? "标为可用" : "标为试验"}`);
+        if (onRefresh) onRefresh();
+      } catch (error) {
+        // 422 等错误原样显示服务端文案，不翻译、不吞掉
+        feedback.textContent = error?.message || String(error);
+        button.disabled = !reasonValid(reason.value);
+      }
+    });
+    return button;
+  });
+  reason.addEventListener("input", () => {
+    const ok = reasonValid(reason.value);
+    for (const button of buttons) button.disabled = !ok;
+    if (!ok) feedback.textContent = "";
+  });
+  return el("div", { class: "v2-stack", dataset: { role: "review-controls" } },
+    thin ? el("div", { class: "v2-alert is-warn" }, t("整理后几乎没剩内容，不建议标为可用")) : null,
+    el("div", { class: "row", dataset: { role: "review-actions" } }, reason, ...buttons, feedback)
   );
 }
 
-function openV3Detail(row) {
-  const payload = payloadRows(row);
+function openV3Detail(row, { request, ctx, onRefresh } = {}) {
+  const card = row.review || reviewCard(row.raw || row);
+  const name = atlasCardName(row) || t("未命名");
+  const sources = Number(card.sources ?? 0);
+  const blockerNodes = [];
+  if (sources > 0 && sources < 2) {
+    blockerNodes.push(el("span", { class: "badge badge-warn" }, t("sources_hint").replace("{n}", String(sources))));
+  }
+  for (const blocker of (card.blockers || [])) {
+    if (/sources?\s*=\s*1/.test(String(blocker))) continue; // 已由上面的来源提示覆盖
+    blockerNodes.push(el("span", { class: "badge badge-warn" }, blocker));
+  }
+
   const body = el("div", { class: "v2-stack" },
     el("div", { class: "row" },
-      el("strong", null, row.generation_name || row.card_id),
+      el("strong", null, name),
       row.status ? statusBadge(row.status) : null,
-      el("span", { class: "badge" }, TRACK_LABELS[row.track] || row.track)),
+      el("span", { class: "badge" }, TRACK_LABELS[row.track] || row.track),
+      ...blockerNodes),
     el("div", { class: "v2-two-col" },
-      el("div", { class: "v2-stack" }, el("strong", null, "原始描述"), el("p", { class: "muted" }, row.raw?.traits_before || "—")),
-      el("div", { class: "v2-stack" }, el("strong", null, "整理后描述"), el("p", { class: "muted" }, row.raw?.traits_after || "—"))),
+      el("div", { class: "v2-stack" }, el("strong", null, t("原始描述")), el("p", { class: "muted" }, card.traits_before || "—")),
+      el("div", { class: "v2-stack" }, el("strong", null, t("整理后描述")), el("p", { class: "muted" }, card.traits_after || "—"))),
+    el("div", { class: "v2-stack" },
+      el("div", null, el("strong", null, t("避免出现")), el("p", { class: "muted" }, card.style_avoid.join(" · ") || "—")),
+      el("div", null, el("strong", null, t("整理备注")), el("p", { class: "muted" }, card.curation_notes.join(" · ") || "—"))),
+    card.logs.length
+      ? el("div", { class: "v2-stack" },
+        el("strong", null, t("最近 5 条记录")),
+        ...card.logs.map((log) => el("span", { class: "muted mono" }, reviewLogLine(log))))
+      : null,
+    row.track === "style" ? reviewControlsNode(card, request, onRefresh) : null,
     detailsBox("技术编号与来源", [
       ["编号", row.card_id],
       ["来源", row.origin || "—"],
-      ["入选 / 跑过", `${row.selected_n ?? 0} / ${row.total_n ?? 0}`],
-      ...payload.map((entry) => [entry.key, entry.value]),
+      [t("入选"), `${row.selected_n ?? 0} / ${t("跑过")} ${row.total_n ?? 0}`],
+      ...payloadRows(row).map((entry) => [entry.key, entry.value]),
     ]),
-    row.map.length
-      ? el("div", { class: "v2-stack" },
-        el("strong", null, "映射行"),
-        ...row.map.map((entry) => el("div", { class: "row" },
-          el("span", { class: "mono" }, entry.legacy_card_id),
-          el("span", { class: "badge" }, entry.action || "—"),
-          el("span", { class: "muted" }, entry.reason || "—"))))
-      : el("div", { class: "v2-empty" }, "还没有映射行")
+    el("div", { class: "muted v2-atlas-code-row" }, `${t("编号")}：${row.card_id}`)
   );
-  showModal(row.generation_name || row.card_id, body, [el("button", { type: "button", class: "btn", onclick: closeModal }, "关闭")]);
+  const footer = [el("button", { type: "button", class: "btn", onclick: closeModal }, "关闭")];
+  if (lockableKind(row.track)) {
+    footer.unshift(el("button", { type: "button", class: "btn btn-sm", onclick: () => { void lockResource(row, ctx); } }, t("用到当前系列")));
+  }
+  showModal(name, body, footer);
 }
 
-export async function renderV3Tab(host, request = zmfGet, ctx = null, root = null) {
+export async function renderV3Tab(host, request = zmfGet, ctx = null, root = null, options = {}) {
+  const state = options.state || { cat: "style", filter: "all" };
   clear(host);
   host.appendChild(el("div", { class: "v2-loading" }, "正在读取精选素材…"));
   let review = null;
@@ -331,55 +464,116 @@ export async function renderV3Tab(host, request = zmfGet, ctx = null, root = nul
     }));
   const otherItems = otherFeeds.flat().filter((item) => !item.__trackError);
   const otherErrors = otherFeeds.flat().filter((item) => item.__trackError);
-  const groups = v3Groups([...(review?.items || []), ...otherItems]);
-  const panels = [];
-  const blocks = groups.map((group) => {
-    const children = [
-      el("div", { class: "row" },
-        el("strong", null, TRACK_LABELS[group.track] || group.label),
-        el("span", { class: "badge" }, `${group.items.length} 张`)),
-    ];
-    if (group.items.length) {
-      children.push(el("div", { class: "v2-atlas-masonry", dataset: { role: "v3-grid", track: group.track } }, ...group.items.map((row) => v3CardNode(row, ctx))));
-    } else {
-      const failedTrack = otherErrors.some((entry) => entry.track === group.track);
-      children.push(el("div", { class: "v2-empty" }, failedTrack ? t("该类素材暂时读不到") : group.track === "style" ? "画风轨还没有素材" : "该类还没有素材"));
-    }
-    if (group.track === "style" && !reviewError) {
-      const panel = el("div", { class: "v2-stack", dataset: { role: "style-review" } });
-      children.push(panel);
-      panels.push([panel, review?.items || []]);
-    }
-    return el("div", { class: "v2-stack", dataset: { v3Track: group.track } }, ...children);
-  });
-  clear(host);
-  const head = [
-    el("p", { class: "muted" }, "精选素材是整理过、能用的素材；画风轨走复核接口，其余轨走目录只读接口。"),
-  ];
-  if (reviewError) head.push(el("div", { class: "card v2-error", role: "alert" }, `画风轨读取失败：${reviewError}`));
-  for (const failure of otherErrors) head.push(el("div", { class: "badge badge-warn" }, `${TRACK_LABELS[failure.track] || failure.track}：${failure.__trackError}`));
-  host.append(...head, ...blocks);
 
-  // 页头「你现在该做」：可用 / 待确认画风按复核返回数据生成。
   const reviewItems = review?.items || [];
-  const available = reviewItems.filter((item) => item.status === "production").length;
-  const pending = reviewItems.filter((item) => item.status === "review_pending").length;
+  const reviewRows = reviewItems.map((item) => {
+    const card = reviewCard(item);
+    const row = v3RowCompat(item, "style");
+    row.review = card;
+    row.generation_name = card.generation_name;
+    return row;
+  });
+  const allRows = [...reviewRows, ...otherItems.map((item) => v3RowCompat(item))];
+
+  // 侧栏五类计数：总数 · 可用数。
+  const counts = new Map(ATLAS_CATEGORIES.map(([key]) => [key, { total: 0, available: 0 }]));
+  for (const row of allRows) {
+    const cat = atlasCategoryOf(row.track);
+    if (!counts.has(cat)) continue;
+    counts.get(cat).total += 1;
+    if (row.status === "production") counts.get(cat).available += 1;
+  }
+  const localRail = options.railHost ? null : el("div", { class: "v2-atlas-groups", dataset: { role: "atlas-categories" } });
+  const railTarget = options.railHost || localRail;
+  paintCategoryRail(counts, state, railTarget);
+
+  const groups = v3Groups(allRows);
+  clear(host);
+  if (localRail) prependNode(host, localRail);
+
+  if (reviewError) host.appendChild(el("div", { class: "card v2-error", role: "alert" }, `画风轨读取失败：${reviewError}`));
+  for (const failure of otherErrors) {
+    host.appendChild(el("div", { class: "v2-empty" }, t("该类素材暂时读不到")));
+  }
+
+  // 状态筛选页签（全部 / 可用 / 试验 / 待确认），带数量。
+  const filterCounts = { all: allRows.length, production: 0, probe: 0, review_pending: 0 };
+  for (const row of allRows) filterCounts[row.status] = (filterCounts[row.status] || 0) + 1;
+  const filterRow = el("div", { class: "v2-filter-row", dataset: { role: "atlas-filters" } },
+    ...FILTER_TABS.map(([key, labelKey]) => {
+      const pill = el("button", {
+        type: "button", class: "pill-btn" + (state.filter === key ? " is-active" : ""),
+        dataset: { filter: key },
+        onclick: () => { state.filter = key; repaint(); },
+      }, `${t(labelKey)} ${filterCounts[key] || 0}`);
+      return pill;
+    }));
+  host.appendChild(filterRow);
+
+  const grid = el("div", { class: "v2-atlas-grid", dataset: { role: "v3-grid" } });
+  host.appendChild(grid);
+
+  function repaint() {
+    railRepaint = repaint;
+    clear(grid);
+    const bucket = allRows.filter((row) => atlasCategoryOf(row.track) === state.cat);
+    const filtered = bucket.filter((row) => state.filter === "all" || row.status === state.filter);
+    const ordered = atlasSortRows(filtered);
+    if (!ordered.length) {
+      grid.appendChild(el("div", { class: "v2-empty" }, t("该类还没有素材")));
+      return;
+    }
+    for (const row of ordered) {
+      grid.appendChild(v3CardNode(row, ctx, {
+        onOpen: () => openV3Detail(row, { request, ctx, onRefresh: () => { void renderV3Tab(host, request, ctx, root, options); } }),
+      }));
+    }
+  }
+  repaint();
+
+  // 页头「你现在该做」：按复核返回数据生成，不出现「待确认 0 张，先去确认」。
   if (root) {
     const headDiv = root.querySelector(".v2-page-head > div");
     if (headDiv) {
       let doingEl = headDiv.querySelector(".v2-doing");
       if (!doingEl) { doingEl = el("p", { class: "v2-doing" }); headDiv.appendChild(doingEl); }
-      doingEl.textContent = available || pending
-        ? `你现在该做：可用画风 ${available} 张，待确认 ${pending} 张，先去确认`
-        : "";
-      if (!doingEl.textContent) doingEl.remove();
+      const available = reviewItems.filter((item) => item.status === "production").length;
+      const pending = reviewItems.filter((item) => item.status === "review_pending").length;
+      let doing = "";
+      if (available === 0) doing = t("还没有可用画风，从试验卡里挑整理后描述完整的转正");
+      else if (pending > 0) doing = t("pending_tip").replace("{n}", String(pending));
+      else doing = t("available_tip").replace("{n}", String(available));
+      doingEl.textContent = doing;
     }
   }
-
-  for (const [panel, items] of panels) {
-    renderReviewPanel(panel, items, { request, onRefresh: () => { void renderV3Tab(host, request); } });
-  }
   return groups;
+}
+
+// 兼容旧测试/调用：v3Row 在 core 里按 track 归一化，这里包一层保留 raw。
+function v3RowCompat(item, track = "") {
+  const row = v3Row(item, track);
+  row.raw = item;
+  return row;
+}
+
+function paintCategoryRail(counts, state, target) {
+  const host = target || railHost;
+  if (!host) return;
+  clear(host);
+  for (const [key, label] of ATLAS_CATEGORIES) {
+    const count = counts.get(key) || { total: 0, available: 0 };
+    const button = el("button", {
+      type: "button", class: "v2-atlas-group" + (state.cat === key ? " active" : ""),
+      dataset: { category: key }, "aria-pressed": String(state.cat === key),
+      onclick: () => {
+        state.cat = key;
+        persistUrlParam("cat", key);
+        paintCategoryRail(counts, state, host);
+        if (typeof railRepaint === "function") railRepaint();
+      },
+    }, `${label} ${count.total} · ${t("可用")} ${count.available}`);
+    host.appendChild(button);
+  }
 }
 
 export async function renderReferenceTab(host, request = resourceGet) {
@@ -411,7 +605,7 @@ export async function renderReferenceTab(host, request = resourceGet) {
   return items;
 }
 
-// 复核视图：左右并排原始描述 / 整理后描述；状态只能由点击写入。
+// 兼容入口：复核面板主体（弹窗复核控件的旧调用形状）。
 export function renderReviewPanel(host, items, options = {}) {
   const request = options.request || zmfGet;
   const onRefresh = typeof options.onRefresh === "function" ? options.onRefresh : null;
@@ -421,67 +615,23 @@ export function renderReviewPanel(host, items, options = {}) {
       el("strong", null, "待确认画风复核"),
       el("span", { class: "muted" }, "理由去空白后少于 4 个字时按钮不能点，也不会发请求")),
     ...(items.length
-      ? items.map((item) => reviewNode(item, request, onRefresh))
+      ? items.map((item) => {
+        const card = reviewCard(item);
+        return el("article", { class: "card v2-atlas-card", dataset: { reviewCard: card.id, role: "style-review" } },
+          el("div", { class: "v2-atlas-meta" },
+            rowStatusBadge(card.status),
+            el("span", { class: "mono muted v2-atlas-code" }, card.id),
+            el("strong", { class: "v2-atlas-name" }, card.generation_name || card.id),
+            el("span", { class: "muted" }, `${t("入选")} ${card.selected_n}/${card.total_n} · 来源 ${card.sources}`),
+            card.blockers.length ? el("span", { class: "badge badge-warn" }, card.blockers.join(" / ")) : null),
+          el("div", { class: "v2-two-col" },
+            el("div", { class: "v2-stack" }, el("strong", null, t("原始描述")), el("p", { class: "muted" }, card.traits_before || "—")),
+            el("div", { class: "v2-stack" }, el("strong", null, t("整理后描述")), el("p", { class: "muted" }, card.traits_after || "—"))),
+          reviewControlsNode(card, request, onRefresh));
+      })
       : [el("div", { class: "v2-empty" }, "没有待确认的画风")])
   );
   return host;
-}
-
-function reviewLogLine(log) {
-  if (!log || typeof log !== "object") return String(log ?? "");
-  const from = log.from_status ?? log.fromStatus ?? "";
-  const to = log.to_status ?? log.toStatus ?? "";
-  const reason = log.reason ?? "";
-  const at = log.created_at ?? log.createdAt ?? "";
-  return [from && to ? `${t(from)} → ${t(to)}` : (t(to) || t(from)), reason, at].filter(Boolean).join(" · ") || JSON.stringify(log);
-}
-
-function reviewNode(item, request, onRefresh) {
-  const card = reviewCard(item);
-  const feedback = el("span", { class: "muted", dataset: { role: "review-feedback" }, "aria-live": "polite" });
-  const reason = el("input", { class: "input", placeholder: `为什么可用（至少 ${REVIEW_MIN_REASON} 字）`, "aria-label": `复核原因 ${card.id}`, dataset: { role: "review-reason", card: card.id } });
-  const buttons = ["production", "probe"].map((status) => {
-    const button = el("button", { type: "button", class: `btn btn-sm${status === "production" ? " btn-primary" : ""}`, dataset: { role: `review-status-${status}`, card: card.id } }, status === "production" ? "标为可用" : "标为试验");
-    button.disabled = true; // 未填满 4 个字前不可点，也不会发请求
-    button.addEventListener("click", async () => {
-      if (!reasonValid(reason.value)) return;
-      button.disabled = true;
-      try {
-        const result = await submitStyleStatus(request, card.id, status, reason.value);
-        if (!result.sent) return;
-        feedback.textContent = `${card.id} ${t(status)}`;
-        toast(`${card.id} 已${status === "production" ? "标为可用" : "标为试验"}`);
-        if (onRefresh) onRefresh();
-      } catch (error) {
-        // 422 等错误原样显示服务端文案，不翻译、不吞掉
-        feedback.textContent = error?.message || String(error);
-        button.disabled = !reasonValid(reason.value);
-      }
-    });
-    return button;
-  });
-  reason.addEventListener("input", () => {
-    const ok = reasonValid(reason.value);
-    for (const button of buttons) button.disabled = !ok;
-    if (!ok) feedback.textContent = "";
-  });
-  return el("article", { class: "card v2-atlas-card", dataset: { reviewCard: card.id } },
-    el("div", { class: "v2-atlas-meta" },
-      rowStatusBadge(card.status),
-      el("span", { class: "mono muted v2-atlas-code" }, card.id),
-      el("strong", { class: "v2-atlas-name" }, card.generation_name || card.id),
-      el("span", { class: "muted" }, `入选 ${card.selected_n}/${card.total_n} · 来源 ${card.sources}`),
-      card.blockers.length ? el("span", { class: "badge badge-warn" }, card.blockers.join(" / ")) : null),
-    el("div", { class: "v2-two-col" },
-      el("div", { class: "v2-stack" }, el("strong", null, "原始描述"), el("p", { class: "muted" }, card.traits_before || "—")),
-      el("div", { class: "v2-stack" }, el("strong", null, "整理后描述"), el("p", { class: "muted" }, card.traits_after || "—"))),
-    el("div", { class: "v2-stack" },
-      el("div", null, el("strong", null, "避免出现"), el("p", { class: "muted" }, card.style_avoid.join(" · ") || "—")),
-      el("div", null, el("strong", null, "整理备注"), el("p", { class: "muted" }, card.curation_notes.join(" · ") || "—")),
-      el("div", null, el("strong", null, "最近 5 条记录"),
-        el("div", { class: "v2-stack" }, ...card.logs.map((log) => el("span", { class: "muted mono" }, reviewLogLine(log)))))),
-    el("div", { class: "row", dataset: { role: "review-actions" } }, reason, ...buttons, feedback)
-  );
 }
 
 function rowStatusBadge(status) {

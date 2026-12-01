@@ -127,3 +127,22 @@
 @media (prefers-reduced-motion: reduce) {
   .v2-page .v2-atlas-card, .v2-page .v2-library-card, .v2-page .v2-palette-row { transition: none; }
 }
+
+/* ---------- atlas2：五类侧栏 / 状态筛选 / 固定 4 列卡片网格 ---------- */
+.v2-atlas-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.v2-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.v2-atlas-hex { flex-direction: row; padding: 0; gap: 2px; }
+.v2-atlas-hex-seg { flex: 1 1 0; min-height: 46px; height: 100%; }
+.v2-atlas-code-row { margin-top: 10px; font-size: 11px; }
+.v2-atlas-nostats { font-size: 11px; }
+@media (max-width: 1080px) {
+  .v2-atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- world2：15 格行（格号 + 角色标签 + 题目输入 + 保存状态） ---------- */
+.v2-slot-row { align-items: center; gap: 10px; flex-wrap: wrap; }
+.v2-slot-role { flex: 0 0 auto; min-width: 64px; font-size: 11px; color: var(--v2-muted); }
+.v2-slot-row .input { flex: 1 1 220px; }
+.v2-slot-save { flex: 0 0 auto; min-width: 20px; font-size: 12px; }
+.v2-slot-save.is-ok { color: #2f6a4e; }
+.v2-slot-save.is-error { color: #963d32; }
