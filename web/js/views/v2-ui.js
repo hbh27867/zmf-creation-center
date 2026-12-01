@@ -4,23 +4,72 @@ import { installTaskQueue } from "./v2-queue.js";
 
 installTaskQueue();
 
-export function pageShell(container, title, subtitle, actions = []) {
+export function pageShell(container, title, subtitle, actions = [], options = {}) {
   clear(container);
-  const root = el("div", { class: "v2-page" },
+  const { doing = "", howto: howtoSteps = [], helpKey = "" } = options || {};
+
+  const howtoPanel = buildHowto(howtoSteps, helpKey);
+
+  const headActions = el("div", { class: "row" },
+    howtoPanel ? el("button", {
+      type: "button",
+      class: "btn btn-sm",
+      onClick: () => howtoPanel.setOpen(true),
+    }, "？怎么用") : null,
+    ...actions
+  );
+
+  const root = el("div", { class: "v2-page", dataset: { plainView: helpKey || "" } },
     el("header", { class: "v2-page-head" },
       el("div", null,
         el("div", { class: "v2-eyebrow" }, "ZMF V2 · 系列创作链"),
         el("h1", { class: "page-title" }, title),
-        el("p", { class: "v2-subtitle" }, subtitle)
+        subtitle ? el("p", { class: "v2-subtitle" }, subtitle) : null,
+        doing ? el("p", { class: "v2-doing" }, `你现在该做：${doing}`) : null
       ),
-      el("div", { class: "row" },
-        el("span", { class: "badge " + (v2Api.mode === "mock" ? "badge-warn" : "badge-ok"), dataset: { apiMode: "1" } }, v2Api.mode === "mock" ? "MOCK 合同模式" : "REAL API 模式"),
-        ...actions
-      )
-    )
+      headActions
+    ),
+    howtoPanel ? howtoPanel.root : null
   );
+
+  if (v2Api.mode === "mock") {
+    root.appendChild(el("div", { class: "v2-demo-banner", "data-demo-banner": "1" }, "当前为演示数据"));
+  }
+
   container.appendChild(root);
+  enforceSinglePrimary(root);
   return root;
+}
+
+// 「这页怎么用」折叠面板：首次默认展开；点「收起」后写
+// localStorage["zmf-howto-<helpKey>"]="closed"，之后默认收起；
+// 页头「？怎么用」只展开面板，不改写已存的 closed 标记。
+function buildHowto(steps, helpKey) {
+  if (!Array.isArray(steps) || !steps.length) return null;
+  let closed = false;
+  try { closed = localStorage.getItem(`zmf-howto-${helpKey}`) === "closed"; } catch {}
+
+  const root = el("div", { class: "v2-howto", dataset: { howto: "1" } });
+  const list = el("ol", { class: "v2-howto-list" }, ...steps.map((step) => el("li", null, step)));
+  const toggleBtn = el("button", { type: "button", class: "btn btn-sm v2-howto-toggle" });
+  const head = el("div", { class: "v2-howto-head" }, el("strong", null, "这页怎么用"), toggleBtn);
+
+  const setOpen = (open) => {
+    root.classList.toggle("is-collapsed", !open);
+    toggleBtn.textContent = open ? "收起" : "展开";
+    toggleBtn.setAttribute("aria-expanded", String(open));
+  };
+  toggleBtn.addEventListener("click", () => {
+    const next = root.classList.contains("is-collapsed");
+    setOpen(next);
+    if (!next) {
+      try { localStorage.setItem(`zmf-howto-${helpKey}`, "closed"); } catch {}
+    }
+  });
+
+  root.append(head, list);
+  setOpen(!closed);
+  return { root, setOpen };
 }
 
 export function section(title, meta, ...children) {
@@ -41,19 +90,62 @@ export function field(label, input, hint = "") {
   );
 }
 
-export function empty(text) {
-  return el("div", { class: "v2-empty" }, el("span", { class: "v2-empty-mark", "aria-hidden": "true" }, "卷"), text);
+export function empty(text, action) {
+  const node = el("div", { class: "v2-empty" },
+    el("span", { class: "v2-empty-mark", "aria-hidden": "true" }, "卷"),
+    text
+  );
+  // action: { label, onClick } —— 空状态必须能带下一步按钮。
+  if (action && typeof action === "object" && action.label) {
+    node.appendChild(el("button", { type: "button", class: "btn btn-sm", onClick: action.onClick }, action.label));
+  }
+  return node;
 }
 
 export function art(src, alt, className = "") {
   return el("img", { class: "v2-art " + className, src: localImg(src), alt: alt || "", loading: "lazy", decoding: "async" });
 }
 
+// 状态徽标：只输出词典中文，配四色 class（is-good / is-wait / is-bad / is-unknown）。
+const GOOD_STATUSES = ["selected", "production", "succeeded", "published", "frozen", "accept", "accepted"];
+const WAIT_STATUSES = ["backup", "review_pending", "pending", "hold", "planned", "draft", "submitting", "submitted", "running", "compiled"];
+const BAD_STATUSES = ["rejected", "failed", "reject", "retired"];
+
 export function statusBadge(status) {
   const unknown = isUnknownStatus(status);
-  const good = ["succeeded", "accept", "accepted", "published", "frozen"].includes(status);
-  const bad = ["failed", "reject", "rejected"].includes(status);
-  return el("span", { class: "badge " + (unknown ? "badge-warn" : good ? "badge-ok" : bad ? "badge-err" : "") }, statusLabel(status));
+  let color = "";
+  if (unknown) color = "is-unknown";
+  else if (GOOD_STATUSES.includes(status)) color = "is-good";
+  else if (BAD_STATUSES.includes(status)) color = "is-bad";
+  else if (WAIT_STATUSES.includes(status)) color = "is-wait";
+  return el("span", { class: "badge " + color }, statusLabel(status));
+}
+
+// 折叠「详情」区，默认收起；rows 为 [标签, 值] 数组，用于放技术编号与原始字段。
+export function detailsBox(title, rows = []) {
+  const wrap = el("details", { class: "v2-details", dataset: { details: "1" } });
+  const body = el("div", { class: "v2-details-body" },
+    ...rows.map(([label, value]) => el("div", { class: "v2-details-row" },
+      el("span", { class: "v2-details-label" }, label),
+      el("span", { class: "v2-details-value" }, value)
+    ))
+  );
+  wrap.append(el("summary", null, title || "详情"), body);
+  return wrap;
+}
+
+// 开发期自检：一页只允许一个 btn-primary；多于一个时告警并把多余的降级为普通按钮，不抛错。
+function enforceSinglePrimary(root) {
+  try {
+    const primaries = Array.from(root.querySelectorAll(".btn-primary"));
+    if (primaries.length > 1) {
+      console.warn(`[v2-ui] 页面出现 ${primaries.length} 个主按钮，多余的已降级为普通按钮`);
+      for (const btn of primaries.slice(1)) {
+        btn.classList.remove("btn-primary");
+        btn.classList.add("btn");
+      }
+    }
+  } catch {}
 }
 
 export function runButton(label, task, opts = {}) {
