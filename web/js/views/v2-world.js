@@ -1,7 +1,8 @@
 import { el, toast } from "../api.js";
 import { api } from "../api.js";
 import { v2Api } from "../v2-api.js";
-import { art, downloadJSON, empty, errorPanel, field, inputValue, modalForm, pageShell, readFilesAsDataUrls, runButton, section, seriesPicker } from "./v2-ui.js";
+import { t } from "../zmf-labels.js";
+import { art, downloadJSON, empty, errorPanel, field, modalForm, pageShell, readFilesAsDataUrls, runButton, section, seriesPicker } from "./v2-ui.js";
 import { buildRecipeThumbnail } from "./recipes.js";
 import { publishCommandContext } from "./palette.js";
 import { openWorldDice, readLocalColors } from "./v2-atlas.js";
@@ -11,7 +12,7 @@ import {
 } from "./v2-atlas-core.js";
 
 const FIELD_DEFS = [
-  ["style", "画风"], ["color", "色光"], ["light", "灯锁"], ["scene_family", "场景族"], ["costume", "服饰规则"],
+  ["style", "画风"], ["color", "光色"], ["light", "光色"], ["scene_family", "场景"], ["costume", "服饰规则"],
 ];
 // H6: the recipe card is the series lock fields; export is a read-only JSON copy of exactly those fields.
 export function recipeExport(item) {
@@ -24,11 +25,19 @@ export function recipeExport(item) {
 
 export async function renderWorld(container, ctx, params = {}) {
   publishCommandContext(ctx, "world", params);
-  const root = pageShell(container, "世界观工作台", "一个系列恰好 15 个槽位。锁字段约束整套一致性，参考图只进入对应 Spec。", [
-    el("button", { type: "button", class: "btn", onclick: () => { void openWorldDice(ctx); } }, "世界观骰子"),
-    runButton("＋ 创建世界观", () => openCreate(ctx), { primary: true, busyText: "准备表单…", successText: "表单已就绪", toast: "填写世界观并创建 15 个槽位", resetMs: 100 }),
-  ]);
-  const host = el("div", { class: "v2-stack" }, el("div", { class: "v2-loading" }, "正在展开世界观…"));
+  const root = pageShell(container, "系列设定", "定一个系列的画风、光色、场景和 15 格题目", [
+    el("button", { type: "button", class: "btn", onclick: () => { void openWorldDice(ctx); } }, "随机抽一组"),
+    runButton("新建系列", () => openCreate(ctx), { primary: true, busyText: "准备表单…", successText: "表单已就绪", toast: "填写系列并创建 15 格题目", resetMs: 100 }),
+  ], {
+    howto: [
+      "一个系列就是一套 15 张壁纸。",
+      "左边四项定完整个系列的样子，定完点「固定」。",
+      "右边给 15 格各写一个题目，可以用「单张试跑」页批量填。",
+      "都填完去「明晚跑什么」。",
+    ],
+    helpKey: "world",
+  });
+  const host = el("div", { class: "v2-stack" }, el("div", { class: "v2-loading" }, "正在读取系列…"));
   root.appendChild(host);
   const catalog = { styles: [], layouts: [], colors: [] };
   const catalogPromise = Promise.all([
@@ -42,85 +51,142 @@ export async function renderWorld(container, ctx, params = {}) {
     catalog.layouts = [...(mineLayouts.items || []), ...(layouts.items || [])];
     catalog.colors = [...readLocalColors(), ...(colors.items || [])];
   }).catch(() => {});
+  const styleItemsPromise = loadV3StyleItems();
   try {
     const list = await v2Api.request("GET", "/api/zmf/series");
     if (!root.isConnected) return;
     const series = list.items || [];
     if (!series.length) {
-      host.replaceChildren(section("还没有世界观", "创建后自动生成 1–15 槽位", empty("先定义画风、色光、场景与角色规则。"), runButton("创建第一个世界观", () => openCreate(ctx), { primary: true, successText: "表单已就绪" })));
+      host.replaceChildren(section("还没有系列", "创建后自动生成 1–15 格题目",
+        empty("先定画风、光色、场景和服饰规则，再写 15 格题目。", { label: "新建系列", onClick: () => openCreate(ctx) })));
       return;
     }
     let selectedId = params.seriesId || series[0].id;
     const picker = seriesPicker(series, selectedId, (id) => { selectedId = id; load(id); });
     const detailHost = el("div");
-    host.replaceChildren(el("div", { class: "row v2-toolbar" }, field("当前世界观", picker), el("span", { class: "muted" }, "槽位编号 01–15 各一次；01/15 自动使用更严格留白。")), detailHost);
+    host.replaceChildren(el("div", { class: "row v2-toolbar" }, field("系列", picker), el("span", { class: "muted" }, "第 1 格和第 15 格会自动用更严格的留白。")), detailHost);
 
     async function load(id) {
-      // Remember the active series so the atlas knows where 「锁入当前世界观」 writes.
+      // Remember the active series so the atlas knows where 「用到当前系列」 writes.
       rememberSeries(id, series.find((item) => item.id === id)?.name || id);
-      detailHost.replaceChildren(el("div", { class: "v2-loading" }, "正在读取 15 个槽位…"));
+      detailHost.replaceChildren(el("div", { class: "v2-loading" }, "正在读取 15 格题目…"));
       try {
-        const detail = await v2Api.request("GET", `/api/zmf/series/${encodeURIComponent(id)}`);
+        const [detail, styleItems] = await Promise.all([
+          v2Api.request("GET", `/api/zmf/series/${encodeURIComponent(id)}`),
+          styleItemsPromise,
+        ]);
         if (!root.isConnected) return;
-        paint(detail);
+        paint(detail, styleItems || []);
       } catch (error) {
         detailHost.replaceChildren(errorPanel(error, () => load(id)));
       }
     }
 
-    function paint(detail) {
+    function paint(detail, styleItems = []) {
       const { series: item, slots } = detail;
+      const styleOptions = plainStyleOptions(worldStyleOptions(styleItems));
+      const lampOptions = worldLampOptions();
+      const familyOptions = worldSceneFamilyOptions(styleItems);
+      const locked = (key) => Boolean(item.locks?.[key]);
+
+      const controls = {};
       const settings = el("div", { class: "v2-world-fields" });
-      FIELD_DEFS.forEach(([key, label]) => {
-        const locked = Boolean(item.locks?.[key]);
-        const input = el("input", { class: "input", value: item[key] || "", disabled: locked, "aria-label": label });
-        settings.appendChild(field(`${label} ${locked ? "· 已锁定" : "· 可编辑"}`, input, locked ? "锁字段由世界观创建时冻结，槽位不能覆盖。" : "保存时同步到该系列 15 个槽位。"));
-      });
-      const apply = runButton("应用未锁字段", async () => {
-        const updates = Object.fromEntries(FIELD_DEFS.filter(([key]) => !item.locks?.[key]).map(([key]) => [key, settings.querySelector(`[aria-label="${FIELD_DEFS.find(([k]) => k === key)[1]}"]`).value]));
+
+      const styleSelect = makeSelect("style", t("style"), styleOptions, item.style, locked("style"));
+      controls.style = styleSelect;
+      settings.appendChild(settingRow("画风", styleSelect, styleThumb(item.style, catalog), locked("style"), "只列可用和待确认的画风"));
+
+      const lightSelect = makeSelect("light", t("lamp"), lampOptions, item.light, locked("light"));
+      const colorInput = el("input", { class: "input", value: item.color || "", disabled: locked("color"), "aria-label": "光色补充" });
+      controls.light = lightSelect;
+      controls.color = colorInput;
+      settings.appendChild(el("div", { class: "v2-stack" },
+        settingRow("光色", lightSelect, colorThumb(item.light, catalog), locked("light"), "光色限定 C-37 至 C-42"),
+        field("光色补充", colorInput, "配合灯锁写一组色名，例如：黛青 / 朱砂 / 米金")));
+
+      const sceneSelect = makeSelect("scene_family", t("scene_family"), familyOptions, item.scene_family, locked("scene_family"));
+      controls.scene_family = sceneSelect;
+      settings.appendChild(settingRow("场景", sceneSelect, sceneThumb(item.scene_family), locked("scene_family"), "只列整理过的场景族"));
+
+      const costumeInput = el("input", { class: "input", value: item.costume || "", disabled: locked("costume"), "aria-label": "服饰规则" });
+      controls.costume = costumeInput;
+      settings.appendChild(settingRow("服饰规则", costumeInput, null, locked("costume"), "素材库还没有服饰规则轨，先手写"));
+
+      // 按模板一键填：只填画风、灯锁、场景族；服饰规则仍由你自己写。
+      const templateNote = el("span", { class: "muted", dataset: { role: "template-note" } }, "未套用模板：下拉各自独立选择");
+      const templateButton = el("button", {
+        type: "button", class: "btn btn-sm", dataset: { role: "template-fill" },
+        onclick: () => {
+          const fill = applyWorldTemplate(WORLD_TEMPLATE_ST_SG_01, { styles: styleOptions, lamps: lampOptions, sceneFamilies: familyOptions });
+          if (fill.style_id) controls.style.value = fill.style_id;
+          if (fill.lamp_id) controls.light.value = fill.lamp_id;
+          if (fill.scene_family_ids.length && familyOptions.length) controls.scene_family.value = fill.scene_family_ids[0];
+          templateNote.textContent = `已按模板填充：画风 ${fill.style_id || "—"} · 光色 ${fill.lamp_id} · 场景 ${fill.scene_family_ids.join(" / ")}`;
+        },
+      }, "按模板一键填");
+
+      const apply = runButton("保存固定设定", async () => {
+        const updates = Object.fromEntries(FIELD_DEFS.filter(([key]) => !item.locks?.[key]).map(([key]) => [key, String(controls[key]?.value ?? "").trim()]));
         for (const slot of slots) await v2Api.request("PATCH", `/api/zmf/series/${encodeURIComponent(item.id)}/slots/${encodeURIComponent(slot.id)}`, updates);
         return { status: "succeeded" };
-      }, { small: true, successText: "15 槽位已同步", toast: "未锁字段已同步到 15 个槽位" });
+      }, { small: true, successText: "15 格已同步", toast: "固定设定已同步到 15 格题目" });
 
       const referenceImages = slots[0]?.reference_images?.length ? slots[0].reference_images : (item.reference_images || []);
       const refs = el("div", { class: "v2-ref-grid" },
-        ...referenceImages.map((src, i) => el("figure", null, art(src, `世界观参考图 ${i + 1}`), el("figcaption", { class: "muted" }, `参考 ${i + 1}`))),
-        !referenceImages.length ? empty("尚未添加参考图。") : null
+        ...referenceImages.map((src, i) => el("figure", null, art(src, `系列参考图 ${i + 1}`), el("figcaption", { class: "muted" }, `参考 ${i + 1}`))),
+        !referenceImages.length ? empty("还没有参考图。") : null
       );
-      const upload = runButton("上传参考图", () => openReference(item, ctx), { small: true, busyText: "读取图片…", successText: "图片已读取", toast: "选择图片后保存到世界观" });
+      const upload = runButton("上传参考图", () => openReference(item, ctx), { small: true, busyText: "读取图片…", successText: "图片已读取", toast: "选择图片后保存到系列" });
 
-      const slotGrid = el("div", { class: "v2-slot-grid" });
-      slots.sort((a, b) => a.order - b.order).forEach((slot) => {
-        const primary = slot.candidates.find((c) => c.selected);
+      // 右栏：15 格题目。
+      const slotGrid = el("div", { class: "v2-stack" });
+      const ordered = [...slots].sort((a, b) => a.slot_no - b.slot_no);
+      ordered.forEach((slot) => {
         const edge = slot.slot_no === 1 || slot.slot_no === 15;
+        const candidates = slot.candidates || [];
+        const titleInput = el("input", { class: "input", value: slot.title || "", disabled: Boolean(item.locks?.title), "aria-label": `题目 ${slot.slot_no}` });
+        const primary = candidates.find((c) => c.selected);
+        const backup = candidates.find((c) => c.role === "backup" || c.backup);
+        const statusNode = primary ? statusBadgeNode("selected") : backup ? statusBadgeNode("backup") : el("span", { class: "badge" }, `${candidates.length} 候选图`);
         slotGrid.appendChild(el("article", { class: "v2-slot-card" + (edge ? " is-edge" : ""), dataset: { slotNo: String(slot.slot_no) } },
-          el("button", { type: "button", class: "v2-slot-image", onClick: () => openSlotEditor(item, slot, ctx), "aria-label": `编辑槽位 ${slot.slot_no}` },
-            primary ? art(primary.image, slot.title) : el("div", { class: "v2-slot-placeholder" }, "待出图"),
-            el("span", { class: "v2-edge-no" }, String(slot.slot_no).padStart(2, "0"))
-          ),
-          el("div", { class: "v2-slot-body" },
-            el("strong", null, slot.title),
-            el("span", { class: "muted" }, `${slot.scene_family} · ${slot.camera}`),
-            el("div", { class: "row" }, el("span", { class: "badge" }, `${slot.candidates.length} 候选`), edge ? el("span", { class: "badge badge-warn" }, "留白加严") : null),
-            runButton("编辑槽位", () => openSlotEditor(item, slot, ctx), { small: true, busyText: "展开…", successText: "编辑器已就绪", resetMs: 100 })
-          )
-        ));
+          el("div", { class: "row" },
+            el("span", { class: "badge mono" }, String(slot.slot_no).padStart(2, "0")),
+            titleInput,
+            statusNode,
+            runButton("改题目", () => openSlotEditor(item, slot, ctx), { small: true, busyText: "展开…", successText: "编辑器已就绪", resetMs: 100 })
+          )));
       });
+
+      const missing = ordered.filter((slot) => !String(slot.title || "").trim()).length;
+      const headDiv = root.querySelector(".v2-page-head > div");
+      if (headDiv) {
+        let doingEl = headDiv.querySelector(".v2-doing");
+        if (!doingEl) { doingEl = el("p", { class: "v2-doing" }); headDiv.appendChild(doingEl); }
+        doingEl.textContent = missing
+          ? `你现在该做：当前系列：${item.name}，缺 ${missing} 格题目`
+          : `你现在该做：当前系列：${item.name}，15 格题目都填好了`;
+      }
+
       detailHost.replaceChildren(
         section(item.name, item.world,
-          el("div", { class: "v2-two-col" }, settings, el("div", { class: "v2-stack" }, buildRecipeThumbnail(item, catalog, "世界观配方卡"),
-            el("div", { class: "row", style: { justifyContent: "space-between" } },
-              el("div", { class: "row" }, el("strong", null, "参考图"), upload),
-              el("button", { type: "button", class: "btn btn-sm", title: "导出世界观锁字段为 JSON（只读副本，不含 data URL 参考图）", onclick: () => { downloadJSON(`${item.id}_recipe.json`, recipeExport(item)); toast("配方卡已导出"); } }, "导出配方卡")),
-            refs, apply))
-        ),
-        section("15 个镜头槽位", "01 / 15 黄标表示封面与收束镜头",
-          slotGrid,
-          el("div", { class: "row", style: { justifyContent: "flex-end", marginTop: "12px", flexWrap: "wrap" } },
-            el("button", { type: "button", class: "btn", onClick: () => ctx.go("create", { seriesId: item.id }) }, "新建壁纸 / 批量填槽位"),
-            el("button", { type: "button", class: "btn btn-primary", onClick: () => ctx.go("review", { seriesId: item.id }) }, "进入晨审台 →"),
-            el("button", { type: "button", class: "btn", onClick: () => ctx.go("assemble", { seriesId: item.id }) }, "进入组装台 →")
-          )
+          el("div", { class: "v2-two-col" },
+            el("div", { class: "v2-stack" },
+              el("div", { class: "row", style: { justifyContent: "space-between", flexWrap: "wrap" } },
+                el("strong", null, "这个系列的固定设定"), templateButton),
+              templateNote,
+              settings,
+              buildRecipeThumbnail(item, catalog, "系列配方卡"),
+              el("div", { class: "row", style: { justifyContent: "space-between" } },
+                el("div", { class: "row" }, el("strong", null, "参考图"), upload),
+                el("button", { type: "button", class: "btn btn-sm", title: "导出固定设定为 JSON（只读副本，不含图片）", onclick: () => { downloadJSON(`${item.id}_recipe.json`, recipeExport(item)); toast("固定设定已导出"); } }, "导出固定设定")),
+              refs, apply),
+            el("div", { class: "v2-stack" },
+              section("15 格题目", "每格一个题目；第 1 格是封面，第 15 格是收尾", slotGrid),
+              el("div", { class: "row", style: { justifyContent: "flex-end", flexWrap: "wrap" } },
+                el("button", { type: "button", class: "btn", onClick: () => ctx.go("create", { seriesId: item.id }) }, "去单张试跑填题目"),
+                el("button", { type: "button", class: "btn", onClick: () => ctx.go("review", { seriesId: item.id }) }, "去审图"),
+                el("button", { type: "button", class: "btn", onClick: () => ctx.go("assemble", { seriesId: item.id }) }, "去排 15 格"))
+            ))
         )
       );
     }
@@ -132,12 +198,54 @@ export async function renderWorld(container, ctx, params = {}) {
   }
 }
 
+// 下拉选项里的状态码换成词典中文；value 保持原码供写回。
+function plainStyleOptions(options) {
+  return options.map((option) => ({ ...option, label: option.status ? option.label.replace(option.status, t(option.status)) : option.label }));
+}
+
+function statusBadgeNode(status) {
+  const color = status === "selected" ? "is-good" : "is-wait";
+  return el("span", { class: "badge " + color }, t(status));
+}
+
+function matchCatalogItem(list, code) {
+  const up = String(code || "").toUpperCase();
+  if (!up) return null;
+  return (list || []).find((it) => [it.number, it.id, it.code].some((k) => String(k || "").toUpperCase() === up)) || null;
+}
+function styleThumb(code, catalog) {
+  const item = matchCatalogItem(catalog.styles, code);
+  const src = item?.image || item?.image_url || item?.thumb || "";
+  return src ? art(src, code, "v2-world-thumb") : el("span", { class: "badge mono" }, code || "待选");
+}
+function colorThumb(code, catalog) {
+  const item = matchCatalogItem(catalog.colors, code);
+  const hex = item?.hex || item?.color || "";
+  if (/^#[0-9a-f]{3,8}$/i.test(String(hex))) {
+    return el("span", { class: "badge", style: { background: hex, width: "46px", height: "22px", display: "inline-block" }, title: item.name_zh || item.name || code });
+  }
+  return el("span", { class: "badge mono" }, code || "待选");
+}
+function sceneThumb(code) {
+  return el("span", { class: "badge mono" }, code || "待选");
+}
+function settingRow(label, control, thumb, locked, hintText) {
+  return el("div", { class: "row v2-toolbar" },
+    field(label, control, locked ? "已固定：出图单不能改这项" : (hintText || "")),
+    thumb ? el("figure", { class: "v2-world-thumb", style: { margin: 0, minWidth: "64px" } }, thumb) : null
+  );
+}
+function makeSelect(key, label, options, current, locked) {
+  return el("select", { class: "select", "aria-label": label, dataset: { field: key }, disabled: locked },
+    ...options.map((option) => el("option", { value: option.value, selected: option.value === current }, option.label)));
+}
+
 // World dropdowns come from the v3 catalog: styles from GET /api/zmf/styles/review
 // (production / review_pending only), lamps exactly C-37–C-42, scenes v3 families.
 const FIELD_HINTS = {
-  style: "只列 v3 风格卡且 status ∈ production / review_pending（GET /api/zmf/styles/review）",
-  light: "灯锁只列 C-37–C-42",
-  scene_family: "只列 v3 场景族（SF-SG-*）",
+  style: "只列可用和待确认的画风",
+  light: "光色限定 C-37 至 C-42",
+  scene_family: "只列整理过的场景族",
 };
 
 async function loadV3StyleItems() {
@@ -178,44 +286,45 @@ function choiceControl(key, label, options, fallbackValue, fallbackHint) {
 
 async function openCreate(ctx) {
   const name = el("input", { class: "input", required: true, placeholder: "例如：雨隐长安" });
-  const world = el("textarea", { class: "textarea", rows: "3", placeholder: "时间、地点、人物与整套视觉叙事" });
-  const styleOptions = worldStyleOptions(await loadV3StyleItems());
+  const world = el("textarea", { class: "textarea", rows: "3", placeholder: "时间、地点、人物与整套画面" });
+  const styleOptions = plainStyleOptions(worldStyleOptions(await loadV3StyleItems()));
   const lampOptions = worldLampOptions();
-  const familyOptions = worldSceneFamilyOptions([]);  const controls = {
-    style: choiceControl("style", "画风 style_id", styleOptions, "", "v3 风格接口不可用（MOCK / 未连接），保留自由填写；REAL 模式只列 v3 风格卡"),
-    color: { node: el("input", { class: "input", value: "黛青 / 朱砂 / 米金", "aria-label": "色光" }), hint: "" },
-    light: choiceControl("light", "灯锁 lamp_id", lampOptions, "C-37", ""),
-    scene_family: choiceControl("scene_family", "场景族 scene_family_ids", familyOptions, "", ""),
+  const familyOptions = worldSceneFamilyOptions([]);
+  const controls = {
+    style: choiceControl("style", "画风", styleOptions, "", "风格接口不可用（演示 / 未连接），保留自由填写；真实模式只列整理过的风格卡"),
+    color: { node: el("input", { class: "input", value: "黛青 / 朱砂 / 米金", "aria-label": "光色" }), hint: "" },
+    light: choiceControl("light", "光色", lampOptions, "C-37", ""),
+    scene_family: choiceControl("scene_family", "场景", familyOptions, "", ""),
     costume: { node: el("input", { class: "input", value: "圆领袍、披帛、木簪", "aria-label": "服饰规则" }), hint: "" },
   };
   const values = Object.fromEntries(FIELD_DEFS.map(([key]) => [key, controls[key].node]));
-  const locks = Object.fromEntries(FIELD_DEFS.map(([key, label], i) => [key, el("input", { type: "checkbox", checked: i !== 3, "aria-label": `锁定${label}` })]));
+  const locks = Object.fromEntries(FIELD_DEFS.map(([key, label], i) => [key, el("input", { type: "checkbox", checked: i !== 3, "aria-label": `固定${label}` })]));
   const files = el("input", { type: "file", accept: "image/*", multiple: true });
   const refPath = el("input", { class: "input", placeholder: "本机图片路径或 HTTPS 图片地址", "aria-label": "参考图路径" });
   const realMode = v2Api.mode === "real";
   const referenceField = realMode
     ? field("参考图路径", refPath, "真实模式保存原路径或 HTTPS 地址；仅授权根目录可预览，不伪造上传成功。")
-    : field("参考图（最多 5 张）", files, "仅读取为 data URL，供 mock Spec 使用。");
-  const lockBox = el("div", { class: "v2-check-grid" }, ...FIELD_DEFS.map(([key, label]) => el("label", { class: "v2-check" }, locks[key], `锁定${label}`)));
+    : field("参考图（最多 5 张）", files, "仅读取为图片，供演示出图单使用。");
+  const lockBox = el("div", { class: "v2-check-grid" }, ...FIELD_DEFS.map(([key, label]) => el("label", { class: "v2-check" }, locks[key], `固定${label}`)));
   const templateNote = el("span", { class: "muted", dataset: { role: "template-note" } }, "未套用模板：下拉各自独立选择");
   // Template only fills the three dropdowns; the user still submits the form.
   const templateButton = el("button", {
-    type: "button", class: "btn btn-sm", dataset: { role: "template-st-sg-01" },
+    type: "button", class: "btn btn-sm", dataset: { role: "template-fill" },
     onclick: () => {
       const fill = applyWorldTemplate(WORLD_TEMPLATE_ST_SG_01, { styles: styleOptions, lamps: lampOptions, sceneFamilies: familyOptions });
       if (fill.style_id) values.style.value = fill.style_id;
       if (fill.lamp_id) values.light.value = fill.lamp_id;
       if (fill.scene_family_ids.length && familyOptions.length) values.scene_family.value = fill.scene_family_ids[0];
-      templateNote.textContent = `已填充 ${WORLD_TEMPLATE_ST_SG_01.id}：style_id ${fill.style_id || "—"} · lamp_id ${fill.lamp_id} · scene_family_ids ${fill.scene_family_ids.join(" / ")}`;
+      templateNote.textContent = `已按模板填充：画风 ${fill.style_id || "—"} · 光色 ${fill.lamp_id} · 场景 ${fill.scene_family_ids.join(" / ")}`;
     },
-  }, `套用模板 ${WORLD_TEMPLATE_ST_SG_01.id}`);
-  await modalForm("创建世界观 · 自动生成 15 槽位", [
-    field("系列名称", name), field("世界观正文", world),
+  }, "按模板一键填");
+  await modalForm("新建系列 · 自动生成 15 格题目", [
+    field("系列名称", name), field("系列正文", world),
     el("div", { class: "row v2-toolbar" }, templateButton, templateNote),
     el("div", { class: "v2-form-grid" }, ...FIELD_DEFS.map(([key, label]) => field(label, values[key], controls[key].hint))),
-    field("字段锁", lockBox, "锁字段在创建后不可被单槽位覆盖。"),
+    field("固定项", lockBox, "固定后出图单不能改这项。"),
     referenceField,
-  ], "创建 15 槽位", async (form) => {
+  ], "创建 15 格题目", async (form) => {
     const reference_images = realMode ? [refPath.value.trim()].filter(Boolean) : await readFilesAsDataUrls(files.files);
     const result = await v2Api.request("POST", "/api/zmf/series", {
       name: name.value.trim(), world: world.value.trim(),
@@ -225,32 +334,32 @@ async function openCreate(ctx) {
     });
     ctx.go("world", { seriesId: result.series.id });
     return { status: "succeeded" };
-  }, { successText: "15 槽位已创建", toast: "世界观与 15 个槽位已创建" });
+  }, { successText: "15 格题目已创建", toast: "系列与 15 格题目已创建" });
 }
 
 async function openSlotEditor(series, slot, ctx) {
-  const defs = [["title", "镜头标题"], ["scene_family", "场景族"], ["light", "灯锁"], ["camera", "运镜"], ["action", "动作"], ["composition", "构图"], ["costume", "服饰规则"], ["notes", "备注"]];
+  const defs = [["title", "题目"], ["scene_family", "场景"], ["light", "光色"], ["camera", "运镜"], ["action", "动作"], ["composition", "构图"], ["costume", "服饰规则"], ["notes", "备注"]];
   const inputs = Object.fromEntries(defs.map(([key, label]) => [key, el(key === "notes" || key === "action" ? "textarea" : "input", { class: key === "notes" || key === "action" ? "textarea" : "input", rows: "2", value: slot[key] || "", disabled: Boolean(series.locks?.[key]), "aria-label": label })]));
   const files = el("input", { type: "file", accept: "image/*", multiple: true });
   const realMode = v2Api.mode === "real";
   await modalForm(`${String(slot.slot_no).padStart(2, "0")} · ${slot.title}`, [
-    el("div", { class: "v2-form-grid" }, ...defs.map(([key, label]) => field(label + (series.locks?.[key] ? " · 已锁定" : ""), inputs[key]))),
-    realMode ? field("槽位参考图", el("span", { class: "muted" }, "沿用世界观参考图"), "真实后端没有逐槽覆盖契约；返回世界观工作台可更新系列参考图。") : field("槽位参考图（最多 5 张）", files, "上传后与槽位 Spec 一起保存。"),
-  ], "保存槽位", async () => {
+    el("div", { class: "v2-form-grid" }, ...defs.map(([key, label]) => field(label + (series.locks?.[key] ? " · 已固定" : ""), inputs[key]))),
+    realMode ? field("格参考图", el("span", { class: "muted" }, "沿用系列参考图"), "真实后端没有逐格覆盖契约；返回系列设定可更新系列参考图。") : field("格参考图（最多 5 张）", files, "上传后与格题目一起保存。"),
+  ], "保存题目", async () => {
     const patch = Object.fromEntries(defs.filter(([key]) => !series.locks?.[key]).map(([key]) => [key, inputs[key].value]));
     if (!realMode && files.files?.length) patch.reference_images = await readFilesAsDataUrls(files.files);
     const result = await v2Api.request("PATCH", `/api/zmf/series/${encodeURIComponent(series.id)}/slots/${encodeURIComponent(slot.id)}`, patch);
     ctx.go("world", { seriesId: series.id });
     return { status: "succeeded", slot: result.slot };
-  }, { successText: "槽位已保存", toast: "槽位 Spec 已更新" });
+  }, { successText: "题目已保存", toast: "格题目已更新" });
 }
 
 async function openReference(series, ctx) {
   const realMode = v2Api.mode === "real";
   const files = el("input", { type: "file", accept: "image/*", multiple: true, required: !realMode });
-  const refPath = el("input", { class: "input", required: realMode, placeholder: "本机图片路径或 HTTPS 图片地址", "aria-label": "世界观参考图路径" });
-  await modalForm("世界观参考图", [
-    realMode ? field("参考图路径", refPath, "更新世界观参考图；各槽位 Spec 编译时沿用。仅作品目录、图库等授权根目录可预览。") : field("选择 1–5 张图片", files, "上传后写入该系列全部 15 个槽位 Spec。"),
+  const refPath = el("input", { class: "input", required: realMode, placeholder: "本机图片路径或 HTTPS 图片地址", "aria-label": "系列参考图路径" });
+  await modalForm("系列参考图", [
+    realMode ? field("参考图路径", refPath, "更新系列参考图；各格题目生成提示词时沿用。仅作品目录、图库等授权根目录可预览。") : field("选择 1–5 张图片", files, "上传后写入该系列全部 15 格题目。"),
   ], "读取并应用", async () => {
     const reference_images = realMode ? [refPath.value.trim()].filter(Boolean) : await readFilesAsDataUrls(files.files);
     if (!reference_images.length) throw new Error("请至少选择一张参考图");
@@ -265,5 +374,5 @@ async function openReference(series, ctx) {
     }
     ctx.go("world", { seriesId: series.id });
     return { status: "succeeded" };
-  }, { successText: "参考图已应用", toast: "世界观参考图已更新，编译各槽位 Spec 时沿用" });
+  }, { successText: "参考图已应用", toast: "系列参考图已更新，生成各格提示词时沿用" });
 }
