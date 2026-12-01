@@ -632,7 +632,10 @@ export async function renderReview(container, ctx, params = {}) {
         el("div", { class: "v2-compare-grid" }, ...list.map(reviewCard))
       )));
     }
-    const body = items.length ? grid : empty(mode === "triage" ? "该队列没有待初筛候选。" : "该队列没有已初筛通过候选。");
+    const body = items.length ? grid : empty(
+      mode === "triage" ? "该队列没有待初筛候选。" : "该队列没有已初筛通过候选。",
+      { label: "回今天页", onClick: () => ctx.go("today") }
+    );
 
     // 「你现在该做」一行：按步骤与数量动态生成。
     const headDiv = root.querySelector(".v2-page-head > div");

@@ -23,17 +23,17 @@ function slotCard(slot) {
   const color = DECISION_COLOR[decision] || "is-wait";
   const need = Number(slot.quota?.quota || 0);
   return el("article", { class: "v2-decision-card", dataset: { decision } },
-    el("div", { class: "row" },
-      el("strong", null, `第 ${String(slot.slot_no).padStart(2, "0")} 格`),
+    el("div", { class: "v2-decision-head" },
+      el("strong", { class: "v2-decision-slot" }, `第 ${String(slot.slot_no).padStart(2, "0")} 格`),
       el("span", { class: `badge ${color}`, "data-decision": decision }, t(decision))
     ),
-    el("span", { class: "muted" }, slot.title || "未命名题目"),
-    el("div", { class: "row" },
+    el("span", { class: "v2-decision-title muted" }, slot.title || "未命名题目"),
+    el("div", { class: "v2-decision-counts" },
       el("span", null, `入选 ${selected}`),
       el("span", null, `备选 ${backup}`),
       el("span", null, `候选 ${candidateTotal}`)
     ),
-    el("span", null, need > 0 ? `要补 ${need} 张` : "不用补")
+    el("span", { class: "v2-decision-need" }, need > 0 ? `要补 ${need} 张` : "不用补")
   );
 }
 
