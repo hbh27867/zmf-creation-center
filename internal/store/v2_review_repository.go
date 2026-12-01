@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 
 	"github.com/hbh27867/zmf-creation-center/client/internal/zmfseries"
@@ -12,6 +13,24 @@ import (
 func (r *SeriesRepository) AppendReview(ctx context.Context, review zmfseries.ReviewHistory) error {
 	_, err := r.db.sql.ExecContext(ctx, `INSERT INTO zmf_review_history(review_id,candidate_id,action,before_json,after_json,reviewer_type,created_at) VALUES(?,?,?,?,?,?,?)`, review.ID, review.CandidateID, review.Action, review.BeforeJSON, review.AfterJSON, review.ReviewerType, timeText(review.CreatedAt, Now()))
 	return repositoryError(err)
+}
+
+// SlotQuotaOverride implements zmfseries.QuotaOverrideSource: it reads the
+// manual per-slot quota override written by the PATCH quota endpoint. A missing
+// key is reported as found=false rather than an error.
+func (r *SeriesRepository) SlotQuotaOverride(_ context.Context, seriesID string, slotNo int) (int, string, bool, error) {
+	var stored struct {
+		Need   int    `json:"need"`
+		Reason string `json:"reason"`
+	}
+	err := r.db.GetKV(zmfseries.SlotQuotaOverrideKey(seriesID, slotNo), &stored)
+	if errors.Is(err, ErrNotFound) {
+		return 0, "", false, nil
+	}
+	if err != nil {
+		return 0, "", false, err
+	}
+	return stored.Need, stored.Reason, true, nil
 }
 
 func (r *SeriesRepository) LatestReview(ctx context.Context, candidateID string) (zmfseries.ReviewHistory, error) {

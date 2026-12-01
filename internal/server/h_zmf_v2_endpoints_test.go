@@ -324,3 +324,148 @@ func TestQuotaSlotPatchRejectsFrozenAndShortReason(t *testing.T) {
 		t.Fatalf("expected 422 status_reason_required, got %d %s", shortResp.Code, shortResp.Body.String())
 	}
 }
+
+// 4.2 plan summary: 经真实审图接口写入一条 selected 判定后，summary 计入 reviewed=1、selected=1。
+func TestNightRunPlanSummaryReviewViaRealEndpointSelectedCounts(t *testing.T) {
+	srv, _ := setupTestServer(t, "")
+	t.Cleanup(srv.CloseV2)
+	handler := srv.Handler()
+	seriesID, slotID := createV2TestSeries(t, srv, handler)
+
+	if err := srv.DB.InsertRun(&store.Run{ID: "run-rev-e2e", Status: "done"}, []store.Image{{ID: "img-rev-e2e", Status: "done"}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := srv.DB.PutZMFSpecV2(store.ZMFSpecV2{
+		ZMFSpec:  store.ZMFSpec{TaskID: "task-rev-e2e", RunID: "run-rev-e2e", SemanticSignature: "rev-e2e-source", Verdict: "backup"},
+		SeriesID: stringPointer(seriesID), SlotID: stringPointer(slotID), Scope: "production",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := srv.DB.PutZMFEvidenceV2(store.ZMFEvidenceV2{
+		ZMFEvidence: store.ZMFEvidence{TaskID: "task-rev-e2e", ImageID: "img-rev-e2e", Pass: "krea2_refine"},
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	reg := doReq(t, handler, srv.Token, http.MethodPost, "/api/zmf/series/"+seriesID+"/slots/"+slotID+"/candidates", map[string]any{"image_id": "img-rev-e2e"})
+	if reg.Code != http.StatusCreated {
+		t.Fatalf("register candidate failed: %d %s", reg.Code, reg.Body.String())
+	}
+	var regBody struct {
+		Candidate struct {
+			ID string `json:"id"`
+		} `json:"candidate"`
+	}
+	if err := json.Unmarshal(reg.Body.Bytes(), &regBody); err != nil {
+		t.Fatal(err)
+	}
+
+	review := doReq(t, handler, srv.Token, http.MethodPost, "/api/zmf/series/"+seriesID+"/review", map[string]any{
+		"slot_id": slotID, "candidate_id": regBody.Candidate.ID, "triage_pass": true, "verdict": "selected",
+		"consistency": passDimensions([]string{"style", "dominant_color", "light_direction", "costume_color", "era_artifacts"}),
+		"motion":      passDimensions([]string{"depth_separation", "motion_elements", "background_texture", "pose_motion", "edge_safety"}),
+	})
+	if review.Code != http.StatusOK {
+		t.Fatalf("human review failed: %d %s", review.Code, review.Body.String())
+	}
+
+	planResp := doReq(t, handler, srv.Token, http.MethodPost, "/api/zmf/nightrun/plans", map[string]any{
+		"items": []map[string]any{{
+			"series_id": seriesID, "slot_id": slotID, "decision_id": "decision-rev-e2e",
+			"spec_hash": strings.Repeat("e", 64), "quota": 1,
+			"generate_request": map[string]any{"mode": "single", "items": []map[string]any{{"theme": "书斋窗边"}}, "seed": 42},
+		}},
+	})
+	if planResp.Code != http.StatusCreated {
+		t.Fatalf("create plan failed: %d %s", planResp.Code, planResp.Body.String())
+	}
+	var planBody struct {
+		ID string `json:"id"`
+	}
+	if err := json.Unmarshal(planResp.Body.Bytes(), &planBody); err != nil {
+		t.Fatal(err)
+	}
+
+	resp := doReq(t, handler, srv.Token, http.MethodGet, "/api/zmf/nightrun/plans/"+planBody.ID+"/summary", nil)
+	if resp.Code != http.StatusOK {
+		t.Fatalf("summary failed: %d %s", resp.Code, resp.Body.String())
+	}
+	var summary struct {
+		Reviewed int `json:"reviewed"`
+		Selected int `json:"selected"`
+		Backup   int `json:"backup"`
+		Rejected int `json:"rejected"`
+	}
+	if err := json.Unmarshal(resp.Body.Bytes(), &summary); err != nil {
+		t.Fatal(err)
+	}
+	if summary.Reviewed != 1 || summary.Selected != 1 || summary.Backup != 0 || summary.Rejected != 0 {
+		t.Fatalf("unexpected verdict counts: %s", resp.Body.String())
+	}
+}
+
+// 4.3 quota: PATCH 覆盖写入后，GET 配额计划读取侧必须用上覆盖值并标记 override；其他格不变，总数重算。
+func TestQuotaSlotPatchOverrideIsReadByQuotaPlan(t *testing.T) {
+	srv, _ := setupTestServer(t, "")
+	t.Cleanup(srv.CloseV2)
+	handler := srv.Handler()
+	seriesID, _ := createV2TestSeries(t, srv, handler)
+
+	patch := doReq(t, handler, srv.Token, http.MethodPatch, "/api/zmf/quota/"+seriesID+"/slots/1", map[string]any{
+		"need": 4, "reason": "补足首镜候选数量",
+	})
+	if patch.Code != http.StatusOK {
+		t.Fatalf("quota patch failed: %d %s", patch.Code, patch.Body.String())
+	}
+
+	resp := doReq(t, handler, srv.Token, http.MethodGet, "/api/zmf/series/"+seriesID+"/quota", nil)
+	if resp.Code != http.StatusOK {
+		t.Fatalf("quota plan failed: %d %s", resp.Code, resp.Body.String())
+	}
+	var body struct {
+		Plan struct {
+			TotalQuota int `json:"total_quota"`
+			Items      []struct {
+				SlotNo         int    `json:"slot_no"`
+				Need           int    `json:"need"`
+				Quota          int    `json:"quota"`
+				Override       bool   `json:"override"`
+				OverrideReason string `json:"override_reason"`
+			} `json:"items"`
+		} `json:"plan"`
+	}
+	if err := json.Unmarshal(resp.Body.Bytes(), &body); err != nil {
+		t.Fatal(err)
+	}
+	if len(body.Plan.Items) != 15 {
+		t.Fatalf("expected 15 slots, got %d: %s", len(body.Plan.Items), resp.Body.String())
+	}
+	var slot1, slot2 *struct {
+		SlotNo         int    `json:"slot_no"`
+		Need           int    `json:"need"`
+		Quota          int    `json:"quota"`
+		Override       bool   `json:"override"`
+		OverrideReason string `json:"override_reason"`
+	}
+	for i := range body.Plan.Items {
+		switch body.Plan.Items[i].SlotNo {
+		case 1:
+			slot1 = &body.Plan.Items[i]
+		case 2:
+			slot2 = &body.Plan.Items[i]
+		}
+	}
+	if slot1 == nil || slot2 == nil {
+		t.Fatalf("slot 1/2 missing: %s", resp.Body.String())
+	}
+	if !slot1.Override || slot1.Need != 4 || slot1.Quota != 4 || slot1.OverrideReason == "" {
+		t.Fatalf("slot 1 override not applied: %+v", *slot1)
+	}
+	if slot2.Override || slot2.Need != 0 || slot2.Quota != 5 {
+		t.Fatalf("slot 2 unexpectedly overridden: %+v", *slot2)
+	}
+	// 14 格保持基准 5，覆盖格 4：总数 = 14*5 + 4 = 74。
+	if body.Plan.TotalQuota != 74 {
+		t.Fatalf("total quota = %d, want 74: %s", body.Plan.TotalQuota, resp.Body.String())
+	}
+}

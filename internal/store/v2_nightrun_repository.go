@@ -1396,7 +1396,8 @@ type PlanSummaryResult struct {
 func (r *NightRunRepository) PlanSummary(ctx context.Context, planID string) (*PlanSummaryResult, error) {
 	out := &PlanSummaryResult{TopRejectReasons: []PlanSummaryReasonCount{}}
 	err := r.db.sql.QueryRowContext(ctx, `SELECT COUNT(DISTINCT im.image_id)
-	FROM zmf_v2_night_image im JOIN zmf_v2_night_item i ON i.item_id=im.item_id WHERE i.plan_id=?`, planID).Scan(&out.Generated)
+	FROM zmf_v2_night_image im JOIN zmf_v2_night_item i ON i.item_id=im.item_id
+	WHERE i.plan_id=? AND im.pass_name='krea2_refine'`, planID).Scan(&out.Generated)
 	if err != nil {
 		return nil, nightRunRepositoryError(err)
 	}

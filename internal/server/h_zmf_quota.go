@@ -71,7 +71,7 @@ func (s *Server) zmfQuotaSlotPatch(w http.ResponseWriter, r *http.Request) (any,
 		}
 	}
 
-	key := "zmf_slot_quota:" + seriesID + ":" + strconv.Itoa(slotNo)
+	key := zmfseries.SlotQuotaOverrideKey(seriesID, slotNo)
 	oldNeed := 0
 	var previous struct {
 		Need int `json:"need"`

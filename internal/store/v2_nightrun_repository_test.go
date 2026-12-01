@@ -713,3 +713,51 @@ func TestNightRunRepositoryServicePlanLifecycleWithoutGeneration(t *testing.T) {
 
 func stringPtr(value string) *string { return &value }
 func intPtr(value int) *int          { return &value }
+
+// PlanSummary generated 口径：3 组各一条 moss_base 初稿 + 一条 krea2_refine 精修，
+// 共 6 张图，generated 只按 krea2_refine 组数计为 3。
+func TestNightRunPlanSummaryGeneratedCountsRefineOnly(t *testing.T) {
+	repo, db, _ := openNightRunRepositoryFixture(t)
+	ctx := context.Background()
+	plan := nightRunTestPlan()
+	plan.Items = plan.Items[:0]
+	for i := 1; i <= 3; i++ {
+		plan.Items = append(plan.Items, nightrun.Item{
+			ID: fmt.Sprintf("item-gen-%d", i), PlanID: plan.ID, Version: 1,
+			SeriesID: "series-gen", SlotID: fmt.Sprintf("slot-gen-%d", i), DecisionID: "decision-gen",
+			Quota: 1, Seed: 42, SpecHash: strings.Repeat("a", 64),
+			GenerateRequest: nightrun.GenerateRequest{Items: []map[string]any{{"theme": "书斋"}}, Seed: 42},
+			State:           nightrun.Planned, CreatedAt: plan.CreatedAt, UpdatedAt: plan.UpdatedAt,
+		})
+	}
+	if err := repo.CreatePlan(ctx, plan); err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UTC().Format(time.RFC3339Nano)
+	for i := 1; i <= 3; i++ {
+		itemID := fmt.Sprintf("item-gen-%d", i)
+		runID := fmt.Sprintf("run-gen-%d", i)
+		if _, err := db.sql.Exec(`INSERT INTO zmf_v2_night_run
+			(run_id,item_id,plan_id,series_id,slot_id,task_id,status,created_at) VALUES (?,?,?,?,?,?,?,?)`,
+			runID, itemID, plan.ID, "series-gen", fmt.Sprintf("slot-gen-%d", i), "task-gen-"+runID, "succeeded", now); err != nil {
+			t.Fatal(err)
+		}
+		for _, pass := range []string{"moss_base", "krea2_refine"} {
+			imageID := fmt.Sprintf("img-gen-%d-%s", i, pass)
+			if _, err := db.sql.Exec(`INSERT INTO zmf_v2_night_image
+				(image_id,item_id,run_id,pass_name,group_id,group_index,sha256,path,thumb,width,height,created_at)
+				VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
+				imageID, itemID, runID, pass, fmt.Sprintf("group-gen-%d", i), 1,
+				strings.Repeat("f", 64), "output/"+imageID+".png", "output/"+imageID+"-thumb.png", 1024, 768, now); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	summary, err := repo.PlanSummary(ctx, plan.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if summary.Generated != 3 {
+		t.Fatalf("generated = %d, want 3 (krea2_refine groups only): %+v", summary.Generated, summary)
+	}
+}

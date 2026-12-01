@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -118,6 +119,20 @@ type SlotDecision struct {
 	Reason         string    `json:"reason,omitempty"`
 }
 
+// SlotQuotaOverrideKey builds the kv key for one series × slot manual quota
+// override. The PATCH write side and the quota plan read side must share the
+// exact same spelling.
+func SlotQuotaOverrideKey(seriesID string, slotNo int) string {
+	return "zmf_slot_quota:" + seriesID + ":" + strconv.Itoa(slotNo)
+}
+
+// QuotaOverrideSource is the optional persistence boundary for manual quota
+// overrides. Repositories that cannot persist overrides simply omit the method;
+// the quota plan then falls back to the computed S1–S6 decision.
+type QuotaOverrideSource interface {
+	SlotQuotaOverride(ctx context.Context, seriesID string, slotNo int) (need int, reason string, found bool, err error)
+}
+
 // QuotaItem is one series × slot allocation for the next night.
 type QuotaItem struct {
 	SeriesID       string    `json:"series_id"`
@@ -130,6 +145,9 @@ type QuotaItem struct {
 	Quota          int       `json:"quota"`
 	Stats          SlotStats `json:"stats"`
 	Reason         string    `json:"reason,omitempty"`
+	Override       bool      `json:"override"`
+	OverrideReason string    `json:"override_reason,omitempty"`
+	Need           int       `json:"need,omitempty"`
 }
 
 // QuotaPlan respects the 70/30 series split, active-series limit and hard cap.
@@ -344,6 +362,15 @@ func (s *Service) ComputeQuotaPlan(ctx context.Context, config QuotaConfig) (*Qu
 				SlotNo: slot.SlotNo, Decision: decision.Decision, RequestedQuota: decision.RequestedQuota,
 				Stats: decision.Stats, Reason: decision.Reason,
 			})
+			item := &plan.Items[len(plan.Items)-1]
+			if src, ok := s.repo.(QuotaOverrideSource); ok {
+				if need, reason, found, err := src.SlotQuotaOverride(ctx, world.ID, slot.SlotNo); err == nil && found && need > 0 {
+					item.RequestedQuota = need
+					item.Override = true
+					item.OverrideReason = reason
+					item.Need = need
+				}
+			}
 		}
 	}
 	sort.SliceStable(plan.Items, func(i, j int) bool {
