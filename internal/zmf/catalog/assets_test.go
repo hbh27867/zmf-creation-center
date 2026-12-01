@@ -145,8 +145,8 @@ func TestSlotAndReasonAssetsMatchContracts(t *testing.T) {
 	if err := json.Unmarshal(raw, &reasons); err != nil {
 		t.Fatal(err)
 	}
-	want := []string{"重复", "无效风景", "背景抢主体", "主体太小", "主体错误", "动作错误", "构图普通", "色彩失败", "国风不足", "风格漂移", "人物异常", "材质廉价", "缺视觉钩子", "留白不合格", "分辨率或画质不足"}
-	if len(reasons.Reasons) != 15 {
+	want := []string{"重复", "无效风景", "背景抢主体", "主体太小", "主体错误", "动作错误", "构图普通", "色彩失败", "国风不足", "风格漂移", "人物异常", "材质廉价", "缺视觉钩子", "留白不合格", "分辨率或画质不足", "平台安全风险"}
+	if len(reasons.Reasons) != 16 {
 		t.Fatalf("reason map has %d entries", len(reasons.Reasons))
 	}
 	for i, reason := range reasons.Reasons {

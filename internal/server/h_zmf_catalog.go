@@ -10,6 +10,26 @@ import (
 	"github.com/hbh27867/zmf-creation-center/client/internal/store"
 )
 
+// zmfCatalogActiveVersionGet reports the currently activated transform version
+// and every version stored in the derived catalog with its card count. An
+// empty activation is returned as JSON null; the endpoint never activates a
+// version on its own.
+func (s *Server) zmfCatalogActiveVersionGet(w http.ResponseWriter, r *http.Request) (any, error) {
+	version, err := s.DB.CatalogActiveVersion()
+	if err != nil {
+		return nil, err
+	}
+	available, err := s.DB.ListV3Versions()
+	if err != nil {
+		return nil, err
+	}
+	var versionOut any
+	if version != "" {
+		versionOut = version
+	}
+	return map[string]any{"version": versionOut, "available": available}, nil
+}
+
 // zmfCatalogActiveVersion pins the transform version every catalog read path
 // resolves. The reason is mandatory and the version must already exist, so a
 // typo cannot silently empty the catalog.

@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
+	"sort"
 	"strings"
 	"time"
 
@@ -1368,4 +1369,116 @@ func (r *NightRunRepository) SaveHeartbeat(ctx context.Context, heartbeat nightr
 		return nightRunRepositoryError(err)
 	}
 	return nil
+}
+
+// PlanSummaryReasonCount is one reject reason with its human-reviewed count.
+type PlanSummaryReasonCount struct {
+	Reason string `json:"reason"`
+	Count  int    `json:"count"`
+}
+
+// PlanSummaryResult aggregates one night plan's generated images and the human,
+// krea2_refine-reviewed verdicts. Automatic (non-human) reviews and moss_base
+// evidence are deliberately excluded from the reviewed/verdict tallies.
+type PlanSummaryResult struct {
+	Generated        int                      `json:"generated"`
+	Reviewed         int                      `json:"reviewed"`
+	Selected         int                      `json:"selected"`
+	Backup           int                      `json:"backup"`
+	Rejected         int                      `json:"rejected"`
+	TopRejectReasons []PlanSummaryReasonCount `json:"top_reject_reasons"`
+}
+
+// PlanSummary aggregates one plan's generated images and human krea2_refine
+// review verdicts. The reviewed/verdict counters only count candidates whose
+// latest review history was written by a human reviewer and whose evidence
+// pass is krea2_refine.
+func (r *NightRunRepository) PlanSummary(ctx context.Context, planID string) (*PlanSummaryResult, error) {
+	out := &PlanSummaryResult{TopRejectReasons: []PlanSummaryReasonCount{}}
+	err := r.db.sql.QueryRowContext(ctx, `SELECT COUNT(DISTINCT im.image_id)
+	FROM zmf_v2_night_image im JOIN zmf_v2_night_item i ON i.item_id=im.item_id WHERE i.plan_id=?`, planID).Scan(&out.Generated)
+	if err != nil {
+		return nil, nightRunRepositoryError(err)
+	}
+	rows, err := r.db.sql.QueryContext(ctx, `SELECT c.verdict, c.reject_reasons_json,
+	 EXISTS(SELECT 1 FROM zmf_review_history h WHERE h.candidate_id=c.candidate_id AND h.reviewer_type='human_request') AS human,
+	 EXISTS(SELECT 1 FROM zmf_evidence e WHERE e.image_id=c.image_id AND e.pass='krea2_refine') AS refine
+	FROM zmf_slot_candidate c
+	JOIN zmf_shot_slot k ON k.slot_id=c.slot_id
+	JOIN zmf_v2_night_item i ON i.series_id=k.series_id AND i.slot_id=k.slot_id
+	WHERE i.plan_id=?`, planID)
+	if err != nil {
+		return nil, nightRunRepositoryError(err)
+	}
+	defer rows.Close()
+	reasonCounts := map[string]int{}
+	for rows.Next() {
+		var verdict, reasonsJSON string
+		var human, refine int
+		if err := rows.Scan(&verdict, &reasonsJSON, &human, &refine); err != nil {
+			return nil, nightRunRepositoryError(err)
+		}
+		if human == 0 || refine == 0 {
+			continue
+		}
+		out.Reviewed++
+		switch verdict {
+		case "selected":
+			out.Selected++
+		case "backup":
+			out.Backup++
+		case "rejected":
+			out.Rejected++
+		}
+		if verdict == "rejected" {
+			var reasons []string
+			if err := json.Unmarshal([]byte(reasonsJSON), &reasons); err != nil {
+				reasons = nil
+			}
+			for _, reason := range reasons {
+				if reason = strings.TrimSpace(reason); reason != "" {
+					reasonCounts[reason]++
+				}
+			}
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return nil, nightRunRepositoryError(err)
+	}
+	type reasonPair struct {
+		reason string
+		count  int
+	}
+	pairs := make([]reasonPair, 0, len(reasonCounts))
+	for reason, count := range reasonCounts {
+		pairs = append(pairs, reasonPair{reason, count})
+	}
+	sort.Slice(pairs, func(a, b int) bool {
+		if pairs[a].count != pairs[b].count {
+			return pairs[a].count > pairs[b].count
+		}
+		return pairs[a].reason < pairs[b].reason
+	})
+	for i, pair := range pairs {
+		if i >= 3 {
+			break
+		}
+		out.TopRejectReasons = append(out.TopRejectReasons, PlanSummaryReasonCount{Reason: pair.reason, Count: pair.count})
+	}
+	return out, nil
+}
+
+// NightPlanStatusForSeries reports the night plan status bound to a series, if
+// any. The bool is false when no plan references the series yet.
+func (r *NightRunRepository) NightPlanStatusForSeries(ctx context.Context, seriesID string) (string, bool, error) {
+	var status string
+	err := r.db.sql.QueryRowContext(ctx, `SELECT p.status FROM zmf_v2_night_plan p
+	JOIN zmf_v2_night_item i ON i.plan_id=p.plan_id WHERE i.series_id=? LIMIT 1`, seriesID).Scan(&status)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", false, nil
+	}
+	if err != nil {
+		return "", false, nightRunRepositoryError(err)
+	}
+	return status, true, nil
 }

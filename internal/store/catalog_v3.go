@@ -224,6 +224,43 @@ func (d *DB) ListV3CardsLatest(track string) ([]V3Card, error) {
 	return d.ListV3CardsVersion(track, version)
 }
 
+// V3VersionSummary is one stored transform version with its card count.
+type V3VersionSummary struct {
+	Version string `json:"version"`
+	Cards   int    `json:"cards"`
+}
+
+// ListV3Versions aggregates every stored transform version and its card count.
+// It is read-only: no version is activated as a side effect.
+func (d *DB) ListV3Versions() ([]V3VersionSummary, error) {
+	rows, err := d.sql.Query(`SELECT transform_version, COUNT(*) FROM zmf_catalog_v3 GROUP BY transform_version ORDER BY transform_version`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []V3VersionSummary{}
+	for rows.Next() {
+		var row V3VersionSummary
+		if err := rows.Scan(&row.Version, &row.Cards); err != nil {
+			return nil, err
+		}
+		out = append(out, row)
+	}
+	return out, rows.Err()
+}
+
+// AppendCatalogStatusLog writes one audit row to the existing status log. It
+// does not create a new table; callers reuse the existing columns and actor
+// convention established by SetCatalogActiveVersion.
+func (d *DB) AppendCatalogStatusLog(cardID, track, fromStatus, toStatus, reason, actor string) error {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	_, err := d.sql.Exec(`INSERT INTO zmf_catalog_status_log
+	(card_id, track, from_status, to_status, reason, actor, created_at) VALUES (?,?,?,?,?,?,?)`,
+		cardID, track, fromStatus, toStatus, reason, actor, Now())
+	return err
+}
+
 const catalogActiveVersionKey = "zmf_catalog_active_version"
 
 // CatalogActiveVersion reports the transform version the catalog serves.

@@ -142,6 +142,14 @@ func TestV2H3SubmittingRecoveryAfterRestart(t *testing.T) {
 
 func stringPointer(value string) *string { return &value }
 
+func passDimensions(keys []string) []map[string]string {
+	out := make([]map[string]string, 0, len(keys))
+	for _, key := range keys {
+		out = append(out, map[string]string{"key": key, "status": "pass"})
+	}
+	return out
+}
+
 func TestV2SeriesH3AndNightRunIntegration(t *testing.T) {
 	srv, _ := setupTestServer(t, "")
 	t.Cleanup(srv.CloseV2)
@@ -203,9 +211,76 @@ func TestV2SeriesH3AndNightRunIntegration(t *testing.T) {
 	if err := srv.DB.InsertRun(&store.Run{ID: "run-integration", Status: "done"}, []store.Image{{ID: "image-integration", Status: "done"}}); err != nil {
 		t.Fatal(err)
 	}
+	if err := srv.DB.InsertRun(&store.Run{ID: "run-integration-2", Status: "done"}, []store.Image{{ID: "image-integration-2", Status: "done"}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, item := range []struct{ taskID, runID, imageID, signature string }{
+		{"task-integration", "run-integration", "image-integration", "integration-source-production"},
+		{"task-integration-2", "run-integration-2", "image-integration-2", "integration-source-production-2"},
+	} {
+		if err := srv.DB.PutZMFSpecV2(store.ZMFSpecV2{
+			ZMFSpec:  store.ZMFSpec{TaskID: item.taskID, RunID: item.runID, SemanticSignature: item.signature, Verdict: "backup"},
+			SeriesID: stringPointer(seriesID), SlotID: stringPointer(slotID), Scope: "production",
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if err := srv.DB.PutZMFEvidenceV2(store.ZMFEvidenceV2{
+			ZMFEvidence: store.ZMFEvidence{TaskID: item.taskID, ImageID: item.imageID, Pass: "acceptance_test"},
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	register := func(imageID string) string {
+		resp := doReq(t, handler, srv.Token, http.MethodPost, "/api/zmf/series/"+seriesID+"/slots/"+slotID+"/candidates", map[string]any{"image_id": imageID})
+		if resp.Code != http.StatusCreated {
+			t.Fatalf("register candidate %s failed: %d %s", imageID, resp.Code, resp.Body.String())
+		}
+		var body struct {
+			Candidate struct {
+				ID string `json:"id"`
+			} `json:"candidate"`
+		}
+		if err := json.Unmarshal(resp.Body.Bytes(), &body); err != nil {
+			t.Fatal(err)
+		}
+		return body.Candidate.ID
+	}
+	candidate1 := register("image-integration")
+
+	review := doReq(t, handler, srv.Token, http.MethodPost, "/api/zmf/series/"+seriesID+"/review", map[string]any{
+		"slot_id": slotID, "candidate_id": candidate1, "triage_pass": true, "verdict": "selected",
+		"consistency": passDimensions([]string{"style", "dominant_color", "light_direction", "costume_color", "era_artifacts"}),
+		"motion":      passDimensions([]string{"depth_separation", "motion_elements", "background_texture", "pose_motion", "edge_safety"}),
+	})
+	if review.Code != http.StatusOK {
+		t.Fatalf("human review failed: %d %s", review.Code, review.Body.String())
+	}
+	assemble := doReq(t, handler, srv.Token, http.MethodPost, "/api/zmf/series/"+seriesID+"/assemble", map[string]any{
+		"action": "select", "slot_id": slotID, "candidate_id": candidate1,
+	})
+	if assemble.Code != http.StatusOK {
+		t.Fatalf("assemble primary failed: %d %s", assemble.Code, assemble.Body.String())
+	}
+
+	// Reverse guard: a candidate that was never human-selected cannot open an H3 clip.
+	candidate2 := register("image-integration-2")
+	_ = candidate2
+	rejected := doReq(t, handler, srv.Token, http.MethodPost, "/api/zmf/h3/clips", map[string]any{
+		"series_id": seriesID, "slot_id": slotID, "image_id": "image-integration-2",
+		"image_url": "http://127.0.0.1:1/second-frame.png", "orientation": h3.Landscape, "resolution": "768P", "duration": 4,
+		"prompt_fields": map[string]any{
+			"first_frame_anchor": "fixed first frame", "subject_lock": "same character", "visual_system": "paper study",
+			"motion_arc": "continuous local motion", "camera_motion": "locked camera", "negative_constraints": "no new subjects",
+			"overall_soundscape": "quiet room tone", "non_diegetic_music": "soft sustained music",
+		},
+	})
+	if rejected.Code != http.StatusUnprocessableEntity || !strings.Contains(rejected.Body.String(), "h3_primary_required") {
+		t.Fatalf("unselected candidate must be rejected by h3 gate: %d %s", rejected.Code, rejected.Body.String())
+	}
 
 	clip := doReq(t, handler, srv.Token, http.MethodPost, "/api/zmf/h3/clips", map[string]any{
-		"id": "clip-integration", "series_id": seriesID, "slot_id": slotID, "image_id": "image-integration",
+		"id": "clip-integration", "series_id": seriesID, "slot_id": slotID, "image_id": "image-integration", "confirm": true,
 		"image_url": "http://127.0.0.1:1/first-frame.png", "orientation": h3.Landscape, "resolution": "768P", "duration": 4,
 		"prompt_fields": map[string]any{
 			"first_frame_anchor": "fixed first frame", "subject_lock": "same character", "visual_system": "paper study",

@@ -34,6 +34,7 @@ func (a *NightRunAPI) Register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/zmf/nightrun/plans/{id}", a.getPlan)
 	mux.HandleFunc("GET /api/zmf/nightrun/plans/{id}/events", a.planEvents)
 	mux.HandleFunc("GET /api/zmf/nightrun/plans/{id}/report", a.planReport)
+	mux.HandleFunc("GET /api/zmf/nightrun/plans/{id}/summary", a.planSummary)
 	mux.HandleFunc("POST /api/zmf/nightrun/items/{id}/reconcile", a.reconcileItem)
 	mux.HandleFunc("POST /api/zmf/nightrun/items/{id}/retry", a.retryItem)
 	mux.HandleFunc("GET /api/zmf/nightrun/controller", a.controllerStatus)
@@ -145,6 +146,23 @@ func (a *NightRunAPI) planReport(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeNightRunJSON(w, http.StatusOK, report)
+}
+
+func (a *NightRunAPI) planSummary(w http.ResponseWriter, r *http.Request) {
+	if _, err := a.Service.GetPlan(a.requestContext(r), r.PathValue("id")); err != nil {
+		writeNightRunError(w, err)
+		return
+	}
+	if a.Repo == nil {
+		writeNightRunError(w, nightrun.Invalid("REPO_UNAVAILABLE", "汇总需要共享本地台账"))
+		return
+	}
+	summary, err := a.Repo.PlanSummary(a.requestContext(r), r.PathValue("id"))
+	if err != nil {
+		writeNightRunError(w, err)
+		return
+	}
+	writeNightRunJSON(w, http.StatusOK, summary)
 }
 
 func (a *NightRunAPI) reconcileItem(w http.ResponseWriter, r *http.Request) {
