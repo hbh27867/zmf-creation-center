@@ -33,7 +33,15 @@ export function pageShell(container, title, subtitle, actions = [], options = {}
   );
 
   if (v2Api.mode === "mock") {
-    root.appendChild(el("div", { class: "v2-demo-banner", "data-demo-banner": "1" }, "当前为演示数据"));
+    const banner = el("div", { class: "v2-demo-banner", "data-demo-banner": "1" }, "当前为演示数据");
+    root.appendChild(banner);
+    // 页面内容由各视图随后追加到 root；横幅始终保持最后一个子节点（页脚位置）。
+    if (typeof MutationObserver !== "undefined") {
+      const bannerObserver = new MutationObserver(() => {
+        if (root.lastChild !== banner) root.appendChild(banner);
+      });
+      bannerObserver.observe(root, { childList: true });
+    }
   }
 
   container.appendChild(root);

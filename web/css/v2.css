@@ -437,3 +437,44 @@
 .v2-check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .v2-check { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--v2-line); border-radius: 8px; background: rgba(255,255,255,.3); font-size: 13px; cursor: pointer; }
 .v2-check input { margin: 0; }
+
+/* ── 视觉修复回填（2026-12-01，仅追加；不改既有选择器规则）── */
+
+/* 侧栏分组：包裹层不压缩宽度；收起态只剩图标，展开态为组名小标题 + 横向项 */
+.nav-group, .nav-group-items { width: 100%; min-width: 0; }
+.nav-group + .nav-group { margin-top: 8px; }
+.sidebar:not(.expanded) .nav-group-title,
+.sidebar:not(.expanded) .nav-label,
+.sidebar:not(.expanded) .nav-badge { display: none; }
+.sidebar:not(.expanded) .nav-item { flex-direction: column; justify-content: center; }
+.sidebar.expanded .nav-group-title {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+  padding: 8px 12px 4px; background: none; border: 0;
+  color: var(--ink-muted); font: inherit; font-size: 11px; text-align: left;
+}
+
+/* 卡片表面跟随全局亮/暗主题，不再整卡刷白底；状态色只留在徽标上 */
+.v2-bigcard,
+.v2-decision-card,
+.v2-howto,
+.v2-details {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.v2-bigcard small,
+.v2-decision-card .muted { color: var(--ink-muted); }
+.v2-howto,
+.v2-howto-list { color: var(--ink); }
+
+/* 明晚跑什么格卡：标题行两端对齐，题目/计数/决定各占一行，不重叠 */
+.v2-decision-card { gap: 10px; }
+.v2-decision-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.v2-decision-slot { min-width: 0; white-space: nowrap; }
+.v2-decision-head .badge { flex-shrink: 0; }
+.v2-decision-title { line-height: 1.55; }
+.v2-decision-counts { display: flex; flex-wrap: wrap; gap: 10px; color: var(--ink-muted); font-size: 12px; }
+.v2-decision-need { font-size: 12px; }
+
+/* 演示数据横幅：页脚小字，置页面最后 */
+.v2-demo-banner { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 12px; }
