@@ -1,4 +1,4 @@
-import { el, toast } from "../api.js";
+import { closeModal, el, showModal, toast } from "../api.js";
 import { V2_GROUP_HARD_LIMIT, v2Api } from "../v2-api.js";
 import { detailsBox, empty, errorPanel, field, pageShell, section, seriesPicker } from "./v2-ui.js";
 import { t } from "../zmf-labels.js";
@@ -15,17 +15,32 @@ const DECISION_COLOR = {
   S6: "is-bad",
 };
 
-function slotCard(slot) {
+// 纯函数：把某格补图数量写进副本并重算总数，便于断言与复用。
+export function applySlotPatch(slots, slotNo, need) {
+  const next = slots.map((slot) => slot.slot_no === Number(slotNo)
+    ? { ...slot, quota: { ...(slot.quota || {}), quota: Number(need) } }
+    : slot);
+  const total = next.reduce((sum, slot) => sum + Number(slot.quota?.quota || 0), 0);
+  return { slots: next, total };
+}
+
+function slotCard(slot, { manual = false, onPatch } = {}) {
   const selected = (slot.candidates || []).filter((c) => c.selected).length;
   const backup = (slot.candidates || []).filter((c) => !c.selected && c.role === "backup").length;
   const candidateTotal = (slot.candidates || []).length;
   const decision = slot.quota?.decision || "S3";
   const color = DECISION_COLOR[decision] || "is-wait";
   const need = Number(slot.quota?.quota || 0);
-  return el("article", { class: "v2-decision-card", dataset: { decision } },
+  const needNode = el("span", { class: "v2-decision-need" }, need > 0 ? `要补 ${need} 张` : "不用补");
+  if (onPatch) {
+    needNode.classList.add("is-clickable");
+    needNode.addEventListener("click", () => onPatch(slot));
+  }
+  return el("article", { class: "v2-decision-card", dataset: { decision, slot: slot.slot_no } },
     el("div", { class: "v2-decision-head" },
       el("strong", { class: "v2-decision-slot" }, `第 ${String(slot.slot_no).padStart(2, "0")} 格`),
-      el("span", { class: `badge ${color}`, "data-decision": decision }, t(decision))
+      el("span", { class: `badge ${color}`, "data-decision": decision }, t(decision)),
+      manual ? el("span", { class: "badge is-wait" }, t("已手动改")) : null
     ),
     el("span", { class: "v2-decision-title muted" }, slot.title || "未命名题目"),
     el("div", { class: "v2-decision-counts" },
@@ -33,7 +48,7 @@ function slotCard(slot) {
       el("span", null, `备选 ${backup}`),
       el("span", null, `候选 ${candidateTotal}`)
     ),
-    el("span", { class: "v2-decision-need" }, need > 0 ? `要补 ${need} 张` : "不用补")
+    needNode
   );
 }
 
@@ -67,6 +82,45 @@ export async function renderQuota(container, ctx, params = {}) {
     let detail = null;
     let reviewSummary = null;
     let frozenPlanId = "";
+    const manualSlots = new Set();
+
+    function openPatchModal(slot) {
+      const currentNeed = Number(slot.quota?.quota || 0);
+      const needInput = el("input", { class: "input", type: "number", min: "1", max: String(V2_GROUP_HARD_LIMIT), value: String(currentNeed || 1), "aria-label": "要补几张" });
+      const reasonInput = el("input", { class: "input", placeholder: "改动理由（至少 4 个字）", "aria-label": "改动理由" });
+      const body = el("div", { class: "col" },
+        field("要补几张", needInput),
+        field("改动理由", reasonInput, "至少 4 个字")
+      );
+      const submit = el("button", { type: "button", class: "btn", dataset: { role: "patch-quota" } }, t("改为这个数"));
+      const cancel = el("button", { type: "button", class: "btn", onClick: closeModal }, "取消");
+
+      async function submitPatch() {
+        const need = Number(needInput.value);
+        const reason = reasonInput.value.trim();
+        if (!Number.isInteger(need) || need < 1) throw new Error("补图数量必须是至少 1 的整数");
+        if (Array.from(reason).length < 4) throw new Error("改动理由至少 4 个字");
+        await v2Api.patchSlotQuota(selectedId, slot.slot_no, { need, reason });
+        slot.quota = { ...(slot.quota || {}), quota: need };
+        manualSlots.add(slot.slot_no);
+        closeModal();
+        toast("已更新这一格的补图数量");
+        paint();
+      }
+      submit.addEventListener("click", () => {
+        submitPatch().catch((error) => {
+          if (error && error.code === "frozen") {
+            body.replaceChildren(
+              el("div", { class: "v2-alert is-warn", role: "alert" }, t("计划已冻结")),
+              el("button", { type: "button", class: "btn", onClick: () => { closeModal(); ctx.go("nightrun"); } }, t("去夜跑页"))
+            );
+          } else {
+            toast(`改数失败：${error?.message || error}`);
+          }
+        });
+      });
+      showModal(`第 ${String(slot.slot_no).padStart(2, "0")} 格 · 改补图数量`, body, [cancel, submit], { className: "modal-v2" });
+    }
     try { frozenPlanId = localStorage.getItem(quotaPlanKey(selectedId)) || ""; } catch {}
     const picker = seriesPicker(series, selectedId, (id) => {
       selectedId = id;
@@ -133,7 +187,10 @@ export async function renderQuota(container, ctx, params = {}) {
       }
 
       const batchWarnings = Object.entries(reviewSummary?.batch_warnings || {});
-      const cards = el("div", { class: "v2-decision-grid" }, ...slots.map(slotCard));
+      const cards = el("div", { class: "v2-decision-grid" }, ...slots.map((slot) => slotCard(slot, {
+        manual: manualSlots.has(slot.slot_no),
+        onPatch: openPatchModal,
+      })));
 
       const actions = adopted
         ? el("div", { class: "col" },
