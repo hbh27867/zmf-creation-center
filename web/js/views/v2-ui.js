@@ -152,7 +152,7 @@ export function runButton(label, task, opts = {}) {
   const button = el("button", {
     type: "button",
     class: `btn ${opts.primary ? "btn-primary " : ""}${opts.small ? "btn-sm " : ""}v2-action`,
-    dataset: { state: "idle" },
+    dataset: { state: "idle", ...(opts.primary ? { primary: "1" } : {}) },
   }, label);
   button.addEventListener("click", async () => {
     if (button.disabled) return;
@@ -204,7 +204,7 @@ export function errorPanel(error, retry) {
 
 export function seriesPicker(series, selectedId, onChange) {
   const select = el("select", { class: "select v2-series-select", "aria-label": "选择系列" },
-    ...series.map((s) => el("option", { value: s.id }, `${s.name} · ${s.slot_count ?? 15} 槽位`))
+    ...series.map((s) => el("option", { value: s.id }, `${s.name} · ${s.slot_count ?? 15} 格`))
   );
   select.value = selectedId || series[0]?.id || "";
   select.addEventListener("change", () => onChange(select.value));

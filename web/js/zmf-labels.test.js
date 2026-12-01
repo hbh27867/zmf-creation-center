@@ -78,6 +78,12 @@ const EXTRA_STATUS = [
   ["accepted", "已验收"], ["draft", "草稿"], ["published", "已登记"],
 ];
 
+// 段3 整合补键：五轨别名词 + 封面/收尾/方图（只加，不改原有断言）。
+const INTEGRATION_KEYS = [
+  ["composition", "构图"], ["light", "光色"], ["environment", "场景"],
+  ["background", "场景 / 背景"], ["封面", "封面"], ["收尾", "收尾"], ["方图", "方图"],
+];
+
 test("第四节词典逐条在册，中文与方案一致", () => {
   for (const [key, zh] of SECTION4) {
     assert.ok(LABELS[key], `缺少词典键：${key}`);
@@ -89,6 +95,13 @@ test("流程状态词在册，中文与方案一致", () => {
   for (const [key, zh] of EXTRA_STATUS) {
     assert.ok(LABELS[key], `缺少状态键：${key}`);
     assert.equal(LABELS[key].zh, zh, `状态 ${key} 中文不符：${LABELS[key].zh}`);
+  }
+});
+
+test("段3 整合补键在册，中文与口径一致", () => {
+  for (const [key, zh] of INTEGRATION_KEYS) {
+    assert.ok(LABELS[key], `缺少整合补键：${key}`);
+    assert.equal(LABELS[key].zh, zh, `词典 ${key} 中文不符：${LABELS[key].zh}`);
   }
 });
 

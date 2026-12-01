@@ -432,3 +432,8 @@
 @media (max-width: 720px) {
   .v2-biggrid { grid-template-columns: 1fr; }
 }
+
+/* 多选画风复选框网格 */
+.v2-check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.v2-check { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--v2-line); border-radius: 8px; background: rgba(255,255,255,.3); font-size: 13px; cursor: pointer; }
+.v2-check input { margin: 0; }
