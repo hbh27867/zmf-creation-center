@@ -14,8 +14,9 @@ import (
 
 type seriesAPITestRepo struct {
 	zmfseries.Repository
-	series []zmfseries.Series
-	slots  map[string][]zmfseries.ShotSlot
+	series     []zmfseries.Series
+	slots      map[string][]zmfseries.ShotSlot
+	candidates []zmfseries.SlotCandidate
 }
 
 func (r *seriesAPITestRepo) ListSeries(context.Context) ([]zmfseries.Series, error) {

@@ -171,6 +171,36 @@ func (s *Service) recordReview(ctx context.Context, before, after *SlotCandidate
 	return nil
 }
 
+// RevealCandidate returns the full candidate plus its slot/series context for
+// the post-verdict detail view. The identity fields it exposes are withheld
+// by the blind queue; before a human verdict has been recorded the candidate
+// conflicts so a blind reviewer can never learn the arm or slot identity.
+func (s *Service) RevealCandidate(ctx context.Context, candidateID string) (*ReviewQueueItem, error) {
+	candidate, err := s.repo.GetCandidate(ctx, candidateID)
+	if err != nil {
+		return nil, repositoryError(err)
+	}
+	if strings.TrimSpace(candidate.Verdict) == "" {
+		return nil, conflict("verdict_not_recorded", "候选尚未写入人工判定，不能揭晓身份信息")
+	}
+	slot, err := s.repo.GetSlot(ctx, candidate.SlotID)
+	if err != nil {
+		return nil, repositoryError(err)
+	}
+	series, err := s.repo.GetSeries(ctx, slot.SeriesID)
+	if err != nil {
+		return nil, repositoryError(err)
+	}
+	s.hydrateCandidate(ctx, candidate)
+	return &ReviewQueueItem{
+		Candidate:  *candidate,
+		SeriesID:   series.ID,
+		SeriesName: series.Name,
+		Slot:       *slot,
+		Reference:  slot.PrimaryImageID,
+	}, nil
+}
+
 func (s *Service) UndoReview(ctx context.Context, seriesID, candidateID string) (*SlotCandidate, error) {
 	store, ok := s.repo.(ReviewStore)
 	if !ok {

@@ -73,6 +73,28 @@ test("保存成功后按 Tab 才揭晓元数据与只读编译提示词", () => 
   assert.match(revealed.constraints, /catalog_mode/);
 });
 
+test("队列请求固定带 blind=true，保存后走 reveal 接口揭晓", async () => {
+  const calls = [];
+  const request = async (method, path, body) => {
+    calls.push({ method, path, body });
+    if (method === "GET" && path.startsWith("/api/zmf/review/queue")) {
+      return { cohort: "main", items: [], triage: [{ candidate: { id: "cand-1", triage_pass: true, verdict: "" }, series_id: "series-1", series_name: "长安", slot: { id: "slot-1", slot_no: 1, role: "主镜" } }], pending: 1 };
+    }
+    if (method === "GET" && path.startsWith("/api/zmf/review/reveal/")) {
+      return { candidate: { id: "cand-1", slot_id: "slot-1", batch_id: "batch-9" }, series_id: "series-1", series_name: "长安", slot: { id: "slot-1", slot_no: 1, role: "主镜" } };
+    }
+    return {};
+  };
+  const controller = createReviewController({ request, cohort: "main" });
+  await controller.load();
+  const queueCall = calls.find((c) => c.method === "GET" && c.path.startsWith("/api/zmf/review/queue"));
+  assert.match(queueCall.path, /blind=true/);
+  await controller.save({ triage: true });
+  const revealCall = calls.find((c) => c.method === "GET" && c.path.startsWith("/api/zmf/review/reveal/"));
+  assert.ok(revealCall, "保存后应调用 reveal 接口");
+  assert.equal(controller.revealedItem("cand-1")?.candidate?.slot_id, "slot-1");
+});
+
 test("淘汰不选原因且未勾暂不归因时，不发出任何保存请求", async () => {
   const calls = [];
   const request = async (method, path, body) => {

@@ -101,8 +101,9 @@ export function blindQueueLabel(item, index = 0) {
 // The only pre-save metadata surface on this page. Unrevealed items render a
 // blind notice; identifiers and the compiled prompt appear only after a
 // successful human save (Tab), and always as read-only text.
-export function reviewDetailModel(item, { revealed = false } = {}) {
-  if (!item) return { lines: [], constraints: "", prompt: "" };
+export function reviewDetailModel(item, { revealed = false, revealedItem = null } = {}) {
+  const source = revealedItem || item;
+  if (!source) return { lines: [], constraints: "", prompt: "" };
   if (!revealed) {
     return {
       lines: [{ text: "盲审中：队列只用预标注响应渲染。保存人工判定后按 Tab 揭晓系列、格号与提示词（只读）。", muted: true }],
@@ -110,10 +111,10 @@ export function reviewDetailModel(item, { revealed = false } = {}) {
       prompt: "",
     };
   }
-  const prompt = safeText(item.slot?.compiled_prompt || item.candidate?.compiled_prompt, "");
-  const constraints = item.slot?.constraints != null && item.slot.constraints !== "" ? safeJSON(item.slot.constraints) : "";
+  const prompt = safeText(source.slot?.compiled_prompt || source.candidate?.compiled_prompt, "");
+  const constraints = source.slot?.constraints != null && source.slot.constraints !== "" ? safeJSON(source.slot.constraints) : "";
   return {
-    lines: [{ text: `系列：${safeText(item.series_name)}` }, { text: `第 ${slotLabel(item)} 格` }],
+    lines: [{ text: `系列：${safeText(source.series_name)}` }, { text: `第 ${slotLabel(source)} 格` }],
     constraints,
     prompt: prompt ? safeJSON(prompt) : "队列响应未包含提示词；此处留空，不伪造提示词。",
   };
@@ -121,9 +122,12 @@ export function reviewDetailModel(item, { revealed = false } = {}) {
 
 export function buildReviewPayload(item, form = {}) {
   const candidateID = trim(item?.candidate?.id);
+  if (!candidateID) throw new Error("候选数据不完整");
+  // slot_id 只在队列响应里仍带有时回传；盲审响应已剥离该字段，服务端按
+  // candidate_id 回填槽位，缺失不算错误。
   const slotID = trim(item?.slot?.id || item?.candidate?.slot_id);
-  if (!candidateID || !slotID) throw new Error("候选或格号数据不完整");
-  const base = { candidate_id: candidateID, slot_id: slotID };
+  const base = { candidate_id: candidateID };
+  if (slotID) base.slot_id = slotID;
   if (form.undo === true) return { ...base, triage_pass: item.candidate.triage_pass === true, undo: true };
   if (form.triage === true) return { ...base, triage_pass: true };
   const verdict = VERDICTS[String(form.key)] || form.verdict;
@@ -194,6 +198,9 @@ export function createReviewController(options = {}) {
   let summary = null;
   // Reveal is granted per candidate only after a successful human save.
   const revealed = new Set();
+  // Revealed detail payloads come from the reveal endpoint, never from the
+  // blind queue body.
+  const revealedItems = new Map();
 
   function blankDraft() {
     return {
@@ -213,7 +220,7 @@ export function createReviewController(options = {}) {
   async function load(nextMode = mode) {
     mode = nextMode;
     page = 0;
-    const query = new URLSearchParams({ cohort, series_id: seriesId });
+    const query = new URLSearchParams({ cohort, series_id: seriesId, blind: "true" });
     queue = await request("GET", `/api/zmf/review/queue?${query}`);
     const first = allItems()[0];
     if (!allItems().some((item) => item.candidate?.id === selectedId)) selectedId = first?.candidate?.id || "";
@@ -236,6 +243,12 @@ export function createReviewController(options = {}) {
     const payload = buildReviewPayload(item, form);
     const result = await request("POST", `/api/zmf/series/${encodeURIComponent(item.series_id)}/review`, payload);
     revealed.add(item.candidate.id);
+    try {
+      const detail = await request("GET", `/api/zmf/review/reveal/${encodeURIComponent(item.candidate.id)}`);
+      if (detail && detail.candidate) revealedItems.set(item.candidate.id, detail);
+    } catch {
+      // 揭晓失败不回滚已保存的判定；详情继续保持盲态，下次进入再取。
+    }
     warning = [...(Array.isArray(result?.warnings) ? result.warnings : []), ...(result?.auto_degraded ? [result.auto_degraded.reason] : [])].map((entry) => typeof entry === "string" ? entry : safeJSON(entry)).filter(Boolean).join("\n");
     notice = payload.undo ? "已撤销上一次审图" : payload.verdict ? `已保存：${verdictLabel(payload.verdict)}` : "初筛已通过";
     await load(mode);
@@ -266,6 +279,7 @@ export function createReviewController(options = {}) {
     get state() { return { queue, page, selectedId, mode, draftKey, detailsOpen, draft, sample, batchId, notice, warning, draftItems, summary }; },
     load, loadAuxiliary, pageItems, selected, save, loadSample, saveSample, exportBatch,
     isRevealed(id) { return revealed.has(id); },
+    revealedItem(id) { return revealedItems.get(id) || null; },
     setPage(value) { page = Math.max(0, Number(value) || 0); },
     setMode(value) { mode = value === "review" ? "review" : "triage"; page = 0; return load(mode); },
     select(id) { if (allItems().some((item) => item.candidate?.id === id)) selectedId = id; },
@@ -524,7 +538,7 @@ export async function renderReview(container, ctx, params = {}) {
   }
   function details(item) {
     if (!controller.state.detailsOpen || !item) return null;
-    const model = reviewDetailModel(item, { revealed: controller.isRevealed(item.candidate.id) });
+    const model = reviewDetailModel(item, { revealed: controller.isRevealed(item.candidate.id), revealedItem: controller.revealedItem(item.candidate.id) });
     return el("section", { class: "card v2-review-details" },
       el("h3", null, "详情"),
       ...model.lines.map((line) => el("p", { class: line.muted ? "muted" : "" }, line.text)),
@@ -623,7 +637,9 @@ export async function renderReview(container, ctx, params = {}) {
       // 细审：按格分组，同格候选并排。
       const bySlot = new Map();
       for (const entry of items) {
-        const key = entry.slot?.id || "none";
+        // 盲审响应剥离了 slot_id 与 slot.id 不可用时，退回 slot_no 分组；
+        // slot_no 只是 1–15 的格号，不携带系列或臂别身份。
+        const key = entry.slot?.id || entry.slot?.slot_no || "none";
         if (!bySlot.has(key)) bySlot.set(key, []);
         bySlot.get(key).push(entry);
       }

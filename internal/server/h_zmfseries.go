@@ -44,6 +44,7 @@ func (a *SeriesAPI) Register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/zmf/series/{id}/today", a.wrap(a.today))
 	mux.HandleFunc("GET /api/zmf/today", a.wrap(a.today))
 	mux.HandleFunc("GET /api/zmf/review/queue", a.wrap(a.reviewQueue))
+	mux.HandleFunc("GET /api/zmf/review/reveal/{candidate_id}", a.wrap(a.revealCandidate))
 	mux.HandleFunc("GET /api/zmf/review/summary", a.wrap(a.reviewSummary))
 	mux.HandleFunc("GET /api/zmf/review/rerun-draft", a.wrap(a.rerunDraft))
 	mux.HandleFunc("GET /api/zmf/review/sample", a.wrap(a.sampleRejected))
@@ -281,9 +282,62 @@ func (a *SeriesAPI) today(w http.ResponseWriter, r *http.Request) (any, error) {
 	return map[string]any{"today": summary}, err
 }
 
+// blindReviewHiddenKeys are the derivation/identity fields withheld from a
+// blind review response. The list follows the review contract: arm identity
+// (recipe_id, catalog_mode, template_id, spec_hash, semantic_signature) and
+// production provenance (batch_id, slot_id). Keys are stripped recursively so
+// they cannot reappear inside nested candidate or slot objects.
+var blindReviewHiddenKeys = map[string]struct{}{
+	"recipe_id":          {},
+	"catalog_mode":       {},
+	"template_id":        {},
+	"spec_hash":          {},
+	"semantic_signature": {},
+	"batch_id":           {},
+	"slot_id":            {},
+}
+
+func stripBlindReviewKeys(node any) any {
+	switch value := node.(type) {
+	case map[string]any:
+		for key := range value {
+			if _, hidden := blindReviewHiddenKeys[key]; hidden {
+				delete(value, key)
+				continue
+			}
+			value[key] = stripBlindReviewKeys(value[key])
+		}
+	case []any:
+		for i := range value {
+			value[i] = stripBlindReviewKeys(value[i])
+		}
+	}
+	return node
+}
+
 func (a *SeriesAPI) reviewQueue(w http.ResponseWriter, r *http.Request) (any, error) {
 	queue, err := a.service.ReviewQueue(r.Context(), r.URL.Query().Get("series_id"), r.URL.Query().Get("cohort"))
-	return queue, err
+	if err != nil {
+		return nil, err
+	}
+	if blind := r.URL.Query().Get("blind"); blind == "true" || blind == "1" {
+		raw, err := json.Marshal(queue)
+		if err != nil {
+			return nil, err
+		}
+		var body any
+		if err := json.Unmarshal(raw, &body); err != nil {
+			return nil, err
+		}
+		stripBlindReviewKeys(body)
+		return body, nil
+	}
+	return queue, nil
+}
+
+func (a *SeriesAPI) revealCandidate(w http.ResponseWriter, r *http.Request) (any, error) {
+	item, err := a.service.RevealCandidate(r.Context(), r.PathValue("candidate_id"))
+	return item, err
 }
 
 func (a *SeriesAPI) reviewSummary(w http.ResponseWriter, r *http.Request) (any, error) {
