@@ -18,3 +18,7 @@
 {"ts":"2026-12-04T07:50:00+08:00","stage":"P3.5","actor":"B","action":"build","cmd":"","exit":0,"artifact":"internal/zmf/gene/extract_{spec,vision,queue,test}.go"}
 {"ts":"2026-12-04T07:54:00+08:00","stage":"P3.5","actor":"O","action":"gate","cmd":"go vet ./... ; go test -count=1 ./internal/zmf/gene/ ; go test -count=1 ./...","exit":0,"artifact":"gene 14/14 pass（含 P1 六条）, 37 pkg ok"}
 {"ts":"2026-12-04T07:56:00+08:00","stage":"P3.5","actor":"O","action":"mutation-check","cmd":"go test -run TestVisionRequiresOptIn","exit":1,"artifact":"视觉开关恒假后精确 FAIL，已还原"}
+{"ts":"2026-12-04T08:10:00+08:00","stage":"P4","actor":"B","action":"build","cmd":"","exit":0,"artifact":"internal/zmf/geneengine/{merge,recompute,compile_en,dedup,engine_test}.go"}
+{"ts":"2026-12-04T08:15:00+08:00","stage":"P4","actor":"O","action":"gate","cmd":"go vet ./... ; go test -count=1 ./internal/zmf/geneengine/ ; go test -count=1 ./...","exit":0,"artifact":"14/14 pass, 38 pkg ok, compile diff 0 字节"}
+{"ts":"2026-12-04T08:18:00+08:00","stage":"P4","actor":"O","action":"mutation-check","cmd":"go test -run TestDedupBlocksSimilar","exit":1,"artifact":"DedupThreshold 1.01 后行为断言精确 FAIL；下界已改字面量 0.90"}
+{"ts":"2026-12-04T08:20:00+08:00","stage":"P4","actor":"O","action":"flaky-triage","cmd":"go test -run TestDefaultWorkersIsFiveAndQueuesExcess ./internal/jobs/ x3","exit":0,"artifact":"全仓负载下抖动 1 次，隔离 3/3 通过，未改动"}
