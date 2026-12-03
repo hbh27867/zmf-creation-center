@@ -1,16 +1,24 @@
 {
-  "current_stage": "P0",
+  "current_stage": "P1",
   "stages": {
     "P0": {
       "tag": "zmf-gacha-p0",
-      "sha": "pending-commit",
+      "sha": "423b24c",
       "tests": 7,
       "gate": "pass",
       "verified": true,
       "deviations": 11,
       "note": "冻结图取自 profile.DefaultWorkflow()，非 api_graph_moss.json"
+    },
+    "P1": {
+      "tag": "zmf-gacha-p1",
+      "sha": "pending-commit",
+      "tests": 6,
+      "gate": "pass",
+      "verified": true,
+      "deviations": 13
     }
   },
   "blockers": [],
-  "last_update": "2026-12-04T06:40:00+08:00"
+  "last_update": "2026-12-04T06:55:00+08:00"
 }
