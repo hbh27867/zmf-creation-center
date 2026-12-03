@@ -1,0 +1,6 @@
+{"ts":"2026-12-04T06:20:00+08:00","stage":"P0","actor":"O","action":"precheck","cmd":"git describe --tags; git status --porcelain","exit":0,"artifact":"HEAD=d45ae8f clean"}
+{"ts":"2026-12-04T06:26:00+08:00","stage":"P0","actor":"B","action":"build","cmd":"","exit":0,"artifact":"internal/nightrun/preflight.go, model_manifest.go, preflight_test.go"}
+{"ts":"2026-12-04T06:32:00+08:00","stage":"P0","actor":"O","action":"gate","cmd":"go vet ./... ; go test -count=1 ./internal/nightrun/ ; go test -count=1 ./...","exit":0,"artifact":"7/7 pass, 34 pkg ok"}
+{"ts":"2026-12-04T06:33:00+08:00","stage":"P0","actor":"O","action":"mutation-check","cmd":"go test -run TestPreflightBlocksMissingModelFile","exit":1,"artifact":"变异后精确 FAIL（result=warn want block），已还原"}
+{"ts":"2026-12-04T06:35:00+08:00","stage":"P0","actor":"O","action":"rename-tests","cmd":"","exit":0,"artifact":"TestPreflightWarnHashChange / TestManifestAcceptRejectShortReason 对齐规格"}
+{"ts":"2026-12-04T06:40:00+08:00","stage":"P0","actor":"O","action":"commit-tag","cmd":"git commit; git tag zmf-gacha-p0","exit":0,"artifact":"见 git log"}
