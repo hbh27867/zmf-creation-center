@@ -1,5 +1,5 @@
 {
-  "current_stage": "P2",
+  "current_stage": "P3",
   "stages": {
     "P0": {
       "tag": "zmf-gacha-p0",
@@ -20,13 +20,22 @@
     },
     "P2": {
       "tag": "zmf-gacha-p2",
-      "sha": "pending-commit",
+      "sha": "bf40974",
       "tests": 8,
       "gate": "pass",
       "verified": true,
       "deviations": 16
+    },
+    "P3": {
+      "tag": "zmf-gacha-p3",
+      "sha": "pending-commit",
+      "tests": 12,
+      "gate": "pass",
+      "verified": true,
+      "deviations": 17,
+      "note": "验收修正一条恒真断言"
     }
   },
   "blockers": [],
-  "last_update": "2026-12-04T07:12:00+08:00"
+  "last_update": "2026-12-04T07:38:00+08:00"
 }

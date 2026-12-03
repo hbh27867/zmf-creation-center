@@ -11,3 +11,7 @@
 {"ts":"2026-12-04T07:05:00+08:00","stage":"P2","actor":"B","action":"build","cmd":"","exit":0,"artifact":"internal/zmf/pool/{pool,sidecar,recover,pool_test}.go"}
 {"ts":"2026-12-04T07:09:00+08:00","stage":"P2","actor":"O","action":"gate","cmd":"go vet ./... ; go test -count=1 ./internal/zmf/pool/ ; go test -count=1 ./...","exit":0,"artifact":"8/8 pass, 36 pkg ok"}
 {"ts":"2026-12-04T07:11:00+08:00","stage":"P2","actor":"O","action":"mutation-check","cmd":"go test -run TestPinIncreasesWeight","exit":1,"artifact":"WeightPinnedBonus 0.5→0.0 后精确 FAIL，已还原"}
+{"ts":"2026-12-04T07:25:00+08:00","stage":"P3","actor":"B","action":"build","cmd":"","exit":0,"artifact":"internal/zmf/director/{client,plan,validate,freeze,director_test}.go"}
+{"ts":"2026-12-04T07:30:00+08:00","stage":"P3","actor":"O","action":"gate","cmd":"go vet ./... ; go test -count=1 ./internal/zmf/director/ ; go test -count=1 ./...","exit":0,"artifact":"12/12 pass, 37 pkg ok"}
+{"ts":"2026-12-04T07:34:00+08:00","stage":"P3","actor":"O","action":"mutation-check","cmd":"go test -run TestDirectorSeedCountClamped","exit":0,"artifact":"变异未变红 → 判定恒真断言"}
+{"ts":"2026-12-04T07:36:00+08:00","stage":"P3","actor":"O","action":"fix-weak-test","cmd":"go test -run TestDirectorSeedCountClamped","exit":1,"artifact":"断言改为字面量 4/2 后变异精确 FAIL，已还原常量"}
