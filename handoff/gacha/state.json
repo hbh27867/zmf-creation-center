@@ -1,5 +1,5 @@
 {
-  "current_stage": "P4",
+  "current_stage": "P5",
   "stages": {
     "P0": {
       "tag": "zmf-gacha-p0",
@@ -46,14 +46,25 @@
     },
     "P4": {
       "tag": "zmf-gacha-p4",
-      "sha": "pending-commit",
+      "sha": "1419e52",
       "tests": 14,
       "gate": "pass",
       "verified": true,
       "deviations": 21,
       "compile_diff": "empty"
+    },
+    "P5": {
+      "tag": "zmf-gacha-p5",
+      "sha": "pending-commit",
+      "tests": 12,
+      "extra_tests": 2,
+      "gate": "pass",
+      "verified": "orchestrator-only",
+      "deviations": 13,
+      "cross_rerun": "P0 7/7",
+      "note": "B 被 429 中断，编排者补全；缺独立验收"
     }
   },
   "blockers": [],
-  "last_update": "2026-12-04T08:22:00+08:00"
+  "last_update": "2026-12-04T09:24:00+08:00"
 }
