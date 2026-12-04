@@ -26,7 +26,7 @@ import (
 	"github.com/hbh27867/zmf-creation-center/client/internal/zmf"
 )
 
-const wantRouteCount = 29
+const wantRouteCount = 34
 
 // newGachaTestServer builds a server whose 抽卡 ports are all local: the data
 // directory is a temp dir and the preflight object_info endpoint is a stub, so

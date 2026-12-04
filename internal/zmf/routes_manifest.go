@@ -68,4 +68,18 @@ var ZMFRoutes = []Route{
 	{MethodPost, "/api/zmf/review/undo"},
 	{MethodPost, "/api/zmf/review/session/end"},
 	{MethodGet, "/api/zmf/review/session/{id}/summary"},
+
+	// P8 任务五：设置页的 AI 服务配置。读写分成两条路径：P7 的 T-P7-03 要求
+	// 同一路径上「另一个方法」必须 405，所以一条路径只能挂一个方法。
+	{MethodGet, "/api/zmf/settings/cloud"},
+	{MethodPost, "/api/zmf/settings/cloud/save"},
+
+	// P8 任务六：建表核对结果
+	{MethodGet, "/api/zmf/system/schema"},
+
+	// P8 任务七：历史 406 批候选缓存初始化
+	{MethodPost, "/api/zmf/gene/init-406"},
+
+	// P8 任务八：本次启动的预检结果
+	{MethodGet, "/api/zmf/nightrun/preflight/startup-result"},
 }

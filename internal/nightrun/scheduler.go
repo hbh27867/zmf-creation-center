@@ -67,6 +67,13 @@ type ComfyClient interface {
 	History(ctx context.Context, promptID string) (ComfyHistory, error)
 }
 
+// outputDirResolver is the optional half of ComfyClient: a client that can
+// report ComfyUI's own output directory. It is an optional interface so no
+// existing fake has to grow a method.
+type outputDirResolver interface {
+	OutputDirectory(ctx context.Context) (string, error)
+}
+
 // comfyHTTPError carries a non-200 ComfyUI response.
 type comfyHTTPError struct {
 	StatusCode int
@@ -186,6 +193,41 @@ func (c *HTTPComfy) History(ctx context.Context, promptID string) (ComfyHistory,
 	return history, nil
 }
 
+// OutputDirectory asks ComfyUI where it writes its images. It is a read-only
+// GET /system_stats with a 10 second budget; a missing field, a non-200 or a
+// transport error is returned as an error so the caller can record "unknown"
+// instead of guessing a path.
+func (c *HTTPComfy) OutputDirectory(ctx context.Context) (string, error) {
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.baseURL+"/system_stats", nil)
+	if err != nil {
+		return "", err
+	}
+	resp, err := c.client.Do(req)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		payload, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+		return "", &comfyHTTPError{StatusCode: resp.StatusCode, Body: strings.TrimSpace(string(payload))}
+	}
+	var decoded struct {
+		System struct {
+			OutputDirectory string `json:"output_directory"`
+		} `json:"system"`
+	}
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&decoded); err != nil {
+		return "", UnknownError("INVALID_COMFY_RESPONSE", "ComfyUI /system_stats 回执无效")
+	}
+	directory := strings.TrimSpace(decoded.System.OutputDirectory)
+	if directory == "" {
+		return "", UnknownError("OUTPUT_DIR_MISSING", "ComfyUI 未报告 output_directory")
+	}
+	return directory, nil
+}
+
 func joinMessages(messages []json.RawMessage) []byte {
 	var buf bytes.Buffer
 	for _, message := range messages {
@@ -285,6 +327,42 @@ type Scheduler struct {
 	stopped  atomic.Bool
 	mu       sync.Mutex
 	lastBeat time.Time
+
+	outputMu    sync.Mutex
+	outputDir   string
+	outputKnown bool
+}
+
+// OutputDir returns the ComfyUI output directory resolved for this run and
+// whether it is known. An unknown directory is never turned into a guess.
+func (s *Scheduler) OutputDir() (string, bool) {
+	s.outputMu.Lock()
+	defer s.outputMu.Unlock()
+	return s.outputDir, s.outputKnown
+}
+
+// resolveOutputDir asks ComfyUI where it writes images before any task is
+// filled. Success is recorded as an output_dir_resolved event; every failure is
+// recorded as output_dir_unknown and the run continues unchanged.
+func (s *Scheduler) resolveOutputDir(ctx context.Context, planID string) {
+	resolver, ok := s.cfg.Client.(outputDirResolver)
+	if !ok {
+		s.emit(ctx, "", "output_dir_unknown", map[string]any{"plan_id": planID, "reason": "客户端不支持读取产物目录"})
+		return
+	}
+	directory, err := resolver.OutputDirectory(ctx)
+	if err != nil || strings.TrimSpace(directory) == "" {
+		reason := "ComfyUI 未报告产物目录"
+		if err != nil {
+			reason = safeMessage(err.Error())
+		}
+		s.emit(ctx, "", "output_dir_unknown", map[string]any{"plan_id": planID, "reason": reason})
+		return
+	}
+	s.outputMu.Lock()
+	s.outputDir, s.outputKnown = directory, true
+	s.outputMu.Unlock()
+	s.emit(ctx, "", "output_dir_resolved", map[string]any{"plan_id": planID, "output_dir": directory})
 }
 
 // NewScheduler validates and defaults the configuration.
@@ -356,6 +434,9 @@ func (s *Scheduler) Run(ctx context.Context, planID string) (RunSummary, error) 
 	if err := s.checkFrozen(planID); err != nil {
 		return RunSummary{}, err
 	}
+	// Ask ComfyUI where it writes images before any task is filled. A failure
+	// only records a warning event; it never blocks the run.
+	s.resolveOutputDir(ctx, planID)
 	tasks, err := s.cfg.Store.Tasks(ctx, planID)
 	if err != nil {
 		return RunSummary{}, err
@@ -711,10 +792,17 @@ func (s *Scheduler) adopt(task RunTask, image ComfyImage) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if strings.TrimSpace(s.cfg.ComfyOutputDir) == "" {
+	comfyDir := strings.TrimSpace(s.cfg.ComfyOutputDir)
+	if comfyDir == "" {
+		// Fall back to the directory ComfyUI reported for this run.
+		if resolved, known := s.OutputDir(); known {
+			comfyDir = resolved
+		}
+	}
+	if comfyDir == "" {
 		return target, nil
 	}
-	source, err := safeJoin(s.cfg.ComfyOutputDir, image.Subfolder, image.Filename)
+	source, err := safeJoin(comfyDir, image.Subfolder, image.Filename)
 	if err != nil {
 		return "", err
 	}

@@ -516,20 +516,6 @@
   },
   "408": {
     "inputs": {
-      "rgthree_comparer": {
-        "images": [
-          {
-            "name": "A",
-            "selected": true,
-            "url": "/api/view?filename=rgthree.compare._temp_koqde_00001_.png&type=temp&subfolder=&rand=0.33379998684703716"
-          },
-          {
-            "name": "B",
-            "selected": true,
-            "url": "/api/view?filename=rgthree.compare._temp_koqde_00002_.png&type=temp&subfolder=&rand=0.7688522767325268"
-          }
-        ]
-      },
       "image_a": [
         "23",
         0

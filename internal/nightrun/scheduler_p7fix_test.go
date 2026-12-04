@@ -118,7 +118,7 @@ func TestNewHTTPComfyValidation(t *testing.T) {
 	if _, err := NewHTTPComfy("ftp://127.0.0.1", nil); err == nil {
 		t.Fatalf("非 http(s) 应报错")
 	}
-	client, err := NewHTTPComfy("http://127.0.0.1:8188/", nil)
+	client, err := NewHTTPComfy("http://127.0.0.1:8189/", nil)
 	if err != nil {
 		t.Fatalf("合法回环地址: %v", err)
 	}

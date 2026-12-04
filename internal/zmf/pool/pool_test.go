@@ -95,8 +95,9 @@ func decodeCards(t *testing.T, rr *httptest.ResponseRecorder) cardsResponse {
 func likeViaAPI(t *testing.T, api *PoolAPI, imageID, taskID string) cardView {
 	t.Helper()
 	rr := doJSON(t, api.Handler(), http.MethodPost, "/api/zmf/pool/like", map[string]any{
-		"image_id": imageID,
-		"task_id":  taskID,
+		"image_id":      imageID,
+		"task_id":       taskID,
+		"reviewer_type": ReviewerHuman,
 	})
 	if rr.Code != http.StatusOK {
 		t.Fatalf("like %s 状态码 = %d, 期望 200, body=%s", imageID, rr.Code, rr.Body.String())
@@ -549,5 +550,80 @@ func TestWeightFormulaNewCard(t *testing.T) {
 	}
 	if got := BaseWeight(5.0, 20, true); got != WeightBaseMax {
 		t.Fatalf("BaseWeight(5,20,true) = %v, 期望被钳到 %v", got, WeightBaseMax)
+	}
+}
+
+// poolRowCount 直接数卡池行，证明一次被拒的 like 没有落库。
+func poolRowCount(t *testing.T, p *Pool) int {
+	t.Helper()
+	cards, err := p.ListAll()
+	if err != nil {
+		t.Fatalf("ListAll: %v", err)
+	}
+	return len(cards)
+}
+
+// T-P8-06：body 缺 reviewer_type → 422 pool_not_human，卡池行数不变。
+func TestPoolLikeMissingReviewerTypeReturns422(t *testing.T) {
+	p, _ := newTestPool(t)
+	api := &PoolAPI{Pool: p}
+
+	rr := doJSON(t, api.Handler(), http.MethodPost, "/api/zmf/pool/like", map[string]any{
+		"image_id": "img-p8-missing",
+		"task_id":  "task-p8",
+	})
+	if rr.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("缺 reviewer_type 状态码 = %d, 期望 422, body=%s", rr.Code, rr.Body.String())
+	}
+	var body struct {
+		Code string `json:"code"`
+	}
+	if err := json.Unmarshal(rr.Body.Bytes(), &body); err != nil {
+		t.Fatalf("解析错误体: %v", err)
+	}
+	if body.Code != "pool_not_human" {
+		t.Fatalf("code = %q, 期望 pool_not_human", body.Code)
+	}
+	if got := poolRowCount(t, p); got != 0 {
+		t.Fatalf("被拒的 like 不应落库, 实际 %d 张", got)
+	}
+}
+
+// T-P8-07：reviewer_type=ai → 422 pool_not_human，卡池行数不变。
+func TestPoolLikeWrongReviewerTypeReturns422(t *testing.T) {
+	p, _ := newTestPool(t)
+	api := &PoolAPI{Pool: p}
+
+	rr := doJSON(t, api.Handler(), http.MethodPost, "/api/zmf/pool/like", map[string]any{
+		"image_id":      "img-p8-ai",
+		"task_id":       "task-p8",
+		"reviewer_type": "ai",
+	})
+	if rr.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("reviewer_type=ai 状态码 = %d, 期望 422, body=%s", rr.Code, rr.Body.String())
+	}
+	var body struct {
+		Code string `json:"code"`
+	}
+	if err := json.Unmarshal(rr.Body.Bytes(), &body); err != nil {
+		t.Fatalf("解析错误体: %v", err)
+	}
+	if body.Code != "pool_not_human" {
+		t.Fatalf("code = %q, 期望 pool_not_human", body.Code)
+	}
+	if got := poolRowCount(t, p); got != 0 {
+		t.Fatalf("被拒的 like 不应落库, 实际 %d 张", got)
+	}
+}
+
+// T-P8-08：直接调包函数 pool.Like(..., "auto") → 返回错误且不写库。
+func TestPoolLikeFuncRejectsNonHuman(t *testing.T) {
+	p, _ := newTestPool(t)
+
+	if err := p.Like("img-p8-auto", "task-p8", "auto"); !errors.Is(err, ErrNotHuman) {
+		t.Fatalf("pool.Like(auto) 错误 = %v, 期望 ErrNotHuman", err)
+	}
+	if got := poolRowCount(t, p); got != 0 {
+		t.Fatalf("包函数被拒后不应落库, 实际 %d 张", got)
 	}
 }

@@ -239,6 +239,20 @@ export const LABELS = {
   "这一批审完了": { zh: "这一批审完了", hint: "" },
   "回到抽卡页再抽一批": { zh: "回到抽卡页再抽一批", hint: "" },
   "这批喜欢了 {n} 张，卡池现在 {m} 张": { zh: "这批喜欢了 {n} 张，卡池现在 {m} 张", hint: "统计只算这一批里仍然有效的判定" },
+
+  // P8 任务四：抽卡三页与审图页的导航文案键。
+  "nav_gacha_draw": { zh: "抽卡", hint: "一次抽一批，喜欢就留下" },
+  "nav_gacha_review": { zh: "看图", hint: "看清楚再决定" },
+  "nav_gacha_pool": { zh: "卡池", hint: "喜欢过的图都在这里" },
+  "nav_gacha_judge": { zh: "审图", hint: "一张一张看，喜欢的才收进卡池" },
+
+  // P8 任务九：Arc 显卡硬件加速提示。
+  "arc_hw_accel_warning": { zh: "检测到 Intel Arc 显卡。建议先关闭浏览器硬件加速再出图，避免抢占显存导致出图变慢或失败。", hint: "" },
+  "arc_hw_accel_ack": { zh: "已知晓，继续", hint: "" },
+
+  // P8 任务八：启动预检阻断条。
+  "出图环境还没准备好": { zh: "出图环境还没准备好", hint: "" },
+  "重新检测": { zh: "重新检测", hint: "" },
 };
 
 const warned = new Set();

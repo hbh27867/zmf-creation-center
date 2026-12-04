@@ -2,6 +2,7 @@ import { api, clear, closeModal, copyText, el, openURL, setColorScheme, showModa
 import { openPrivacyConsentDialog } from "../consent.js";
 import { createTextModelPicker } from "../skills-ui.js";
 import { openClipperSetupModal } from "./inspirations.js";
+import { renderCloudSection } from "./settings-cloud.js";
 
 const VALID_SETTINGS_TABS = new Set([
   "settings-models",
@@ -989,6 +990,11 @@ export async function renderSettings(root, ctx, params = {}) {
 
   const shell = el("div", { class: "settings-shell" }, nav, content);
   root.appendChild(shell);
+
+  // P8 任务五：AI 服务区块。密钥只在用户真的输入时上行。
+  const cloud = renderCloudSection({ client: (method, path, body) => api(method, path, body) });
+  root.appendChild(cloud.node);
+  void cloud.load();
 
   activateTab(activeSettingsTab, { resetScroll: savedScrollTop === null });
 

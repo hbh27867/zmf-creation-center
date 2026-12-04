@@ -1,6 +1,11 @@
-import { el } from "../api.js";
+import { api, el } from "../api.js";
 import { t } from "../zmf-labels.js";
-import { v2Api } from "../v2-api.js";
+
+// defaultClient 直连本地接口：审图这几条路由不在 v2-api 的真实模式白名单里，
+// 走 v2Api 会被判「真实后端当前接口不支持」。
+const defaultClient = {
+  request: (method, path, body) => api(method, path, body),
+};
 
 // 审图页（P7-B 新建的页面，不是 P6 三页改名）。
 //
@@ -13,6 +18,12 @@ import { v2Api } from "../v2-api.js";
 
 export const REVIEW_SOURCE_HISTORY = "history_406";
 export const REVIEW_SOURCE_BATCH = "batch";
+
+// GACHA_REVIEW_NAV 是审图页的顶层导航入口。P7 交付时这一页只能由模块入口
+// renderReviewPage 进入；P8 把它接进主导航的非折叠区。
+export const GACHA_REVIEW_NAV = [
+  { id: "gacha-review", ico: "审", label: t("nav_gacha_judge") },
+];
 
 // 三个判定与按钮文案的映射。键是后端 verdict，值走词典。
 export const REVIEW_ACTIONS = [
@@ -95,7 +106,7 @@ export function renderReview(state = {}) {
 
 // createReviewSession 是页面控制器：只发四个审图接口，不碰卡池写接口。
 // client 默认是 v2Api，测试传入假 client 即可在无网络下断言调用序列。
-export function createReviewSession(client = v2Api) {
+export function createReviewSession(client = defaultClient) {
   let sessionId = "";
   let queue = [];
   let history = [];
@@ -180,9 +191,13 @@ export function bindReviewKeys(target, session) {
 }
 
 // renderReviewPage 是 app.js 的页面入口：进入页面先开会话，再渲染。
-export async function renderReviewPage(params = {}) {
-  const session = createReviewSession();
+export async function renderReviewPage(root, ctx, params = {}) {
+  const session = createReviewSession(params?.client);
   const items = Array.isArray(params?.items) ? params.items : [];
   await session.start({ source: params?.source || REVIEW_SOURCE_HISTORY, plan_id: params?.plan_id || "", items });
-  return renderReview({ queue: session.queue, current: session.current(), summary: session.summary });
+  const node = renderReview({ queue: session.queue, current: session.current(), summary: session.summary });
+  // app.js 的 VIEWS 约定是 renderer(main, ctx, params)：必须自己往 main 里 append，
+  // 只 return 节点会让页面一片空白。
+  if (root && typeof root.appendChild === "function") root.appendChild(node);
+  return node;
 }

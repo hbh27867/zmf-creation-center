@@ -62,7 +62,7 @@ type PreflightResult struct {
 
 // PreflightConfig is fully injectable so tests never touch a real ComfyUI.
 type PreflightConfig struct {
-	// ObjectInfoURL defaults to http://127.0.0.1:8188/object_info.
+	// ObjectInfoURL defaults to DefaultObjectInfoURL.
 	ObjectInfoURL string
 	// ModelsDir is the ComfyUI models directory. Empty means "无法核对".
 	ModelsDir string

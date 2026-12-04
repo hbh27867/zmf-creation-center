@@ -265,6 +265,10 @@ type Service struct {
 	dataDir  string
 	now      func() time.Time
 	mu       sync.Mutex
+	// clientProvider resolves the cloud client per request when no client was
+	// injected. It is how the settings page's configuration reaches the plan
+	// path without a restart (P8 任务五).
+	clientProvider func() (*Client, error)
 }
 
 // ServiceConfig is fully injectable so tests never touch a real cloud.
@@ -275,6 +279,40 @@ type ServiceConfig struct {
 	Cards    CardLookup
 	Settings Settings
 	Now      func() time.Time
+	// ClientProvider is consulted when Client is nil.
+	ClientProvider func() (*Client, error)
+}
+
+// ErrCloudConfigMissing means the cloud configuration is incomplete, so no
+// planning request may be sent.
+var ErrCloudConfigMissing = errors.New("director: 尚未配置 AI 服务")
+
+// cloudClient resolves the client for one request: the injected client wins,
+// otherwise the provider is asked.
+func (s *Service) cloudClient() (*Client, error) {
+	if s.client != nil {
+		return s.client, nil
+	}
+	if s.clientProvider == nil {
+		return nil, ErrCloudConfigMissing
+	}
+	client, err := s.clientProvider()
+	if err != nil {
+		return nil, err
+	}
+	if client == nil {
+		return nil, ErrCloudConfigMissing
+	}
+	return client, nil
+}
+
+// cloudClientChat resolves the client and sends one chat turn.
+func (s *Service) cloudClientChat(ctx context.Context, system, user string) (string, error) {
+	client, err := s.cloudClient()
+	if err != nil {
+		return "", err
+	}
+	return client.Chat(ctx, system, user)
 }
 
 // NewService opens (creating if needed) the director tables.
@@ -285,7 +323,7 @@ func NewService(cfg ServiceConfig) (*Service, error) {
 	if strings.TrimSpace(cfg.DataDir) == "" {
 		return nil, fmt.Errorf("%w: 快照根目录为空", ErrInvalidInput)
 	}
-	if cfg.Client == nil {
+	if cfg.Client == nil && cfg.ClientProvider == nil {
 		return nil, fmt.Errorf("%w: 云端客户端为空", ErrInvalidInput)
 	}
 	if cfg.Cards == nil {
@@ -305,12 +343,13 @@ func NewService(cfg ServiceConfig) (*Service, error) {
 		return nil, fmt.Errorf("director: 初始化表结构失败: %w", err)
 	}
 	return &Service{
-		db:       db,
-		client:   cfg.Client,
-		cards:    cfg.Cards,
-		settings: cfg.Settings,
-		dataDir:  cfg.DataDir,
-		now:      now,
+		db:             db,
+		client:         cfg.Client,
+		cards:          cfg.Cards,
+		settings:       cfg.Settings,
+		dataDir:        cfg.DataDir,
+		now:            now,
+		clientProvider: cfg.ClientProvider,
 	}, nil
 }
 
@@ -398,6 +437,10 @@ func ParseResponse(content string) ([]Job, error) {
 // Plan is the whole batch: one cloud call, local anti-embellish validation,
 // optional rewrites, then persistence.
 func (s *Service) Plan(ctx context.Context, worldID string, count int) (Plan, error) {
+	client, err := s.cloudClient()
+	if err != nil {
+		return Plan{}, err
+	}
 	request, err := s.BuildRequest(worldID, count)
 	if err != nil {
 		return Plan{}, err
@@ -406,7 +449,7 @@ func (s *Service) Plan(ctx context.Context, worldID string, count int) (Plan, er
 	if err != nil {
 		return Plan{}, fmt.Errorf("director: 编码规划请求失败: %w", err)
 	}
-	content, err := s.client.Chat(ctx, directorSystemPrompt, string(userMessage))
+	content, err := client.Chat(ctx, directorSystemPrompt, string(userMessage))
 	if err != nil {
 		return Plan{}, err
 	}
@@ -425,11 +468,11 @@ func (s *Service) Plan(ctx context.Context, worldID string, count int) (Plan, er
 	if err != nil {
 		return Plan{}, err
 	}
-	return s.persistPlan(worldID, jobs)
+	return s.persistPlan(worldID, jobs, client.Model())
 }
 
 // persistPlan writes one plan and its jobs in a single transaction.
-func (s *Service) persistPlan(worldID string, jobs []Job) (Plan, error) {
+func (s *Service) persistPlan(worldID string, jobs []Job, model string) (Plan, error) {
 	now := s.now().UTC()
 	planID := newPlanID()
 	batchDate := now.Format("2006-01-02")
@@ -462,7 +505,7 @@ func (s *Service) persistPlan(worldID string, jobs []Job) (Plan, error) {
 		 cloud_model, created_at, approved_at, approved_by)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL)`,
 		planID, batchDate, strings.TrimSpace(worldID), len(jobs),
-		string(planJSON), planSHA, s.client.Model(), createdAt); err != nil {
+		string(planJSON), planSHA, model, createdAt); err != nil {
 		return Plan{}, fmt.Errorf("director: 写入计划失败: %w", err)
 	}
 	for _, job := range jobs {
@@ -488,7 +531,7 @@ func (s *Service) persistPlan(worldID string, jobs []Job) (Plan, error) {
 		TotalJobs:  len(jobs),
 		PlanJSON:   planJSON,
 		PlanSHA256: planSHA,
-		CloudModel: s.client.Model(),
+		CloudModel: model,
 		CreatedAt:  now,
 		Jobs:       jobs,
 	}, nil
@@ -786,6 +829,8 @@ func writeError(w http.ResponseWriter, err error) {
 		status, code, message = http.StatusUnprocessableEntity, "INVALID_INPUT", err.Error()
 	case errors.Is(err, ErrCloudFailed), errors.Is(err, ErrCloudNotConfigured):
 		status, code, message = http.StatusBadGateway, "DIRECTOR_CLOUD_FAILED", "云端规划失败，请稍后重试"
+	case errors.Is(err, ErrCloudConfigMissing):
+		status, code, message = http.StatusServiceUnavailable, "config_missing", "尚未配置 AI 服务，请在设置页填写"
 	}
 	writeJSON(w, status, map[string]any{"error": message, "code": code})
 }

@@ -13,6 +13,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -23,14 +24,17 @@ import (
 	"time"
 
 	"github.com/hbh27867/zmf-creation-center/client/internal/appdir"
+	"github.com/hbh27867/zmf-creation-center/client/internal/config"
 	"github.com/hbh27867/zmf-creation-center/client/internal/nightrun"
 	"github.com/hbh27867/zmf-creation-center/client/internal/settings"
 	"github.com/hbh27867/zmf-creation-center/client/internal/zmf"
 	"github.com/hbh27867/zmf-creation-center/client/internal/zmf/comfy"
 	"github.com/hbh27867/zmf-creation-center/client/internal/zmf/director"
 	"github.com/hbh27867/zmf-creation-center/client/internal/zmf/gene"
+	"github.com/hbh27867/zmf-creation-center/client/internal/zmf/geneengine"
 	"github.com/hbh27867/zmf-creation-center/client/internal/zmf/pool"
 	"github.com/hbh27867/zmf-creation-center/client/internal/zmf/review"
+	"github.com/hbh27867/zmf-creation-center/client/internal/zmf/schemacheck"
 )
 
 // GachaWiring overrides the ports the 抽卡 routes are built from. A zero field
@@ -178,6 +182,21 @@ type gachaDeps struct {
 	extract        *gene.ExtractQueue
 	review         *review.Reviewer
 	run            *gachaRun
+	// configStore owns the cloud_config table inside director.sqlite.
+	configStore *config.Store
+	// dataDir is the 抽卡 data directory, needed by the schema report.
+	dataDir string
+	// schemaError is non-nil when the database is incomplete. It never stops
+	// the process: only 规划 and 开跑 answer 503 schema_incomplete.
+	schemaError error
+	// startupPreflight is the result of the startup check, shown on the draw page.
+	startupPreflight nightrun.StartupPreflightResult
+	// preflightBlock is the Chinese reason when the startup check blocks. Empty
+	// means the client may start a draw or a run.
+	preflightBlock string
+	// gachaAspect is the batch aspect the compile step renders with. Empty
+	// falls back to defaultGachaAspect.
+	gachaAspect string
 }
 
 // close releases every SQLite handle this feature opened. Without it a Windows
@@ -201,9 +220,44 @@ func (d *gachaDeps) close() {
 	if d.review != nil {
 		_ = d.review.Close()
 	}
+	if d.configStore != nil {
+		_ = d.configStore.Close()
+	}
 	if d.run != nil && d.run.store != nil {
 		_ = d.run.store.Close()
 	}
+}
+
+// guardStart answers 503 when the database is incomplete or the startup
+// preflight blocked, and otherwise hands the request to next. The process keeps
+// running either way: only 规划 and 开跑 are gated.
+func (d *gachaDeps) guardStart(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if d.schemaError != nil {
+			writeGachaError(w, http.StatusServiceUnavailable, "schema_incomplete", "数据库缺表，请先修复："+d.schemaError.Error())
+			return
+		}
+		if reason := strings.TrimSpace(d.preflightBlock); reason != "" {
+			writeGachaError(w, http.StatusServiceUnavailable, "E_PREFLIGHT_BLOCKED", reason)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+// handleStartupPreflight maps GET /api/zmf/nightrun/preflight/startup-result.
+func (d *gachaDeps) handleStartupPreflight(w http.ResponseWriter, r *http.Request) {
+	writeGachaJSON(w, http.StatusOK, d.startupPreflight)
+}
+
+// handleSchema maps GET /api/zmf/system/schema.
+func (d *gachaDeps) handleSchema(w http.ResponseWriter, r *http.Request) {
+	report, err := schemacheck.Verify(d.dataDir)
+	if err != nil {
+		writeGachaError(w, http.StatusInternalServerError, "SCHEMA_CHECK_FAILED", "核对建表失败："+err.Error())
+		return
+	}
+	writeGachaJSON(w, http.StatusOK, report)
 }
 
 // register lays every handler on mux. Adapters live here; the four packages
@@ -212,7 +266,31 @@ func (d *gachaDeps) register(m *http.ServeMux) {
 	d.preflight.Register(m)
 	d.geneAPI.Register(m)
 	d.poolAPI.Register(m)
-	d.director.Register(m)
+
+	// P3 的四条路由挂在一个子 mux 上：只有「规划」在库不完整时被拦。
+	directorMux := http.NewServeMux()
+	d.director.Register(directorMux)
+	m.Handle("POST /api/zmf/gacha/plan", d.guardStart(directorMux))
+	m.Handle("GET /api/zmf/gacha/plan/{plan_id}", directorMux)
+	m.Handle("POST /api/zmf/gacha/approve", directorMux)
+	m.Handle("POST /api/zmf/gacha/cancel-job", directorMux)
+
+	// P8 任务五：设置页的 AI 服务读写接口。
+	if d.configStore != nil {
+		m.Handle("GET /api/zmf/settings/cloud", d.configStore.Handler())
+		m.Handle("POST /api/zmf/settings/cloud/save", d.configStore.Handler())
+	}
+
+	// P8 任务六：设置页显示的建表核对结果。
+	m.HandleFunc("GET /api/zmf/system/schema", d.handleSchema)
+
+	// P8 任务七：历史 406 批候选缓存初始化。
+	if d.geneStore != nil {
+		m.Handle("POST /api/zmf/gene/init-406", (&gene.Init406API{Store: d.geneStore}).Handler())
+	}
+
+	// P8 任务八：本次启动的预检结果，抽卡页据此显示提示条。
+	m.HandleFunc("GET /api/zmf/nightrun/preflight/startup-result", d.handleStartupPreflight)
 
 	// P3.5: the gene package exposes the queue as functions, not as an API, so
 	// the four signatures are bridged here.
@@ -252,17 +330,40 @@ func (s *Server) newGachaDeps() *gachaDeps {
 		panic("zmf: 创建抽卡数据目录失败: " + err.Error())
 	}
 
-	deps := &gachaDeps{}
+	deps := &gachaDeps{dataDir: dataDir}
+
+	// ComfyUI 的节点目录地址：启动预检与 P0 预检共用同一个来源。
+	objectInfo := strings.TrimSpace(cfg.ObjectInfoURL)
+	if objectInfo == "" {
+		objectInfo = comfy.DefaultBaseURL + "/object_info"
+	}
+
+	// P8 任务六：路由注册之前先把五个库核一遍。缺表不退出进程，只记在内存里，
+	// 让规划与开跑回 503 schema_incomplete，自由画布等旧功能照常可用。
+	if schemaErr := schemacheck.EnsureAll(dataDir); schemaErr != nil {
+		deps.schemaError = schemaErr
+	}
+
+	// P8 任务八：启动预检。block 绝不退出进程，只把「开始抽卡」与夜跑拦住。
+	startup, startupErr := nightrun.RunStartupPreflight(objectInfo)
+	if startupErr != nil {
+		deps.startupPreflight = nightrun.StartupPreflightResult{
+			Result: nightrun.PreflightWarn,
+			Reason: "启动预检没跑成：" + startupErr.Error(),
+			Items:  []nightrun.PreflightItem{},
+		}
+	} else {
+		deps.startupPreflight = startup
+	}
+	if deps.startupPreflight.Blocked() {
+		deps.preflightBlock = deps.startupPreflight.Reason
+	}
 
 	// P3.5 出图单来源：<dataDir>/specs/<image_id>.json。只读本地文件，不连云端、
 	// 不上传图片；文件不存在时按 source incomplete 记录失败原因，绝不写半张卡。
 	specs := gene.NewFileSpecSource(filepath.Join(dataDir, gachaSpecsSubdir))
 
 	// P0 预检：只读 ComfyUI 的 object_info，并把清单与接受记录写进本地库。
-	objectInfo := strings.TrimSpace(cfg.ObjectInfoURL)
-	if objectInfo == "" {
-		objectInfo = comfy.DefaultBaseURL + "/object_info"
-	}
 	preflightStore, err := nightrun.OpenManifestStore(filepath.Join(dataDir, gachaPreflight), nil)
 	if err != nil {
 		panic("zmf: 打开预检库失败: " + err.Error())
@@ -302,24 +403,48 @@ func (s *Server) newGachaDeps() *gachaDeps {
 	deps.geneAPI = gene.NewGeneAPI(geneStore)
 	deps.poolAPI = &pool.PoolAPI{Pool: poolStore, RecoverDir: worksDir}
 
-	// P3 导演层：卡片摘要来自「卡池 × 基因卡」的联合视图，云端客户端由调用方
-	// 注入。没有注入云端客户端时保持 503 DIRECTOR_NOT_CONFIGURED——绝不内置一个
-	// 假客户端，否则没配 cloud.* 的机器会静默规划出一批题。
-	deps.director = &director.DirectorAPI{}
-	if cfg.Cloud != nil {
-		service, svcErr := director.NewService(director.ServiceConfig{
-			DBPath:   filepath.Join(dataDir, gachaDirectorDB),
-			DataDir:  dataDir,
-			Client:   cfg.Cloud,
-			Cards:    &poolCardLookup{pool: poolStore, genes: geneStore},
-			Settings: cfg.DirectorSettings,
-		})
-		if svcErr != nil {
-			panic("zmf: 构造导演层失败: " + svcErr.Error())
-		}
-		deps.director = &director.DirectorAPI{Service: service}
-		deps.directorSvc = service
+	// P3 导演层：卡片摘要来自「卡池 × 基因卡」的联合视图。云端客户端由调用方
+	// 注入；没有注入时按「环境变量 > cloud_config 表 > 默认值」现场合成，没配就
+	// 让规划接口回 503 config_missing——绝不内置一个假客户端。
+	deps.gachaAspect = strings.TrimSpace(cfg.DirectorSettings.Aspect)
+	configStore, cfgErr := config.Open(filepath.Join(dataDir, gachaDirectorDB))
+	if cfgErr != nil {
+		panic("zmf: 打开云端配置库失败: " + cfgErr.Error())
 	}
+	config.UseStore(configStore)
+	deps.configStore = configStore
+
+	var clientProvider func() (*director.Client, error)
+	if cfg.Cloud == nil {
+		clientProvider = func() (*director.Client, error) {
+			cloud, err := config.LoadCloudConfig()
+			if err != nil {
+				if errors.Is(err, config.ErrCloudConfigMissing) {
+					return nil, fmt.Errorf("%w: %s", director.ErrCloudConfigMissing, err.Error())
+				}
+				return nil, err
+			}
+			return director.NewClient(director.CloudConfig{
+				BaseURL: cloud.BaseURL,
+				Model:   cloud.Model,
+				APIKey:  cloud.APIKey,
+				Timeout: time.Duration(cloud.TimeoutSec) * time.Second,
+			})
+		}
+	}
+	service, svcErr := director.NewService(director.ServiceConfig{
+		DBPath:         filepath.Join(dataDir, gachaDirectorDB),
+		DataDir:        dataDir,
+		Client:         cfg.Cloud,
+		ClientProvider: clientProvider,
+		Cards:          &poolCardLookup{pool: poolStore, genes: geneStore},
+		Settings:       cfg.DirectorSettings,
+	})
+	if svcErr != nil {
+		panic("zmf: 构造导演层失败: " + svcErr.Error())
+	}
+	deps.director = &director.DirectorAPI{Service: service}
+	deps.directorSvc = service
 
 	// P3.5 提取队列：入队只看 P2 卡池里有没有这张图；出图单从本地 specs 目录读。
 	queue, err := gene.NewExtractQueue(geneStore, specs, poolLiked{pool: poolStore})
@@ -655,6 +780,39 @@ func (r *gachaRun) running(planID string) bool {
 	return r.active != nil && r.planID == planID
 }
 
+// resolvedOutputDir reports the ComfyUI output directory of one plan and
+// whether it is known. The running scheduler wins; otherwise the last
+// output_dir_resolved event is read back; a configured directory is the last
+// resort. An unknown directory is never turned into a guess.
+func (r *gachaRun) resolvedOutputDir(ctx context.Context, planID string) (string, bool) {
+	r.mu.Lock()
+	active := r.active
+	r.mu.Unlock()
+	if active != nil {
+		if directory, known := active.OutputDir(); known {
+			return directory, true
+		}
+	}
+	if events, err := r.store.Events(ctx, planID, 0); err == nil {
+		for index := len(events) - 1; index >= 0; index-- {
+			event := events[index]
+			if event.EventType != "output_dir_resolved" {
+				continue
+			}
+			var detail struct {
+				OutputDir string `json:"output_dir"`
+			}
+			if json.Unmarshal([]byte(event.Detail), &detail) == nil && strings.TrimSpace(detail.OutputDir) != "" {
+				return detail.OutputDir, true
+			}
+		}
+	}
+	if directory := strings.TrimSpace(r.comfyOutputDir); directory != "" {
+		return directory, true
+	}
+	return "", false
+}
+
 func (d *gachaDeps) handleRunStart(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		PlanID string `json:"plan_id"`
@@ -663,16 +821,57 @@ func (d *gachaDeps) handleRunStart(w http.ResponseWriter, r *http.Request) {
 		writeGachaError(w, http.StatusBadRequest, "INVALID_JSON", "请求 JSON 无效")
 		return
 	}
-	summary, err := d.run.start(r.Context(), strings.TrimSpace(body.PlanID))
+	planID := strings.TrimSpace(body.PlanID)
+	if err := validatePlanID(planID); err != nil {
+		writeNightRunError(w, err)
+		return
+	}
+	if d.schemaError != nil {
+		writeGachaError(w, http.StatusServiceUnavailable, "schema_incomplete", "数据库缺表，请先修复："+d.schemaError.Error())
+		return
+	}
+	if reason := strings.TrimSpace(d.preflightBlock); reason != "" {
+		writeGachaError(w, http.StatusServiceUnavailable, "E_PREFLIGHT_BLOCKED", reason)
+		return
+	}
+	// 没有冻结任务清单时先编译：坏 job 逐条隔离，整批全坏才 422。
+	compiled := map[string]any{}
+	if _, statErr := os.Stat(d.run.manifestPath(planID)); statErr != nil {
+		result, compileErr := d.compilePlan(r.Context(), planID)
+		if compileErr != nil {
+			writeGachaError(w, http.StatusServiceUnavailable, "COMPILE_FAILED", "编译这批题目失败："+compileErr.Error())
+			return
+		}
+		if result.Total > 0 && result.QueuedJobs == 0 {
+			writeGachaJSON(w, http.StatusUnprocessableEntity, map[string]any{
+				"code":    geneengine.CodeCompileAllFailed,
+				"error":   "这批题目全部编译失败",
+				"total":   result.Total,
+				"failed":  result.FailedJobs,
+				"reasons": result.Reasons(),
+			})
+			return
+		}
+		compiled = map[string]any{
+			"total":  result.Total,
+			"queued": result.QueuedJobs,
+			"failed": result.FailedJobs,
+		}
+	}
+	summary, err := d.run.start(r.Context(), planID)
 	if err != nil {
 		writeNightRunError(w, err)
 		return
 	}
-	writeGachaJSON(w, http.StatusOK, map[string]any{
-		"plan_id": strings.TrimSpace(body.PlanID),
+	response := map[string]any{
+		"plan_id": planID,
 		"loaded":  summary,
 		"status":  "running",
-	})
+	}
+	if len(compiled) > 0 {
+		response["compiled"] = compiled
+	}
+	writeGachaJSON(w, http.StatusOK, response)
 }
 
 func (d *gachaDeps) handleRunStatus(w http.ResponseWriter, r *http.Request) {
@@ -695,12 +894,17 @@ func (d *gachaDeps) handleRunStatus(w http.ResponseWriter, r *http.Request) {
 		writeNightRunError(w, err)
 		return
 	}
+	var outputDir any
+	if directory, known := d.run.resolvedOutputDir(r.Context(), planID); known {
+		outputDir = directory
+	}
 	writeGachaJSON(w, http.StatusOK, map[string]any{
-		"plan_id": planID,
-		"planned": len(tasks),
-		"counts":  counts,
-		"eta":     eta,
-		"running": d.run.running(planID),
+		"plan_id":    planID,
+		"planned":    len(tasks),
+		"counts":     counts,
+		"eta":        eta,
+		"running":    d.run.running(planID),
+		"output_dir": outputDir,
 	})
 }
 
@@ -722,7 +926,10 @@ func (d *gachaDeps) handleRunReconcile(w http.ResponseWriter, r *http.Request) {
 		writeNightRunError(w, err)
 		return
 	}
-	report, err := d.run.store.Reconcile(r.Context(), planID, filepath.Join(d.run.outputDir, planID))
+	// The artifact source is only known when ComfyUI's output directory was
+	// resolved; otherwise an empty missing list would be a false "all good".
+	_, sourceKnown := d.run.resolvedOutputDir(r.Context(), planID)
+	report, err := d.run.store.ReconcileArtifacts(r.Context(), planID, filepath.Join(d.run.outputDir, planID), sourceKnown)
 	if err != nil {
 		writeNightRunError(w, err)
 		return

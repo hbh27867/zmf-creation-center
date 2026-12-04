@@ -248,7 +248,7 @@ func TestZMFWorkflowImportValidatesBeforeWriting(t *testing.T) {
 		t.Fatal(err)
 	}
 	state := status.Workflow
-	if !state.Ready || state.SHA256 != "92a233d9b91b6b5a4f22b53b9644d2658b7bccdf276e8506e567ec8d118009d3" {
+	if !state.Ready || state.SHA256 != "0ad3094d15b7bf9749451753c710b958cc44f4140d931275c462886ff9d8a2dc" {
 		t.Fatalf("default workflow was not released correctly: %+v", state)
 	}
 	released, err := os.ReadFile(state.Path)

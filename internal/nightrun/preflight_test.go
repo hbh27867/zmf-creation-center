@@ -1,7 +1,7 @@
 package nightrun
 
 // P0 preflight tests. Every ComfyUI interaction is an httptest stub; nothing
-// here touches 127.0.0.1:8188 or port 3415.
+// here touches a real ComfyUI endpoint or port 3415.
 
 import (
 	"context"

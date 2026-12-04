@@ -257,6 +257,9 @@ type queryExecer interface {
 // workflow_sha256, catalog_version, gene_id) stay empty until the compile /
 // gene stages backfill them through LikeCard.
 func (p *Pool) Like(imageID, taskID, reviewerType string) error {
+	if reviewerType != ReviewerHuman {
+		return ErrNotHuman
+	}
 	_, err := p.LikeCard(PoolCard{ImageID: imageID, TaskID: taskID}, reviewerType)
 	return err
 }
@@ -766,9 +769,10 @@ type likeRequest struct {
 	GeneID         string          `json:"gene_id"`
 }
 
-// handleLike maps POST /api/zmf/pool/like. An absent reviewer_type is treated
-// as "human" because the spec's documented body is only {image_id, task_id}:
-// the route itself is a user page action.
+// handleLike maps POST /api/zmf/pool/like. reviewer_type must be present and
+// equal to "human": there is no default any more, so this route can never
+// become a second implicit human write path. The only caller that supplies
+// "human" on its own is the /api/zmf/review/judge handler.
 func (a *PoolAPI) handleLike(w http.ResponseWriter, r *http.Request) {
 	if a.Pool == nil {
 		writeError(w, &apiError{Status: http.StatusServiceUnavailable, Code: "POOL_NOT_CONFIGURED", Message: "卡池未配置"})
@@ -780,9 +784,6 @@ func (a *PoolAPI) handleLike(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	reviewer := strings.TrimSpace(body.ReviewerType)
-	if reviewer == "" {
-		reviewer = ReviewerHuman
-	}
 	card, err := a.Pool.LikeCard(PoolCard{
 		ImageID:        body.ImageID,
 		TaskID:         body.TaskID,

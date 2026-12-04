@@ -215,3 +215,37 @@ test("三页文案全部来自词典，没有硬编码", () => {
     }
   }
 });
+
+// T-P8-30：arcDetected=true 时点「开始抽卡」→ DOM 里有横幅且规划请求 0 次；
+// 点确认按钮后变成 1 次。
+test("TestArcWarningBlocksPlanUntilAck：Arc 未确认时先出横幅，确认后才发规划请求", async () => {
+  const { bindDrawActions, setArcDetected } = await import("./gacha.js");
+  const calls = [];
+  const client = {
+    request: async (method, path, body) => {
+      calls.push({ method, path, body });
+      return {};
+    },
+  };
+  const storage = { getItem: () => null, setItem() {}, removeItem() {} };
+
+  const page = renderGacha({ cards: [] });
+  setArcDetected(true);
+  try {
+    bindDrawActions(page, { client, storage });
+    const button = page.querySelector(".btn-primary");
+    assert.ok(button, "抽卡页必须有主按钮");
+    const planCalls = () => calls.filter((call) => call.path === "/api/zmf/gacha/plan").length;
+
+    button.listeners.click[0]();
+    assert.ok(page.querySelector(".gacha-arc-banner"), "Arc 未确认时必须出页内横幅");
+    assert.equal(planCalls(), 0, "确认之前不得发出规划请求");
+
+    const ack = page.querySelector(".gacha-arc-ack");
+    assert.ok(ack, "横幅必须带确认按钮");
+    ack.listeners.click[0]();
+    assert.equal(planCalls(), 1, "确认之后才发一次规划请求");
+  } finally {
+    setArcDetected(false);
+  }
+});

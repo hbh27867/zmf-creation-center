@@ -6,7 +6,7 @@
   "binding": "default-mj45-v2.binding.json",
   "source": {
     "originalSha256": "265897939c77c6ca44e3a06fe8336c2bfce6b132072cd9eac392342afb69d96a",
-    "apiSha256": "92a233d9b91b6b5a4f22b53b9644d2658b7bccdf276e8506e567ec8d118009d3",
+    "apiSha256": "0ad3094d15b7bf9749451753c710b958cc44f4140d931275c462886ff9d8a2dc",
     "exportedBy": "ComfyUI app.graphToPrompt"
   }
 }

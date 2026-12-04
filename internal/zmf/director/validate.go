@@ -88,7 +88,7 @@ func (s *Service) resolveAdded(ctx context.Context, request PlanRequest, jobs []
 		if err != nil {
 			return nil, fmt.Errorf("director: 编码重写请求失败: %w", err)
 		}
-		content, err := s.client.Chat(ctx, directorRewritePrompt, string(payload))
+		content, err := s.cloudClientChat(ctx, directorRewritePrompt, string(payload))
 		if err != nil {
 			return nil, err
 		}

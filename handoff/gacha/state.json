@@ -1,5 +1,5 @@
 {
-  "current_stage": "P7",
+  "current_stage": "P8",
   "stages": {
     "P0": {
       "tag": "zmf-gacha-p0",
@@ -85,16 +85,36 @@
         "G2": "V PASS 25/25 killed",
         "G3": "4 diffs 0 bytes"
       }
+    },
+    "P8": {
+      "tag": "zmf-gacha-p8",
+      "sha": "zmf-gacha-p8",
+      "tests": 30,
+      "extra_tests": 1,
+      "gate": "pass",
+      "verified": "independent-V",
+      "deviations": 27,
+      "gates": {
+        "go_vet": "exit 0，零输出",
+        "go_test": "43 包 ok / 0 FAIL；顶层 607 = N_base 582 + 24 + 验收补漏 1",
+        "node_test": "179 pass / 0 fail / 0 skipped",
+        "routes": "34 = R_base 29 + 5",
+        "redlines": "四条 diff 全 0 字节",
+        "mutation": "V 报告 56 条变异 killed 51 / survived 5，0 阻断项"
+      },
+      "note": "sha 字段填 tag：提交哈希会随 amend 变动，以 tag 为准。验收补漏 1 条（guardStart 预检闸无断言）"
     }
   },
   "blockers": [],
-  "last_update": "2026-12-04T12:20:00+08:00",
-  "status": "stub-closed-loop-established",
+  "last_update": "2026-12-04T14:20:00+08:00",
+  "status": "ready-for-first-real-run",
   "open_items": [
-    "后端路由挂载(P0-P5 API 未进 internal/server mux)",
-    "viewed 判定口径缺失",
-    "看图页真实图片",
-    "抽卡按钮行为",
-    "P5 缺独立验收"
+    "真机首跑三步未执行（需用户在场：设置页配 AI 服务、启动 ComfyUI、高级区初始化历史批次）",
+    "真实 ComfyUI 出图、真实云端规划质量与 token 用量、Arc B580 耗时与 OOM、真实 406 批提取质量仍未验证",
+    "ComfyUI 未启动时产物目录解析为 unknown，对账的 missing/orphan 标 unknown 而非零缺失",
+    "独立验收低风险观察未修：MaskKey 生产无调用者且注释失真、outputKnown 无独立断言、ValidateTimeout / writeCompileError / missingError 覆盖率 0%",
+    "表数口径三方冲突未统一：P8 核对清单 15 张（实测 14 + cloud_config），历史文档写 11 / 13",
+    "仓库内 17 行旧桩 docs/ZMF_P8_施工命令.md 已被自包含规格取代，未删除",
+    "P5 缺独立验收（P8 的独立验收不覆盖 P5）"
   ]
 }
