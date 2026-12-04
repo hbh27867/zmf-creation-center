@@ -38,7 +38,9 @@ export function poolSummary(cards = []) {
     total: shown.length + hidden.length,
     shown: shown.length,
     hidden: hidden.length,
-    text: `共 ${shown.length + hidden.length} 张，看过 ${shown.length} 张`,
+    text: t("共 {n} 张，看过 {m} 张")
+      .replace("{n}", String(shown.length + hidden.length))
+      .replace("{m}", String(shown.length)),
   };
 }
 

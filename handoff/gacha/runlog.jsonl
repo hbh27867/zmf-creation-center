@@ -30,3 +30,11 @@
 {"ts":"2026-12-04T09:40:00+08:00","stage":"P6","actor":"O","action":"gate","cmd":"node --test web/js/*.test.js web/js/views/*.test.js ; go vet ./... ; go test -count=1 ./...","exit":0,"artifact":"167 pass/0 fail, 38 pkg ok"}
 {"ts":"2026-12-04T09:42:00+08:00","stage":"P6","actor":"O","action":"mutation-check","cmd":"node --test web/js/views/gacha.test.js","exit":1,"artifact":"去掉 is-blurred 后测试 not ok，已还原"}
 {"ts":"2026-12-04T09:46:00+08:00","stage":"P6","actor":"O","action":"commit-tag","cmd":"git commit; git tag zmf-gacha-p6","exit":0,"artifact":"八个阶段全部落盘"}
+{"ts":"2026-12-04T09:55:00+08:00","stage":"P7","actor":"O","action":"precheck","cmd":"git describe --tags --exact-match; git status --porcelain; go version","exit":0,"artifact":"zmf-gacha-p6, clean, go1.26.5；基线撞 internal/jobs 抖动 1 次，隔离 3/3 通过"}
+{"ts":"2026-12-04T10:10:00+08:00","stage":"P7-A","actor":"B","action":"build","cmd":"","exit":0,"artifact":"routes_manifest(29) + h_gacha 挂载 + T-P7-01..04；39 包 ok"}
+{"ts":"2026-12-04T10:35:00+08:00","stage":"P7-B","actor":"B","action":"build","cmd":"","exit":0,"artifact":"review 包 + 5 接口 + FileSpecSource + gacha-review.js + T-P7-05..11；40 包 ok, 172 前端"}
+{"ts":"2026-12-04T11:00:00+08:00","stage":"P7-C","actor":"B","action":"build","cmd":"","exit":0,"artifact":"e2e 13 步 + 故障 4 步；41 包 ok；scheduler.go +35 settleUnknown"}
+{"ts":"2026-12-04T11:25:00+08:00","stage":"P7-D","actor":"V","action":"verify","cmd":"25 条变异 + 覆盖率","exit":1,"artifact":"FAIL: survived 4（#1/#2/#3/#13）+ 覆盖率 70.9%/71.4%"}
+{"ts":"2026-12-04T11:45:00+08:00","stage":"P7-FIX1","actor":"B","action":"fix","cmd":"","exit":0,"artifact":"6 项修复；覆盖率 91.9%/89.8%；173 前端；41 包 ok"}
+{"ts":"2026-12-04T12:05:00+08:00","stage":"P7-D2","actor":"V","action":"verify","cmd":"25 条变异重跑 + 3 随机 + 10 分支","exit":0,"artifact":"PASS: 38/38 killed, survived=0"}
+{"ts":"2026-12-04T12:20:00+08:00","stage":"P7","actor":"O","action":"closure","cmd":"G1/G2/G3 + 全量门禁","exit":0,"artifact":"e2e -count=3 ok；41 包 0 FAIL；173 前端；四条红线 0 字节"}

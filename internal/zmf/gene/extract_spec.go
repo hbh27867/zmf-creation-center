@@ -122,6 +122,10 @@ type SpecSourceData struct {
 	Mood             string   // director plan
 	Story            string   // director plan
 	SourceSHA256     string   // sha256 of the source image bytes
+	// ImagePath is where the image file itself lives, when the record knows.
+	// It is not part of the card; the review undo path uses it to find the
+	// same-named sidecar.
+	ImagePath string
 }
 
 // SpecSource is the read port. LoadSpecSource returns the record for one

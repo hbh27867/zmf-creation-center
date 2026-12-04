@@ -361,6 +361,16 @@ func (s *Scheduler) Run(ctx context.Context, planID string) (RunSummary, error) 
 		return RunSummary{}, err
 	}
 
+	// A resumed plan may still hold tasks whose remote outcome is unknown but
+	// whose prompt_id was recorded. The only legal action on such a task is a
+	// read: settle it from /history before filling new work. It is never
+	// resubmitted, and a task without a prompt_id has nothing to query.
+	for _, task := range tasks {
+		if task.Status == TaskUnknown && strings.TrimSpace(task.PromptID) != "" {
+			s.settleUnknown(ctx, task)
+		}
+	}
+
 	jobs := make(chan RunTask, 1)
 	var worker sync.WaitGroup
 	worker.Add(1)
@@ -507,6 +517,31 @@ func (s *Scheduler) process(ctx context.Context, task RunTask) {
 type taskFailure struct {
 	status TaskStatus
 	reason string
+}
+
+// settleUnknown adopts a task whose outcome is unknown but whose prompt_id is
+// recorded. It performs exactly one read of /history and never submits: the
+// remote job may already have produced an image, so resubmitting would burn a
+// second GPU run for the same idem_key. Anything other than a finished, error
+// free answer leaves the task unknown, which is still non-terminal and still
+// query-only.
+func (s *Scheduler) settleUnknown(ctx context.Context, task RunTask) {
+	history, err := s.cfg.Client.History(ctx, task.PromptID)
+	if err != nil || !history.Found || !history.Done {
+		return
+	}
+	if history.Error != "" || len(history.Images) == 0 {
+		return
+	}
+	path, adoptErr := s.adopt(task, history.Images[0])
+	if adoptErr != nil {
+		return
+	}
+	output := path
+	if err := s.cfg.Store.UpdateStatus(ctx, task.IdemKey, TaskDone, TaskPatch{OutputPath: &output}); err != nil {
+		return
+	}
+	s.emit(ctx, task.IdemKey, "task_settled", map[string]any{"plan_id": task.PlanID, "output_path": path})
 }
 
 func (s *Scheduler) submitWithRetry(ctx context.Context, task RunTask) (string, *taskFailure) {

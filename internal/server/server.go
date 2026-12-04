@@ -90,6 +90,13 @@ type Server struct {
 	Bundled   string // pack shipped next to the program (first run)
 	Log       *slog.Logger
 
+	// Gacha overrides the ports the 抽卡 routes are built from. nil means the
+	// production defaults (see h_gacha.go); tests inject stubs so no real
+	// ComfyUI endpoint and no user data directory is touched.
+	Gacha *GachaWiring
+
+	gachaDeps *gachaDeps
+
 	mux           *http.ServeMux
 	events        *hub
 	login         *loginState

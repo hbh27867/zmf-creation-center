@@ -31,10 +31,28 @@ type fakeComfy struct {
 	submitErr    func(attempt int) error
 	historyReply func(promptID string) (ComfyHistory, error)
 	images       []ComfyImage
+
+	// gate, when set, blocks the first Submit until the test releases it. A
+	// second concurrent submitter then has an unbounded window to show up, so
+	// "one worker" vs "two workers" is decided by structure, not by timing.
+	gate *submitGate
 }
 
+type submitGate struct {
+	once    sync.Once
+	entered chan struct{}
+	release chan struct{}
+}
+
+func newSubmitGate() *submitGate {
+	return &submitGate{entered: make(chan struct{}), release: make(chan struct{})}
+}
+
+func (g *submitGate) signal() { g.once.Do(func() { close(g.entered) }) }
+
+func (g *submitGate) open() { close(g.release) }
+
 func (f *fakeComfy) Submit(ctx context.Context, body ComfySubmit) (string, error) {
-	_ = ctx
 	f.mu.Lock()
 	f.submitCount++
 	attempt := f.submitCount
@@ -45,7 +63,16 @@ func (f *fakeComfy) Submit(ctx context.Context, body ComfySubmit) (string, error
 	f.bodies = append(f.bodies, body)
 	delay := f.submitDelay
 	fail := f.submitErr
+	gate := f.gate
 	f.mu.Unlock()
+
+	if gate != nil && attempt == 1 {
+		gate.signal()
+		select {
+		case <-gate.release:
+		case <-ctx.Done():
+		}
+	}
 
 	if delay > 0 {
 		time.Sleep(delay)
@@ -208,6 +235,29 @@ func (h *harness) scheduler() *Scheduler {
 	return s
 }
 
+// fillProbe counts how many tasks the fill loop actually considered for
+// execution. Run calls DiskFree once per task that passed the status filter, so
+// this count is the observable difference between "skipped" and "enqueued": a
+// done/unknown task that wrongly enters the queue cannot change any status
+// (the state machine rejects done->submitting), but it does reach this check.
+type fillProbe struct {
+	mu sync.Mutex
+	n  int
+}
+
+func (p *fillProbe) DiskFree(string) (int64, error) {
+	p.mu.Lock()
+	p.n++
+	p.mu.Unlock()
+	return 1 << 40, nil
+}
+
+func (p *fillProbe) calls() int {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.n
+}
+
 func (h *harness) status(key string) TaskStatus {
 	h.t.Helper()
 	task, ok, err := h.store.GetTask(context.Background(), key)
@@ -226,15 +276,42 @@ func (h *harness) status(key string) TaskStatus {
 
 func TestSchedulerSerialOnly(t *testing.T) {
 	h := newHarness(t)
-	h.client.submitDelay = 5 * time.Millisecond
+	// Block the first submit. While it is blocked a second worker (if any) has
+	// unlimited time to pick up the next task and enter Submit, so the peak
+	// in-flight count is decided by the worker count, not by how fast this
+	// machine writes SQLite. A plain submitDelay was not enough: the state
+	// write (~9ms) could outlast a short delay and hide the overlap.
+	gate := newSubmitGate()
+	h.client.gate = gate
 	h.seed("plan-serial", 4)
+	scheduler := h.scheduler()
 
-	summary, err := h.scheduler().Run(context.Background(), "plan-serial")
-	if err != nil {
+	finished := make(chan error, 1)
+	var summary RunSummary
+	go func() {
+		var err error
+		summary, err = scheduler.Run(context.Background(), "plan-serial")
+		finished <- err
+	}()
+
+	select {
+	case <-gate.entered:
+	case <-time.After(10 * time.Second):
+		t.Fatalf("调度器没有进入第一次提交")
+	}
+
+	deadline := time.Now().Add(500 * time.Millisecond)
+	for h.client.peak() < 2 && time.Now().Before(deadline) {
+		time.Sleep(5 * time.Millisecond)
+	}
+	peak := h.client.peak()
+	gate.open()
+
+	if err := <-finished; err != nil {
 		t.Fatalf("Run: %v", err)
 	}
-	if h.client.peak() != 1 {
-		t.Fatalf("在飞任务峰值 = %d, want 1（必须串行）", h.client.peak())
+	if peak != 1 {
+		t.Fatalf("在飞任务峰值 = %d, want 1（必须串行）", peak)
 	}
 	if h.client.submits() != 4 {
 		t.Fatalf("提交次数 = %d, want 4", h.client.submits())
@@ -246,6 +323,8 @@ func TestSchedulerSerialOnly(t *testing.T) {
 
 func TestIdempotentSkipsDone(t *testing.T) {
 	h := newHarness(t)
+	probe := &fillProbe{}
+	h.cfg.DiskFree = probe.DiskFree
 	keys := h.seed("plan-idem", 2)
 	if err := h.store.UpdateStatus(context.Background(), keys[1], TaskSubmitting, TaskPatch{}); err != nil {
 		t.Fatalf("提交态: %v", err)
@@ -261,6 +340,10 @@ func TestIdempotentSkipsDone(t *testing.T) {
 	if err := h.store.UpdateStatus(context.Background(), keys[1], TaskDone, TaskPatch{OutputPath: &output}); err != nil {
 		t.Fatalf("完成态: %v", err)
 	}
+	before, ok, err := h.store.GetTask(context.Background(), keys[1])
+	if err != nil || !ok {
+		t.Fatalf("读取完成态任务: %v", err)
+	}
 
 	if _, err := h.scheduler().Run(context.Background(), "plan-idem"); err != nil {
 		t.Fatalf("Run: %v", err)
@@ -268,13 +351,31 @@ func TestIdempotentSkipsDone(t *testing.T) {
 	if h.client.submits() != 1 {
 		t.Fatalf("提交次数 = %d, want 1（已 done 的必须跳过）", h.client.submits())
 	}
+	// 已 done 的任务绝不能进入执行队列。只看提交次数抓不到「放宽 done 过滤」的
+	// 变异：done->submitting 会被状态机拒绝，process 首步即返回。填任务循环的
+	// 每次磁盘检查是「这个任务确实进了队列」的可观测点，因此这里钉死它。
+	if got := probe.calls(); got != 1 {
+		t.Fatalf("填新任务时检查了 %d 次磁盘, want 1（done 的任务不该进入执行队列）", got)
+	}
 	if got := h.status(keys[1]); got != TaskDone {
 		t.Fatalf("已完成任务状态被改为 %s", got)
+	}
+	after, ok, err := h.store.GetTask(context.Background(), keys[1])
+	if err != nil || !ok {
+		t.Fatalf("复读完成态任务: %v", err)
+	}
+	if after.OutputPath != before.OutputPath || after.PromptID != before.PromptID {
+		t.Fatalf("已完成任务被改写: %#v -> %#v", before, after)
+	}
+	if after.FinishedAt == nil || before.FinishedAt == nil || !after.FinishedAt.Equal(*before.FinishedAt) {
+		t.Fatalf("已完成任务的完成时间被改写: %v -> %v", before.FinishedAt, after.FinishedAt)
 	}
 }
 
 func TestUnknownNeverResubmits(t *testing.T) {
 	h := newHarness(t)
+	probe := &fillProbe{}
+	h.cfg.DiskFree = probe.DiskFree
 	keys := h.seed("plan-unknown", 1)
 	if err := h.store.UpdateStatus(context.Background(), keys[0], TaskSubmitting, TaskPatch{}); err != nil {
 		t.Fatalf("提交态: %v", err)
@@ -291,6 +392,10 @@ func TestUnknownNeverResubmits(t *testing.T) {
 	}
 	if h.client.histories() != 0 {
 		t.Fatalf("查询次数 = %d, want 0", h.client.histories())
+	}
+	// 同 TestIdempotentSkipsDone：unknown 任务连执行队列都不该进。
+	if got := probe.calls(); got != 0 {
+		t.Fatalf("填新任务时检查了 %d 次磁盘, want 0（unknown 的任务不该进入执行队列）", got)
 	}
 	if got := h.status(keys[0]); got != TaskUnknown {
 		t.Fatalf("状态 = %s, want unknown", got)

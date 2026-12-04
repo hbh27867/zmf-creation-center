@@ -80,12 +80,33 @@ globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} }
 globalThis.sessionStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 
 const { GACHA_NAV, renderGacha, renderLook, renderPool, splitCards, sourceLine } = await import("./gacha.js");
+const { LABELS } = await import("../zmf-labels.js");
 
 function textOf(node) {
   if (!node) return "";
   let out = String(node.textContent || "");
   for (const child of node.children || []) out += " " + textOf(child);
   return out.replace(/\s+/g, " ").trim();
+}
+
+// 数据字段：来源渲染行与系列/景别是这张图自带的内容，不是页面文案，
+// 允许出现英文（例如 render_line 里的 "Style: ..."）。
+const DATA_CLASSES = ["gacha-card-line", "gacha-source-line", "gacha-card-meta"];
+
+function inDataField(node) {
+  for (let parent = node.parentNode; parent; parent = parent.parentNode) {
+    const classes = String(parent.className || "").split(/\s+/);
+    if (DATA_CLASSES.some((name) => classes.includes(name))) return true;
+  }
+  return false;
+}
+
+// 页面文案节点：所有非空文本节点，排除数据字段。
+function copyTexts(page) {
+  return walk(page)
+    .filter((node) => node.nodeType === 3 && !inDataField(node))
+    .map((node) => String(node.textContent || "").trim())
+    .filter(Boolean);
 }
 
 function primaries(node) {
@@ -149,12 +170,48 @@ test("卡池里没看过的卡保持模糊，且不泄露内容", () => {
 });
 
 test("三页渲染结果都不出现技术编号", () => {
-  const banned = ["catalog_mode", "recipe_id", "template_id", "ZR2-", "ST-SG-", "legacy_recipe"];
+  // 固定编号：内部字段名 / 批次前缀。
+  // 生成参数：CFG、步数、种子、采样器、去噪这些是出图参数，绝不能进界面。
+  // 中文技术词同样要拦：只拦英文 token 时「采样步数 20」能整句穿过。
+  const banned = [
+    "catalog_mode", "recipe_id", "template_id", "ZR2-", "ST-SG-", "legacy_recipe",
+    "cfg", "steps", "seed", "sampler", "denoise", "prompt_id", "idem_key",
+    "采样器", "采样步数", "步数", "提示词权重", "重绘幅度", "迭代步数",
+  ];
   const pages = [renderGacha({ cards: FIXTURE }), renderLook({ card: FIXTURE[0] }), renderPool({ cards: FIXTURE })];
   for (const page of pages) {
     const text = textOf(page);
+    const low = text.toLowerCase();
     for (const token of banned) {
-      assert.ok(!text.includes(token), `页面出现技术编号 ${token}：${text}`);
+      assert.ok(!low.includes(token.toLowerCase()), `页面出现技术编号 ${token}：${text}`);
+    }
+    // 兜底：正文（数据字段除外）不得出现连续 3 个以上英文字母，
+    // 这样未列入禁词表的英文参数名（如 CFG 7.5 之外的任意缩写）也会被抓到。
+    for (const piece of copyTexts(page)) {
+      assert.doesNotMatch(piece, /[A-Za-z]{3,}/, `页面正文出现英文技术词：${piece}`);
+    }
+  }
+});
+
+// 文案必须走词典：空夹具下三页只剩静态文案，每一条都必须是 LABELS 的中文值
+// （允许带 {n} 占位符的模板，如「共 {n} 张，看过 {m} 张」）。
+// 这条测试专门守「页面里硬编码一句中文」——那种改动不会触发任何现有断言。
+test("三页文案全部来自词典，没有硬编码", () => {
+  const templates = Object.values(LABELS).map((entry) => entry.zh).filter(Boolean);
+  const fromDictionary = (text) => {
+    if (templates.includes(text)) return true;
+    return templates.some((template) => {
+      if (!template.includes("{")) return false;
+      const escaped = template.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp("^" + escaped.replace(/\\\{\w+\\\}/g, ".+?") + "$").test(text);
+    });
+  };
+  const pages = [renderGacha({ cards: [] }), renderLook({ card: null }), renderPool({ cards: [] })];
+  for (const page of pages) {
+    const texts = copyTexts(page);
+    assert.ok(texts.length > 0, "空夹具下页面应当仍有文案");
+    for (const text of texts) {
+      assert.ok(fromDictionary(text), `页面文案没有走词典：${text}`);
     }
   }
 });

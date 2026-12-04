@@ -1,5 +1,5 @@
 {
-  "current_stage": "P6",
+  "current_stage": "P7",
   "stages": {
     "P0": {
       "tag": "zmf-gacha-p0",
@@ -72,11 +72,24 @@
       "verified": "orchestrator-only",
       "deviations": 8,
       "note": "路由未挂载，三页暂不可真实运行"
+    },
+    "P7": {
+      "tag": "zmf-gacha-p7",
+      "sha": "pending-commit",
+      "tests": 13,
+      "gate": "pass",
+      "verified": "independent-V-R2",
+      "deviations": 11,
+      "gates": {
+        "G1": "e2e -count=3 ok",
+        "G2": "V PASS 25/25 killed",
+        "G3": "4 diffs 0 bytes"
+      }
     }
   },
   "blockers": [],
-  "last_update": "2026-12-04T09:46:00+08:00",
-  "status": "all-stages-committed",
+  "last_update": "2026-12-04T12:20:00+08:00",
+  "status": "stub-closed-loop-established",
   "open_items": [
     "后端路由挂载(P0-P5 API 未进 internal/server mux)",
     "viewed 判定口径缺失",

@@ -391,6 +391,43 @@ func (p *Pool) setStatus(cardID, status string) error {
 	return nil
 }
 
+// Remove deletes one card and its weights row.
+//
+// It is the undo path of the review stage: a like that was never reused and
+// never extracted must leave no row behind. The weights row goes first because
+// the foreign key carries no ON DELETE CASCADE. A missing card is reported as
+// ErrCardNotFound and nothing else is touched.
+func (p *Pool) Remove(cardID string) error {
+	cardID = strings.TrimSpace(cardID)
+	if cardID == "" {
+		return fmt.Errorf("%w: card_id 为空", ErrInvalidArgument)
+	}
+	p.mu.Lock()
+	defer p.mu.Unlock()
+
+	tx, err := p.sql.Begin()
+	if err != nil {
+		return err
+	}
+	defer func() { _ = tx.Rollback() }()
+
+	if _, err := tx.Exec(`DELETE FROM zmf_pool_weights WHERE card_id = ?`, cardID); err != nil {
+		return fmt.Errorf("删除权重: %w", err)
+	}
+	result, err := tx.Exec(`DELETE FROM zmf_pool_cards WHERE card_id = ?`, cardID)
+	if err != nil {
+		return fmt.Errorf("删除卡: %w", err)
+	}
+	affected, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if affected == 0 {
+		return ErrCardNotFound
+	}
+	return tx.Commit()
+}
+
 // Pin pins or unpins a card and immediately recomputes its weights.
 func (p *Pool) Pin(cardID string, pinned bool) (PoolWeight, error) {
 	cardID = strings.TrimSpace(cardID)

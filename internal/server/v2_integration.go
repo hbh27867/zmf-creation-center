@@ -22,6 +22,10 @@ func (s *Server) registerV2(m *http.ServeMux) {
 	if s.DB == nil {
 		return
 	}
+	// 抽卡 29 条路由只依赖 SQLite，不依赖夜跑服务。放在夜跑初始化之前，
+	// 这样夜跑初始化失败（failV2）也不会把它们一起带成 404。
+	s.registerGacha(m)
+
 	s.seriesAPI = NewSeriesAPI(store.NewSeriesRepository(s.DB))
 	s.seriesAPI.Register(m)
 	s.h3API = NewH3API(store.NewH3Repository(s.DB), h3.NewMockClient()).WithReviewGate(s.seriesAPI.Service()).WithConfirmGate()
@@ -168,6 +172,7 @@ func (s *Server) resumeV2(ctx context.Context) {
 
 func (s *Server) CloseV2() {
 	s.v2CloseOnce.Do(func() {
+		s.gachaDeps.close()
 		if s.nightRun != nil {
 			s.nightRun.Close()
 		}
