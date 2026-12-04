@@ -11,6 +11,7 @@ import { renderAssemble } from "./views/v2-assemble.js";
 import { renderMotion } from "./views/v2-motion.js";
 import { renderNightrun } from "./views/v2-nightrun.js";
 import { renderQuota } from "./views/v2-quota.js";
+import { GACHA_NAV, renderGachaPage, renderLookPage, renderPoolPage } from "./views/gacha.js";
 import { renderPublish } from "./views/v2-publish.js";
 import { renderAtlas } from "./views/atlas.js";
 import { renderStudio } from "./views/studio.js";
@@ -27,6 +28,9 @@ import { openPrivacyConsentDialog } from "./consent.js";
 import { setV2ApiMode, v2Api } from "./v2-api.js";
 
 const VIEWS = {
+  gacha: renderGachaPage,
+  look: renderLookPage,
+  pool: renderPoolPage,
   today: renderToday,
   world: renderWorld,
   review: renderReview,
@@ -53,6 +57,7 @@ const VIEWS = {
 // 方案第二节：导航按一天的顺序分四组；前 3 组恒展开，「高级」默认折叠，
 // 展开态记在 localStorage["nav-advanced"]。series 仅保留路由，不进导航。
 const NAV_GROUPS = [
+  { id: "gacha", name: "抽卡", items: GACHA_NAV },
   { id: "daily", name: "每天", items: [
     { id: "today", ico: "今", label: "今天" },
     { id: "review", ico: "审", label: "审图", badge: "review" },

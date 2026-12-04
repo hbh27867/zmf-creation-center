@@ -26,3 +26,7 @@
 {"ts":"2026-12-04T09:12:00+08:00","stage":"P5","actor":"O","action":"build","cmd":"","exit":0,"artifact":"编排者补写 reconcile.go + scheduler_gacha_test.go(14 条) + 报告"}
 {"ts":"2026-12-04T09:20:00+08:00","stage":"P5","actor":"O","action":"gate","cmd":"go vet ./... ; go test -count=1 ./internal/nightrun/ ; go test -count=1 ./...","exit":0,"artifact":"14/14 pass, P0 七条 7/7, 38 pkg ok"}
 {"ts":"2026-12-04T09:22:00+08:00","stage":"P5","actor":"O","action":"mutation-check","cmd":"go test -run TestDiskLowPausesFill","exit":1,"artifact":"MinFree 2<<30→1<<20 后精确 FAIL，已还原"}
+{"ts":"2026-12-04T09:35:00+08:00","stage":"P6","actor":"O","action":"build","cmd":"","exit":0,"artifact":"web/js/views/gacha.js(162) + gacha.test.js(160) + app.js/labels 接线"}
+{"ts":"2026-12-04T09:40:00+08:00","stage":"P6","actor":"O","action":"gate","cmd":"node --test web/js/*.test.js web/js/views/*.test.js ; go vet ./... ; go test -count=1 ./...","exit":0,"artifact":"167 pass/0 fail, 38 pkg ok"}
+{"ts":"2026-12-04T09:42:00+08:00","stage":"P6","actor":"O","action":"mutation-check","cmd":"node --test web/js/views/gacha.test.js","exit":1,"artifact":"去掉 is-blurred 后测试 not ok，已还原"}
+{"ts":"2026-12-04T09:46:00+08:00","stage":"P6","actor":"O","action":"commit-tag","cmd":"git commit; git tag zmf-gacha-p6","exit":0,"artifact":"八个阶段全部落盘"}
